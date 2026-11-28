@@ -5572,23 +5572,24 @@ private fun Modifier.timedEffectSegmentDrag(
     mode: ClipTimedEffectSegmentEditMode,
     onEdit: (Int, String, ClipTimedEffectSegmentEditMode, Long) -> Unit,
 ): Modifier = pointerInput(clipIndex, segmentId, clipDurationMs, trackWidthPx, mode) {
-    var accumulatedDragPx = 0f
+    val dragAccumulator = TimelineDragAccumulator()
     detectDragGestures(
-        onDragStart = { accumulatedDragPx = 0f },
+        onDragStart = { dragAccumulator.begin() },
         onDragEnd = {
-            val deltaMs = calculateClipTimedEffectDragDeltaMs(
-                deltaPx = accumulatedDragPx,
-                trackWidthPx = trackWidthPx,
-                clipDurationMs = clipDurationMs,
-            )
-            accumulatedDragPx = 0f
+            val deltaMs = dragAccumulator.finish()?.let { deltaPx ->
+                calculateClipTimedEffectDragDeltaMs(
+                    deltaPx = deltaPx,
+                    trackWidthPx = trackWidthPx,
+                    clipDurationMs = clipDurationMs,
+                )
+            }
             if (deltaMs != null && deltaMs != 0L) {
                 onEdit(clipIndex, segmentId, mode, deltaMs)
             }
         },
-        onDragCancel = { accumulatedDragPx = 0f },
+        onDragCancel = { dragAccumulator.cancel() },
         onDrag = { change, dragAmount ->
-            accumulatedDragPx += dragAmount.x
+            dragAccumulator.add(dragAmount.x)
             change.consume()
         },
     )
@@ -5602,23 +5603,24 @@ private fun Modifier.stickerOverlaySegmentDrag(
     mode: ClipStickerOverlayEditMode,
     onEdit: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
 ): Modifier = pointerInput(clipIndex, overlayIndex, clipDurationMs, trackWidthPx, mode) {
-    var accumulatedDragPx = 0f
+    val dragAccumulator = TimelineDragAccumulator()
     detectDragGestures(
-        onDragStart = { accumulatedDragPx = 0f },
+        onDragStart = { dragAccumulator.begin() },
         onDragEnd = {
-            val deltaMs = calculateClipStickerOverlayDragDeltaMs(
-                deltaPx = accumulatedDragPx,
-                trackWidthPx = trackWidthPx,
-                clipDurationMs = clipDurationMs,
-            )
-            accumulatedDragPx = 0f
+            val deltaMs = dragAccumulator.finish()?.let { deltaPx ->
+                calculateClipStickerOverlayDragDeltaMs(
+                    deltaPx = deltaPx,
+                    trackWidthPx = trackWidthPx,
+                    clipDurationMs = clipDurationMs,
+                )
+            }
             if (deltaMs != null && deltaMs != 0L) {
                 onEdit(clipIndex, overlayIndex, mode, deltaMs)
             }
         },
-        onDragCancel = { accumulatedDragPx = 0f },
+        onDragCancel = { dragAccumulator.cancel() },
         onDrag = { change, dragAmount ->
-            accumulatedDragPx += dragAmount.x
+            dragAccumulator.add(dragAmount.x)
             change.consume()
         },
     )
