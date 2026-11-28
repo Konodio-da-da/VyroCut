@@ -42,6 +42,13 @@ internal data class AudioTrackClip(
  * Human-readable source trim metadata for the selected timeline clip.
  * Invalid or out-of-source ranges fail closed instead of presenting misleading IN/OUT values.
  */
+internal fun resolveActiveAudioTrackType(
+    audioTracks: List<AudioTrackClip>,
+    selectedAudioTrackId: String?,
+    selectedAudioTrackType: AudioTrackType,
+): AudioTrackType =
+    audioTracks.firstOrNull { it.id == selectedAudioTrackId }?.type ?: selectedAudioTrackType
+
 internal fun audioSourceRangeDisplayLabel(clip: AudioTrackClip): String? {
     if (clip.sourceStartMs < 0L ||
         clip.sourceEndMs <= clip.sourceStartMs ||

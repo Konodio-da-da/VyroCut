@@ -2577,6 +2577,11 @@ private fun VyroCutApp() {
                     selectedTextLayerIndex = selectedTextLayerIndex,
                     selectedStickerLayerIndex = selectedStickerLayerIndex,
                     selectedAudioTrackId = selectedAudioTrackId,
+                    activeAudioTrackType = resolveActiveAudioTrackType(
+                        audioTracks = audioTrackClips,
+                        selectedAudioTrackId = selectedAudioTrackId,
+                        selectedAudioTrackType = selectedAudioTrackType,
+                    ),
                     selectedTimedEffectSelection = selectedTimedEffectSelection,
                     playheadPositionMs = timelinePositionMs.toLong(),
                     isPlaying = isPlaying,
@@ -5929,6 +5934,7 @@ private fun TimelineEditorStrip(
     selectedTextLayerIndex: Int,
     selectedStickerLayerIndex: Int,
     selectedAudioTrackId: String?,
+    activeAudioTrackType: AudioTrackType,
     selectedTimedEffectSelection: Pair<String, String>?,
     playheadPositionMs: Long,
     isPlaying: Boolean,
@@ -6565,6 +6571,7 @@ private fun TimelineEditorStrip(
                 gutterWidth = laneGutterWidth,
                 contentWidth = totalWidth,
                 height = timelineMetrics.audioLaneHeightDp.dp,
+                isActive = type == activeAudioTrackType,
             ) {
             Box(Modifier.width(totalWidth).height(timelineMetrics.audioLaneHeightDp.dp)) {
                 laneClips.forEach { trackClip ->
@@ -6689,6 +6696,7 @@ private fun TimelineLaneRow(
     gutterWidth: Dp,
     contentWidth: Dp,
     height: Dp,
+    isActive: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val displayLabel = timelineLaneDisplayLabel(
@@ -6696,6 +6704,7 @@ private fun TimelineLaneRow(
         gutterWidthDp = gutterWidth.value.roundToInt(),
         fontScale = LocalDensity.current.fontScale,
     )
+    val headerEmphasis = timelineLaneHeaderEmphasis(label, isActive)
     Row(
         modifier = Modifier.width(gutterWidth + contentWidth).height(height),
         verticalAlignment = Alignment.CenterVertically,
@@ -6707,20 +6716,23 @@ private fun TimelineLaneRow(
                 }
                 .zIndex(1f)
                 .background(VyroCutPalette.SurfaceTimeline)
+                .background(accentColor.copy(alpha = headerEmphasis.tintAlpha))
                 .padding(horizontal = TIMELINE_LANE_LABEL_HORIZONTAL_PADDING_DP.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                Modifier.size(TIMELINE_LANE_LABEL_DOT_SIZE_DP.dp)
+                Modifier.size(headerEmphasis.dotSizeDp.dp)
                     .background(accentColor, RoundedCornerShape(VyroCutShapes.CircularIndicatorCornerDp.dp)),
             )
             Spacer(Modifier.width(TIMELINE_LANE_LABEL_DOT_GAP_DP.dp))
             Text(
                 text = displayLabel,
-                modifier = Modifier.semantics { contentDescription = label },
+                modifier = Modifier.semantics {
+                    contentDescription = headerEmphasis.accessibilityLabel
+                },
                 color = accentColor,
                 fontSize = TIMELINE_LANE_LABEL_FONT_SP.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = if (isActive) FontWeight.ExtraBold else FontWeight.Bold,
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis,

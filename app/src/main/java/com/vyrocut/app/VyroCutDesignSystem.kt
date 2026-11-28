@@ -410,6 +410,8 @@ internal object VyroCutTimelineVisualMetrics {
     const val AudioLaneHeightDp = 36
     const val AudioWaveformHeightDp = 14
     const val AudioSourceRangeLabelMinimumWidthDp = 176
+    const val SelectedAudioLaneHeaderTintAlpha = 0.16f
+    const val SelectedAudioLaneDotSizeDp = 7
 
     const val TrackLabelFontSp = VyroCutTypography.LabelSp
     const val TrackDetailFontSp = VyroCutTypography.CaptionSp

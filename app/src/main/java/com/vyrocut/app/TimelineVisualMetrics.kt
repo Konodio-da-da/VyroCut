@@ -506,3 +506,37 @@ internal fun shouldShowAudioSourceRangeLabel(
         safeTimelineFontScale(fontScale)
     return clipWidthDp >= minimumWidthDp
 }
+
+/**
+ * Visual and accessibility emphasis for the currently active audio lane.
+ * Inactive lanes keep the existing compact header dimensions and semantics.
+ */
+internal data class TimelineLaneHeaderEmphasis(
+    val tintAlpha: Float,
+    val dotSizeDp: Int,
+    val accessibilityLabel: String,
+)
+
+internal fun timelineLaneHeaderEmphasis(
+    label: String,
+    isActive: Boolean,
+): TimelineLaneHeaderEmphasis {
+    val safeLabel = label.trim()
+    return TimelineLaneHeaderEmphasis(
+        tintAlpha = if (isActive) {
+            VyroCutTimelineVisualMetrics.SelectedAudioLaneHeaderTintAlpha
+        } else {
+            0f
+        },
+        dotSizeDp = if (isActive) {
+            VyroCutTimelineVisualMetrics.SelectedAudioLaneDotSizeDp
+        } else {
+            TIMELINE_LANE_LABEL_DOT_SIZE_DP
+        },
+        accessibilityLabel = when {
+            safeLabel.isEmpty() -> ""
+            isActive -> "$safeLabel, selected audio lane"
+            else -> safeLabel
+        },
+    )
+}

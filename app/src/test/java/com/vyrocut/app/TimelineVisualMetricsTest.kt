@@ -20,6 +20,20 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun selectedAudioLaneHeaderUsesSubtleTintAndExplicitAccessibilityLabel() {
+        val active = timelineLaneHeaderEmphasis(" MUSIC ", isActive = true)
+        assertEquals(0.16f, active.tintAlpha, 0f)
+        assertEquals(7, active.dotSizeDp)
+        assertEquals("MUSIC, selected audio lane", active.accessibilityLabel)
+
+        val inactive = timelineLaneHeaderEmphasis("VOICE", isActive = false)
+        assertEquals(0f, inactive.tintAlpha, 0f)
+        assertEquals(TIMELINE_LANE_LABEL_DOT_SIZE_DP, inactive.dotSizeDp)
+        assertEquals("VOICE", inactive.accessibilityLabel)
+        assertEquals("", timelineLaneHeaderEmphasis("  ", isActive = true).accessibilityLabel)
+    }
+
+    @Test
     fun defaultTimelineMetricsUseClearerTypographyAndBaselineHeights() {
         val metrics = timelineReadabilityMetrics(1f)
 

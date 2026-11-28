@@ -32,6 +32,37 @@ class AudioTracksTest {
     )
 
     @Test
+    fun selectedAudioClipDeterminesActiveLaneWithToolLaneFallback() {
+        val music = clip("music", AudioTrackType.MUSIC)
+        val voice = clip("voice", AudioTrackType.VOICEOVER, startMs = 2_000L)
+
+        assertEquals(
+            AudioTrackType.VOICEOVER,
+            resolveActiveAudioTrackType(
+                audioTracks = listOf(music, voice),
+                selectedAudioTrackId = "voice",
+                selectedAudioTrackType = AudioTrackType.MUSIC,
+            ),
+        )
+        assertEquals(
+            AudioTrackType.SFX,
+            resolveActiveAudioTrackType(
+                audioTracks = listOf(music, voice),
+                selectedAudioTrackId = null,
+                selectedAudioTrackType = AudioTrackType.SFX,
+            ),
+        )
+        assertEquals(
+            AudioTrackType.SFX,
+            resolveActiveAudioTrackType(
+                audioTracks = listOf(music, voice),
+                selectedAudioTrackId = "removed-clip",
+                selectedAudioTrackType = AudioTrackType.SFX,
+            ),
+        )
+    }
+
+    @Test
     fun sourceRangeDisplayLabelUsesSharedTimecodeAndRejectsInvalidRanges() {
         val shortRange = clip(
             "range",
