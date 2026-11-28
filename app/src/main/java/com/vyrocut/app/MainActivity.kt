@@ -5574,12 +5574,14 @@ private fun Modifier.timedEffectSegmentDrag(
 ): Modifier = pointerInput(clipIndex, segmentId, clipDurationMs, trackWidthPx, mode) {
     var accumulatedDragPx = 0f
     detectDragGestures(
+        onDragStart = { accumulatedDragPx = 0f },
         onDragEnd = {
             val deltaMs = calculateClipTimedEffectDragDeltaMs(
                 deltaPx = accumulatedDragPx,
                 trackWidthPx = trackWidthPx,
                 clipDurationMs = clipDurationMs,
             )
+            accumulatedDragPx = 0f
             if (deltaMs != null && deltaMs != 0L) {
                 onEdit(clipIndex, segmentId, mode, deltaMs)
             }
@@ -5602,12 +5604,14 @@ private fun Modifier.stickerOverlaySegmentDrag(
 ): Modifier = pointerInput(clipIndex, overlayIndex, clipDurationMs, trackWidthPx, mode) {
     var accumulatedDragPx = 0f
     detectDragGestures(
+        onDragStart = { accumulatedDragPx = 0f },
         onDragEnd = {
             val deltaMs = calculateClipStickerOverlayDragDeltaMs(
                 deltaPx = accumulatedDragPx,
                 trackWidthPx = trackWidthPx,
                 clipDurationMs = clipDurationMs,
             )
+            accumulatedDragPx = 0f
             if (deltaMs != null && deltaMs != 0L) {
                 onEdit(clipIndex, overlayIndex, mode, deltaMs)
             }
