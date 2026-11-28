@@ -5973,7 +5973,7 @@ private fun TimelineEditorStrip(
     val maxRulerLabelCharacters = timelineRulerTicks
         .asSequence()
         .filter { it.isMajor }
-        .maxOfOrNull { formatTime(it.timeMs).length }
+        .maxOfOrNull { formatTimelineRulerTimecode(it.timeMs).length }
         ?: 5
     val rulerLabelWidthDp = timelineRulerLabelWidthDp(
         maxLabelCharacters = maxRulerLabelCharacters,
@@ -6085,7 +6085,7 @@ private fun TimelineEditorStrip(
                         contentWidthDp = totalWidthPx,
                     )
                     Text(
-                        text = formatTime(tick.timeMs),
+                        text = formatTimelineRulerTimecode(tick.timeMs),
                         modifier = Modifier.offset(
                             x = labelPlacement.offsetDp.dp,
                             y = TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP.dp,

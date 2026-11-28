@@ -1074,6 +1074,19 @@ class TimelineMathTest {
 
 
     @Test
+    fun rulerTimecodesSwitchToHourFormatAtOneHourAndRemainStableForLongProjects() {
+        assertEquals("00:00", formatTimelineRulerTimecode(-1L))
+        assertEquals("00:00", formatTimelineRulerTimecode(999L))
+        assertEquals("00:59", formatTimelineRulerTimecode(59_999L))
+        assertEquals("59:59", formatTimelineRulerTimecode(3_599_999L))
+        assertEquals("01:00:00", formatTimelineRulerTimecode(3_600_000L))
+        assertEquals("01:00:01", formatTimelineRulerTimecode(3_601_000L))
+        assertEquals("99:59:59", formatTimelineRulerTimecode(359_999_000L))
+        assertEquals("100:00:00", formatTimelineRulerTimecode(360_000_000L))
+        assertTrue(formatTimelineRulerTimecode(Long.MAX_VALUE).length <= 32)
+    }
+
+    @Test
     fun rulerTicksUseAbsoluteProjectTimeAcrossFractionalClipBoundaries() {
         val ticks = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(1_500L, 2_500L),

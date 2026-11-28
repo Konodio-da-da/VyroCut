@@ -269,6 +269,27 @@ internal fun calculateTimelinePlayheadOffsetPx(
     return offsetPx
 }
 
+/**
+ * Formats ruler labels as mm:ss for short projects and h:mm:ss once the
+ * project reaches an hour. Clip badges keep their existing compact mm:ss
+ * format; only the shared project-time ruler uses the hour-aware form.
+ */
+internal fun formatTimelineRulerTimecode(milliseconds: Long): String {
+    val totalSeconds = milliseconds.coerceAtLeast(0L) / 1_000L
+    val totalMinutes = totalSeconds / 60L
+    val hours = totalMinutes / 60L
+    val minutes = totalMinutes % 60L
+    val seconds = totalSeconds % 60L
+
+    fun twoDigits(value: Long) = value.toString().padStart(2, '0')
+
+    return if (hours > 0L) {
+        "${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}"
+    } else {
+        "${twoDigits(totalMinutes)}:${twoDigits(seconds)}"
+    }
+}
+
 internal data class TimelineRulerTick(
     val timeMs: Long,
     val offsetPx: Float,
