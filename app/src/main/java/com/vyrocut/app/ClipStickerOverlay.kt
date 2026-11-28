@@ -17,6 +17,7 @@ import androidx.media3.effect.OverlaySettings
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 
 internal const val MAX_CLIP_STICKER_OVERLAYS = 5
 internal const val MAX_CLIP_STICKER_SYMBOL_CODE_POINTS = 8

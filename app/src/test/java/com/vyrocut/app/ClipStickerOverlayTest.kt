@@ -749,7 +749,7 @@ class ClipStickerOverlayTest {
             0,
             5_000L,
             ClipStickerOverlayEditMode.TRIM_START,
-            1_900L,
+            1_500L,
         )?.single()
         assertEquals(sticker.copy(startMs = 2_900L, fadeInMs = 100L, fadeOutMs = 100L), trimmedStart)
 
@@ -758,7 +758,7 @@ class ClipStickerOverlayTest {
             0,
             5_000L,
             ClipStickerOverlayEditMode.TRIM_END,
-            -1_900L,
+            -1_500L,
         )?.single()
         assertEquals(sticker.copy(endMs = 1_100L, fadeInMs = 100L, fadeOutMs = 100L), trimmedEnd)
 
