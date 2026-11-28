@@ -4410,12 +4410,17 @@ private fun VyroCutApp() {
                             )
                         }
                         if (isExporting) {
+                            val progressModifier = Modifier
+                                .fillMaxWidth()
+                                .semantics {
+                                    contentDescription = exportProgressAccessibilityLabel(exportUiStage)
+                                }
                             if (progressPresentation.isIndeterminate) {
-                                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                                LinearProgressIndicator(modifier = progressModifier)
                             } else {
                                 LinearProgressIndicator(
                                     progress = { (progressPresentation.percent ?: 0) / 100f },
-                                    modifier = Modifier.fillMaxWidth(),
+                                    modifier = progressModifier,
                                 )
                             }
                         }
