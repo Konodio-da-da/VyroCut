@@ -2,6 +2,20 @@ package com.vyrocut.app
 
 import kotlin.math.roundToLong
 
+/**
+ * Gives assistive technology a phase-specific label for the progress indicator.
+ * The indicator's native range semantics continue to announce its numeric value.
+ */
+internal fun exportProgressAccessibilityLabel(stage: ExportUiStage): String = when (stage) {
+    ExportUiStage.IDLE -> "Export is ready to start"
+    ExportUiStage.PREPARING -> "Export preparation in progress"
+    ExportUiStage.RENDERING -> "MP4 rendering in progress"
+    ExportUiStage.VERIFYING -> "Verifying the MP4 and saving it to Movies"
+    ExportUiStage.COMPLETE -> "Export complete. The verified MP4 was saved to Movies/VyroCut."
+    ExportUiStage.FAILED -> "Export failed. No verified MP4 was saved."
+    ExportUiStage.CANCELLED -> "Export cancelled. Temporary-file cleanup status is shown in the export message."
+}
+
 internal enum class ExportUiStage(val label: String) {
     IDLE("Ready"),
     PREPARING("Preparing export"),
