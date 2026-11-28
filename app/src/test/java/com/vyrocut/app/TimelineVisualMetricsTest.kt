@@ -225,6 +225,30 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun stickerAndEffectTrimHandlesShareVisibleGripMetricsWithoutChangingHitTargets() {
+        assertEquals(48, VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp)
+        assertEquals(
+            VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp,
+            VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHitWidthDp,
+        )
+        assertEquals(6, TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP)
+        assertEquals(0.82f, TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION, 0f)
+        assertEquals(1, TIMED_EFFECT_TRIM_HANDLE_OUTLINE_WIDTH_DP)
+        assertEquals(2, TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP)
+
+        assertEquals(48f, timelineTrimHandleHitWidthDp(160f), 0f)
+        assertEquals(48f, timelineTrimHandleHitWidthDp(96f), 0f)
+        assertEquals(24f, timelineTrimHandleHitWidthDp(48f), 0f)
+        assertEquals(1f, timelineTrimHandleHitWidthDp(Float.NaN), 0f)
+        assertEquals(1f, timelineTrimHandleHitWidthDp(-10f), 0f)
+
+        listOf(2f, 24f, 48f, 95f, 96f, 160f).forEach { segmentWidth ->
+            val edgeHitWidth = timelineTrimHandleHitWidthDp(segmentWidth)
+            assertTrue(edgeHitWidth * 2f <= segmentWidth + 0.001f)
+        }
+    }
+
+    @Test
     fun largerSystemFontScaleExpandsRowsAndWaveformsTogether() {
         val baseline = timelineReadabilityMetrics(1f)
         val large = timelineReadabilityMetrics(1.5f)

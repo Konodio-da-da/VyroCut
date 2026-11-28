@@ -43,6 +43,7 @@ internal const val TIMELINE_TRACK_HEADER_TRAILING_DETAIL_MIN_WIDTH_DP = VyroCutT
 internal const val TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP = VyroCutTimelineVisualMetrics.TimedEffectTrimHandleWidthDp
 internal const val TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION = VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHeightFraction
 internal const val TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.TimedEffectTrimHandleCornerRadiusDp
+internal const val TIMED_EFFECT_TRIM_HANDLE_OUTLINE_WIDTH_DP = VyroCutTimelineVisualMetrics.TrimHandleOutlineWidthDp
 internal const val TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP = VyroCutTimelineVisualMetrics.TimedEffectSelectedBorderWidthDp
 
 internal const val TIMELINE_RULER_LABEL_FONT_SP = VyroCutTimelineVisualMetrics.RulerLabelFontSp
@@ -178,6 +179,19 @@ internal fun timelineOverlaySelectionBorderWidthDp(
 /** Uses the shared selected-segment outline so effects match other timeline layers. */
 internal fun timelineTimedEffectSelectionBorderWidthDp(isSelected: Boolean): Int =
     if (isSelected) TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP else 0
+
+/**
+ * Keeps the two edge hit regions inside their segment so they do not overlap.
+ * Each edge receives the full 48 dp target whenever the segment is at least
+ * 96 dp wide; narrower segments divide their available width evenly.
+ */
+internal fun timelineTrimHandleHitWidthDp(segmentWidthDp: Float): Float {
+    val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: 0f
+    return minOf(
+        VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp.toFloat(),
+        safeWidth / 2f,
+    ).coerceAtLeast(1f)
+}
 
 /**
  * Trim handles cover the label's edge area only while the effect is selected.

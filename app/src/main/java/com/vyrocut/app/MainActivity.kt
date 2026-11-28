@@ -5631,6 +5631,21 @@ private fun Modifier.stickerOverlaySegmentDrag(
     )
 }
 
+@Composable
+private fun TimelineTrimHandleGrip() {
+    val shape = RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp)
+    Box(
+        Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
+            .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
+            .background(VyroCutPalette.TimelineTimedEffectTrimHandle, shape)
+            .border(
+                width = TIMED_EFFECT_TRIM_HANDLE_OUTLINE_WIDTH_DP.dp,
+                color = VyroCutPalette.TimelineSelectionOutline,
+                shape = shape,
+            ),
+    )
+}
+
 private data class TimelineEditorCallbacks(
     val onSelectAudioTrack: (AudioTrackClip) -> Unit,
     val onSeek: (TimelineSeekTarget) -> Unit,
@@ -5797,10 +5812,7 @@ private fun TimelineStickerSegment(
     onSelect: () -> Unit,
     onEdit: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
 ) {
-    val handleHitWidthDp = minOf(
-        VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHitWidthDp.toFloat(),
-        bounds.widthPx / 2f,
-    ).coerceAtLeast(1f)
+    val handleHitWidthDp = timelineTrimHandleHitWidthDp(bounds.widthPx)
     Box(
         Modifier.offset(x = bounds.startOffsetPx.dp)
             .width(bounds.widthPx.dp)
@@ -5884,14 +5896,7 @@ private fun TimelineStickerSegment(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
-                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
-                        .background(
-                            VyroCutPalette.AccentSecondary,
-                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
-                        ),
-                )
+                TimelineTrimHandleGrip()
             }
             Box(
                 Modifier.align(Alignment.CenterEnd)
@@ -5907,14 +5912,7 @@ private fun TimelineStickerSegment(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Box(
-                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
-                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
-                        .background(
-                            VyroCutPalette.AccentSecondary,
-                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
-                        ),
-                )
+                TimelineTrimHandleGrip()
             }
         }
     }
@@ -6434,10 +6432,7 @@ private fun TimelineEditorStrip(
                                 )
                                 bounds?.let { effectBounds ->
                                     val isSelected = selectedTimedEffectSelection == (clip.id to segment.id)
-                                    val handleHitWidthDp = minOf(
-                                        VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHitWidthDp.toFloat(),
-                                        effectBounds.widthPx / 2f,
-                                    ).coerceAtLeast(1f)
+                                    val handleHitWidthDp = timelineTrimHandleHitWidthDp(effectBounds.widthPx)
                                     Box(
                                         Modifier.offset(x = effectBounds.startOffsetPx.dp)
                                             .width(effectBounds.widthPx.dp)
@@ -6492,14 +6487,7 @@ private fun TimelineEditorStrip(
                                                     ),
                                                 contentAlignment = Alignment.Center,
                                             ) {
-                                                Box(
-                                                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
-                                                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
-                                                        .background(
-                                                            VyroCutPalette.TimelineTimedEffectTrimHandle,
-                                                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
-                                                        ),
-                                                )
+                                                TimelineTrimHandleGrip()
                                             }
                                             Box(
                                                 Modifier.align(Alignment.CenterEnd)
@@ -6515,14 +6503,7 @@ private fun TimelineEditorStrip(
                                                     ),
                                                 contentAlignment = Alignment.Center,
                                             ) {
-                                                Box(
-                                                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
-                                                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
-                                                        .background(
-                                                            VyroCutPalette.TimelineTimedEffectTrimHandle,
-                                                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
-                                                        ),
-                                                )
+                                                TimelineTrimHandleGrip()
                                             }
                                         }
                                     }

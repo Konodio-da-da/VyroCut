@@ -437,10 +437,16 @@ internal object VyroCutTimelineVisualMetrics {
     const val LaneLabelDotGapDp = 4
     const val SelectedClipBorderWidthDp = 2
     const val TimedEffectTrackHeightDp = 48
-    const val TimedEffectTrimHandleHitWidthDp = 48
-    const val TimedEffectTrimHandleWidthDp = 4
-    const val TimedEffectTrimHandleHeightFraction = 0.72f
-    const val TimedEffectTrimHandleCornerRadiusDp = 2
+    // Shared edge-handle geometry for sticker overlays and timed effects.
+    const val TrimHandleHitWidthDp = 48
+    const val TrimHandleVisualWidthDp = 6
+    const val TrimHandleVisualHeightFraction = 0.82f
+    const val TrimHandleCornerRadiusDp = 2
+    const val TrimHandleOutlineWidthDp = 1
+    const val TimedEffectTrimHandleHitWidthDp = TrimHandleHitWidthDp
+    const val TimedEffectTrimHandleWidthDp = TrimHandleVisualWidthDp
+    const val TimedEffectTrimHandleHeightFraction = TrimHandleVisualHeightFraction
+    const val TimedEffectTrimHandleCornerRadiusDp = TrimHandleCornerRadiusDp
     const val TimedEffectSelectedBorderWidthDp = SelectedClipBorderWidthDp
 
     const val RulerLabelFontSp = VyroCutTypography.CaptionSp
