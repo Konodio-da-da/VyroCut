@@ -72,6 +72,7 @@ internal object VyroCutPalette {
 
 /** Shared spacing scale. Values are dp units to keep token files platform-light. */
 internal object VyroCutSpacing {
+    const val NoneDp = 0
     const val XXSmallDp = 2
     const val XSmallDp = 4
     const val SmallDp = 8

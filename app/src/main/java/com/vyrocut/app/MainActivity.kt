@@ -2509,10 +2509,10 @@ private fun VyroCutApp() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("TIMELINE", color = StudioMuted, fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp, letterSpacing = VyroCutTypography.TimelineSectionLetterSpacingSp.sp, fontWeight = FontWeight.Bold)
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = 0.dp)) {
+                    TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
                         Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
                     }
-                    TextButton(onClick = { redoEdit() }, enabled = redoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = 0.dp)) {
+                    TextButton(onClick = { redoEdit() }, enabled = redoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
                         Text("Redo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
                     }
                     Text("${clips.size} clips", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
@@ -3142,7 +3142,7 @@ private fun VyroCutApp() {
                                     clipVolumeDraft = nextVolume
                                     commitSelectedClipAudioVolume(nextVolume)
                                 },
-                                contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.MuteButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.MuteButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                             ) {
                                 Text(if (clipVolumeDraft == 0f) "Unmute" else "Mute", fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3397,31 +3397,31 @@ private fun VyroCutApp() {
                             Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                                 TextButton(
                                     onClick = { moveSelectedAudioTrack(timelinePositionMs.toLong()) },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) { Text("Move to playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
                                 TextButton(
                                     onClick = { splitSelectedAudioTrackAtPlayhead() },
                                     enabled = timelinePositionMs.toLong() > selectedAudioTrack.startMs &&
                                         timelinePositionMs.toLong() < selectedAudioTrack.endMs &&
                                         audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) { Text("Split at playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                                 TextButton(
                                     onClick = { duplicateSelectedAudioTrack() },
                                     enabled = audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) { Text("Duplicate", fontSize = VyroCutTypography.CaptionSp.sp) }
                                 TextButton(
                                     onClick = { applySelectedAudioTrackTrim(0L, sourceDurationMs) },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) { Text("Restore full source", fontSize = VyroCutTypography.CaptionSp.sp) }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                                 TextButton(
                                     onClick = { rippleDeleteSelectedAudioTrack() },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = 0.dp),
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) {
                                     Text("Ripple delete", color = VyroCutPalette.Danger, fontSize = VyroCutTypography.CaptionSp.sp)
                                 }
@@ -6250,7 +6250,7 @@ private fun TimelineEditorStrip(
                                                 selectedClipIndex = selectedIndex,
                                                 selectedLayerIndex = selectedTextLayerIndex,
                                             ).dp
-                                        } else 0.dp,
+                                        } else VyroCutSpacing.NoneDp.dp,
                                         color = VyroCutPalette.TimelineSelectionOutline,
                                         shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
                                     )
@@ -6851,7 +6851,7 @@ private fun EditorPreviewMetadata(
                 enabled = relinkEnabled,
                 contentPadding = PaddingValues(
                     horizontal = VyroCutEditorChromeMetrics.RelinkButtonHorizontalPaddingDp.dp,
-                    vertical = 0.dp,
+                    vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
                 Text(relinkLabel, fontSize = VyroCutTypography.LabelSp.sp)

@@ -97,7 +97,7 @@ internal fun VyroCutToolDock(
                                 height = metrics.buttonHeightDp.dp,
                             )
                             .semantics { this.selected = isSelected },
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(VyroCutSpacing.NoneDp.dp),
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,

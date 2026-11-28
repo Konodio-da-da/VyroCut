@@ -96,7 +96,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
             enabled = hasSelectedClip,
             contentPadding = PaddingValues(
                 horizontal = VyroCutEditorChromeMetrics.PlaybackSpeedButtonHorizontalPaddingDp.dp,
-                vertical = 0.dp,
+                vertical = VyroCutSpacing.NoneDp.dp,
             ),
         ) {
             Text(

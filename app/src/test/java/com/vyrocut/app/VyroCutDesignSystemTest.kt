@@ -658,4 +658,10 @@ class VyroCutDesignSystemTest {
         assertEquals(50, VyroCutShapes.CircularIndicatorCornerDp)
     }
 
+
+    @Test
+    fun noSpacingTokenPreservesExplicitZeroDpPadding() {
+        assertEquals(0, VyroCutSpacing.NoneDp)
+    }
+
 }

@@ -364,7 +364,7 @@ private fun StickerLayerEditor(
                 enabled = canDuplicate,
                 contentPadding = PaddingValues(
                     horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
-                    vertical = 0.dp,
+                    vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
                 Text(
@@ -377,7 +377,7 @@ private fun StickerLayerEditor(
                 onClick = onRemove,
                 contentPadding = PaddingValues(
                     horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
-                    vertical = 0.dp,
+                    vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
                 Text(
@@ -462,7 +462,7 @@ private fun StickerLayerEditor(
                 onClick = { showFadeControls = !showFadeControls },
                 contentPadding = PaddingValues(
                     horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
-                    vertical = 0.dp,
+                    vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
                 Text(

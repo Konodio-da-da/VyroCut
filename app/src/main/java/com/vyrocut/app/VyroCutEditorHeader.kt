@@ -42,7 +42,7 @@ internal fun VyroCutEditorHeader(
             onClick = onNavigateToProjects,
             contentPadding = PaddingValues(
                 horizontal = VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp.dp,
-                vertical = 0.dp,
+                vertical = VyroCutSpacing.NoneDp.dp,
             ),
         ) {
             Text(
@@ -73,7 +73,7 @@ internal fun VyroCutEditorHeader(
             onClick = onOpenProjects,
             contentPadding = PaddingValues(
                 horizontal = VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp.dp,
-                vertical = 0.dp,
+                vertical = VyroCutSpacing.NoneDp.dp,
             ),
         ) {
             Text(
