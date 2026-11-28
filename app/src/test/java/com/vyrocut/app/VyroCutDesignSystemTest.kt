@@ -594,9 +594,14 @@ class VyroCutDesignSystemTest {
 
     @Test
     fun timedEffectTrimHandleGeometryUsesCentralDesignTokens() {
-        assertEquals(4, VyroCutTimelineVisualMetrics.TimedEffectTrimHandleWidthDp)
-        assertEquals(0.72f, VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHeightFraction, 0f)
+        assertEquals(6, VyroCutTimelineVisualMetrics.TimedEffectTrimHandleWidthDp)
+        assertEquals(0.82f, VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHeightFraction, 0f)
         assertEquals(2, VyroCutTimelineVisualMetrics.TimedEffectTrimHandleCornerRadiusDp)
+        assertEquals(1, VyroCutTimelineVisualMetrics.TrimHandleOutlineWidthDp)
+        assertEquals(
+            VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp,
+            VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHitWidthDp,
+        )
         assertTrue(VyroCutTimelineVisualMetrics.TimedEffectTrimHandleWidthDp > 0)
         assertTrue(VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHeightFraction in 0f..1f)
         assertTrue(VyroCutTimelineVisualMetrics.TimedEffectTrimHandleCornerRadiusDp >= 0)
