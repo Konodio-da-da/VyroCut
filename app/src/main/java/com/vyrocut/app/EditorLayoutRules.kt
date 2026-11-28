@@ -49,6 +49,7 @@ private fun safeEditorFontScale(fontScale: Float): Float =
  */
 internal data class EditorLayoutMetrics(
     val previewHeightDp: Int,
+    val contentPaddingHorizontalDp: Int,
     val sectionSpacingDp: Int,
     val contentPaddingVerticalDp: Int,
     val stackPreviewMetadataAboveTransportControls: Boolean,
@@ -75,6 +76,13 @@ internal fun editorLayoutMetrics(
     val safeWidth = windowWidthDp.takeIf { it > 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
+    val contentPaddingHorizontal = if (
+        safeWidth < VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingThresholdDp
+    ) {
+        VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
+    } else {
+        VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+    }
     val tight = safeHeight < EDITOR_TIGHT_WINDOW_HEIGHT_DP
     val compact = safeHeight < EDITOR_COMPACT_WINDOW_HEIGHT_DP
 
@@ -134,10 +142,11 @@ internal fun editorLayoutMetrics(
         VyroCutEditorLayoutMetrics.ClipActionControlsMinimumContentWidthDp +
             clipActionFontScaleGrowthDp
     val clipActionMinimumWindowWidthDp =
-        clipActionMinimumContentWidthDp + 2 * VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+        clipActionMinimumContentWidthDp + 2 * contentPaddingHorizontal
 
     return EditorLayoutMetrics(
         previewHeightDp = previewHeight,
+        contentPaddingHorizontalDp = contentPaddingHorizontal,
         sectionSpacingDp = sectionSpacing,
         contentPaddingVerticalDp = contentPadding,
         stackPreviewMetadataAboveTransportControls = stackPreviewMetadata,

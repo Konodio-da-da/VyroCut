@@ -154,7 +154,7 @@ class EditorLayoutRulesTest {
     fun clipActionRowScrollsBelowTheMinimumContentWidth() {
         val minimumWindowWidth =
             VyroCutEditorLayoutMetrics.ClipActionControlsMinimumContentWidthDp +
-                2 * VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+                2 * VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
 
         val atMinimum = editorLayoutMetrics(640, minimumWindowWidth)
         val belowMinimum = editorLayoutMetrics(640, minimumWindowWidth - 1)
@@ -165,6 +165,24 @@ class EditorLayoutRulesTest {
         )
         assertFalse(atMinimum.scrollClipActionControlsHorizontally)
         assertTrue(belowMinimum.scrollClipActionControlsHorizontally)
+    }
+
+    @Test
+    fun narrowWindowsUseTighterHorizontalInsetsWithoutShrinkingControls() {
+        val narrow = editorLayoutMetrics(640, 359)
+        val atBreakpoint = editorLayoutMetrics(640, 360)
+
+        assertEquals(VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp, narrow.contentPaddingHorizontalDp)
+        assertEquals(VyroCutEditorChromeMetrics.HorizontalContentPaddingDp, atBreakpoint.contentPaddingHorizontalDp)
+        assertEquals(
+            VyroCutEditorLayoutMetrics.ClipActionControlsMinimumContentWidthDp,
+            narrow.clipActionControlsMinimumContentWidthDp,
+        )
+
+        val minimumWindowWidth = narrow.clipActionControlsMinimumContentWidthDp +
+            2 * narrow.contentPaddingHorizontalDp
+        assertFalse(editorLayoutMetrics(640, minimumWindowWidth).scrollClipActionControlsHorizontally)
+        assertTrue(editorLayoutMetrics(640, minimumWindowWidth - 1).scrollClipActionControlsHorizontally)
     }
 
     @Test

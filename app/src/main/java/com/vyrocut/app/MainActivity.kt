@@ -2338,7 +2338,7 @@ private fun VyroCutApp() {
             Column(
                 Modifier.fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = VyroCutEditorChromeMetrics.HorizontalContentPaddingDp.dp, vertical = editorMetrics.contentPaddingVerticalDp.dp),
+                    .padding(horizontal = editorMetrics.contentPaddingHorizontalDp.dp, vertical = editorMetrics.contentPaddingVerticalDp.dp),
                 verticalArrangement = Arrangement.spacedBy(editorMetrics.sectionSpacingDp.dp)
             ) {
                 VyroCutEditorHeader(

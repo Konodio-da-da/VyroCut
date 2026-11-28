@@ -185,6 +185,8 @@ internal object VyroCutEditorLayoutMetrics {
     const val TightWindowHeightDp = 520
     const val CompactWindowHeightDp = 600
     const val CompactWindowWidthDp = 440
+    const val NarrowWindowHorizontalContentPaddingThresholdDp = 360
+    const val NarrowWindowHorizontalContentPaddingDp = 6
     const val HeaderBrandTitleMinimumWindowWidthDp = 320
     const val HeaderBrandTitleFontScaleWidthGrowthDp = 96
     const val ProjectNavigationLabelMinimumWindowWidthDp = 360
