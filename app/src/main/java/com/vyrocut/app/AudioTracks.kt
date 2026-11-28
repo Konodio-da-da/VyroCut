@@ -38,6 +38,19 @@ internal data class AudioTrackClip(
         get() = addAudioTimelineTime(startMs, durationMs)
 }
 
+/**
+ * Human-readable source trim metadata for the selected timeline clip.
+ * Invalid or out-of-source ranges fail closed instead of presenting misleading IN/OUT values.
+ */
+internal fun audioSourceRangeDisplayLabel(clip: AudioTrackClip): String? {
+    if (clip.sourceStartMs < 0L ||
+        clip.sourceEndMs <= clip.sourceStartMs ||
+        clip.sourceDurationMs <= 0L ||
+        clip.sourceEndMs > clip.sourceDurationMs
+    ) return null
+    return "IN ${formatTimelineRulerTimecode(clip.sourceStartMs)} OUT ${formatTimelineRulerTimecode(clip.sourceEndMs)}"
+}
+
 internal data class AudioTrackTimelineSegment(
     val startMs: Long,
     val endMs: Long,

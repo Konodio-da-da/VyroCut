@@ -32,6 +32,29 @@ class AudioTracksTest {
     )
 
     @Test
+    fun sourceRangeDisplayLabelUsesSharedTimecodeAndRejectsInvalidRanges() {
+        val shortRange = clip(
+            "range",
+            sourceStartMs = 61_234L,
+            sourceEndMs = 125_678L,
+            sourceDurationMs = 200_000L,
+        )
+        assertEquals("IN 01:01 OUT 02:05", audioSourceRangeDisplayLabel(shortRange))
+
+        val longRange = clip(
+            "long-range",
+            sourceStartMs = 3_600_000L,
+            sourceEndMs = 3_661_000L,
+            sourceDurationMs = 4_000_000L,
+        )
+        assertEquals("IN 01:00:00 OUT 01:01:01", audioSourceRangeDisplayLabel(longRange))
+
+        assertNull(audioSourceRangeDisplayLabel(shortRange.copy(sourceStartMs = -1L)))
+        assertNull(audioSourceRangeDisplayLabel(shortRange.copy(sourceEndMs = shortRange.sourceStartMs)))
+        assertNull(audioSourceRangeDisplayLabel(shortRange.copy(sourceEndMs = 250_000L)))
+    }
+
+    @Test
     fun separateLanesMayOverlapButSameLaneMayNot() {
         val music = clip("music", AudioTrackType.MUSIC, 0L, sourceEndMs = 5_000L)
         val voice = clip("voice", AudioTrackType.VOICEOVER, 1_000L, sourceEndMs = 2_000L)

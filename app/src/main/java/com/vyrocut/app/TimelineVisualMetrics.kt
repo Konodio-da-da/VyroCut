@@ -491,3 +491,18 @@ internal fun timelineLaneDisplayLabel(
         .coerceAtLeast(1)
     return compactLabel.take(maximumCharacters.coerceAtMost(compactLabel.length))
 }
+
+/**
+ * Source IN/OUT metadata is shown only for the selected clip and only when its
+ * timeline segment can fit the label at the current accessibility font scale.
+ */
+internal fun shouldShowAudioSourceRangeLabel(
+    isSelected: Boolean,
+    clipWidthDp: Float,
+    fontScale: Float,
+): Boolean {
+    if (!isSelected || !clipWidthDp.isFinite() || clipWidthDp <= 0f) return false
+    val minimumWidthDp = VyroCutTimelineVisualMetrics.AudioSourceRangeLabelMinimumWidthDp *
+        safeTimelineFontScale(fontScale)
+    return clipWidthDp >= minimumWidthDp
+}

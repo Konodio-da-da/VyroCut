@@ -6580,9 +6580,17 @@ private fun TimelineEditorStrip(
                         trackClip.endMs,
                         gap,
                     )
+                    val clipWidthDp = (endPx - startPx).coerceAtLeast(6f)
+                    val isSelected = trackClip.id == selectedAudioTrackId
+                    val showSourceRange = shouldShowAudioSourceRangeLabel(
+                        isSelected = isSelected,
+                        clipWidthDp = clipWidthDp,
+                        fontScale = density.fontScale,
+                    )
+                    val sourceRangeLabel = audioSourceRangeDisplayLabel(trackClip)
                     Box(
                         Modifier.offset(x = startPx.dp)
-                            .width((endPx - startPx).coerceAtLeast(6f).dp)
+                            .width(clipWidthDp.dp)
                             .fillMaxHeight()
                             .background(laneColor, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
                             .border(
@@ -6606,13 +6614,33 @@ private fun TimelineEditorStrip(
                             val waveformColor = audioWaveformForegroundColor(
                                 trackClip.id == selectedAudioTrackId,
                             )
-                            Text(
-                                trackClip.name,
-                                color = VyroCutPalette.MediaOverlayText,
-                                fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Row(
+                                Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.XXSmallDp.dp),
+                            ) {
+                                Text(
+                                    trackClip.name,
+                                    modifier = Modifier.weight(1f),
+                                    color = VyroCutPalette.MediaOverlayText,
+                                    fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                if (showSourceRange) {
+                                    sourceRangeLabel?.let { label ->
+                                        Text(
+                                            label,
+                                            color = VyroCutPalette.AccentSoft,
+                                            fontSize = VyroCutTypography.BadgeSp.sp,
+                                            fontFamily = FontFamily.Monospace,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                            }
                             Box(
                                 Modifier.fillMaxWidth()
                                     .height(timelineMetrics.audioWaveformHeightDp.dp),

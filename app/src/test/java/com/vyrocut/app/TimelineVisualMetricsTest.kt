@@ -6,6 +6,20 @@ import org.junit.Test
 
 class TimelineVisualMetricsTest {
     @Test
+    fun sourceRangeMetadataAppearsOnlyForSelectedClipsWithEnoughWidth() {
+        assertEquals(176, VyroCutTimelineVisualMetrics.AudioSourceRangeLabelMinimumWidthDp)
+        assertEquals(false, shouldShowAudioSourceRangeLabel(false, 240f, 1f))
+        assertEquals(false, shouldShowAudioSourceRangeLabel(true, 175.9f, 1f))
+        assertEquals(true, shouldShowAudioSourceRangeLabel(true, 176f, 1f))
+        assertEquals(false, shouldShowAudioSourceRangeLabel(true, 351.9f, 2f))
+        assertEquals(true, shouldShowAudioSourceRangeLabel(true, 352f, 2f))
+        assertEquals(true, shouldShowAudioSourceRangeLabel(true, 704f, 5f))
+        assertEquals(false, shouldShowAudioSourceRangeLabel(true, Float.NaN, 1f))
+        assertEquals(false, shouldShowAudioSourceRangeLabel(true, Float.POSITIVE_INFINITY, 1f))
+        assertEquals(false, shouldShowAudioSourceRangeLabel(true, -1f, 1f))
+    }
+
+    @Test
     fun defaultTimelineMetricsUseClearerTypographyAndBaselineHeights() {
         val metrics = timelineReadabilityMetrics(1f)
 
