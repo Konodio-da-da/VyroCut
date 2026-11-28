@@ -473,6 +473,21 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun selectedAudioWaveformForegroundContrastsWithEveryAudioLane() {
+        assertEquals(VyroCutPalette.AccentSoft, VyroCutPalette.WaveformSelectedForeground)
+        listOf(
+            VyroCutPalette.MusicTrack,
+            VyroCutPalette.SfxTrack,
+            VyroCutPalette.VoiceoverTrack,
+        ).forEach { laneSurface ->
+            assertTrue(
+                "Selected waveform must remain distinguishable from $laneSurface",
+                contrastRatio(VyroCutPalette.WaveformSelectedForeground, laneSurface) >= 4.5,
+            )
+        }
+    }
+
+    @Test
     fun waveformRendererTokensPreserveExistingAppearance() {
         assertEquals(
             listOf(24f, 0.28f, 1f, 0.58f, 1f, 3f, 1f),

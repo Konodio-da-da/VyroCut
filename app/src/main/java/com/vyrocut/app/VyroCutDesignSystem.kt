@@ -63,6 +63,7 @@ internal object VyroCutPalette {
     val StickerFallbackTextShadow = Color(0xAA000000)
     val MediaOverlayScrim = Color.Black.copy(alpha = 0.68f)
     val WaveformForeground = Color.White.copy(alpha = 0.9f)
+    val WaveformSelectedForeground = AccentSoft
 
     val MusicTrack = Color(0xFF185C48)
     val SfxTrack = Color(0xFF57452A)

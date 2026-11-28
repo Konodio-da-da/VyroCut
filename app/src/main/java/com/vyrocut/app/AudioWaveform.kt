@@ -448,6 +448,14 @@ private fun writeWaveformCache(directory: File, destination: File, values: List<
  * quieter sections easier to distinguish without changing cached amplitudes,
  * source audio, playback gain, or export audio.
  */
+internal fun audioWaveformForegroundColor(isSelected: Boolean): Color =
+    if (isSelected) VyroCutPalette.WaveformSelectedForeground else VyroCutPalette.WaveformForeground
+
+/**
+ * Applies a display-only curve to normalized peaks. A sub-linear exponent makes
+ * quieter sections easier to distinguish without changing cached amplitudes,
+ * source audio, playback gain, or export audio.
+ */
 internal fun audioWaveformDisplayAmplitude(amplitude: Float): Float? {
     if (!amplitude.isFinite() || amplitude < 0f) return null
     return amplitude.coerceIn(0f, 1f)

@@ -6608,7 +6608,7 @@ private fun TimelineEditorStrip(
                             )
                             AudioWaveformStrip(
                                 amplitudes = audioWaveforms[audioWaveformMemoryCacheKey(trackClip)].orEmpty(),
-                                color = VyroCutPalette.WaveformForeground,
+                                color = audioWaveformForegroundColor(trackClip.id == selectedAudioTrackId),
                                 height = timelineMetrics.audioWaveformHeightDp.dp,
                             )
                         }
