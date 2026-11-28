@@ -685,4 +685,116 @@ class ClipStickerOverlayTest {
         assertEquals("star", rebased?.assetId)
     }
 
+    @Test
+    fun stickerTimelineDragDeltaMapsHorizontalMovementToClipTime() {
+        assertEquals(1_200L, calculateClipStickerOverlayDragDeltaMs(24f, 120f, 6_000L))
+        assertEquals(-3_000L, calculateClipStickerOverlayDragDeltaMs(-60f, 120f, 6_000L))
+        assertNull(calculateClipStickerOverlayDragDeltaMs(Float.NaN, 120f, 6_000L))
+        assertNull(calculateClipStickerOverlayDragDeltaMs(10f, 0f, 6_000L))
+        assertNull(calculateClipStickerOverlayDragDeltaMs(10f, 120f, 0L))
+    }
+
+    @Test
+    fun timelineStickerMovePreservesBoundedDurationAndOpenClipEnd() {
+        val bounded = ClipStickerOverlay(
+            symbol = "✨",
+            startMs = 1_000L,
+            endMs = 3_000L,
+            assetId = "sparkle",
+            scale = 1.25f,
+            rotationDegrees = 35,
+            fadeInMs = 250L,
+            fadeOutMs = 400L,
+        )
+        val moved = editClipStickerOverlayOnTimeline(
+            overlays = listOf(bounded),
+            overlayIndex = 0,
+            clipDurationMs = 5_000L,
+            mode = ClipStickerOverlayEditMode.MOVE,
+            deltaMs = 500L,
+        )
+        assertEquals(bounded.copy(startMs = 1_500L, endMs = 3_500L), moved?.single())
+
+        val clamped = editClipStickerOverlayOnTimeline(
+            overlays = listOf(bounded),
+            overlayIndex = 0,
+            clipDurationMs = 5_000L,
+            mode = ClipStickerOverlayEditMode.MOVE,
+            deltaMs = Long.MAX_VALUE,
+        )
+        assertEquals(bounded.copy(startMs = 3_000L, endMs = 5_000L), clamped?.single())
+
+        val openEnded = ClipStickerOverlay("🔥", startMs = 1_000L)
+        val movedOpenEnded = editClipStickerOverlayOnTimeline(
+            overlays = listOf(openEnded),
+            overlayIndex = 0,
+            clipDurationMs = 5_000L,
+            mode = ClipStickerOverlayEditMode.MOVE,
+            deltaMs = 500L,
+        )
+        assertEquals(openEnded.copy(startMs = 1_500L), movedOpenEnded?.single())
+    }
+
+    @Test
+    fun timelineStickerEdgeTrimsRespectMinimumDurationAndOpenClipEnd() {
+        val sticker = ClipStickerOverlay(
+            symbol = "🚀",
+            startMs = 1_000L,
+            endMs = 3_000L,
+            fadeInMs = 800L,
+            fadeOutMs = 700L,
+        )
+        val trimmedStart = editClipStickerOverlayOnTimeline(
+            listOf(sticker),
+            0,
+            5_000L,
+            ClipStickerOverlayEditMode.TRIM_START,
+            1_500L,
+        )?.single()
+        assertEquals(sticker.copy(startMs = 2_900L, fadeInMs = 100L, fadeOutMs = 100L), trimmedStart)
+
+        val trimmedEnd = editClipStickerOverlayOnTimeline(
+            listOf(sticker),
+            0,
+            5_000L,
+            ClipStickerOverlayEditMode.TRIM_END,
+            -1_500L,
+        )?.single()
+        assertEquals(sticker.copy(endMs = 1_100L, fadeInMs = 100L, fadeOutMs = 100L), trimmedEnd)
+
+        val openEnded = ClipStickerOverlay("⭐", startMs = 1_000L)
+        val closed = editClipStickerOverlayOnTimeline(
+            listOf(openEnded),
+            0,
+            5_000L,
+            ClipStickerOverlayEditMode.TRIM_END,
+            -1_000L,
+        )?.single()
+        assertEquals(openEnded.copy(endMs = 4_000L), closed)
+        val reopened = editClipStickerOverlayOnTimeline(
+            listOf(closed!!),
+            0,
+            5_000L,
+            ClipStickerOverlayEditMode.TRIM_END,
+            1_000L,
+        )?.single()
+        assertEquals(openEnded, reopened)
+    }
+
+    @Test
+    fun timelineStickerEditingRejectsInvalidClipBoundsAndIndices() {
+        val sticker = ClipStickerOverlay("🔥", startMs = 1_000L)
+        assertNull(editClipStickerOverlayOnTimeline(listOf(sticker), 0, 0L, ClipStickerOverlayEditMode.MOVE, 100L))
+        assertNull(editClipStickerOverlayOnTimeline(listOf(sticker), 1, 5_000L, ClipStickerOverlayEditMode.MOVE, 100L))
+        assertNull(
+            editClipStickerOverlayOnTimeline(
+                listOf(sticker, ClipStickerOverlay("✨", startMs = 4_500L, endMs = 6_000L)),
+                0,
+                5_000L,
+                ClipStickerOverlayEditMode.MOVE,
+                100L,
+            ),
+        )
+    }
+
 }

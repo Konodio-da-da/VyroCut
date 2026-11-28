@@ -329,6 +329,115 @@ internal fun updateClipStickerOverlayTiming(
     )
 }
 
+internal enum class ClipStickerOverlayEditMode {
+    MOVE,
+    TRIM_START,
+    TRIM_END,
+}
+
+internal const val MIN_CLIP_STICKER_OVERLAY_EDIT_DURATION_MS = 100L
+
+private fun addClipStickerOverlayEditDelta(
+    value: Long,
+    deltaMs: Long,
+    minimum: Long,
+    maximum: Long,
+): Long {
+    val candidate = when {
+        deltaMs > 0L && value > Long.MAX_VALUE - deltaMs -> Long.MAX_VALUE
+        deltaMs < 0L && value < Long.MIN_VALUE - deltaMs -> Long.MIN_VALUE
+        else -> value + deltaMs
+    }
+    return candidate.coerceIn(minimum, maximum)
+}
+
+/**
+ * Moves or trims one sticker interval directly from the timeline.
+ * Bounded moves preserve duration; open-ended stickers remain attached to clip OUT.
+ * Edge trims keep at least 100 ms so the selected segment remains editable.
+ */
+internal fun editClipStickerOverlayOnTimeline(
+    overlays: List<ClipStickerOverlay>,
+    overlayIndex: Int,
+    clipDurationMs: Long,
+    mode: ClipStickerOverlayEditMode,
+    deltaMs: Long,
+): List<ClipStickerOverlay>? {
+    if (clipDurationMs <= 0L ||
+        overlays.size > MAX_CLIP_STICKER_OVERLAYS ||
+        overlayIndex !in overlays.indices ||
+        overlays.any { overlay ->
+            val endMs = overlay.endMs ?: clipDurationMs
+            overlay.startMs < 0L || endMs <= overlay.startMs || endMs > clipDurationMs
+        }
+    ) return null
+    if (deltaMs == 0L) return overlays
+
+    val selected = overlays[overlayIndex]
+    val effectiveEndMs = selected.endMs ?: clipDurationMs
+    val currentDurationMs = effectiveEndMs - selected.startMs
+    val updated = when (mode) {
+        ClipStickerOverlayEditMode.MOVE -> {
+            val maximumStartMs = if (selected.endMs == null) {
+                clipDurationMs - 1L
+            } else {
+                clipDurationMs - currentDurationMs
+            }
+            val nextStartMs = addClipStickerOverlayEditDelta(
+                value = selected.startMs,
+                deltaMs = deltaMs,
+                minimum = 0L,
+                maximum = maximumStartMs,
+            )
+            selected.copy(
+                startMs = nextStartMs,
+                endMs = selected.endMs?.let { nextStartMs + currentDurationMs },
+            )
+        }
+        ClipStickerOverlayEditMode.TRIM_START -> {
+            if (currentDurationMs < MIN_CLIP_STICKER_OVERLAY_EDIT_DURATION_MS) return null
+            val maximumStartMs = effectiveEndMs - MIN_CLIP_STICKER_OVERLAY_EDIT_DURATION_MS
+            val nextStartMs = addClipStickerOverlayEditDelta(
+                value = selected.startMs,
+                deltaMs = deltaMs,
+                minimum = 0L,
+                maximum = maximumStartMs,
+            )
+            selected.copy(startMs = nextStartMs)
+        }
+        ClipStickerOverlayEditMode.TRIM_END -> {
+            if (clipDurationMs - selected.startMs < MIN_CLIP_STICKER_OVERLAY_EDIT_DURATION_MS) return null
+            val minimumEndMs = selected.startMs + MIN_CLIP_STICKER_OVERLAY_EDIT_DURATION_MS
+            val nextEndMs = addClipStickerOverlayEditDelta(
+                value = effectiveEndMs,
+                deltaMs = deltaMs,
+                minimum = minimumEndMs,
+                maximum = clipDurationMs,
+            )
+            selected.copy(endMs = nextEndMs.takeIf { it < clipDurationMs })
+        }
+    }
+    val nextDurationMs = (updated.endMs ?: clipDurationMs) - updated.startMs
+    val normalized = updated.copy(
+        fadeInMs = updated.fadeInMs.coerceAtMost(nextDurationMs),
+        fadeOutMs = updated.fadeOutMs.coerceAtMost(nextDurationMs),
+    )
+    return overlays.toMutableList().apply { this[overlayIndex] = normalized }
+}
+
+/** Converts horizontal timeline movement into a bounded clip-local time delta. */
+internal fun calculateClipStickerOverlayDragDeltaMs(
+    deltaPx: Float,
+    trackWidthPx: Float,
+    clipDurationMs: Long,
+): Long? {
+    if (!deltaPx.isFinite() || !trackWidthPx.isFinite() ||
+        trackWidthPx <= 0f || clipDurationMs <= 0L
+    ) return null
+    val fraction = (deltaPx.toDouble() / trackWidthPx.toDouble()).coerceIn(-1.0, 1.0)
+    return (fraction * clipDurationMs.toDouble()).roundToLong()
+}
+
 internal fun isClipStickerOverlayVisibleAtMs(overlay: ClipStickerOverlay, positionMs: Long): Boolean =
     positionMs >= overlay.startMs && (overlay.endMs == null || positionMs < overlay.endMs)
 

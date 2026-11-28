@@ -2585,6 +2585,7 @@ private fun VyroCutApp() {
                     onSelectSticker = timelineEditorCallbacks.onSelectSticker,
                     onSelectTimedEffect = timelineEditorCallbacks.onSelectTimedEffect,
                     onEditTimedEffectSegment = timelineEditorCallbacks.onEditTimedEffectSegment,
+                    onEditStickerOverlay = timelineEditorCallbacks.onEditStickerOverlay,
                 )
 
                 Box(
@@ -5591,6 +5592,34 @@ private fun Modifier.timedEffectSegmentDrag(
     )
 }
 
+private fun Modifier.stickerOverlaySegmentDrag(
+    clipIndex: Int,
+    overlayIndex: Int,
+    clipDurationMs: Long,
+    trackWidthPx: Float,
+    mode: ClipStickerOverlayEditMode,
+    onEdit: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
+): Modifier = pointerInput(clipIndex, overlayIndex, clipDurationMs, trackWidthPx, mode) {
+    var accumulatedDragPx = 0f
+    detectDragGestures(
+        onDragEnd = {
+            val deltaMs = calculateClipStickerOverlayDragDeltaMs(
+                deltaPx = accumulatedDragPx,
+                trackWidthPx = trackWidthPx,
+                clipDurationMs = clipDurationMs,
+            )
+            if (deltaMs != null && deltaMs != 0L) {
+                onEdit(clipIndex, overlayIndex, mode, deltaMs)
+            }
+        },
+        onDragCancel = { accumulatedDragPx = 0f },
+        onDrag = { change, dragAmount ->
+            accumulatedDragPx += dragAmount.x
+            change.consume()
+        },
+    )
+}
+
 private data class TimelineEditorCallbacks(
     val onSelectAudioTrack: (AudioTrackClip) -> Unit,
     val onSeek: (TimelineSeekTarget) -> Unit,
@@ -5598,6 +5627,7 @@ private data class TimelineEditorCallbacks(
     val onSelectSticker: (Int, Int) -> Unit,
     val onSelectTimedEffect: (Int, String) -> Unit,
     val onEditTimedEffectSegment: (Int, String, ClipTimedEffectSegmentEditMode, Long) -> Unit,
+    val onEditStickerOverlay: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
 )
 
 /**
@@ -5704,6 +5734,34 @@ private fun createTimelineEditorCallbacks(
                 }
             }
         }
+    val onEditStickerOverlay:
+        (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit =
+        { index, overlayIndex, mode, deltaMs ->
+            clips.getOrNull(index)?.let { clip ->
+                val nextOverlays = editClipStickerOverlayOnTimeline(
+                    overlays = clip.allStickerOverlays,
+                    overlayIndex = overlayIndex,
+                    clipDurationMs = clip.durationMs,
+                    mode = mode,
+                    deltaMs = deltaMs,
+                )
+                if (nextOverlays != null && nextOverlays != clip.allStickerOverlays) {
+                    onChanged(clips.toMutableList().apply {
+                        this[index] = clip.copy(stickerOverlays = nextOverlays)
+                    })
+                    setSelectedIndex(index)
+                    setSelectedStickerLayerIndex(overlayIndex)
+                    setActiveTool("Stickers")
+                    setExportMessage(
+                        when (mode) {
+                            ClipStickerOverlayEditMode.MOVE -> "Sticker moved"
+                            ClipStickerOverlayEditMode.TRIM_START -> "Sticker IN trimmed"
+                            ClipStickerOverlayEditMode.TRIM_END -> "Sticker OUT trimmed"
+                        },
+                    )
+                }
+            }
+        }
     return TimelineEditorCallbacks(
         onSelectAudioTrack = onSelectAudioTrack,
         onSeek = onSeek,
@@ -5711,7 +5769,144 @@ private fun createTimelineEditorCallbacks(
         onSelectSticker = onSelectSticker,
         onSelectTimedEffect = onSelectTimedEffect,
         onEditTimedEffectSegment = onEditTimedEffectSegment,
+        onEditStickerOverlay = onEditStickerOverlay,
     )
+}
+
+@Composable
+private fun TimelineStickerSegment(
+    clipIndex: Int,
+    overlayIndex: Int,
+    clipDurationMs: Long,
+    trackWidthPx: Float,
+    overlay: ClipStickerOverlay,
+    bounds: ClipStickerOverlayTimelineBounds,
+    fadeMetrics: ClipStickerOverlayFadeTimelineMetrics?,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    onEdit: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
+) {
+    val handleHitWidthDp = minOf(
+        VyroCutTimelineVisualMetrics.TimedEffectTrimHandleHitWidthDp.toFloat(),
+        bounds.widthPx / 2f,
+    ).coerceAtLeast(1f)
+    Box(
+        Modifier.offset(x = bounds.startOffsetPx.dp)
+            .width(bounds.widthPx.dp)
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+            .background(VyroCutPalette.SurfaceSelectedTimeline)
+            .border(
+                width = timelineOverlaySelectionBorderWidthDp(
+                    clipIndex = clipIndex,
+                    layerIndex = overlayIndex,
+                    selectedClipIndex = if (isSelected) clipIndex else -1,
+                    selectedLayerIndex = if (isSelected) overlayIndex else -1,
+                ).dp,
+                color = VyroCutPalette.TimelineSelectionOutline,
+                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+            )
+            .stickerOverlaySegmentDrag(
+                clipIndex = clipIndex,
+                overlayIndex = overlayIndex,
+                clipDurationMs = clipDurationMs,
+                trackWidthPx = trackWidthPx,
+                mode = ClipStickerOverlayEditMode.MOVE,
+                onEdit = onEdit,
+            )
+            .clickable(onClick = onSelect),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        fadeMetrics?.let { fades ->
+            if (fades.fadeInWidthPx > 0f) {
+                Box(
+                    Modifier.align(Alignment.CenterStart)
+                        .width(fades.fadeInWidthPx.dp)
+                        .fillMaxHeight()
+                        .background(
+                            androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                colors = listOf(
+                                    VyroCutPalette.TimelineFadeRamp.copy(alpha = 0f),
+                                    VyroCutPalette.TimelineFadeRamp,
+                                ),
+                            ),
+                        ),
+                )
+            }
+            if (fades.fadeOutWidthPx > 0f) {
+                Box(
+                    Modifier.align(Alignment.CenterEnd)
+                        .width(fades.fadeOutWidthPx.dp)
+                        .fillMaxHeight()
+                        .background(
+                            androidx.compose.ui.graphics.Brush.horizontalGradient(
+                                colors = listOf(
+                                    VyroCutPalette.TimelineFadeRamp,
+                                    VyroCutPalette.TimelineFadeRamp.copy(alpha = 0f),
+                                ),
+                            ),
+                        ),
+                )
+            }
+        }
+        Text(
+            overlay.symbol,
+            color = StudioAccent,
+            fontSize = TIMELINE_STICKER_SYMBOL_FONT_SP.sp,
+            maxLines = 1,
+            modifier = Modifier.padding(
+                horizontal = VyroCutTimelinePanelMetrics.StickerSegmentHorizontalPaddingDp.dp,
+            ),
+        )
+        if (isSelected) {
+            Box(
+                Modifier.align(Alignment.CenterStart)
+                    .width(handleHitWidthDp.dp)
+                    .fillMaxHeight()
+                    .stickerOverlaySegmentDrag(
+                        clipIndex = clipIndex,
+                        overlayIndex = overlayIndex,
+                        clipDurationMs = clipDurationMs,
+                        trackWidthPx = trackWidthPx,
+                        mode = ClipStickerOverlayEditMode.TRIM_START,
+                        onEdit = onEdit,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
+                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
+                        .background(
+                            VyroCutPalette.AccentSecondary,
+                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
+                        ),
+                )
+            }
+            Box(
+                Modifier.align(Alignment.CenterEnd)
+                    .width(handleHitWidthDp.dp)
+                    .fillMaxHeight()
+                    .stickerOverlaySegmentDrag(
+                        clipIndex = clipIndex,
+                        overlayIndex = overlayIndex,
+                        clipDurationMs = clipDurationMs,
+                        trackWidthPx = trackWidthPx,
+                        mode = ClipStickerOverlayEditMode.TRIM_END,
+                        onEdit = onEdit,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Box(
+                    Modifier.width(TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP.dp)
+                        .fillMaxHeight(TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION)
+                        .background(
+                            VyroCutPalette.AccentSecondary,
+                            RoundedCornerShape(TIMED_EFFECT_TRIM_HANDLE_CORNER_RADIUS_DP.dp),
+                        ),
+                )
+            }
+        }
+    }
 }
 
 @Composable
@@ -5732,6 +5927,7 @@ private fun TimelineEditorStrip(
     onSelectSticker: (Int, Int) -> Unit,
     onSelectTimedEffect: (Int, String) -> Unit,
     onEditTimedEffectSegment: (Int, String, ClipTimedEffectSegmentEditMode, Long) -> Unit,
+    onEditStickerOverlay: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
 ) {
     // A single horizontal scroll viewport keeps every track and ruler at the
     // same origin and offset. Multiple scroll containers sharing one state
@@ -6169,67 +6365,18 @@ private fun TimelineEditorStrip(
                                         overlay = overlay,
                                     )
                                     bounds?.let { segment ->
-                                        Box(
-                                            Modifier.offset(x = segment.startOffsetPx.dp)
-                                                .width(segment.widthPx.dp)
-                                                .fillMaxHeight()
-                                                .clip(RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
-                                                .background(VyroCutPalette.SurfaceSelectedTimeline)
-                                                .border(
-                                                    width = timelineOverlaySelectionBorderWidthDp(
-                                                        clipIndex = index,
-                                                        layerIndex = layerIndex,
-                                                        selectedClipIndex = selectedIndex,
-                                                        selectedLayerIndex = selectedStickerLayerIndex,
-                                                    ).dp,
-                                                    color = VyroCutPalette.TimelineSelectionOutline,
-                                                    shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
-                                                )
-                                                .clickable { onSelectSticker(index, layerIndex) },
-                                            contentAlignment = Alignment.CenterStart,
-                                        ) {
-                                            fadeMetrics?.let { fades ->
-                                                if (fades.fadeInWidthPx > 0f) {
-                                                    Box(
-                                                        Modifier.align(Alignment.CenterStart)
-                                                            .width(fades.fadeInWidthPx.dp)
-                                                            .fillMaxHeight()
-                                                            .background(
-                                                                androidx.compose.ui.graphics.Brush.horizontalGradient(
-                                                                    colors = listOf(
-                                                                        VyroCutPalette.TimelineFadeRamp.copy(alpha = 0f),
-                                                                        VyroCutPalette.TimelineFadeRamp,
-                                                                    ),
-                                                                ),
-                                                            ),
-                                                    )
-                                                }
-                                                if (fades.fadeOutWidthPx > 0f) {
-                                                    Box(
-                                                        Modifier.align(Alignment.CenterEnd)
-                                                            .width(fades.fadeOutWidthPx.dp)
-                                                            .fillMaxHeight()
-                                                            .background(
-                                                                androidx.compose.ui.graphics.Brush.horizontalGradient(
-                                                                    colors = listOf(
-                                                                        VyroCutPalette.TimelineFadeRamp,
-                                                                        VyroCutPalette.TimelineFadeRamp.copy(alpha = 0f),
-                                                                    ),
-                                                                ),
-                                                            ),
-                                                    )
-                                                }
-                                            }
-                                            Text(
-                                                overlay.symbol,
-                                                color = StudioAccent,
-                                                fontSize = TIMELINE_STICKER_SYMBOL_FONT_SP.sp,
-                                                maxLines = 1,
-                                                modifier = Modifier.padding(
-                                                    horizontal = VyroCutTimelinePanelMetrics.StickerSegmentHorizontalPaddingDp.dp,
-                                                ),
-                                            )
-                                        }
+                                        TimelineStickerSegment(
+                                            clipIndex = index,
+                                            overlayIndex = layerIndex,
+                                            clipDurationMs = clip.durationMs,
+                                            trackWidthPx = clipWidthsPx[index],
+                                            overlay = overlay,
+                                            bounds = segment,
+                                            fadeMetrics = fadeMetrics,
+                                            isSelected = index == selectedIndex && layerIndex == selectedStickerLayerIndex,
+                                            onSelect = { onSelectSticker(index, layerIndex) },
+                                            onEdit = onEditStickerOverlay,
+                                        )
                                     }
                                 }
                             }
