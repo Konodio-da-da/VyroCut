@@ -36,6 +36,26 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun exportProgressAccessibilityLabelsDescribeEachPhaseWithoutOverstatingCompletion() {
+        assertEquals("Export is ready to start", exportProgressAccessibilityLabel(ExportUiStage.IDLE))
+        assertEquals("Export preparation in progress", exportProgressAccessibilityLabel(ExportUiStage.PREPARING))
+        assertEquals("MP4 rendering in progress", exportProgressAccessibilityLabel(ExportUiStage.RENDERING))
+        assertEquals("Verifying the MP4 and saving it to Movies", exportProgressAccessibilityLabel(ExportUiStage.VERIFYING))
+        assertEquals(
+            "Export complete. The verified MP4 was saved to Movies/VyroCut.",
+            exportProgressAccessibilityLabel(ExportUiStage.COMPLETE),
+        )
+        assertEquals(
+            "Export failed. No verified MP4 was saved.",
+            exportProgressAccessibilityLabel(ExportUiStage.FAILED),
+        )
+        assertEquals(
+            "Export cancelled. Temporary-file cleanup status is shown in the export message.",
+            exportProgressAccessibilityLabel(ExportUiStage.CANCELLED),
+        )
+    }
+
+    @Test
     fun preparationAndVerificationStayIndeterminateWithAccuratePhaseCopy() {
         assertEquals(
             ExportProgressPresentation(
