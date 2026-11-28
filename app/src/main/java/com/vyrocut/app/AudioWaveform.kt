@@ -444,9 +444,8 @@ private fun writeWaveformCache(directory: File, destination: File, values: List<
 }
 
 /**
- * Applies a display-only curve to normalized peaks. A sub-linear exponent makes
- * quieter sections easier to distinguish without changing cached amplitudes,
- * source audio, playback gain, or export audio.
+ * Gives the active audio clip a distinct, high-contrast waveform while keeping
+ * unselected lanes on the existing neutral foreground. This is display-only.
  */
 internal fun audioWaveformForegroundColor(isSelected: Boolean): Color =
     if (isSelected) VyroCutPalette.WaveformSelectedForeground else VyroCutPalette.WaveformForeground
