@@ -6599,6 +6599,11 @@ private fun TimelineEditorStrip(
                             Modifier.fillMaxWidth(),
                             verticalArrangement = Arrangement.Center,
                         ) {
+                            val waveformKey = audioWaveformMemoryCacheKey(trackClip)
+                            val waveformAmplitudes = audioWaveforms[waveformKey]
+                            val waveformColor = audioWaveformForegroundColor(
+                                trackClip.id == selectedAudioTrackId,
+                            )
                             Text(
                                 trackClip.name,
                                 color = VyroCutPalette.MediaOverlayText,
@@ -6606,11 +6611,29 @@ private fun TimelineEditorStrip(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            AudioWaveformStrip(
-                                amplitudes = audioWaveforms[audioWaveformMemoryCacheKey(trackClip)].orEmpty(),
-                                color = audioWaveformForegroundColor(trackClip.id == selectedAudioTrackId),
-                                height = timelineMetrics.audioWaveformHeightDp.dp,
-                            )
+                            Box(
+                                Modifier.fillMaxWidth()
+                                    .height(timelineMetrics.audioWaveformHeightDp.dp),
+                                contentAlignment = Alignment.CenterStart,
+                            ) {
+                                AudioWaveformStrip(
+                                    amplitudes = waveformAmplitudes.orEmpty(),
+                                    color = waveformColor,
+                                    height = timelineMetrics.audioWaveformHeightDp.dp,
+                                )
+                                audioWaveformTimelineStatusLabel(
+                                    loadState = audioWaveformLoadStates[waveformKey],
+                                    amplitudes = waveformAmplitudes,
+                                )?.let { status ->
+                                    Text(
+                                        status,
+                                        color = waveformColor,
+                                        fontSize = VyroCutTypography.BadgeSp.sp,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
+                            }
                         }
                     }
                 }

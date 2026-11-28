@@ -182,6 +182,32 @@ class AudioWaveformTest {
     }
 
     @Test
+    fun timelineWaveformStatusDistinguishesUnrequestedLoadingUnavailableSilenceAndAudio() {
+        assertEquals(
+            "Not generated",
+            audioWaveformTimelineStatusLabel(loadState = null, amplitudes = null),
+        )
+        assertEquals(
+            "Loading…",
+            audioWaveformTimelineStatusLabel(AudioWaveformLoadState.LOADING, null),
+        )
+        assertEquals(
+            "Unavailable",
+            audioWaveformTimelineStatusLabel(AudioWaveformLoadState.UNAVAILABLE, null),
+        )
+        assertEquals(
+            "Silent",
+            audioWaveformTimelineStatusLabel(AudioWaveformLoadState.READY, List(96) { 0f }),
+        )
+        assertNull(
+            audioWaveformTimelineStatusLabel(AudioWaveformLoadState.READY, List(96) { 0.4f }),
+        )
+        assertNull(
+            audioWaveformTimelineStatusLabel(loadState = null, amplitudes = listOf(0.2f)),
+        )
+    }
+
+    @Test
     fun waveformUiCacheDropsEntriesForRemovedAndTrimmedClipsAcrossAllLanes() {
         val retained = retainAudioWaveformUiCache(
             activeMemoryKeys = setOf("music-current", "voiceover-current"),

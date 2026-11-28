@@ -73,6 +73,23 @@ internal fun audioWaveformStatusLabel(
     null -> null
 }
 
+/**
+ * Compact status for the timeline waveform row. Missing state means the Audio
+ * tool has not requested this clip yet; silence remains distinct from decode
+ * failure so an intentionally quiet source is not mistaken for missing media.
+ */
+internal fun audioWaveformTimelineStatusLabel(
+    loadState: AudioWaveformLoadState?,
+    amplitudes: List<Float>?,
+): String? = when (loadState) {
+    AudioWaveformLoadState.LOADING -> "Loading…"
+    AudioWaveformLoadState.UNAVAILABLE -> "Unavailable"
+    AudioWaveformLoadState.READY -> if (
+        !amplitudes.isNullOrEmpty() && amplitudes.all { it <= 0.000001f }
+    ) "Silent" else null
+    null -> if (amplitudes.isNullOrEmpty()) "Not generated" else null
+}
+
 
 /**
  * Compose-side waveform state is useful only while a clip with the same source
