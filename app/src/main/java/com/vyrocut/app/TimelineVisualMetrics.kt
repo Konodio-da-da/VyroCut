@@ -175,7 +175,7 @@ internal fun timelineOverlaySelectionBorderWidthDp(
         layerIndex == selectedLayerIndex,
 )
 
-/** Uses the centralized one-dp outline for a selected timed-effect segment. */
+/** Uses the shared selected-segment outline so effects match other timeline layers. */
 internal fun timelineTimedEffectSelectionBorderWidthDp(isSelected: Boolean): Int =
     if (isSelected) TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP else 0
 

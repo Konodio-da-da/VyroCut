@@ -435,12 +435,13 @@ internal object VyroCutTimelineVisualMetrics {
     const val LaneLabelHorizontalPaddingDp = 5
     const val LaneLabelDotSizeDp = 5
     const val LaneLabelDotGapDp = 4
+    const val SelectedClipBorderWidthDp = 2
     const val TimedEffectTrackHeightDp = 48
     const val TimedEffectTrimHandleHitWidthDp = 48
     const val TimedEffectTrimHandleWidthDp = 4
     const val TimedEffectTrimHandleHeightFraction = 0.72f
     const val TimedEffectTrimHandleCornerRadiusDp = 2
-    const val TimedEffectSelectedBorderWidthDp = 1
+    const val TimedEffectSelectedBorderWidthDp = SelectedClipBorderWidthDp
 
     const val RulerLabelFontSp = VyroCutTypography.CaptionSp
     const val ClipLabelFontSp = VyroCutTypography.LabelSp
@@ -451,7 +452,6 @@ internal object VyroCutTimelineVisualMetrics {
     const val PlayheadOutlineWidthDp = 4
     const val PlayheadCapWidthDp = 14
     const val PlayheadCapHeightDp = 9
-    const val SelectedClipBorderWidthDp = 2
 
     const val RulerMajorTickWidthDp = 2
     const val RulerMinorTickWidthDp = 1

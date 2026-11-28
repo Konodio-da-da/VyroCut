@@ -201,13 +201,17 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
-    fun timedEffectSelectionBorderUsesCentralDesignToken() {
-        assertEquals(1, TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP)
+    fun timedEffectSelectionUsesTheSharedTwoDpOutline() {
+        assertEquals(TIMELINE_SELECTED_CLIP_BORDER_WIDTH_DP, TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP)
         assertEquals(
-            TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP,
+            TIMELINE_SELECTED_CLIP_BORDER_WIDTH_DP,
             timelineTimedEffectSelectionBorderWidthDp(true),
         )
         assertEquals(0, timelineTimedEffectSelectionBorderWidthDp(false))
+        assertTrue(
+            timelineTimedEffectSelectionBorderWidthDp(true) >
+                timelineVideoClipBorderWidthDp(false),
+        )
     }
 
     @Test
