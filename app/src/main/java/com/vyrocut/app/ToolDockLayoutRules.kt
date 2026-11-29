@@ -52,3 +52,7 @@ internal fun toolDockLayoutMetrics(
         iconSizeDp = VyroCutControlMetrics.ToolIconSizeDp,
     )
 }
+
+/** Tapping the open tool closes its contextual panel; tapping another tool switches panels. */
+internal fun nextEditorToolSelection(currentTool: String, tappedTool: String): String =
+    if (currentTool == tappedTool) "" else tappedTool
