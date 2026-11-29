@@ -1,6 +1,7 @@
 package com.vyrocut.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -250,6 +251,60 @@ class TimelineVisualMetricsTest {
         assertEquals(0f, timelineTimedEffectLabelHorizontalInsetDp(true, Float.POSITIVE_INFINITY), 0f)
         assertEquals(0f, timelineTimedEffectLabelHorizontalInsetDp(true, -1f), 0f)
         assertEquals(0f, timelineTimedEffectLabelHorizontalInsetDp(true, 0f), 0f)
+    }
+
+    @Test
+    fun timedEffectTimelineLabelsDegradeGracefullyAsSegmentsGetNarrower() {
+        assertEquals(
+            "Vignette 40%",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 100f, false, 0f, 1f),
+        )
+        assertEquals(
+            "Vignette",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 70f, false, 0f, 1f),
+        )
+        assertEquals(
+            "40%",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 50f, false, 0f, 1f),
+        )
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 40, 20f, false, 0f, 1f))
+    }
+
+    @Test
+    fun timedEffectTimelineLabelsReserveSelectedHandlesAndScaleForAccessibility() {
+        assertEquals(
+            "40%",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 130f, true, 48f, 1f),
+        )
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 40, 120f, true, 48f, 1f))
+        assertEquals(
+            "Vignette",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 100f, false, 0f, 2f),
+        )
+        assertEquals(
+            "40%",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 100f, false, 0f, 3f),
+        )
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 40, 50f, false, 0f, 4f))
+        assertNull(timelineTimedEffectDisplayLabel(" ", 40, 100f, false, 0f, 1f))
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 101, 100f, false, 0f, 1f))
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 40, Float.NaN, false, 0f, 1f))
+    }
+
+    @Test
+    fun timedEffectAccessibilityLabelRetainsFullNameStrengthAndSelection() {
+        assertEquals(
+            "Vignette effect, 40 percent intensity",
+            timelineTimedEffectAccessibilityLabel(" Vignette ", 40, false),
+        )
+        assertEquals(
+            "Selected Vignette effect, 40 percent intensity",
+            timelineTimedEffectAccessibilityLabel("Vignette", 40, true),
+        )
+        assertEquals(
+            "Selected timed effect, 100 percent intensity",
+            timelineTimedEffectAccessibilityLabel(" ", 101, true),
+        )
     }
 
     @Test

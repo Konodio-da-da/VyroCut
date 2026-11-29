@@ -1,3 +1,8 @@
+## Responsive timed-effect timeline labels — 29 November 2026
+- Timed-effect segments now choose a label that fits their actual width: full preset plus intensity when possible, then preset name, then intensity alone, and finally no visual text when even the compact value would collide with the selected trim handles. This prevents narrow intervals from showing an unreadable ellipsis.
+- Selected trim hit regions and a 4 dp text safety inset are included in the pure width estimate. Font-scale estimation uses the existing bounded accessibility policy. The effect segment retains a complete screen-reader description even when the visual label is shortened or hidden.
+- Added JVM tests for width fallbacks, selected-handle space, font scaling, malformed inputs, and accessibility descriptions. Effect timing, preset identity, intensity, preview/export renderers, and drag/trim hit targets are unchanged. Physical-device layout still requires device verification.
+
 ## Export status semantic color consolidation — 29 November 2026
 - The export progress label now uses semantic design-system colors: active/preparing/rendering/verifying and completed states use the active accent, failures use the danger role, cancellations use muted text, and idle uses the existing muted text role.
 - The mapping is centralized in `exportProgressStatusColor()` and the palette aliases preserve existing ARGB values. This corrects failed/cancelled labels appearing in the same accent color as successful progress without changing progress percentages, stage transitions, Transformer callbacks, cancellation, verification, or MediaStore publication.

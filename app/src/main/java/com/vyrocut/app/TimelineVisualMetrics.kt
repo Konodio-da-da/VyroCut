@@ -205,6 +205,57 @@ internal fun timelineTimedEffectLabelHorizontalInsetDp(
     return handleHitWidthDp.takeIf { it.isFinite() && it > 0f } ?: 0f
 }
 
+/**
+ * Chooses the most useful effect label that fits the visible segment after
+ * selected trim handles and safety padding are reserved. Narrow segments keep
+ * either the preset or intensity instead of rendering an unreadable ellipsis.
+ */
+internal fun timelineTimedEffectDisplayLabel(
+    presetLabel: String,
+    intensity: Int,
+    segmentWidthDp: Float,
+    isSelected: Boolean,
+    handleHitWidthDp: Float,
+    fontScale: Float,
+): String? {
+    val cleanPresetLabel = presetLabel.trim()
+    val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: return null
+    if (cleanPresetLabel.isEmpty() || intensity !in 0..100) return null
+
+    val safeScale = safeTimelineFontScale(fontScale)
+    val handleInset = timelineTimedEffectLabelHorizontalInsetDp(isSelected, handleHitWidthDp)
+    val safetyPadding = VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp.toFloat()
+    val availableWidth = safeWidth - (handleInset * 2f) - (safetyPadding * 2f)
+    if (!availableWidth.isFinite() || availableWidth <= 0f) return null
+
+    val estimatedCharacterWidth =
+        VyroCutTimelineVisualMetrics.ClipMetaFontSp.toFloat() *
+            VyroCutTimelineVisualMetrics.TimedEffectLabelGlyphWidthFactor * safeScale
+    fun fits(value: String): Boolean =
+        value.length.toFloat() * estimatedCharacterWidth <= availableWidth + 0.01f
+
+    val fullLabel = cleanPresetLabel + " " + intensity + "%"
+    val intensityLabel = intensity.toString() + "%"
+    return when {
+        fits(fullLabel) -> fullLabel
+        fits(cleanPresetLabel) -> cleanPresetLabel
+        fits(intensityLabel) -> intensityLabel
+        else -> null
+    }
+}
+
+/** Keeps the complete effect identity and strength available to screen readers. */
+internal fun timelineTimedEffectAccessibilityLabel(
+    presetLabel: String,
+    intensity: Int,
+    isSelected: Boolean,
+): String {
+    val cleanPresetLabel = presetLabel.trim().ifEmpty { "Timed effect" }
+    val effectName = if (cleanPresetLabel == "Timed effect") cleanPresetLabel else "$cleanPresetLabel effect"
+    val selectionPrefix = if (isSelected) "Selected " else ""
+    return selectionPrefix + effectName + ", " + intensity.coerceIn(0, 100) + " percent intensity"
+}
+
 
 /**
  * Estimates the horizontal room needed by a ruler timecode, including a small

@@ -6441,6 +6441,23 @@ private fun TimelineEditorStrip(
                                 bounds?.let { effectBounds ->
                                     val isSelected = selectedTimedEffectSelection == (clip.id to segment.id)
                                     val handleHitWidthDp = timelineTrimHandleHitWidthDp(effectBounds.widthPx)
+                                    val labelInsetDp = timelineTimedEffectLabelHorizontalInsetDp(
+                                        isSelected = isSelected,
+                                        handleHitWidthDp = handleHitWidthDp,
+                                    )
+                                    val effectLabel = timelineTimedEffectDisplayLabel(
+                                        presetLabel = segment.preset.label,
+                                        intensity = segment.intensity,
+                                        segmentWidthDp = effectBounds.widthPx,
+                                        isSelected = isSelected,
+                                        handleHitWidthDp = handleHitWidthDp,
+                                        fontScale = LocalDensity.current.fontScale,
+                                    )
+                                    val effectAccessibilityLabel = timelineTimedEffectAccessibilityLabel(
+                                        presetLabel = segment.preset.label,
+                                        intensity = segment.intensity,
+                                        isSelected = isSelected,
+                                    )
                                     Box(
                                         Modifier.offset(x = effectBounds.startOffsetPx.dp)
                                             .width(effectBounds.widthPx.dp)
@@ -6462,24 +6479,27 @@ private fun TimelineEditorStrip(
                                                 mode = ClipTimedEffectSegmentEditMode.MOVE,
                                                 onEdit = onEditTimedEffectSegment,
                                             )
-                                            .clickable { onSelectTimedEffect(index, segment.id) },
+                                            .clickable { onSelectTimedEffect(index, segment.id) }
+                                            .semantics { contentDescription = effectAccessibilityLabel },
                                         contentAlignment = Alignment.CenterStart,
                                     ) {
-                                        Text(
-                                            "${segment.preset.label} ${segment.intensity}%",
-                                            modifier = Modifier.fillMaxWidth()
-                                                .padding(
-                                                    horizontal = timelineTimedEffectLabelHorizontalInsetDp(
-                                                        isSelected = isSelected,
-                                                        handleHitWidthDp = handleHitWidthDp,
-                                                    ).dp,
-                                                ),
-                                            color = VyroCutPalette.TimelineTimedEffectAccent,
-                                            fontSize = TIMELINE_CLIP_META_FONT_SP.sp,
-                                            maxLines = 1,
-                                            softWrap = false,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
+                                        effectLabel?.let { label ->
+                                            Text(
+                                                label,
+                                                modifier = Modifier.fillMaxWidth()
+                                                    .padding(
+                                                        horizontal = (
+                                                            labelInsetDp +
+                                                                VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp
+                                                            ).dp,
+                                                    ),
+                                                color = VyroCutPalette.TimelineTimedEffectAccent,
+                                                fontSize = TIMELINE_CLIP_META_FONT_SP.sp,
+                                                maxLines = 1,
+                                                softWrap = false,
+                                                overflow = TextOverflow.Clip,
+                                            )
+                                        }
                                         if (isSelected) {
                                             Box(
                                                 Modifier.align(Alignment.CenterStart)
