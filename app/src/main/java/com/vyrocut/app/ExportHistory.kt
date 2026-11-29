@@ -5,6 +5,10 @@ import android.content.Context
 import android.database.Cursor
 import android.os.Environment
 import android.provider.MediaStore
+import java.time.Instant
+import java.time.ZoneId
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 internal const val DEFAULT_EXPORT_HISTORY_LIMIT = 5
@@ -93,6 +97,23 @@ internal fun formatExportHistorySize(sizeBytes: Long): String {
 internal fun formatExportHistoryResolution(widthPx: Int, heightPx: Int): String =
     if (widthPx > 0 && heightPx > 0) widthPx.toString() + " × " + heightPx.toString()
     else "Dimensions unavailable"
+
+/**
+ * Formats MediaStore's DATE_ADDED value in the device's local time zone.
+ * Missing or out-of-range timestamps stay absent instead of inventing a date.
+ */
+internal fun formatExportHistoryDate(
+    dateAddedSeconds: Long,
+    zoneId: ZoneId = ZoneId.systemDefault(),
+    locale: Locale = Locale.getDefault(),
+): String? {
+    if (dateAddedSeconds <= 0L) return null
+    return runCatching {
+        DateTimeFormatter.ofPattern("d MMM yyyy, HH:mm", locale)
+            .withZone(zoneId)
+            .format(Instant.ofEpochSecond(dateAddedSeconds))
+    }.getOrNull()
+}
 
 /**
  * Queries only MP4s in the app's Movies/VyroCut folder. On minSdk 29+ the app

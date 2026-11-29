@@ -342,6 +342,15 @@ internal fun VyroCutProjectsHome(
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
+                        formatExportHistoryDate(export.dateAddedSeconds)?.let { savedAt ->
+                            Text(
+                                "Saved $savedAt",
+                                color = HomeMuted,
+                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.End,

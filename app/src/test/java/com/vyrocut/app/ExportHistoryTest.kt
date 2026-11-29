@@ -1,5 +1,8 @@
 package com.vyrocut.app
 
+import java.time.Instant
+import java.time.ZoneOffset
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -123,4 +126,20 @@ class ExportHistoryTest {
         assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE - 1))
         assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE))
     }
+    @Test
+    fun savedDateUsesRequestedTimeZoneAndRejectsMissingOrOutOfRangeTimestamps() {
+        val savedAt = Instant.parse("2026-11-29T21:23:00Z").epochSecond
+        assertEquals(
+            "29 Nov 2026, 21:23",
+            formatExportHistoryDate(savedAt, ZoneOffset.UTC, Locale.US),
+        )
+        assertEquals(
+            "29 Nov 2026, 22:23",
+            formatExportHistoryDate(savedAt, ZoneOffset.ofHours(1), Locale.US),
+        )
+        assertEquals(null, formatExportHistoryDate(0L, ZoneOffset.UTC, Locale.US))
+        assertEquals(null, formatExportHistoryDate(-1L, ZoneOffset.UTC, Locale.US))
+        assertEquals(null, formatExportHistoryDate(Long.MAX_VALUE, ZoneOffset.UTC, Locale.US))
+    }
+
 }
