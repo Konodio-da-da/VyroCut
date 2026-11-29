@@ -6284,7 +6284,14 @@ private fun TimelineEditorStrip(
                                 )
                             )
                         }
-                        Text(clip.name, color = if (index == selectedIndex) StudioAccent else StudioText, fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(
+                            text = timelineMediaDisplayLabel(clip.name),
+                            modifier = Modifier.semantics { contentDescription = clip.name },
+                            color = if (index == selectedIndex) StudioAccent else StudioText,
+                            fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
                     }
                 }
             }
@@ -6786,8 +6793,10 @@ private fun TimelineEditorStrip(
                                 horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.XXSmallDp.dp),
                             ) {
                                 Text(
-                                    trackClip.name,
-                                    modifier = Modifier.weight(1f),
+                                    timelineMediaDisplayLabel(trackClip.name),
+                                    modifier = Modifier.weight(1f).semantics {
+                                        contentDescription = trackClip.name
+                                    },
                                     color = VyroCutPalette.MediaOverlayText,
                                     fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
                                     maxLines = 1,
