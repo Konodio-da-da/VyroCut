@@ -245,8 +245,19 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun remainingRenderEstimateWaitsForMeaningfulProgressAndRenderTime() {
+        assertNull(estimateExportRemainingTimeMs(1, 120_000L))
+        assertNull(estimateExportRemainingTimeMs(4, 120_000L))
+        assertNull(estimateExportRemainingTimeMs(5, MIN_EXPORT_ETA_ELAPSED_RENDER_MS - 1L))
+        assertNull(estimateExportRemainingTimeMs(98, MIN_EXPORT_ETA_ELAPSED_RENDER_MS - 1L))
+        assertNull(estimateExportRemainingTimeMs(99, MIN_EXPORT_ETA_ELAPSED_RENDER_MS))
+        assertEquals(190_000L, estimateExportRemainingTimeMs(5, MIN_EXPORT_ETA_ELAPSED_RENDER_MS))
+        assertEquals(90_000L, estimateExportRemainingTimeMs(10, MIN_EXPORT_ETA_ELAPSED_RENDER_MS))
+    }
+
+    @Test
     fun remainingRenderEstimateSaturatesInsteadOfOverflowing() {
-        assertEquals(Long.MAX_VALUE, estimateExportRemainingTimeMs(1, Long.MAX_VALUE))
+        assertEquals(Long.MAX_VALUE, estimateExportRemainingTimeMs(5, Long.MAX_VALUE))
     }
 
     @Test

@@ -1,3 +1,10 @@
+## Export remaining-time confidence guard — 29 November 2026
+- The render-time estimate stays hidden until Media3 reports at least 5% progress and at least 10 seconds have elapsed in the rendering phase. This avoids presenting extreme, unstable estimates from the first few progress callbacks while preserving the existing elapsed/progress estimate after both thresholds are met.
+- The guard is presentation-only: Media3 progress polling, monotonic percentage handling, the 99% rendering cap, preparation/verification stages, cancellation, decoded-media validation, and MediaStore publication are unchanged.
+- Pure Kotlin regression tests cover the 4%/5% boundary, the 9,999ms/10,000ms elapsed-time boundary, late-stage progress, and overflow saturation.
+- Previous head `f44fadb27bdcd5a5bc29c2a91bbc569ecae6d19d` passed `assembleDebug`, `testDebugUnitTest`, and debug APK upload in [Android build #987](https://github.com/Konodio-da-da/VyroCut/actions/runs/46206051451). This ETA guard requires its own Actions run.
+- ETA accuracy, Transformer progress cadence, and cancellation behavior still require physical-device validation; CI only verifies compilation and JVM tests.
+
 ## Timed-effect timeline palette consolidation — 28 November 2026
 - Centralized the timed-effect track accent, translucent segment fill, and trim-handle color as semantic `VyroCutPalette` tokens. The timeline renderer now consumes those tokens instead of referencing the generic secondary accent and an inline alpha value.
 - Existing colors are preserved: the same secondary cyan accent and 22% segment-fill alpha remain in use. No timeline geometry, effect timing, selection rules, Media3 effect rendering, project persistence, playback, export, or MediaStore behavior changed.
