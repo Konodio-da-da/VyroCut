@@ -91,7 +91,7 @@ internal fun queryRecentVyroCutExports(
         MediaStore.Video.Media.HEIGHT,
     )
     val selection =
-        MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.MIME_TYPE + " = ?"
+        MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.MIME_TYPE + " = ? AND " + MediaStore.MediaColumns.IS_PENDING + " = 0"
     val selectionArgs = arrayOf(
         Environment.DIRECTORY_MOVIES + "/VyroCut/%",
         "video/mp4",
