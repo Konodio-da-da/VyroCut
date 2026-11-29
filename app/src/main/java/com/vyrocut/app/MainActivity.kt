@@ -1692,15 +1692,26 @@ private fun VyroCutApp() {
         exportMessage = "Timed ${segment.preset.label} added from the playhead to the clip end"
     }
 
-    fun commitSelectedClipTimedEffectIntensity(intensity: Int) {
+    fun commitSelectedClipTimedEffectIntensity(
+        intensity: Int,
+        resetToDefault: Boolean = false,
+    ) {
         val clip = clips.getOrNull(selectedIndex) ?: return
         val selection = selectedTimedEffectSelection?.takeIf { it.first == clip.id } ?: return
-        val nextSegments = updateClipTimedEffectSegmentIntensity(
-            segments = clip.timedEffectSegments,
-            segmentId = selection.second,
-            clipDurationMs = clip.durationMs,
-            intensity = intensity,
-        ) ?: return
+        val nextSegments = if (resetToDefault) {
+            resetClipTimedEffectSegmentIntensity(
+                segments = clip.timedEffectSegments,
+                segmentId = selection.second,
+                clipDurationMs = clip.durationMs,
+            )
+        } else {
+            updateClipTimedEffectSegmentIntensity(
+                segments = clip.timedEffectSegments,
+                segmentId = selection.second,
+                clipDurationMs = clip.durationMs,
+                intensity = intensity,
+            )
+        } ?: return
         if (nextSegments == clip.timedEffectSegments) return
         changed(clips.toMutableList().apply {
             this[selectedIndex] = clip.copy(timedEffectSegments = nextSegments)
@@ -3017,6 +3028,14 @@ private fun VyroCutApp() {
                                                     MIN_CREATIVE_EFFECT_INTENSITY,
                                                     MAX_CREATIVE_EFFECT_INTENSITY,
                                                 ),
+                                            )
+                                        },
+                                        onResetToDefault = {
+                                            selectedTimedEffectIntensityDraft =
+                                                DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
+                                            commitSelectedClipTimedEffectIntensity(
+                                                DEFAULT_CREATIVE_EFFECT_INTENSITY,
+                                                resetToDefault = true,
                                             )
                                         },
                                         onRemove = { removeSelectedClipTimedEffectSegment() },
@@ -6958,6 +6977,7 @@ private fun SelectedTimedEffectControls(
     selectionSummary: String,
     onIntensityChange: (Float) -> Unit,
     onIntensityChangeFinished: () -> Unit,
+    onResetToDefault: () -> Unit,
     onRemove: () -> Unit,
 ) {
     val strengthValue = intensity.toInt().coerceIn(0, 100)
@@ -6999,6 +7019,16 @@ private fun SelectedTimedEffectControls(
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
+        TextButton(
+            onClick = onResetToDefault,
+            enabled = strengthValue != DEFAULT_CREATIVE_EFFECT_INTENSITY,
+            contentPadding = PaddingValues(
+                horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp,
+                vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
+            ),
+        ) {
+            Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp)
+        }
         TextButton(onClick = onRemove) {
             Text("Remove", fontSize = VyroCutTypography.CaptionSp.sp)
         }

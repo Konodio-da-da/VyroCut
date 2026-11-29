@@ -209,6 +209,21 @@ internal fun updateClipTimedEffectSegmentIntensity(
 }
 
 /**
+ * Restores one selected effect to the shared default strength without changing
+ * its identity, preset, clip-local interval, or the order of other segments.
+ */
+internal fun resetClipTimedEffectSegmentIntensity(
+    segments: List<ClipTimedEffectSegment>,
+    segmentId: String,
+    clipDurationMs: Long,
+): List<ClipTimedEffectSegment>? = updateClipTimedEffectSegmentIntensity(
+    segments = segments,
+    segmentId = segmentId,
+    clipDurationMs = clipDurationMs,
+    intensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
+)
+
+/**
  * Keeps effect timing anchored to source time when a clip's source IN/OUT
  * points change. Intervals outside the retained source range are discarded.
  */

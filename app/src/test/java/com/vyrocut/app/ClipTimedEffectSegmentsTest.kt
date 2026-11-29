@@ -539,4 +539,63 @@ class ClipTimedEffectSegmentsTest {
             ),
         )
     }
+
+    @Test
+    fun resettingTimedEffectIntensityRestoresDefaultWithoutChangingOtherSegmentMetadata() {
+        val selected = ClipTimedEffectSegment(
+            "selected",
+            ClipCreativeEffectPreset.VIGNETTE,
+            0,
+            1_000L,
+            3_000L,
+        )
+        val other = ClipTimedEffectSegment(
+            "other",
+            ClipCreativeEffectPreset.WARM,
+            65,
+            3_000L,
+            null,
+        )
+        val original = listOf(selected, other)
+
+        val reset = resetClipTimedEffectSegmentIntensity(
+            segments = original,
+            segmentId = selected.id,
+            clipDurationMs = 5_000L,
+        )
+
+        assertEquals(
+            listOf(selected.copy(intensity = DEFAULT_CREATIVE_EFFECT_INTENSITY), other),
+            reset,
+        )
+        assertEquals(0, original.first().intensity)
+        assertEquals(
+            reset,
+            resetClipTimedEffectSegmentIntensity(
+                reset ?: emptyList(),
+                selected.id,
+                5_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun resettingTimedEffectIntensityRejectsMissingSegmentsAndInvalidTracks() {
+        val selected = ClipTimedEffectSegment(
+            "selected",
+            ClipCreativeEffectPreset.VIGNETTE,
+            25,
+            1_000L,
+            3_000L,
+        )
+        assertNull(resetClipTimedEffectSegmentIntensity(listOf(selected), "missing", 5_000L))
+        assertNull(
+            resetClipTimedEffectSegmentIntensity(
+                listOf(selected.copy(endMs = 6_000L)),
+                selected.id,
+                5_000L,
+            ),
+        )
+        assertNull(resetClipTimedEffectSegmentIntensity(listOf(selected), selected.id, 0L))
+    }
 }

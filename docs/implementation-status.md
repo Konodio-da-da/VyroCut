@@ -1,3 +1,9 @@
+## Selected timed-effect strength reset — 29 November 2026
+- The selected timed-effect controls now offer a compact Reset action when strength differs from the shared 100% default. Reset restores only the selected segment's strength; its ID, preset, clip-local IN/OUT interval, ordering, and all other effect segments remain unchanged.
+- The reset path uses the same project-change/undo and Media3 preview-effect refresh flow as manual intensity changes. The action is disabled at the default strength and updates the slider draft immediately.
+- Added pure JVM tests for resetting a zero-strength segment, preserving neighboring metadata, idempotence, missing IDs, invalid tracks, and zero-duration clips.
+- The preceding selected-effect status implementation passed Android debug compilation, JVM unit tests, and debug APK upload in [Android build #1001](https://github.com/Konodio-da-da/VyroCut/actions/runs/46232884755). This reset action requires its own Actions verification. Physical-device panel fit and effect-preview behavior remain unverified.
+
 ## Responsive timed-effect timeline labels — 29 November 2026
 - Timed-effect segments now choose a label that fits their actual width: full preset plus intensity when possible, then preset name, then intensity alone, and finally no visual text when even the compact value would collide with the selected trim handles. This prevents narrow intervals from showing an unreadable ellipsis.
 - Selected trim hit regions and a 4 dp text safety inset are included in the pure width estimate. Font-scale estimation uses the existing bounded accessibility policy. The effect segment retains a complete screen-reader description even when the visual label is shortened or hidden.
