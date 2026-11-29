@@ -263,7 +263,7 @@ class AudioWaveformTest {
     }
 
     @Test
-    fun selectedAudioClipWaveformUsesAccentWhileUnselectedWaveformsStayNeutral() {
+    fun selectedAudioClipLabelAndWaveformUseAccentWhileUnselectedStayNeutral() {
         assertEquals(
             VyroCutPalette.WaveformSelectedForeground,
             audioWaveformForegroundColor(isSelected = true),

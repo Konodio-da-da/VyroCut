@@ -444,8 +444,8 @@ private fun writeWaveformCache(directory: File, destination: File, values: List<
 }
 
 /**
- * Gives the active audio clip a distinct, high-contrast waveform while keeping
- * unselected lanes on the existing neutral foreground. This is display-only.
+ * Gives the active audio clip a distinct, high-contrast label and waveform
+ * while keeping unselected clips on the existing neutral foreground. Display-only.
  */
 internal fun audioWaveformForegroundColor(isSelected: Boolean): Color =
     if (isSelected) VyroCutPalette.WaveformSelectedForeground else VyroCutPalette.WaveformForeground

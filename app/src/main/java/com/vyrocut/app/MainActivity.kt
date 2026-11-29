@@ -6797,7 +6797,7 @@ private fun TimelineEditorStrip(
                                     modifier = Modifier.weight(1f).semantics {
                                         contentDescription = trackClip.name
                                     },
-                                    color = VyroCutPalette.MediaOverlayText,
+                                    color = waveformColor,
                                     fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
