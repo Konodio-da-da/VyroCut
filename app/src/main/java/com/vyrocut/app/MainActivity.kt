@@ -2302,6 +2302,533 @@ private fun VyroCutApp() {
         setExportMessage = { exportMessage = it },
     )
 
+    fun startExport() {
+                            if (clips.isNotEmpty() && !isExporting && !isReadingMedia) {
+                                val exportSession = java.util.UUID.randomUUID().toString()
+                                val exportCancellationToken = ExportCancellationToken()
+                                val exportClips = clips.toList()
+                                val exportAudioTracks = audioTrackClips.toList()
+                                val exportCanvasSettings = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
+                                val exportResolution = exportResolutionPreset
+                                val exportFrameRate = exportFrameRatePreset
+                                val exportVideoBitrate = exportVideoBitratePreset
+                                val exportAudioBitrate = exportAudioBitratePreset
+                                val exportFrameDropTargetFps = exportFrameDropTargetRate(exportFrameRate)
+                                val exportCanvasSize = exportCanvasSizeForPreset(
+                                    exportCanvasSettings.aspectRatioPreset,
+                                    exportResolution,
+                                )
+                                val exportVideoBitrateTargetBps = exportTargetVideoBitrateBps(
+                                    exportVideoBitrate,
+                                    exportCanvasSize,
+                                    exportFrameRate,
+                                )
+                                val exportAudioBitrateTargetBps = exportRequestedAudioBitrateBps(
+                                    exportAudioBitrate,
+                                )
+                                val exportBackgroundArgb = exportCanvasBackgroundArgbForPreset(
+                                    exportCanvasSettings.backgroundPreset,
+                                )
+                                val requiresCustomLetterboxBackground =
+                                    exportCanvasSettings.backgroundPreset != "BLACK"
+                                val exportRequirements = exportClips.map { clip ->
+                                    ExportClipRequirement(
+                                        id = clip.id,
+                                        uri = clip.uri,
+                                        name = clip.name,
+                                        sourceStartMs = clip.sourceStartMs,
+                                        sourceEndMs = clip.sourceEndMs,
+                                    )
+                                }
+                                exportSessionId = exportSession
+                                activeExportCancellationToken = exportCancellationToken
+                                exportStartedAtElapsedRealtimeMs = SystemClock.elapsedRealtime()
+                                exportElapsedMs = 0L
+                                exportRenderingStartedAtElapsedRealtimeMs = 0L
+                                exportRenderingElapsedMs = 0L
+                                isExporting = true
+                                exportUiStage = ExportUiStage.PREPARING
+                                exportProgressPercent = null
+                                completedExportSummary = null
+                                exportedUri = null
+                                player.pause()
+                                exportMessage = "Checking source videos…"
+
+                                exportScope.launch exportPreparation@ {
+                                    val sourceMetadata = withContext(Dispatchers.IO) {
+                                        inspectExportSources(context, exportRequirements)
+                                    }
+                                    val preflightError = validateExportPreflight(
+                                        exportRequirements,
+                                        sourceMetadata,
+                                        requireVideoDimensions = requiresCustomLetterboxBackground,
+                                    )
+                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
+                                    if (preflightError != null) {
+                                        exportUiStage = ExportUiStage.FAILED
+
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export stopped: $preflightError"
+                                        return@exportPreparation
+                                    }
+                                    if (!validateAudioTrackClips(exportAudioTracks, calculateTimelineDurationMs(exportClips.map { it.durationMs }))) {
+                                        exportUiStage = ExportUiStage.FAILED
+
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export stopped: audio lanes contain an invalid or overlapping segment."
+                                        return@exportPreparation
+                                    }
+                                    val audioSourceDurations = withContext(Dispatchers.IO) {
+                                        distinctExportSourceUris(exportAudioTracks.map { it.uri })
+                                            .associateWith { rawUri ->
+                                                readAudioDurationMs(context, Uri.parse(rawUri))
+                                            }
+                                    }
+                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
+                                    val invalidAudioSource = exportAudioTracks.firstOrNull { clip ->
+                                        val sourceDuration = audioSourceDurations[clip.uri]
+                                        sourceDuration == null || clip.sourceStartMs < 0L ||
+                                            clip.sourceEndMs <= clip.sourceStartMs ||
+                                            clip.sourceEndMs > sourceDuration
+                                    }
+                                    if (invalidAudioSource != null) {
+                                        exportUiStage = ExportUiStage.FAILED
+
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export stopped: audio source could not be verified for ${invalidAudioSource.name}. Relink it before exporting."
+                                        return@exportPreparation
+                                    }
+
+                                    val canvasVisualClips = exportRequirements.mapNotNull { requirement ->
+                                        val metadata = sourceMetadata[requirement.uri]
+                                            ?: return@mapNotNull null
+                                        val sourceWidth = metadata.videoWidthPx
+                                            ?: return@mapNotNull null
+                                        val sourceHeight = metadata.videoHeightPx
+                                            ?: return@mapNotNull null
+                                        ExportCanvasVisualClip(
+                                            durationMs = requirement.sourceEndMs - requirement.sourceStartMs,
+                                            sourceWidthPx = sourceWidth,
+                                            sourceHeightPx = sourceHeight,
+                                            sourceRotationDegrees = metadata.videoRotationDegrees,
+                                        )
+                                    }
+                                    val expectedBackgroundForVerification = when {
+                                        canvasVisualClips.size == exportRequirements.size -> exportBackgroundArgb
+                                        requiresCustomLetterboxBackground -> error(
+                                            "Source dimensions are unavailable for canvas background verification",
+                                        )
+                                        else -> null
+                                    }
+
+                                    val outputDirectory = resolveExportTemporaryDirectory(
+                                        externalMoviesDirectory = context.getExternalFilesDir(Environment.DIRECTORY_MOVIES),
+                                        internalFilesDirectory = context.filesDir,
+                                    )
+                                    if (!outputDirectory.isDirectory && !outputDirectory.mkdirs()) {
+                                        exportUiStage = ExportUiStage.FAILED
+
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Could not create the temporary export directory"
+                                        return@exportPreparation
+                                    }
+                                    val expectedDurationMs = calculateTimelineDurationMs(exportClips.map { it.durationMs })
+                                    val exportAudioSegments = AudioTrackType.values().associateWith { type ->
+                                        buildAudioTrackTimelineSegments(exportAudioTracks, type, expectedDurationMs)
+                                    }
+                                    val maximumExportSilenceMs = exportAudioSegments.values.flatten()
+                                        .filter { it.clip == null }
+                                        .maxOfOrNull { it.durationMs } ?: 0L
+                                    val silenceCacheRequiredBytes = when {
+                                        maximumExportSilenceMs <= 0L -> 0L
+                                        hasReusableSilentAudioWav(context.cacheDir, maximumExportSilenceMs) -> 0L
+                                        else -> estimateSilentAudioWavFileBytes(maximumExportSilenceMs)
+                                    }
+                                    if (silenceCacheRequiredBytes == null) {
+                                        exportUiStage = ExportUiStage.FAILED
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Audio-track gaps exceed the supported temporary WAV cache size."
+                                        return@exportPreparation
+                                    }
+                                    val automaticVideoBitrateBps = exportTargetVideoBitrateBps(
+                                        ExportVideoBitratePreset.BALANCED,
+                                        exportCanvasSize,
+                                        exportFrameRate,
+                                    )
+                                    val exportSizeEstimate = estimateExportFileSize(
+                                        durationMs = expectedDurationMs,
+                                        requestedVideoBitrateBps = exportVideoBitrateTargetBps,
+                                        requestedAudioBitrateBps = exportAudioBitrateTargetBps,
+                                        automaticVideoBitrateBps = automaticVideoBitrateBps,
+                                        automaticAudioBitrateBps = DEFAULT_AUTOMATIC_AUDIO_BITRATE_ESTIMATE_BPS,
+                                    )
+                                    val storageAvailability = withContext(Dispatchers.IO) {
+                                        inspectExportStorageAvailability(outputDirectory, context.cacheDir)
+                                    }
+                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
+                                    val storageCheck = exportSizeEstimate?.let { estimate ->
+                                        evaluateExportStoragePreflight(
+                                            estimate,
+                                            storageAvailability,
+                                            silenceCacheRequiredBytes = silenceCacheRequiredBytes,
+                                        )
+                                    }
+                                    if (storageCheck?.status == ExportStoragePreflightStatus.INSUFFICIENT) {
+                                        exportUiStage = ExportUiStage.FAILED
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export stopped: ${describeExportStoragePreflight(storageCheck)}"
+                                        return@exportPreparation
+                                    }
+                                    exportMessage = if (storageCheck == null ||
+                                        storageCheck.status == ExportStoragePreflightStatus.UNKNOWN
+                                    ) {
+                                        "Free space could not be verified; continuing with an approximate size estimate."
+                                    } else {
+                                        "Storage preflight passed; preparing MP4…"
+                                    }
+                                    val outputFile = File(outputDirectory, "VyroCut_${System.currentTimeMillis()}.mp4")
+                                    val sourceUris = exportClips.map { it.uri } + exportAudioTracks.map { it.uri }
+                                    val exportSilenceFile = if (maximumExportSilenceMs > 0L) {
+                                        runCatching {
+                                            withContext(Dispatchers.IO) {
+                                                createSilentAudioWav(context.cacheDir, maximumExportSilenceMs)
+                                            }
+                                        }.getOrElse { error ->
+                                            if (isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                exportUiStage = ExportUiStage.FAILED
+                                                isExporting = false
+                                                activeExportCancellationToken = null
+                                                exportSessionId = null
+                                                exportMessage = "Could not prepare audio-track gaps: ${error.message}"
+                                            }
+                                            outputFile.delete()
+                                            return@exportPreparation
+                                        }
+                                    } else {
+                                        null
+                                    }
+                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
+                                        outputFile.delete()
+                                        return@exportPreparation
+                                    }
+                                    val composition = try {
+                                        val exportClipDurationsMs = exportClips.map { it.durationMs }
+                                        val editedItems = exportClips.mapIndexed { clipIndex, clip ->
+                                            val clipPresentationStartMs = calculateTimelinePositionMs(
+                                                exportClipDurationsMs,
+                                                clipIndex,
+                                                0L,
+                                            )
+                                            val source = MediaItem.Builder()
+                                                .setUri(Uri.parse(clip.uri))
+                                                .setClippingConfiguration(
+                                                    MediaItem.ClippingConfiguration.Builder()
+                                                        .setStartPositionMs(clip.sourceStartMs)
+                                                        .setEndPositionMs(clip.sourceEndMs)
+                                                        .build()
+                                                ).build()
+                                            val videoEffects = mutableListOf<androidx.media3.common.Effect>()
+                                            // FrameDropEffect selects frames by their source presentation
+                                            // timestamps, so VFR sources are capped without changing the
+                                            // editor's source timestamp index or the shared audio clock.
+                                            exportFrameDropTargetFps?.let { targetFps ->
+                                                videoEffects += FrameDropEffect.createDefaultFrameDropEffect(targetFps)
+                                            }
+                                            videoEffects += createClipVisualEffects(clip.visualAdjustments)
+                                            videoEffects += createClipTimedCreativeEffects(
+                                                clip.timedEffectSegments,
+                                                clip.durationMs,
+                                                clipPresentationStartMs,
+                                            )
+                                            videoEffects += Presentation.createForWidthAndHeight(
+                                                exportCanvasSize.widthPx,
+                                                exportCanvasSize.heightPx,
+                                                Presentation.LAYOUT_SCALE_TO_FIT,
+                                            )
+                                            if (requiresCustomLetterboxBackground) {
+                                                val metadata = sourceMetadata[clip.uri]
+                                                    ?: error("Could not read source dimensions for ${clip.name}")
+                                                createLetterboxBackgroundEffect(
+                                                    canvasWidthPx = exportCanvasSize.widthPx,
+                                                    canvasHeightPx = exportCanvasSize.heightPx,
+                                                    sourceWidthPx = metadata.videoWidthPx
+                                                        ?: error("Could not read source width for ${clip.name}"),
+                                                    sourceHeightPx = metadata.videoHeightPx
+                                                        ?: error("Could not read source height for ${clip.name}"),
+                                                    sourceRotationDegrees = metadata.videoRotationDegrees,
+                                                    backgroundColorArgb = exportBackgroundArgb,
+                                                )?.let(videoEffects::add)
+                                            }
+                                            videoEffects += createClipTextOverlayEffects(clip.allTextOverlays)
+                                            videoEffects += createClipStickerOverlayEffects(clip.allStickerOverlays, context, clip.durationMs)
+                                            EditedMediaItem.Builder(source)
+                                                .setEffects(
+                                                    Effects(
+                                                        createClipAudioProcessors(
+                                                            volume = clip.audioVolume,
+                                                            clipDurationMs = clip.durationMs,
+                                                            fadeInMs = clip.fadeInMs,
+                                                            fadeOutMs = clip.fadeOutMs,
+                                                        ),
+                                                        videoEffects,
+                                                    ),
+                                                )
+                                                .build()
+                                        }
+                                        // Media3 Composition mixes concurrent sequences. The main
+                                        // sequence carries video plus source audio; each independent
+                                        // lane contributes an audio-only, gap-filled sequence.
+                                        @Suppress("DEPRECATION")
+                                        val sequence = EditedMediaItemSequence.Builder(editedItems).build()
+                                        val audioSequences = AudioTrackType.values().mapNotNull { type ->
+                                            val segments = exportAudioSegments[type].orEmpty()
+                                            if (segments.none { it.clip != null }) {
+                                                null
+                                            } else {
+                                                val audioItems = segments.map { segment ->
+                                                    val trackClip = segment.clip
+                                                    val audioSource = if (trackClip != null) {
+                                                        MediaItem.Builder()
+                                                            .setUri(Uri.parse(trackClip.uri))
+                                                            .setClippingConfiguration(
+                                                                MediaItem.ClippingConfiguration.Builder()
+                                                                    .setStartPositionMs(trackClip.sourceStartMs)
+                                                                    .setEndPositionMs(trackClip.sourceEndMs)
+                                                                    .build(),
+                                                            )
+                                                            .build()
+                                                    } else {
+                                                        MediaItem.Builder()
+                                                            .setUri(Uri.fromFile(exportSilenceFile ?: error("Missing audio silence file")))
+                                                            .setClippingConfiguration(
+                                                                MediaItem.ClippingConfiguration.Builder()
+                                                                    .setStartPositionMs(0L)
+                                                                    .setEndPositionMs(segment.durationMs)
+                                                                    .build(),
+                                                            )
+                                                            .build()
+                                                    }
+                                                    val processors = trackClip?.let {
+                                                        createClipAudioProcessors(
+                                                            volume = it.volume,
+                                                            clipDurationMs = it.durationMs,
+                                                            fadeInMs = it.fadeInMs,
+                                                            fadeOutMs = it.fadeOutMs,
+                                                        )
+                                                    } ?: emptyList()
+                                                    EditedMediaItem.Builder(audioSource)
+                                                        .setRemoveVideo(true)
+                                                        .setEffects(Effects(processors, emptyList()))
+                                                        .build()
+                                                }
+                                                // Media3 1.5.1 has no withAudioFrom factory. The
+                                                // source is audio-only and video is explicitly removed.
+                                                @Suppress("DEPRECATION")
+                                                EditedMediaItemSequence.Builder(audioItems).build()
+                                            }
+                                        }
+                                        Composition.Builder(sequence, *audioSequences.toTypedArray()).build()
+                                    } catch (error: Exception) {
+                                        exportUiStage = ExportUiStage.FAILED
+
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.PREPARATION, error).userMessage}"
+                                        return@exportPreparation
+                                    }
+                                    val transformer = try {
+                                        val transformerBuilder = Transformer.Builder(context)
+                                        if (exportVideoBitrateTargetBps != null ||
+                                            exportAudioBitrateTargetBps != null
+                                        ) {
+                                            val encoderFactoryBuilder = DefaultEncoderFactory.Builder(context)
+                                            exportVideoBitrateTargetBps?.let { targetBitrateBps ->
+                                                encoderFactoryBuilder.setRequestedVideoEncoderSettings(
+                                                    VideoEncoderSettings.Builder()
+                                                        .setBitrate(targetBitrateBps)
+                                                        .build(),
+                                                )
+                                            }
+                                            exportAudioBitrateTargetBps?.let { targetBitrateBps ->
+                                                encoderFactoryBuilder.setRequestedAudioEncoderSettings(
+                                                    AudioEncoderSettings.Builder()
+                                                        .setBitrate(targetBitrateBps)
+                                                        .build(),
+                                                )
+                                            }
+                                            // Media3 treats both bitrates as best-effort encoder
+                                            // requests; keep its supported-format fallback enabled.
+                                            transformerBuilder.setEncoderFactory(
+                                                encoderFactoryBuilder.setEnableFallback(true).build(),
+                                            )
+                                        }
+                                        transformerBuilder
+                                            .addListener(object : Transformer.Listener {
+                                                override fun onCompleted(composition: Composition, result: ExportResult) {
+                                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                        outputFile.delete()
+                                                        return
+                                                    }
+                                                    exportUiStage = ExportUiStage.VERIFYING
+                                                    exportProgressPercent = null
+                                                    exportMessage = "Verifying MP4 and saved copy…"
+                                                    exportScope.launch exportPublishing@ {
+                                                        val publishResult = runCatching {
+                                                            withContext(Dispatchers.IO) {
+                                                                val verifiedMedia = verifyExportedMp4(
+                                                                    context = context,
+                                                                    file = outputFile,
+                                                                    sourceUris = sourceUris,
+                                                                    expectedDurationMs = expectedDurationMs,
+                                                                    clipDurationsMs = exportRequirements.map { it.sourceEndMs - it.sourceStartMs },
+                                                                    expectedCanvasSize = exportCanvasSize,
+                                                                    canvasVisualClips = canvasVisualClips,
+                                                                    expectedBackgroundArgb = expectedBackgroundForVerification,
+                                                                    cancellationToken = exportCancellationToken,
+                                                                )
+                                                                exportCancellationToken.throwIfCancelled()
+                                                                val uri = publishExportToMovies(
+                                                                    context,
+                                                                    outputFile,
+                                                                    verifiedMedia.fingerprint,
+                                                                    cancellationToken = exportCancellationToken,
+                                                                )
+                                                                uri to verifiedMedia
+                                                            }
+                                                        }
+                                                        if (!isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                            publishResult.getOrNull()?.first?.let { uri ->
+                                                                withContext(Dispatchers.IO) {
+                                                                    runCatching { context.contentResolver.delete(uri, null, null) }
+                                                                }
+                                                            }
+                                                            outputFile.delete()
+                                                            return@exportPublishing
+                                                        }
+                                                        isExporting = false
+                                                        activeTransformer = null
+                                                        activeExportFile = null
+                                                        activeExportCancellationToken = null
+                                                        exportSessionId = null
+                                                        publishResult.onSuccess { (uri, verifiedMedia) ->
+                                                            exportedUri = uri
+                                                            val measuredOutputSummary = formatVerifiedExportOutputSummary(
+                                                                verifiedMedia.trackSummary,
+                                                                verifiedMedia.fingerprint.byteCount,
+                                                            )
+                                                            completedExportSummary = buildExportCompletionSummary(
+                                                                verifiedOutput = measuredOutputSummary,
+                                                                exportSettings = listOfNotNull(
+                                                                    exportResolution.label,
+                                                                    exportFrameRate.summaryLabel,
+                                                                    exportVideoBitrate.summaryLabel,
+                                                                    exportAudioBitrate.summaryLabel,
+                                                                    "MP4",
+                                                                ),
+                                                            )
+                                                            exportUiStage = ExportUiStage.COMPLETE
+                                                            exportMessage = "Export complete • Video frames and saved MP4 copy verified; " +
+                                                                (if (expectedBackgroundForVerification != null) {
+                                                                    "canvas background pixels checked where bars exist; "
+                                                                } else {
+                                                                    ""
+                                                                }) +
+                                                                "source audio decoded when present • Saved to Movies/VyroCut"
+                                                        }.onFailure { error ->
+                                                            exportedUri = null
+                                                            completedExportSummary = null
+                                                            exportUiStage = ExportUiStage.FAILED
+                                                            exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.VERIFYING_OR_PUBLISHING, error).userMessage}"
+                                                        }
+                                                        outputFile.delete()
+                                                    }
+                                                }
+                                                override fun onError(composition: Composition, result: ExportResult, exception: ExportException) {
+                                                    outputFile.delete()
+                                                    if (isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                        exportUiStage = ExportUiStage.FAILED
+                                                        isExporting = false
+                                                        activeTransformer = null
+                                                        activeExportFile = null
+                                                        activeExportCancellationToken = null
+                                                        exportSessionId = null
+                                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.RENDERING, exception).userMessage}"
+                                                    }
+                                                }
+                                            }).build()
+                                    } catch (error: Exception) {
+                                        outputFile.delete()
+                                        exportUiStage = ExportUiStage.FAILED
+                                        isExporting = false
+                                        activeExportCancellationToken = null
+                                        exportSessionId = null
+                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.PREPARATION, error).userMessage}"
+                                        return@exportPreparation
+                                    }
+                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
+                                        outputFile.delete()
+                                        return@exportPreparation
+                                    }
+                                    activeTransformer = transformer
+                                    activeExportFile = outputFile
+                                    exportUiStage = ExportUiStage.RENDERING
+                                    exportMessage = "Rendering MP4…"
+                                    runCatching { transformer.start(composition, outputFile.absolutePath) }
+                                        .onSuccess {
+                                            exportRenderingStartedAtElapsedRealtimeMs = SystemClock.elapsedRealtime()
+                                            exportRenderingElapsedMs = 0L
+                                            exportScope.launch exportProgress@ {
+                                                val progressHolder = ProgressHolder()
+                                                while (
+                                                    isExportSessionCurrent(exportSessionId, exportSession) &&
+                                                    isExporting &&
+                                                    exportUiStage == ExportUiStage.RENDERING
+                                                ) {
+                                                    val progressState = runCatching {
+                                                        transformer.getProgress(progressHolder)
+                                                    }.getOrNull() ?: break
+                                                    when (progressState) {
+                                                        Transformer.PROGRESS_STATE_AVAILABLE -> {
+                                                            exportProgressPercent = nextExportProgressPercent(
+                                                                exportProgressPercent,
+                                                                progressHolder.progress,
+                                                            )
+                                                        }
+                                                        Transformer.PROGRESS_STATE_UNAVAILABLE -> break
+                                                    }
+                                                    delay(250L)
+                                                }
+                                            }
+                                        }
+                                        .onFailure { error ->
+                                            if (isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                exportUiStage = ExportUiStage.FAILED
+                                                isExporting = false
+                                                activeTransformer = null
+                                                activeExportFile = null
+                                                activeExportCancellationToken = null
+                                                exportSessionId = null
+                                                exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.RENDERING, error).userMessage}"
+                                            }
+                                            outputFile.delete()
+                                        }
+                                }
+                            }
+                    }
+
     VyroCutTheme {
         Surface(Modifier.fillMaxSize(), color = StudioBackground) {
             // Keep the surface drawing behind system bars while all interactive
@@ -3879,532 +4406,6 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp), modifier = Modifier.fillMaxWidth()) {
-                    fun startExport() {
-                            if (clips.isNotEmpty() && !isExporting && !isReadingMedia) {
-                                val exportSession = java.util.UUID.randomUUID().toString()
-                                val exportCancellationToken = ExportCancellationToken()
-                                val exportClips = clips.toList()
-                                val exportAudioTracks = audioTrackClips.toList()
-                                val exportCanvasSettings = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
-                                val exportResolution = exportResolutionPreset
-                                val exportFrameRate = exportFrameRatePreset
-                                val exportVideoBitrate = exportVideoBitratePreset
-                                val exportAudioBitrate = exportAudioBitratePreset
-                                val exportFrameDropTargetFps = exportFrameDropTargetRate(exportFrameRate)
-                                val exportCanvasSize = exportCanvasSizeForPreset(
-                                    exportCanvasSettings.aspectRatioPreset,
-                                    exportResolution,
-                                )
-                                val exportVideoBitrateTargetBps = exportTargetVideoBitrateBps(
-                                    exportVideoBitrate,
-                                    exportCanvasSize,
-                                    exportFrameRate,
-                                )
-                                val exportAudioBitrateTargetBps = exportRequestedAudioBitrateBps(
-                                    exportAudioBitrate,
-                                )
-                                val exportBackgroundArgb = exportCanvasBackgroundArgbForPreset(
-                                    exportCanvasSettings.backgroundPreset,
-                                )
-                                val requiresCustomLetterboxBackground =
-                                    exportCanvasSettings.backgroundPreset != "BLACK"
-                                val exportRequirements = exportClips.map { clip ->
-                                    ExportClipRequirement(
-                                        id = clip.id,
-                                        uri = clip.uri,
-                                        name = clip.name,
-                                        sourceStartMs = clip.sourceStartMs,
-                                        sourceEndMs = clip.sourceEndMs,
-                                    )
-                                }
-                                exportSessionId = exportSession
-                                activeExportCancellationToken = exportCancellationToken
-                                exportStartedAtElapsedRealtimeMs = SystemClock.elapsedRealtime()
-                                exportElapsedMs = 0L
-                                exportRenderingStartedAtElapsedRealtimeMs = 0L
-                                exportRenderingElapsedMs = 0L
-                                isExporting = true
-                                exportUiStage = ExportUiStage.PREPARING
-                                exportProgressPercent = null
-                                completedExportSummary = null
-                                exportedUri = null
-                                player.pause()
-                                exportMessage = "Checking source videos…"
-
-                                exportScope.launch exportPreparation@ {
-                                    val sourceMetadata = withContext(Dispatchers.IO) {
-                                        inspectExportSources(context, exportRequirements)
-                                    }
-                                    val preflightError = validateExportPreflight(
-                                        exportRequirements,
-                                        sourceMetadata,
-                                        requireVideoDimensions = requiresCustomLetterboxBackground,
-                                    )
-                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
-                                    if (preflightError != null) {
-                                        exportUiStage = ExportUiStage.FAILED
-
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export stopped: $preflightError"
-                                        return@exportPreparation
-                                    }
-                                    if (!validateAudioTrackClips(exportAudioTracks, calculateTimelineDurationMs(exportClips.map { it.durationMs }))) {
-                                        exportUiStage = ExportUiStage.FAILED
-
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export stopped: audio lanes contain an invalid or overlapping segment."
-                                        return@exportPreparation
-                                    }
-                                    val audioSourceDurations = withContext(Dispatchers.IO) {
-                                        distinctExportSourceUris(exportAudioTracks.map { it.uri })
-                                            .associateWith { rawUri ->
-                                                readAudioDurationMs(context, Uri.parse(rawUri))
-                                            }
-                                    }
-                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
-                                    val invalidAudioSource = exportAudioTracks.firstOrNull { clip ->
-                                        val sourceDuration = audioSourceDurations[clip.uri]
-                                        sourceDuration == null || clip.sourceStartMs < 0L ||
-                                            clip.sourceEndMs <= clip.sourceStartMs ||
-                                            clip.sourceEndMs > sourceDuration
-                                    }
-                                    if (invalidAudioSource != null) {
-                                        exportUiStage = ExportUiStage.FAILED
-
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export stopped: audio source could not be verified for ${invalidAudioSource.name}. Relink it before exporting."
-                                        return@exportPreparation
-                                    }
-
-                                    val canvasVisualClips = exportRequirements.mapNotNull { requirement ->
-                                        val metadata = sourceMetadata[requirement.uri]
-                                            ?: return@mapNotNull null
-                                        val sourceWidth = metadata.videoWidthPx
-                                            ?: return@mapNotNull null
-                                        val sourceHeight = metadata.videoHeightPx
-                                            ?: return@mapNotNull null
-                                        ExportCanvasVisualClip(
-                                            durationMs = requirement.sourceEndMs - requirement.sourceStartMs,
-                                            sourceWidthPx = sourceWidth,
-                                            sourceHeightPx = sourceHeight,
-                                            sourceRotationDegrees = metadata.videoRotationDegrees,
-                                        )
-                                    }
-                                    val expectedBackgroundForVerification = when {
-                                        canvasVisualClips.size == exportRequirements.size -> exportBackgroundArgb
-                                        requiresCustomLetterboxBackground -> error(
-                                            "Source dimensions are unavailable for canvas background verification",
-                                        )
-                                        else -> null
-                                    }
-
-                                    val outputDirectory = resolveExportTemporaryDirectory(
-                                        externalMoviesDirectory = context.getExternalFilesDir(Environment.DIRECTORY_MOVIES),
-                                        internalFilesDirectory = context.filesDir,
-                                    )
-                                    if (!outputDirectory.isDirectory && !outputDirectory.mkdirs()) {
-                                        exportUiStage = ExportUiStage.FAILED
-
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Could not create the temporary export directory"
-                                        return@exportPreparation
-                                    }
-                                    val expectedDurationMs = calculateTimelineDurationMs(exportClips.map { it.durationMs })
-                                    val exportAudioSegments = AudioTrackType.values().associateWith { type ->
-                                        buildAudioTrackTimelineSegments(exportAudioTracks, type, expectedDurationMs)
-                                    }
-                                    val maximumExportSilenceMs = exportAudioSegments.values.flatten()
-                                        .filter { it.clip == null }
-                                        .maxOfOrNull { it.durationMs } ?: 0L
-                                    val silenceCacheRequiredBytes = when {
-                                        maximumExportSilenceMs <= 0L -> 0L
-                                        hasReusableSilentAudioWav(context.cacheDir, maximumExportSilenceMs) -> 0L
-                                        else -> estimateSilentAudioWavFileBytes(maximumExportSilenceMs)
-                                    }
-                                    if (silenceCacheRequiredBytes == null) {
-                                        exportUiStage = ExportUiStage.FAILED
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Audio-track gaps exceed the supported temporary WAV cache size."
-                                        return@exportPreparation
-                                    }
-                                    val automaticVideoBitrateBps = exportTargetVideoBitrateBps(
-                                        ExportVideoBitratePreset.BALANCED,
-                                        exportCanvasSize,
-                                        exportFrameRate,
-                                    )
-                                    val exportSizeEstimate = estimateExportFileSize(
-                                        durationMs = expectedDurationMs,
-                                        requestedVideoBitrateBps = exportVideoBitrateTargetBps,
-                                        requestedAudioBitrateBps = exportAudioBitrateTargetBps,
-                                        automaticVideoBitrateBps = automaticVideoBitrateBps,
-                                        automaticAudioBitrateBps = DEFAULT_AUTOMATIC_AUDIO_BITRATE_ESTIMATE_BPS,
-                                    )
-                                    val storageAvailability = withContext(Dispatchers.IO) {
-                                        inspectExportStorageAvailability(outputDirectory, context.cacheDir)
-                                    }
-                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) return@exportPreparation
-                                    val storageCheck = exportSizeEstimate?.let { estimate ->
-                                        evaluateExportStoragePreflight(
-                                            estimate,
-                                            storageAvailability,
-                                            silenceCacheRequiredBytes = silenceCacheRequiredBytes,
-                                        )
-                                    }
-                                    if (storageCheck?.status == ExportStoragePreflightStatus.INSUFFICIENT) {
-                                        exportUiStage = ExportUiStage.FAILED
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export stopped: ${describeExportStoragePreflight(storageCheck)}"
-                                        return@exportPreparation
-                                    }
-                                    exportMessage = if (storageCheck == null ||
-                                        storageCheck.status == ExportStoragePreflightStatus.UNKNOWN
-                                    ) {
-                                        "Free space could not be verified; continuing with an approximate size estimate."
-                                    } else {
-                                        "Storage preflight passed; preparing MP4…"
-                                    }
-                                    val outputFile = File(outputDirectory, "VyroCut_${System.currentTimeMillis()}.mp4")
-                                    val sourceUris = exportClips.map { it.uri } + exportAudioTracks.map { it.uri }
-                                    val exportSilenceFile = if (maximumExportSilenceMs > 0L) {
-                                        runCatching {
-                                            withContext(Dispatchers.IO) {
-                                                createSilentAudioWav(context.cacheDir, maximumExportSilenceMs)
-                                            }
-                                        }.getOrElse { error ->
-                                            if (isExportSessionCurrent(exportSessionId, exportSession)) {
-                                                exportUiStage = ExportUiStage.FAILED
-                                                isExporting = false
-                                                activeExportCancellationToken = null
-                                                exportSessionId = null
-                                                exportMessage = "Could not prepare audio-track gaps: ${error.message}"
-                                            }
-                                            outputFile.delete()
-                                            return@exportPreparation
-                                        }
-                                    } else {
-                                        null
-                                    }
-                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
-                                        outputFile.delete()
-                                        return@exportPreparation
-                                    }
-                                    val composition = try {
-                                        val exportClipDurationsMs = exportClips.map { it.durationMs }
-                                        val editedItems = exportClips.mapIndexed { clipIndex, clip ->
-                                            val clipPresentationStartMs = calculateTimelinePositionMs(
-                                                exportClipDurationsMs,
-                                                clipIndex,
-                                                0L,
-                                            )
-                                            val source = MediaItem.Builder()
-                                                .setUri(Uri.parse(clip.uri))
-                                                .setClippingConfiguration(
-                                                    MediaItem.ClippingConfiguration.Builder()
-                                                        .setStartPositionMs(clip.sourceStartMs)
-                                                        .setEndPositionMs(clip.sourceEndMs)
-                                                        .build()
-                                                ).build()
-                                            val videoEffects = mutableListOf<androidx.media3.common.Effect>()
-                                            // FrameDropEffect selects frames by their source presentation
-                                            // timestamps, so VFR sources are capped without changing the
-                                            // editor's source timestamp index or the shared audio clock.
-                                            exportFrameDropTargetFps?.let { targetFps ->
-                                                videoEffects += FrameDropEffect.createDefaultFrameDropEffect(targetFps)
-                                            }
-                                            videoEffects += createClipVisualEffects(clip.visualAdjustments)
-                                            videoEffects += createClipTimedCreativeEffects(
-                                                clip.timedEffectSegments,
-                                                clip.durationMs,
-                                                clipPresentationStartMs,
-                                            )
-                                            videoEffects += Presentation.createForWidthAndHeight(
-                                                exportCanvasSize.widthPx,
-                                                exportCanvasSize.heightPx,
-                                                Presentation.LAYOUT_SCALE_TO_FIT,
-                                            )
-                                            if (requiresCustomLetterboxBackground) {
-                                                val metadata = sourceMetadata[clip.uri]
-                                                    ?: error("Could not read source dimensions for ${clip.name}")
-                                                createLetterboxBackgroundEffect(
-                                                    canvasWidthPx = exportCanvasSize.widthPx,
-                                                    canvasHeightPx = exportCanvasSize.heightPx,
-                                                    sourceWidthPx = metadata.videoWidthPx
-                                                        ?: error("Could not read source width for ${clip.name}"),
-                                                    sourceHeightPx = metadata.videoHeightPx
-                                                        ?: error("Could not read source height for ${clip.name}"),
-                                                    sourceRotationDegrees = metadata.videoRotationDegrees,
-                                                    backgroundColorArgb = exportBackgroundArgb,
-                                                )?.let(videoEffects::add)
-                                            }
-                                            videoEffects += createClipTextOverlayEffects(clip.allTextOverlays)
-                                            videoEffects += createClipStickerOverlayEffects(clip.allStickerOverlays, context, clip.durationMs)
-                                            EditedMediaItem.Builder(source)
-                                                .setEffects(
-                                                    Effects(
-                                                        createClipAudioProcessors(
-                                                            volume = clip.audioVolume,
-                                                            clipDurationMs = clip.durationMs,
-                                                            fadeInMs = clip.fadeInMs,
-                                                            fadeOutMs = clip.fadeOutMs,
-                                                        ),
-                                                        videoEffects,
-                                                    ),
-                                                )
-                                                .build()
-                                        }
-                                        // Media3 Composition mixes concurrent sequences. The main
-                                        // sequence carries video plus source audio; each independent
-                                        // lane contributes an audio-only, gap-filled sequence.
-                                        @Suppress("DEPRECATION")
-                                        val sequence = EditedMediaItemSequence.Builder(editedItems).build()
-                                        val audioSequences = AudioTrackType.values().mapNotNull { type ->
-                                            val segments = exportAudioSegments[type].orEmpty()
-                                            if (segments.none { it.clip != null }) {
-                                                null
-                                            } else {
-                                                val audioItems = segments.map { segment ->
-                                                    val trackClip = segment.clip
-                                                    val audioSource = if (trackClip != null) {
-                                                        MediaItem.Builder()
-                                                            .setUri(Uri.parse(trackClip.uri))
-                                                            .setClippingConfiguration(
-                                                                MediaItem.ClippingConfiguration.Builder()
-                                                                    .setStartPositionMs(trackClip.sourceStartMs)
-                                                                    .setEndPositionMs(trackClip.sourceEndMs)
-                                                                    .build(),
-                                                            )
-                                                            .build()
-                                                    } else {
-                                                        MediaItem.Builder()
-                                                            .setUri(Uri.fromFile(exportSilenceFile ?: error("Missing audio silence file")))
-                                                            .setClippingConfiguration(
-                                                                MediaItem.ClippingConfiguration.Builder()
-                                                                    .setStartPositionMs(0L)
-                                                                    .setEndPositionMs(segment.durationMs)
-                                                                    .build(),
-                                                            )
-                                                            .build()
-                                                    }
-                                                    val processors = trackClip?.let {
-                                                        createClipAudioProcessors(
-                                                            volume = it.volume,
-                                                            clipDurationMs = it.durationMs,
-                                                            fadeInMs = it.fadeInMs,
-                                                            fadeOutMs = it.fadeOutMs,
-                                                        )
-                                                    } ?: emptyList()
-                                                    EditedMediaItem.Builder(audioSource)
-                                                        .setRemoveVideo(true)
-                                                        .setEffects(Effects(processors, emptyList()))
-                                                        .build()
-                                                }
-                                                // Media3 1.5.1 has no withAudioFrom factory. The
-                                                // source is audio-only and video is explicitly removed.
-                                                @Suppress("DEPRECATION")
-                                                EditedMediaItemSequence.Builder(audioItems).build()
-                                            }
-                                        }
-                                        Composition.Builder(sequence, *audioSequences.toTypedArray()).build()
-                                    } catch (error: Exception) {
-                                        exportUiStage = ExportUiStage.FAILED
-
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.PREPARATION, error).userMessage}"
-                                        return@exportPreparation
-                                    }
-                                    val transformer = try {
-                                        val transformerBuilder = Transformer.Builder(context)
-                                        if (exportVideoBitrateTargetBps != null ||
-                                            exportAudioBitrateTargetBps != null
-                                        ) {
-                                            val encoderFactoryBuilder = DefaultEncoderFactory.Builder(context)
-                                            exportVideoBitrateTargetBps?.let { targetBitrateBps ->
-                                                encoderFactoryBuilder.setRequestedVideoEncoderSettings(
-                                                    VideoEncoderSettings.Builder()
-                                                        .setBitrate(targetBitrateBps)
-                                                        .build(),
-                                                )
-                                            }
-                                            exportAudioBitrateTargetBps?.let { targetBitrateBps ->
-                                                encoderFactoryBuilder.setRequestedAudioEncoderSettings(
-                                                    AudioEncoderSettings.Builder()
-                                                        .setBitrate(targetBitrateBps)
-                                                        .build(),
-                                                )
-                                            }
-                                            // Media3 treats both bitrates as best-effort encoder
-                                            // requests; keep its supported-format fallback enabled.
-                                            transformerBuilder.setEncoderFactory(
-                                                encoderFactoryBuilder.setEnableFallback(true).build(),
-                                            )
-                                        }
-                                        transformerBuilder
-                                            .addListener(object : Transformer.Listener {
-                                                override fun onCompleted(composition: Composition, result: ExportResult) {
-                                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
-                                                        outputFile.delete()
-                                                        return
-                                                    }
-                                                    exportUiStage = ExportUiStage.VERIFYING
-                                                    exportProgressPercent = null
-                                                    exportMessage = "Verifying MP4 and saved copy…"
-                                                    exportScope.launch exportPublishing@ {
-                                                        val publishResult = runCatching {
-                                                            withContext(Dispatchers.IO) {
-                                                                val verifiedMedia = verifyExportedMp4(
-                                                                    context = context,
-                                                                    file = outputFile,
-                                                                    sourceUris = sourceUris,
-                                                                    expectedDurationMs = expectedDurationMs,
-                                                                    clipDurationsMs = exportRequirements.map { it.sourceEndMs - it.sourceStartMs },
-                                                                    expectedCanvasSize = exportCanvasSize,
-                                                                    canvasVisualClips = canvasVisualClips,
-                                                                    expectedBackgroundArgb = expectedBackgroundForVerification,
-                                                                    cancellationToken = exportCancellationToken,
-                                                                )
-                                                                exportCancellationToken.throwIfCancelled()
-                                                                val uri = publishExportToMovies(
-                                                                    context,
-                                                                    outputFile,
-                                                                    verifiedMedia.fingerprint,
-                                                                    cancellationToken = exportCancellationToken,
-                                                                )
-                                                                uri to verifiedMedia
-                                                            }
-                                                        }
-                                                        if (!isExportSessionCurrent(exportSessionId, exportSession)) {
-                                                            publishResult.getOrNull()?.first?.let { uri ->
-                                                                withContext(Dispatchers.IO) {
-                                                                    runCatching { context.contentResolver.delete(uri, null, null) }
-                                                                }
-                                                            }
-                                                            outputFile.delete()
-                                                            return@exportPublishing
-                                                        }
-                                                        isExporting = false
-                                                        activeTransformer = null
-                                                        activeExportFile = null
-                                                        activeExportCancellationToken = null
-                                                        exportSessionId = null
-                                                        publishResult.onSuccess { (uri, verifiedMedia) ->
-                                                            exportedUri = uri
-                                                            val measuredOutputSummary = formatVerifiedExportOutputSummary(
-                                                                verifiedMedia.trackSummary,
-                                                                verifiedMedia.fingerprint.byteCount,
-                                                            )
-                                                            completedExportSummary = buildExportCompletionSummary(
-                                                                verifiedOutput = measuredOutputSummary,
-                                                                exportSettings = listOfNotNull(
-                                                                    exportResolution.label,
-                                                                    exportFrameRate.summaryLabel,
-                                                                    exportVideoBitrate.summaryLabel,
-                                                                    exportAudioBitrate.summaryLabel,
-                                                                    "MP4",
-                                                                ),
-                                                            )
-                                                            exportUiStage = ExportUiStage.COMPLETE
-                                                            exportMessage = "Export complete • Video frames and saved MP4 copy verified; " +
-                                                                (if (expectedBackgroundForVerification != null) {
-                                                                    "canvas background pixels checked where bars exist; "
-                                                                } else {
-                                                                    ""
-                                                                }) +
-                                                                "source audio decoded when present • Saved to Movies/VyroCut"
-                                                        }.onFailure { error ->
-                                                            exportedUri = null
-                                                            completedExportSummary = null
-                                                            exportUiStage = ExportUiStage.FAILED
-                                                            exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.VERIFYING_OR_PUBLISHING, error).userMessage}"
-                                                        }
-                                                        outputFile.delete()
-                                                    }
-                                                }
-                                                override fun onError(composition: Composition, result: ExportResult, exception: ExportException) {
-                                                    outputFile.delete()
-                                                    if (isExportSessionCurrent(exportSessionId, exportSession)) {
-                                                        exportUiStage = ExportUiStage.FAILED
-                                                        isExporting = false
-                                                        activeTransformer = null
-                                                        activeExportFile = null
-                                                        activeExportCancellationToken = null
-                                                        exportSessionId = null
-                                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.RENDERING, exception).userMessage}"
-                                                    }
-                                                }
-                                            }).build()
-                                    } catch (error: Exception) {
-                                        outputFile.delete()
-                                        exportUiStage = ExportUiStage.FAILED
-                                        isExporting = false
-                                        activeExportCancellationToken = null
-                                        exportSessionId = null
-                                        exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.PREPARATION, error).userMessage}"
-                                        return@exportPreparation
-                                    }
-                                    if (!isExportSessionCurrent(exportSessionId, exportSession)) {
-                                        outputFile.delete()
-                                        return@exportPreparation
-                                    }
-                                    activeTransformer = transformer
-                                    activeExportFile = outputFile
-                                    exportUiStage = ExportUiStage.RENDERING
-                                    exportMessage = "Rendering MP4…"
-                                    runCatching { transformer.start(composition, outputFile.absolutePath) }
-                                        .onSuccess {
-                                            exportRenderingStartedAtElapsedRealtimeMs = SystemClock.elapsedRealtime()
-                                            exportRenderingElapsedMs = 0L
-                                            exportScope.launch exportProgress@ {
-                                                val progressHolder = ProgressHolder()
-                                                while (
-                                                    isExportSessionCurrent(exportSessionId, exportSession) &&
-                                                    isExporting &&
-                                                    exportUiStage == ExportUiStage.RENDERING
-                                                ) {
-                                                    val progressState = runCatching {
-                                                        transformer.getProgress(progressHolder)
-                                                    }.getOrNull() ?: break
-                                                    when (progressState) {
-                                                        Transformer.PROGRESS_STATE_AVAILABLE -> {
-                                                            exportProgressPercent = nextExportProgressPercent(
-                                                                exportProgressPercent,
-                                                                progressHolder.progress,
-                                                            )
-                                                        }
-                                                        Transformer.PROGRESS_STATE_UNAVAILABLE -> break
-                                                    }
-                                                    delay(250L)
-                                                }
-                                            }
-                                        }
-                                        .onFailure { error ->
-                                            if (isExportSessionCurrent(exportSessionId, exportSession)) {
-                                                exportUiStage = ExportUiStage.FAILED
-                                                isExporting = false
-                                                activeTransformer = null
-                                                activeExportFile = null
-                                                activeExportCancellationToken = null
-                                                exportSessionId = null
-                                                exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.RENDERING, error).userMessage}"
-                                            }
-                                            outputFile.delete()
-                                        }
-                                }
-                            }
-                    }
                     Button(
                         onClick = { startExport() },
                         enabled = clips.isNotEmpty() && !isExporting && !isReadingMedia,
