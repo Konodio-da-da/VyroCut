@@ -1672,16 +1672,20 @@ private fun VyroCutApp() {
             }
         }
         changed(nextClips)
-        if (player.currentMediaItem?.mediaId == sourceClip.id) {
+        val previewClipIndex = nextClips.indexOfFirst {
+            it.id == player.currentMediaItem?.mediaId
+        }
+        val previewClip = nextClips.getOrNull(previewClipIndex)
+        if (previewClip != null) {
             player.setVideoEffects(
-                createClipVisualEffects(nextAdjustments[selectedIndex]) +
+                createClipVisualEffects(previewClip.visualAdjustments) +
                     createClipTimedCreativeEffects(
-                        sourceClip.timedEffectSegments,
-                        sourceClip.durationMs,
-                        calculateTimelinePositionMs(clipDurationsMs, selectedIndex, 0L),
+                        previewClip.timedEffectSegments,
+                        previewClip.durationMs,
+                        calculateTimelinePositionMs(clipDurationsMs, previewClipIndex, 0L),
                     ) +
-                    createClipTextOverlayEffects(sourceClip.allTextOverlays) +
-                    createClipStickerOverlayEffects(sourceClip.allStickerOverlays, context, sourceClip.durationMs),
+                    createClipTextOverlayEffects(previewClip.allTextOverlays) +
+                    createClipStickerOverlayEffects(previewClip.allStickerOverlays, context, previewClip.durationMs),
             )
         }
         exportMessage = "${sourceEffect.creativeEffectPreset.label} applied to ${nextClips.size} clips"
