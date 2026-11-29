@@ -305,6 +305,10 @@ class TimelineVisualMetricsTest {
             "Selected timed effect, 100 percent intensity",
             timelineTimedEffectAccessibilityLabel(" ", 101, true),
         )
+        assertEquals(
+            "Timed effect, 100 percent intensity",
+            timelineTimedEffectAccessibilityLabel(" ", 101, false),
+        )
     }
 
     @Test

@@ -250,8 +250,12 @@ internal fun timelineTimedEffectAccessibilityLabel(
     intensity: Int,
     isSelected: Boolean,
 ): String {
-    val cleanPresetLabel = presetLabel.trim().ifEmpty { "Timed effect" }
-    val effectName = if (cleanPresetLabel == "Timed effect") cleanPresetLabel else "$cleanPresetLabel effect"
+    val cleanPresetLabel = presetLabel.trim()
+    val effectName = when {
+        cleanPresetLabel.isNotEmpty() -> "$cleanPresetLabel effect"
+        isSelected -> "timed effect"
+        else -> "Timed effect"
+    }
     val selectionPrefix = if (isSelected) "Selected " else ""
     return selectionPrefix + effectName + ", " + intensity.coerceIn(0, 100) + " percent intensity"
 }
