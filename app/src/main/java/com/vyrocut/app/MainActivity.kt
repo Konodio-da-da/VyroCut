@@ -2829,6 +2829,1184 @@ private fun VyroCutApp() {
                             }
                     }
 
+    @Composable
+    fun EditorCanvasEffectsPanels() {
+                if (activeTool == "Ratio" || activeTool == "Canvas") {
+                    Column(
+                        Modifier.fillMaxWidth().background(
+                            StudioPanel,
+                            RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp),
+                        ).padding(
+                            horizontal = VyroCutCanvasPanelMetrics.HorizontalPaddingDp.dp,
+                            vertical = VyroCutCanvasPanelMetrics.VerticalPaddingDp.dp,
+                        ),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutCanvasPanelMetrics.SectionGapDp.dp),
+                    ) {
+                        Text(
+                            if (activeTool == "Ratio") "ASPECT RATIO" else "CANVAS BACKGROUND",
+                            color = StudioText,
+                            fontSize = VyroCutTypography.LabelSp.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
+                            if (activeTool == "Ratio") {
+                                listOf("9:16" to (9f / 16f), "16:9" to (16f / 9f), "1:1" to 1f).forEach { (label, ratio) ->
+                                    FilterChip(
+                                        selected = canvasAspectRatio == ratio,
+                                        onClick = {
+                                            canvasAspectRatio = ratio
+                                            persistCanvasSettings(ratio, canvasBackground)
+                                        },
+                                        label = { Text(label) }
+                                    )
+                                }
+                            } else {
+                                listOf("Black" to VyroCutPalette.CanvasBlack, "Dark" to VyroCutPalette.CanvasDark, "White" to VyroCutPalette.CanvasWhite).forEach { (label, color) ->
+                                    FilterChip(
+                                        selected = canvasBackground == color,
+                                        onClick = {
+                                            canvasBackground = color
+                                            persistCanvasSettings(canvasAspectRatio, color)
+                                        },
+                                        label = { Text(label) }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+                if (activeTool == "Effects") {
+                    Column(
+                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
+                            .padding(horizontal = VyroCutEffectsPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.VerticalPaddingDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutEffectsPanelMetrics.SectionGapDp.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                "VIDEO EFFECTS",
+                                color = StudioText,
+                                fontSize = VyroCutTypography.LabelSp.sp,
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = VyroCutEffectsPanelMetrics.HeaderLetterSpacingSp.sp,
+                            )
+                            Spacer(Modifier.weight(1f))
+                            if (selectedClip != null &&
+                                selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL
+                            ) {
+                                TextButton(
+                                    onClick = {
+                                        selectedClip?.let { clip ->
+                                            val reset = resetClipCreativeEffect(clip.visualAdjustments)
+                                            clipCreativeEffectIntensityDraft =
+                                                reset.creativeEffectIntensity.toFloat()
+                                            commitSelectedClipVisualAdjustments(
+                                                brightness = clipBrightnessDraft.toInt(),
+                                                contrast = clipContrastDraft.toInt(),
+                                                saturation = clipSaturationDraft.toInt(),
+                                                hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                                creativeEffectPreset = reset.creativeEffectPreset,
+                                                creativeEffectIntensity = reset.creativeEffectIntensity,
+                                            )
+                                        }
+                                    },
+                                    contentPadding = PaddingValues(
+                                        horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp,
+                                        vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
+                                    ),
+                                ) {
+                                    Text("Original", fontSize = VyroCutTypography.CaptionSp.sp)
+                                }
+                            }
+                        }
+                        if (selectedClip == null) {
+                            Text("Select a video clip to apply an effect.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                        } else {
+                            ClipCreativeEffectCategory.values().forEach { category ->
+                                val presets = clipCreativeEffectPresetsForCategory(category)
+                                if (presets.isNotEmpty()) {
+                                    Text(
+                                        category.label,
+                                        color = StudioMuted,
+                                        fontSize = VyroCutTypography.CaptionSp.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        letterSpacing = VyroCutEffectsPanelMetrics.CategoryLetterSpacingSp.sp,
+                                    )
+                                    Row(
+                                        Modifier.horizontalScroll(rememberScrollState()),
+                                        horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+                                    ) {
+                                        presets.forEach { preset ->
+                                            FilterChip(
+                                                selected = selectedClip.visualAdjustments.creativeEffectPreset == preset,
+                                                onClick = {
+                                                    commitSelectedClipVisualAdjustments(
+                                                        brightness = clipBrightnessDraft.toInt(),
+                                                        contrast = clipContrastDraft.toInt(),
+                                                        saturation = clipSaturationDraft.toInt(),
+                                                        hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                                        creativeEffectPreset = preset,
+                                                        creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
+                                                    )
+                                                },
+                                                label = { Text(preset.label, fontSize = VyroCutTypography.LabelSp.sp) },
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                            Text(
+                                selectedClip.visualAdjustments.creativeEffectPreset.description,
+                                color = StudioMuted,
+                                fontSize = VyroCutTypography.CaptionSp.sp,
+                            )
+                            if (selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("Effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Spacer(Modifier.weight(1f))
+                                    Text("${clipCreativeEffectIntensityDraft.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                    TextButton(
+                                        onClick = {
+                                            clipCreativeEffectIntensityDraft = DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
+                                            commitSelectedClipVisualAdjustments(
+                                                brightness = clipBrightnessDraft.toInt(),
+                                                contrast = clipContrastDraft.toInt(),
+                                                saturation = clipSaturationDraft.toInt(),
+                                                hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                                creativeEffectIntensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
+                                            )
+                                        },
+                                        contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
+                                    ) { Text("Reset strength", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                }
+                                Slider(
+                                    value = clipCreativeEffectIntensityDraft.coerceIn(0f, 100f),
+                                    onValueChange = { clipCreativeEffectIntensityDraft = it },
+                                    onValueChangeFinished = {
+                                        commitSelectedClipVisualAdjustments(
+                                            brightness = clipBrightnessDraft.toInt(),
+                                            contrast = clipContrastDraft.toInt(),
+                                            saturation = clipSaturationDraft.toInt(),
+                                            hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                            creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
+                                        )
+                                    },
+                                    valueRange = 0f..100f,
+                                    steps = 99,
+                                    colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("Hue shift", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                Spacer(Modifier.weight(1f))
+                                Text("${clipHueShiftDraft.toInt()}°", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                TextButton(
+                                    onClick = {
+                                        clipHueShiftDraft = 0f
+                                        commitSelectedClipVisualAdjustments(
+                                            clipBrightnessDraft.toInt(),
+                                            clipContrastDraft.toInt(),
+                                            clipSaturationDraft.toInt(),
+                                            hueShiftDegrees = 0,
+                                        )
+                                    },
+                                    contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
+                                ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
+                            }
+                            Slider(
+                                value = clipHueShiftDraft.coerceIn(-180f, 180f),
+                                onValueChange = { clipHueShiftDraft = it },
+                                onValueChangeFinished = {
+                                    commitSelectedClipVisualAdjustments(
+                                        brightness = clipBrightnessDraft.toInt(),
+                                        contrast = clipContrastDraft.toInt(),
+                                        saturation = clipSaturationDraft.toInt(),
+                                        hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                    )
+                                },
+                                valueRange = -180f..180f,
+                                steps = 359,
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Text(
+                                "Non-destructive • Applied to this clip in preview and MP4 export",
+                                color = StudioMuted,
+                                fontSize = VyroCutTypography.CaptionSp.sp,
+                            )
+                            Column(
+                                Modifier.fillMaxWidth()
+                                    .background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
+                                    .padding(
+                                        horizontal = VyroCutEffectsPanelMetrics.HorizontalPaddingDp.dp,
+                                        vertical = VyroCutEffectsPanelMetrics.VerticalPaddingDp.dp,
+                                    ),
+                                verticalArrangement = Arrangement.spacedBy(VyroCutEffectsPanelMetrics.SectionGapDp.dp),
+                            ) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(
+                                        "TIMED EFFECTS",
+                                        color = StudioText,
+                                        fontSize = VyroCutTypography.LabelSp.sp,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                    Spacer(Modifier.weight(1f))
+                                    Text(
+                                        "${selectedClip.timedEffectSegments.size} / $MAX_CLIP_TIMED_EFFECT_SEGMENTS",
+                                        color = StudioMuted,
+                                        fontSize = VyroCutTypography.CaptionSp.sp,
+                                    )
+                                }
+                                Text(
+                                    "Choose a look and add a non-destructive interval from the playhead to this clip's end.",
+                                    color = StudioMuted,
+                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                )
+                                Row(
+                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+                                ) {
+                                    clipTimedCreativeEffectPresets().forEach { preset ->
+                                        FilterChip(
+                                            selected = timedEffectPresetDraft == preset,
+                                            onClick = { timedEffectPresetDraft = preset },
+                                            label = {
+                                                Text(
+                                                    preset.label,
+                                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                                )
+                                            },
+                                        )
+                                    }
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("New effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Spacer(Modifier.weight(1f))
+                                    Text(
+                                        "${timedEffectIntensityDraft.toInt()}%",
+                                        color = StudioAccent,
+                                        fontSize = VyroCutTypography.LabelSp.sp,
+                                    )
+                                }
+                                Slider(
+                                    value = timedEffectIntensityDraft.coerceIn(1f, 100f),
+                                    onValueChange = { timedEffectIntensityDraft = it },
+                                    valueRange = 1f..100f,
+                                    steps = 98,
+                                    colors = SliderDefaults.colors(
+                                        thumbColor = StudioAccent,
+                                        activeTrackColor = StudioAccent,
+                                    ),
+                                )
+                                Button(
+                                    onClick = { addSelectedClipTimedEffectSegment() },
+                                    enabled = selectedClip.durationMs > 0L &&
+                                        selectedClip.timedEffectSegments.size < MAX_CLIP_TIMED_EFFECT_SEGMENTS,
+                                ) {
+                                    Icon(Icons.Default.Add, null, modifier = Modifier.size(VyroCutEffectsPanelMetrics.AddActionIconSizeDp.dp))
+                                    Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
+                                    Text("Add at playhead", fontSize = VyroCutTypography.LabelSp.sp)
+                                }
+                                if (selectedTimedEffectSegment != null) {
+                                    SelectedTimedEffectControls(
+                                        intensity = selectedTimedEffectIntensityDraft,
+                                        selectionSummary = "Selected: ${selectedTimedEffectSegment.preset.label} • ${formatTime(selectedTimedEffectSegment.startMs)} – ${selectedTimedEffectSegment.endMs?.let { formatTime(it) } ?: "clip end"}",
+                                        onIntensityChange = { selectedTimedEffectIntensityDraft = it },
+                                        onIntensityChangeFinished = {
+                                            commitSelectedClipTimedEffectIntensity(
+                                                selectedTimedEffectIntensityDraft.toInt().coerceIn(
+                                                    MIN_CREATIVE_EFFECT_INTENSITY,
+                                                    MAX_CREATIVE_EFFECT_INTENSITY,
+                                                ),
+                                            )
+                                        },
+                                        onResetToDefault = {
+                                            selectedTimedEffectIntensityDraft =
+                                                DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
+                                            commitSelectedClipTimedEffectIntensity(
+                                                DEFAULT_CREATIVE_EFFECT_INTENSITY,
+                                                resetToDefault = true,
+                                            )
+                                        },
+                                        onRemove = { removeSelectedClipTimedEffectSegment() },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                } else if (activeTool == "Filters" || activeTool == "Adjust") {
+                    Column(
+                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp)).padding(horizontal = VyroCutVisualPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutVisualPanelMetrics.VerticalPaddingDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutVisualPanelMetrics.SectionGapDp.dp)
+                    ) {
+                        Text(
+                            if (activeTool == "Filters") "FILTERS" else "CLIP ADJUSTMENTS",
+                            color = StudioText,
+                            fontSize = VyroCutTypography.LabelSp.sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = VyroCutVisualPanelMetrics.HeaderLetterSpacingSp.sp
+                        )
+                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
+                            val options = if (activeTool == "Filters") {
+                                ClipVisualPreset.values().map { it.label }
+                            } else {
+                                listOf("Brightness", "Contrast", "Saturation")
+                            }
+                            options.forEach { item ->
+                                FilterChip(
+                                    selected = if (activeTool == "Filters") {
+                                        selectedClip?.visualAdjustments == clipVisualPresetAdjustments(item)
+                                    } else {
+                                        selectedAdjustment == item
+                                    },
+                                    onClick = {
+                                        if (activeTool == "Filters") {
+                                            val preset = clipVisualPresetAdjustments(item)
+                                            if (preset != null && selectedClip != null) {
+                                                clipBrightnessDraft = preset.brightness.toFloat()
+                                                clipContrastDraft = preset.contrast.toFloat()
+                                                clipSaturationDraft = preset.saturation.toFloat()
+                                                commitSelectedClipVisualAdjustments(
+                                                    brightness = preset.brightness,
+                                                    contrast = preset.contrast,
+                                                    saturation = preset.saturation,
+                                                )
+                                            }
+                                        } else {
+                                            selectedAdjustment = item
+                                        }
+                                    },
+                                    label = { Text(item, fontSize = VyroCutTypography.LabelSp.sp) }
+                                )
+                            }
+                        }
+                        if (activeTool == "Adjust") {
+                            if (selectedClip == null) {
+                                Text("Select a video clip to adjust its colour.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                            } else {
+                                val adjustmentValue = when (selectedAdjustment) {
+                                    "Contrast" -> clipContrastDraft
+                                    "Saturation" -> clipSaturationDraft
+                                    else -> clipBrightnessDraft
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(selectedAdjustment, color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Spacer(Modifier.weight(1f))
+                                    Text("${adjustmentValue.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                    TextButton(
+                                        onClick = {
+                                            clipBrightnessDraft = 0f
+                                            clipContrastDraft = 0f
+                                            clipSaturationDraft = 0f
+                                            commitSelectedClipVisualAdjustments(0, 0, 0)
+                                        },
+                                        contentPadding = PaddingValues(horizontal = VyroCutVisualPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutVisualPanelMetrics.ResetButtonVerticalPaddingDp.dp),
+                                    ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                }
+                                Slider(
+                                    value = adjustmentValue.coerceIn(-100f, 100f),
+                                    onValueChange = { value ->
+                                        when (selectedAdjustment) {
+                                            "Contrast" -> clipContrastDraft = value
+                                            "Saturation" -> clipSaturationDraft = value
+                                            else -> clipBrightnessDraft = value
+                                        }
+                                    },
+                                    onValueChangeFinished = {
+                                        commitSelectedClipVisualAdjustments(
+                                            brightness = clipBrightnessDraft.toInt(),
+                                            contrast = clipContrastDraft.toInt(),
+                                            saturation = clipSaturationDraft.toInt(),
+                                        )
+                                    },
+                                    valueRange = -100f..100f,
+                                    steps = 199,
+                                    colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent)
+                                )
+                                Text(
+                                    "Non-destructive • Applied to this clip in preview and MP4 export",
+                                    color = StudioMuted,
+                                    fontSize = VyroCutTypography.CaptionSp.sp
+                                )
+                            }
+                        } else {
+                            if (selectedClip == null) {
+                                Text("Select a video clip to apply a tonal preset.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                            } else {
+                                Text(
+                                    "Preset applied to this clip • Fine-tune it in Adjust",
+                                    color = StudioMuted,
+                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                )
+                            }
+                        }
+                    }
+                }
+                if (activeTool == "Audio" && selectedClip != null) {
+                    Column(
+                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp.dp, vertical = VyroCutAudioPanelMetrics.ClipVolumePanelVerticalPaddingDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp.dp)
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                            TextButton(
+                                onClick = {
+                                    val nextVolume = if (clipVolumeDraft == 0f) 1f else 0f
+                                    clipVolumeDraft = nextVolume
+                                    commitSelectedClipAudioVolume(nextVolume)
+                                },
+                                contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.MuteButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                            ) {
+                                Text(if (clipVolumeDraft == 0f) "Unmute" else "Mute", fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                        }
+                        Slider(
+                            value = clipVolumeDraft.coerceIn(0f, 1f),
+                            onValueChange = { clipVolumeDraft = it },
+                            onValueChangeFinished = { commitSelectedClipAudioVolume(clipVolumeDraft) },
+                            valueRange = 0f..1f,
+                            steps = 19,
+                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                        )
+                        val fadeRangeMaxMs = selectedClip.durationMs.toFloat().coerceAtLeast(1f)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                        }
+                        Slider(
+                            value = clipFadeInDraft.coerceIn(0f, fadeRangeMaxMs),
+                            onValueChange = { clipFadeInDraft = it },
+                            onValueChangeFinished = {
+                                commitSelectedClipAudioFades(clipFadeInDraft.toLong(), clipFadeOutDraft.toLong())
+                            },
+                            valueRange = 0f..fadeRangeMaxMs,
+                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                        )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                        }
+                        Slider(
+                            value = clipFadeOutDraft.coerceIn(0f, fadeRangeMaxMs),
+                            onValueChange = { clipFadeOutDraft = it },
+                            onValueChangeFinished = {
+                                commitSelectedClipAudioFades(clipFadeInDraft.toLong(), clipFadeOutDraft.toLong())
+                            },
+                            valueRange = 0f..fadeRangeMaxMs,
+                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                        )
+                        Text("Non-destructive • Smooth fades apply to preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                    }
+                }
+
+    }
+
+    @Composable
+    fun EditorAudioPanels() {
+                if (activeTool == "Audio") {
+                    Column(
+                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp.dp, vertical = VyroCutSpacing.SmallDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneSectionGapDp.dp),
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                        }
+                        Row(
+                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                            horizontalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneChipGapDp.dp),
+                        ) {
+                            AudioTrackType.values().forEach { type ->
+                                FilterChip(
+                                    selected = selectedAudioTrackType == type,
+                                    onClick = { selectedAudioTrackType = type },
+                                    label = { Text(type.name.lowercase().replaceFirstChar { it.uppercase() }, fontSize = VyroCutTypography.CaptionSp.sp) },
+                                )
+                            }
+                        }
+                        Button(
+                            onClick = { audioPicker.launch(arrayOf("audio/*")) },
+                            enabled = clips.isNotEmpty() && !isReadingMedia && audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
+                            colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(Icons.Default.Add, null)
+                            Text("Import ${selectedAudioTrackType.name.lowercase()} at playhead")
+                        }
+                        val laneClips = audioTrackClips.filter { it.type == selectedAudioTrackType }.sortedBy { it.startMs }
+                        if (laneClips.isEmpty()) {
+                            Text("No ${selectedAudioTrackType.name.lowercase()} clips yet. Imported audio stays local to this project.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                        } else {
+                            laneClips.forEach { trackClip ->
+                                Row(
+                                    Modifier.fillMaxWidth()
+                                        .background(
+                                            if (trackClip.id == selectedAudioTrackId) VyroCutPalette.SurfaceSelected else VyroCutPalette.SurfaceClip,
+                                            RoundedCornerShape(VyroCutAudioPanelMetrics.ClipCardCornerDp.dp),
+                                        )
+                                        .clickable { selectedAudioTrackId = trackClip.id },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Column(Modifier.weight(1f).padding(horizontal = VyroCutSpacing.SmallDp.dp, vertical = VyroCutAudioPanelMetrics.ClipCardVerticalPaddingDp.dp)) {
+                                        Text(trackClip.name, color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        val waveformKey = audioWaveformMemoryCacheKey(trackClip)
+                                        val waveformAmplitudes = audioWaveforms[waveformKey]
+                                        AudioWaveformStrip(
+                                            amplitudes = waveformAmplitudes.orEmpty(),
+                                            color = if (trackClip.id == selectedAudioTrackId) StudioAccent else VyroCutPalette.TextSubtle,
+                                        )
+                                        audioWaveformStatusLabel(
+                                            audioWaveformLoadStates[waveformKey],
+                                            waveformAmplitudes,
+                                        )?.let { status ->
+                                            Text(
+                                                status,
+                                                color = StudioMuted,
+                                                fontSize = VyroCutTypography.BadgeSp.sp,
+                                            )
+                                        }
+                                        Text(
+                                            "${formatTime(trackClip.startMs)} – ${formatTime(trackClip.endMs)} • ${(trackClip.volume * 100f).toInt()}%",
+                                            color = StudioMuted,
+                                            fontSize = VyroCutTypography.BadgeSp.sp,
+                                        )
+                                    }
+                                    IconButton(
+                                        onClick = { changedAudioTracks(audioTrackClips.filterNot { it.id == trackClip.id }) },
+                                        modifier = Modifier.size(VyroCutAudioPanelMetrics.DeleteButtonSizeDp.dp),
+                                    ) {
+                                        Icon(Icons.Default.Delete, "Remove audio clip", tint = VyroCutPalette.Danger, modifier = Modifier.size(VyroCutAudioPanelMetrics.DeleteIconSizeDp.dp))
+                                    }
+                                }
+                            }
+                        }
+                        if (selectedAudioTrack != null && selectedAudioTrack.type == selectedAudioTrackType) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text("${(audioTrackVolumeDraft * 100f).toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            Slider(
+                                value = audioTrackVolumeDraft.coerceIn(0f, 1f),
+                                onValueChange = { audioTrackVolumeDraft = it },
+                                onValueChangeFinished = {
+                                    changedAudioTracks(audioTrackClips.map {
+                                        if (it.id == selectedAudioTrack.id) it.copy(volume = audioTrackVolumeDraft) else it
+                                    })
+                                },
+                                valueRange = 0f..1f,
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            Slider(
+                                value = audioTrackFadeInDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
+                                onValueChange = { audioTrackFadeInDraft = it },
+                                onValueChangeFinished = {
+                                    changedAudioTracks(audioTrackClips.map {
+                                        if (it.id == selectedAudioTrack.id) it.copy(
+                                            fadeInMs = audioTrackFadeInDraft.toLong(),
+                                            fadeOutMs = audioTrackFadeOutDraft.toLong(),
+                                        ) else it
+                                    })
+                                },
+                                valueRange = 0f..selectedAudioTrack.durationMs.toFloat().coerceAtLeast(1f),
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            Slider(
+                                value = audioTrackFadeOutDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
+                                onValueChange = { audioTrackFadeOutDraft = it },
+                                onValueChangeFinished = {
+                                    changedAudioTracks(audioTrackClips.map {
+                                        if (it.id == selectedAudioTrack.id) it.copy(
+                                            fadeInMs = audioTrackFadeInDraft.toLong(),
+                                            fadeOutMs = audioTrackFadeOutDraft.toLong(),
+                                        ) else it
+                                    })
+                                },
+                                valueRange = 0f..selectedAudioTrack.durationMs.toFloat().coerceAtLeast(1f),
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            val sourceDurationMs = selectedAudioTrack.sourceDurationMs
+                            val projectDurationMs = calculateTimelineDurationMs(clips.map { it.durationMs })
+                            val maximumTimelineStartMs = (projectDurationMs - selectedAudioTrack.durationMs).coerceAtLeast(0L)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("TRIM MODE", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                FilterChip(
+                                    selected = !rippleAudioTrimEnabled,
+                                    onClick = { rippleAudioTrimEnabled = false },
+                                    label = { Text("Normal", fontSize = VyroCutTypography.ToolLabelSp.sp) },
+                                )
+                                FilterChip(
+                                    selected = rippleAudioTrimEnabled,
+                                    onClick = { rippleAudioTrimEnabled = true },
+                                    label = { Text("Ripple", fontSize = VyroCutTypography.ToolLabelSp.sp) },
+                                )
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text(formatTime(audioTrackSourceStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            Slider(
+                                value = audioTrackSourceStartDraft.coerceIn(
+                                    0f,
+                                    (audioTrackSourceEndDraft - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(0f),
+                                ),
+                                onValueChange = {
+                                    audioTrackSourceStartDraft = it.coerceAtMost(
+                                        (audioTrackSourceEndDraft - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(0f),
+                                    )
+                                },
+                                onValueChangeFinished = {
+                                    applySelectedAudioTrackTrim(audioTrackSourceStartDraft.toLong(), audioTrackSourceEndDraft.toLong())
+                                },
+                                valueRange = 0f..(sourceDurationMs - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(1L).toFloat(),
+                                enabled = sourceDurationMs > MIN_AUDIO_TRACK_CLIP_DURATION_MS,
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text(formatTime(audioTrackSourceEndDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            val minimumSourceEndMs = (audioTrackSourceStartDraft.toLong() + MIN_AUDIO_TRACK_CLIP_DURATION_MS)
+                                .coerceAtMost(sourceDurationMs)
+                            Slider(
+                                value = audioTrackSourceEndDraft.coerceIn(minimumSourceEndMs.toFloat(), sourceDurationMs.toFloat()),
+                                onValueChange = {
+                                    audioTrackSourceEndDraft = it.coerceIn(
+                                        minimumSourceEndMs.toFloat(),
+                                        sourceDurationMs.toFloat(),
+                                    )
+                                },
+                                onValueChangeFinished = {
+                                    applySelectedAudioTrackTrim(audioTrackSourceStartDraft.toLong(), audioTrackSourceEndDraft.toLong())
+                                },
+                                valueRange = minimumSourceEndMs.toFloat()..sourceDurationMs.toFloat().coerceAtLeast(minimumSourceEndMs.toFloat() + 1f),
+                                enabled = sourceDurationMs > MIN_AUDIO_TRACK_CLIP_DURATION_MS,
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.weight(1f))
+                                Text(formatTime(audioTrackStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                            }
+                            Slider(
+                                value = audioTrackStartDraft.coerceIn(0f, maximumTimelineStartMs.toFloat()),
+                                onValueChange = { audioTrackStartDraft = it },
+                                onValueChangeFinished = { moveSelectedAudioTrack(audioTrackStartDraft.toLong()) },
+                                valueRange = 0f..maximumTimelineStartMs.toFloat().coerceAtLeast(1f),
+                                enabled = maximumTimelineStartMs > 0L,
+                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
+                                TextButton(
+                                    onClick = { moveSelectedAudioTrack(timelinePositionMs.toLong()) },
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                                ) { Text("Move to playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                TextButton(
+                                    onClick = { splitSelectedAudioTrackAtPlayhead() },
+                                    enabled = timelinePositionMs.toLong() > selectedAudioTrack.startMs &&
+                                        timelinePositionMs.toLong() < selectedAudioTrack.endMs &&
+                                        audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                                ) { Text("Split at playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
+                                TextButton(
+                                    onClick = { duplicateSelectedAudioTrack() },
+                                    enabled = audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                                ) { Text("Duplicate", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                TextButton(
+                                    onClick = { applySelectedAudioTrackTrim(0L, sourceDurationMs) },
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                                ) { Text("Restore full source", fontSize = VyroCutTypography.CaptionSp.sp) }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
+                                TextButton(
+                                    onClick = { rippleDeleteSelectedAudioTrack() },
+                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
+                                ) {
+                                    Text("Ripple delete", color = VyroCutPalette.Danger, fontSize = VyroCutTypography.CaptionSp.sp)
+                                }
+                            }
+                            Text("Ripple delete closes a removed clip duration; ripple trim shifts later clips by the source-range duration change.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                            Text("Non-destructive source trims and lane moves • independent lanes mix in preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                        }
+                    }
+                }
+
+    }
+
+    @Composable
+    fun EditorOverlayPanels() {
+                if (activeTool == "Stickers") {
+                    StickerOverlaysPanel(
+                        selectedClip = selectedClip,
+                        selectedStickerPosition = selectedStickerPosition,
+                        selectedStickerLayerIndex = selectedStickerLayerIndex,
+                        onSelectStickerLayer = { index -> selectedStickerLayerIndex = index },
+                        onDuplicateSticker = { index -> duplicateSelectedClipSticker(index) },
+                        onPositionSelected = { selectedStickerPosition = it },
+                        onAddSticker = { symbol, assetId ->
+                            addSelectedClipSticker(symbol, assetId)
+                        },
+                        onRemoveSticker = { index -> removeSelectedClipSticker(index) },
+                        onResetAppearance = { index -> resetSelectedClipStickerAppearance(index) },
+                        onResetFades = { index -> resetSelectedClipStickerFades(index) },
+                        onScaleChange = { index, scale ->
+                            updateSelectedClipStickerScale(index, scale)
+                        },
+                        onRotationChange = { index, degrees ->
+                            updateSelectedClipStickerRotation(index, degrees)
+                        },
+                        onOpacityChange = { index, opacity ->
+                            updateSelectedClipStickerOpacity(index, opacity)
+                        },
+                        onFadeInChange = { index, durationMs ->
+                            updateSelectedClipStickerFadeIn(index, durationMs)
+                        },
+                        onFadeOutChange = { index, durationMs ->
+                            updateSelectedClipStickerFadeOut(index, durationMs)
+                        },
+                        onTimingChange = { index, startMs, endMs ->
+                            updateSelectedClipStickerTiming(index, startMs, endMs)
+                        },
+                    )
+                }
+                if (activeTool == "Text") {
+                    Column(
+                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutTextPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutTextPanelMetrics.VerticalPaddingDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.SectionGapDp.dp),
+                    ) {
+                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutTextPanelMetrics.HeaderLetterSpacingSp.sp)
+                        if (selectedClip == null) {
+                            Text("Select a video clip before adding text.", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.HelperFontSizeSp.sp)
+                        } else {
+                            Row(
+                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                selectedClip.allTextOverlays.forEachIndexed { index, _ ->
+                                    FilterChip(
+                                        selected = selectedTextLayerIndex == index,
+                                        onClick = { selectedTextLayerIndex = index },
+                                        label = { Text("Layer " + (index + 1), fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
+                                    )
+                                }
+                                if (selectedClip.allTextOverlays.size < MAX_CLIP_TEXT_OVERLAYS) {
+                                    FilterChip(
+                                        selected = selectedTextLayerIndex == selectedClip.allTextOverlays.size,
+                                        onClick = { selectedTextLayerIndex = selectedClip.allTextOverlays.size },
+                                        label = { Text("+ Add layer", fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
+                                    )
+                                }
+                            }
+                            OutlinedTextField(
+                                value = clipTextDraft,
+                                onValueChange = { value ->
+                                    if (value.length <= MAX_CLIP_TEXT_OVERLAY_LENGTH + 16) clipTextDraft = value
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                                label = { Text("Text shown over this clip") },
+                                placeholder = { Text("Type a title or caption") },
+                                minLines = 2,
+                                maxLines = 3,
+                                supportingText = {
+                                    Text(
+                                        "${clipTextDraft.trim().length}/${MAX_CLIP_TEXT_OVERLAY_LENGTH} characters • " +
+                                            "${clipTextScaleDraft.let { (it * 100).toInt() }}% size • " +
+                                            clipTextPositionDraft.name.lowercase(),
+                                    )
+                                },
+                            )
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("SIZE", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
+                                    listOf("Small" to 0.8f, "Medium" to 1f, "Large" to 1.25f).forEach { (label, scale) ->
+                                        FilterChip(
+                                            selected = clipTextScaleDraft == scale,
+                                            onClick = { clipTextScaleDraft = scale },
+                                            label = { Text(label, fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
+                                        )
+                                    }
+                                }
+                            }
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text("POSITION", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
+                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
+                                    ClipTextPosition.values().forEach { position ->
+                                        FilterChip(
+                                            selected = clipTextPositionDraft == position,
+                                            onClick = { clipTextPositionDraft = position },
+                                            label = { Text(position.name.lowercase().replaceFirstChar { it.uppercase() }, fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
+                                        )
+                                    }
+                                }
+                            }
+                            if (selectedClip.durationMs > MIN_CLIP_TEXT_OVERLAY_DURATION_MS) {
+                                val textDurationMs = selectedClip.durationMs
+                                val minimumSegmentMs = MIN_CLIP_TEXT_OVERLAY_DURATION_MS
+                                val maximumStartMs = (textDurationMs - minimumSegmentMs).toFloat()
+                                val safeStartMs = clipTextStartDraft.coerceIn(0f, maximumStartMs)
+                                val minimumEndMs = (safeStartMs.toLong() + minimumSegmentMs).toFloat()
+                                val safeEndMs = clipTextEndDraft.coerceIn(minimumEndMs, textDurationMs.toFloat())
+                                Text(
+                                    "TIMING • ${formatTime(safeStartMs.toLong())} – ${formatTime(safeEndMs.toLong())}",
+                                    color = StudioMuted,
+                                    fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("IN", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                    Slider(
+                                        value = safeStartMs,
+                                        onValueChange = { value ->
+                                            clipTextStartDraft = value.coerceIn(0f, maximumStartMs)
+                                            if (clipTextEndDraft < clipTextStartDraft + minimumSegmentMs) {
+                                                clipTextEndDraft = clipTextStartDraft + minimumSegmentMs
+                                            }
+                                        },
+                                        valueRange = 0f..maximumStartMs,
+                                        modifier = Modifier.weight(1f),
+                                        colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                                    )
+                                }
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text("OUT", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                    Slider(
+                                        value = safeEndMs,
+                                        onValueChange = { value ->
+                                            clipTextEndDraft = value.coerceIn(minimumEndMs, textDurationMs.toFloat())
+                                        },
+                                        valueRange = minimumEndMs..textDurationMs.toFloat(),
+                                        modifier = Modifier.weight(1f),
+                                        colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
+                                    )
+                                }
+                            } else {
+                                Text(
+                                    "This short clip uses full-clip text timing.",
+                                    color = StudioMuted,
+                                    fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Button(
+                                    onClick = {
+                                        commitSelectedClipTextOverlay(
+                                            selectedTextLayerIndex,
+                                            clipTextDraft,
+                                            clipTextScaleDraft,
+                                            clipTextPositionDraft,
+                                            clipTextStartDraft.toLong(),
+                                            clipTextEndDraft.toLong(),
+                                        )
+                                    },
+                                    enabled = clipTextDraft.trim().length <= MAX_CLIP_TEXT_OVERLAY_LENGTH,
+                                    colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk),
+                                    modifier = Modifier.weight(1f),
+                                ) { Text("Apply layer") }
+                                TextButton(
+                                    onClick = {
+                                        clipTextDraft = ""
+                                        commitSelectedClipTextOverlay(
+                                            selectedTextLayerIndex,
+                                            "",
+                                            clipTextScaleDraft,
+                                            clipTextPositionDraft,
+                                            clipTextStartDraft.toLong(),
+                                            clipTextEndDraft.toLong(),
+                                        )
+                                    },
+                                    enabled = selectedTextOverlay != null || clipTextDraft.isNotBlank(),
+                                ) { Text("Remove layer") }
+                            }
+                            Text(
+                                "Non-destructive • Timed overlay is shared by preview and MP4 export",
+                                color = StudioMuted,
+                                fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
+                            )
+                        }
+                    }
+                }
+
+    }
+
+    @Composable
+    fun EditorExportPanel() {
+                if (activeTool == "Export") {
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
+                            .padding(
+                                horizontal = VyroCutExportPanelMetrics.CardPaddingDp.dp,
+                                vertical = VyroCutExportPanelMetrics.CardPaddingDp.dp,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
+                    ) {
+                        Text(
+                            "EXPORT SETTINGS",
+                            color = StudioText,
+                            fontSize = VyroCutTypography.LabelSp.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
+                val displayedExportSize = exportCanvasSizeForPreset(
+                    exportSettingsForDisplay.aspectRatioPreset,
+                    exportResolutionPreset,
+                )
+                val displayedVideoBitrateTargetBps = exportTargetVideoBitrateBps(
+                    exportVideoBitratePreset,
+                    displayedExportSize,
+                    exportFrameRatePreset,
+                )
+                val displayedVideoBitrateSummary = displayedVideoBitrateTargetBps?.let { targetBps ->
+                    val tenthsOfMbps = (targetBps.toLong() + 50_000L) / 100_000L
+                    "Requested target: ${tenthsOfMbps / 10}.${tenthsOfMbps % 10} Mbps • device encoder may adjust to a supported value."
+                } ?: "Auto keeps Media3's device-selected video bitrate."
+                val displayedAudioBitrateTargetBps = exportRequestedAudioBitrateBps(exportAudioBitratePreset)
+                val displayedAutomaticVideoBitrateBps = exportTargetVideoBitrateBps(
+                    ExportVideoBitratePreset.BALANCED,
+                    displayedExportSize,
+                    exportFrameRatePreset,
+                )
+                val displayedExportSizeEstimate = estimateExportFileSize(
+                    durationMs = calculateTimelineDurationMs(clips.map { it.durationMs }),
+                    requestedVideoBitrateBps = displayedVideoBitrateTargetBps,
+                    requestedAudioBitrateBps = displayedAudioBitrateTargetBps,
+                    automaticVideoBitrateBps = displayedAutomaticVideoBitrateBps,
+                    automaticAudioBitrateBps = DEFAULT_AUTOMATIC_AUDIO_BITRATE_ESTIMATE_BPS,
+                )
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(
+                        Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SizeSummaryGapDp.dp),
+                    ) {
+                        Text(
+                            "EXPORT SIZE",
+                            color = StudioMuted,
+                            fontSize = VyroCutTypography.ToolLabelSp.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                            "${displayedExportSize.widthPx} × ${displayedExportSize.heightPx} • ${exportResolutionPreset.label}",
+                            color = StudioText,
+                            fontSize = VyroCutTypography.CaptionSp.sp,
+                        )
+                    }
+                    ExportResolutionPreset.values().forEach { preset ->
+                        FilterChip(
+                            selected = exportResolutionPreset == preset,
+                            onClick = {
+                                exportResolutionPreset = preset
+                                preferences.edit()
+                                    .putString("project_${activeProjectId}_export_resolution", preset.id)
+                                    .apply()
+                            },
+                            enabled = !isExporting && !isReadingMedia,
+                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                        )
+                    }
+                }
+                Text(
+                    "Resolution changes the MP4 output size without changing your canvas ratio or preview.",
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                )
+                Text(
+                    "TARGET FPS",
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
+                ) {
+                    ExportFrameRatePreset.values().forEach { preset ->
+                        FilterChip(
+                            selected = exportFrameRatePreset == preset,
+                            onClick = {
+                                exportFrameRatePreset = preset
+                                preferences.edit()
+                                    .putString("project_${activeProjectId}_export_frame_rate", preset.id)
+                                    .apply()
+                            },
+                            enabled = !isExporting && !isReadingMedia,
+                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                        )
+                    }
+                }
+                Text(
+                    "Media3 targets the selected average frame rate by dropping frames using source timestamps; lower-rate clips are not interpolated.",
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                )
+                Text(
+                    "VIDEO BITRATE",
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
+                ) {
+                    ExportVideoBitratePreset.values().forEach { preset ->
+                        FilterChip(
+                            selected = exportVideoBitratePreset == preset,
+                            onClick = {
+                                exportVideoBitratePreset = preset
+                                preferences.edit()
+                                    .putString("project_${activeProjectId}_export_video_bitrate", preset.id)
+                                    .apply()
+                            },
+                            enabled = !isExporting && !isReadingMedia,
+                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                        )
+                    }
+                }
+                Text(
+                    displayedVideoBitrateSummary,
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                )
+                Text(
+                    "AUDIO BITRATE",
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
+                ) {
+                    ExportAudioBitratePreset.values().forEach { preset ->
+                        FilterChip(
+                            selected = exportAudioBitratePreset == preset,
+                            onClick = {
+                                exportAudioBitratePreset = preset
+                                preferences.edit()
+                                    .putString("project_${activeProjectId}_export_audio_bitrate", preset.id)
+                                    .apply()
+                            },
+                            enabled = !isExporting && !isReadingMedia,
+                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                        )
+                    }
+                }
+                Text(
+                    exportAudioBitrateSummary(exportAudioBitratePreset),
+                    color = StudioMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                )
+                displayedExportSizeEstimate?.let { estimate ->
+                    Text(
+                        "Estimated MP4 size: ${formatExportSizeMiB(estimate.estimatedBytes)}",
+                        color = StudioText,
+                        fontSize = VyroCutTypography.CaptionSp.sp,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    val estimateAssumptions = buildList {
+                        if (estimate.usesAutomaticVideoBitrate) add("Auto video assumes Balanced")
+                        if (estimate.usesAutomaticAudioBitrate) add("Auto audio assumes 128 kbps")
+                    }
+                    Text(
+                        (estimateAssumptions + "Approximate; content and device encoders change actual size.")
+                            .joinToString(" • "),
+                        color = StudioMuted,
+                        fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    )
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp), modifier = Modifier.fillMaxWidth()) {
+                    Button(
+                        onClick = { startExport() },
+                        enabled = clips.isNotEmpty() && !isExporting && !isReadingMedia,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk)
+                    ) {
+                        Text(exportActionButtonLabel(exportUiStage, isExporting), fontWeight = FontWeight.Bold)
+                    }
+                    if (isExporting) {
+                        OutlinedButton(onClick = {
+                            activeExportCancellationToken?.cancel()
+                            activeExportCancellationToken = null
+                            exportSessionId = null
+                            exportUiStage = ExportUiStage.CANCELLED
+                            exportProgressPercent = null
+                            activeTransformer?.cancel()
+                            activeTransformer = null
+                            val cancelledOutputFile = activeExportFile
+                            val temporaryCleanupStatus = when {
+                                cancelledOutputFile == null -> ExportTemporaryCleanupStatus.NOT_CREATED
+                                !cancelledOutputFile.exists() -> ExportTemporaryCleanupStatus.DELETED
+                                cancelledOutputFile.delete() -> ExportTemporaryCleanupStatus.DELETED
+                                else -> ExportTemporaryCleanupStatus.DELETION_FAILED
+                            }
+                            activeExportFile = null
+                            isExporting = false
+                            completedExportSummary = null
+                            exportMessage = exportCancellationMessage(temporaryCleanupStatus)
+                        }) {
+                            Text("Cancel")
+                        }
+                    }
+                    exportedUri?.let { uri ->
+                        OutlinedButton(onClick = {
+                            exportMessage = null
+                            val share = Intent(Intent.ACTION_SEND).apply {
+                                type = "video/mp4"
+                                putExtra(Intent.EXTRA_STREAM, uri)
+                                clipData = ClipData.newUri(
+                                    context.contentResolver,
+                                    "VyroCut exported video",
+                                    uri,
+                                )
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            val chooser = Intent.createChooser(share, "Share exported video").apply {
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            }
+                            try {
+                                context.startActivity(chooser)
+                            } catch (_: ActivityNotFoundException) {
+                                exportMessage = exportShareFailureMessage(
+                                    ExportShareFailureReason.NO_COMPATIBLE_APP,
+                                )
+                            } catch (_: SecurityException) {
+                                exportMessage = exportShareFailureMessage(
+                                    ExportShareFailureReason.URI_ACCESS_DENIED,
+                                )
+                            }
+                        }) { Text("Share MP4") }
+                    }
+                }
+                                    }
+                }
+    }
+
     VyroCutTheme {
         Surface(Modifier.fillMaxSize(), color = StudioBackground) {
             // Keep the surface drawing behind system bars while all interactive
@@ -3311,1165 +4489,10 @@ private fun VyroCutApp() {
                         .heightIn(max = workspaceVerticalMetrics.toolPanelMaxHeightDp.dp)
                         .verticalScroll(rememberScrollState()),
                 ) {
-                if (activeTool == "Ratio" || activeTool == "Canvas") {
-                    Column(
-                        Modifier.fillMaxWidth().background(
-                            StudioPanel,
-                            RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp),
-                        ).padding(
-                            horizontal = VyroCutCanvasPanelMetrics.HorizontalPaddingDp.dp,
-                            vertical = VyroCutCanvasPanelMetrics.VerticalPaddingDp.dp,
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutCanvasPanelMetrics.SectionGapDp.dp),
-                    ) {
-                        Text(
-                            if (activeTool == "Ratio") "ASPECT RATIO" else "CANVAS BACKGROUND",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
-                            if (activeTool == "Ratio") {
-                                listOf("9:16" to (9f / 16f), "16:9" to (16f / 9f), "1:1" to 1f).forEach { (label, ratio) ->
-                                    FilterChip(
-                                        selected = canvasAspectRatio == ratio,
-                                        onClick = {
-                                            canvasAspectRatio = ratio
-                                            persistCanvasSettings(ratio, canvasBackground)
-                                        },
-                                        label = { Text(label) }
-                                    )
-                                }
-                            } else {
-                                listOf("Black" to VyroCutPalette.CanvasBlack, "Dark" to VyroCutPalette.CanvasDark, "White" to VyroCutPalette.CanvasWhite).forEach { (label, color) ->
-                                    FilterChip(
-                                        selected = canvasBackground == color,
-                                        onClick = {
-                                            canvasBackground = color
-                                            persistCanvasSettings(canvasAspectRatio, color)
-                                        },
-                                        label = { Text(label) }
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                if (activeTool == "Effects") {
-                    Column(
-                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
-                            .padding(horizontal = VyroCutEffectsPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.VerticalPaddingDp.dp),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutEffectsPanelMetrics.SectionGapDp.dp),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text(
-                                "VIDEO EFFECTS",
-                                color = StudioText,
-                                fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = VyroCutEffectsPanelMetrics.HeaderLetterSpacingSp.sp,
-                            )
-                            Spacer(Modifier.weight(1f))
-                            if (selectedClip != null &&
-                                selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL
-                            ) {
-                                TextButton(
-                                    onClick = {
-                                        selectedClip?.let { clip ->
-                                            val reset = resetClipCreativeEffect(clip.visualAdjustments)
-                                            clipCreativeEffectIntensityDraft =
-                                                reset.creativeEffectIntensity.toFloat()
-                                            commitSelectedClipVisualAdjustments(
-                                                brightness = clipBrightnessDraft.toInt(),
-                                                contrast = clipContrastDraft.toInt(),
-                                                saturation = clipSaturationDraft.toInt(),
-                                                hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                                creativeEffectPreset = reset.creativeEffectPreset,
-                                                creativeEffectIntensity = reset.creativeEffectIntensity,
-                                            )
-                                        }
-                                    },
-                                    contentPadding = PaddingValues(
-                                        horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp,
-                                        vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
-                                    ),
-                                ) {
-                                    Text("Original", fontSize = VyroCutTypography.CaptionSp.sp)
-                                }
-                            }
-                        }
-                        if (selectedClip == null) {
-                            Text("Select a video clip to apply an effect.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
-                        } else {
-                            ClipCreativeEffectCategory.values().forEach { category ->
-                                val presets = clipCreativeEffectPresetsForCategory(category)
-                                if (presets.isNotEmpty()) {
-                                    Text(
-                                        category.label,
-                                        color = StudioMuted,
-                                        fontSize = VyroCutTypography.CaptionSp.sp,
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = VyroCutEffectsPanelMetrics.CategoryLetterSpacingSp.sp,
-                                    )
-                                    Row(
-                                        Modifier.horizontalScroll(rememberScrollState()),
-                                        horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
-                                    ) {
-                                        presets.forEach { preset ->
-                                            FilterChip(
-                                                selected = selectedClip.visualAdjustments.creativeEffectPreset == preset,
-                                                onClick = {
-                                                    commitSelectedClipVisualAdjustments(
-                                                        brightness = clipBrightnessDraft.toInt(),
-                                                        contrast = clipContrastDraft.toInt(),
-                                                        saturation = clipSaturationDraft.toInt(),
-                                                        hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                                        creativeEffectPreset = preset,
-                                                        creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
-                                                    )
-                                                },
-                                                label = { Text(preset.label, fontSize = VyroCutTypography.LabelSp.sp) },
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                            Text(
-                                selectedClip.visualAdjustments.creativeEffectPreset.description,
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                            )
-                            if (selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
-                                    Spacer(Modifier.weight(1f))
-                                    Text("${clipCreativeEffectIntensityDraft.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                                    TextButton(
-                                        onClick = {
-                                            clipCreativeEffectIntensityDraft = DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
-                                            commitSelectedClipVisualAdjustments(
-                                                brightness = clipBrightnessDraft.toInt(),
-                                                contrast = clipContrastDraft.toInt(),
-                                                saturation = clipSaturationDraft.toInt(),
-                                                hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                                creativeEffectIntensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
-                                            )
-                                        },
-                                        contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                    ) { Text("Reset strength", fontSize = VyroCutTypography.CaptionSp.sp) }
-                                }
-                                Slider(
-                                    value = clipCreativeEffectIntensityDraft.coerceIn(0f, 100f),
-                                    onValueChange = { clipCreativeEffectIntensityDraft = it },
-                                    onValueChangeFinished = {
-                                        commitSelectedClipVisualAdjustments(
-                                            brightness = clipBrightnessDraft.toInt(),
-                                            contrast = clipContrastDraft.toInt(),
-                                            saturation = clipSaturationDraft.toInt(),
-                                            hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                            creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
-                                        )
-                                    },
-                                    valueRange = 0f..100f,
-                                    steps = 99,
-                                    colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                                )
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Hue shift", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
-                                Spacer(Modifier.weight(1f))
-                                Text("${clipHueShiftDraft.toInt()}°", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                                TextButton(
-                                    onClick = {
-                                        clipHueShiftDraft = 0f
-                                        commitSelectedClipVisualAdjustments(
-                                            clipBrightnessDraft.toInt(),
-                                            clipContrastDraft.toInt(),
-                                            clipSaturationDraft.toInt(),
-                                            hueShiftDegrees = 0,
-                                        )
-                                    },
-                                    contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
-                            }
-                            Slider(
-                                value = clipHueShiftDraft.coerceIn(-180f, 180f),
-                                onValueChange = { clipHueShiftDraft = it },
-                                onValueChangeFinished = {
-                                    commitSelectedClipVisualAdjustments(
-                                        brightness = clipBrightnessDraft.toInt(),
-                                        contrast = clipContrastDraft.toInt(),
-                                        saturation = clipSaturationDraft.toInt(),
-                                        hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                    )
-                                },
-                                valueRange = -180f..180f,
-                                steps = 359,
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Text(
-                                "Non-destructive • Applied to this clip in preview and MP4 export",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                            )
-                            Column(
-                                Modifier.fillMaxWidth()
-                                    .background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
-                                    .padding(
-                                        horizontal = VyroCutEffectsPanelMetrics.HorizontalPaddingDp.dp,
-                                        vertical = VyroCutEffectsPanelMetrics.VerticalPaddingDp.dp,
-                                    ),
-                                verticalArrangement = Arrangement.spacedBy(VyroCutEffectsPanelMetrics.SectionGapDp.dp),
-                            ) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(
-                                        "TIMED EFFECTS",
-                                        color = StudioText,
-                                        fontSize = VyroCutTypography.LabelSp.sp,
-                                        fontWeight = FontWeight.Bold,
-                                    )
-                                    Spacer(Modifier.weight(1f))
-                                    Text(
-                                        "${selectedClip.timedEffectSegments.size} / $MAX_CLIP_TIMED_EFFECT_SEGMENTS",
-                                        color = StudioMuted,
-                                        fontSize = VyroCutTypography.CaptionSp.sp,
-                                    )
-                                }
-                                Text(
-                                    "Choose a look and add a non-destructive interval from the playhead to this clip's end.",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp,
-                                )
-                                Row(
-                                    modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
-                                ) {
-                                    clipTimedCreativeEffectPresets().forEach { preset ->
-                                        FilterChip(
-                                            selected = timedEffectPresetDraft == preset,
-                                            onClick = { timedEffectPresetDraft = preset },
-                                            label = {
-                                                Text(
-                                                    preset.label,
-                                                    fontSize = VyroCutTypography.CaptionSp.sp,
-                                                )
-                                            },
-                                        )
-                                    }
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("New effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
-                                    Spacer(Modifier.weight(1f))
-                                    Text(
-                                        "${timedEffectIntensityDraft.toInt()}%",
-                                        color = StudioAccent,
-                                        fontSize = VyroCutTypography.LabelSp.sp,
-                                    )
-                                }
-                                Slider(
-                                    value = timedEffectIntensityDraft.coerceIn(1f, 100f),
-                                    onValueChange = { timedEffectIntensityDraft = it },
-                                    valueRange = 1f..100f,
-                                    steps = 98,
-                                    colors = SliderDefaults.colors(
-                                        thumbColor = StudioAccent,
-                                        activeTrackColor = StudioAccent,
-                                    ),
-                                )
-                                Button(
-                                    onClick = { addSelectedClipTimedEffectSegment() },
-                                    enabled = selectedClip.durationMs > 0L &&
-                                        selectedClip.timedEffectSegments.size < MAX_CLIP_TIMED_EFFECT_SEGMENTS,
-                                ) {
-                                    Icon(Icons.Default.Add, null, modifier = Modifier.size(VyroCutEffectsPanelMetrics.AddActionIconSizeDp.dp))
-                                    Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
-                                    Text("Add at playhead", fontSize = VyroCutTypography.LabelSp.sp)
-                                }
-                                if (selectedTimedEffectSegment != null) {
-                                    SelectedTimedEffectControls(
-                                        intensity = selectedTimedEffectIntensityDraft,
-                                        selectionSummary = "Selected: ${selectedTimedEffectSegment.preset.label} • ${formatTime(selectedTimedEffectSegment.startMs)} – ${selectedTimedEffectSegment.endMs?.let { formatTime(it) } ?: "clip end"}",
-                                        onIntensityChange = { selectedTimedEffectIntensityDraft = it },
-                                        onIntensityChangeFinished = {
-                                            commitSelectedClipTimedEffectIntensity(
-                                                selectedTimedEffectIntensityDraft.toInt().coerceIn(
-                                                    MIN_CREATIVE_EFFECT_INTENSITY,
-                                                    MAX_CREATIVE_EFFECT_INTENSITY,
-                                                ),
-                                            )
-                                        },
-                                        onResetToDefault = {
-                                            selectedTimedEffectIntensityDraft =
-                                                DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
-                                            commitSelectedClipTimedEffectIntensity(
-                                                DEFAULT_CREATIVE_EFFECT_INTENSITY,
-                                                resetToDefault = true,
-                                            )
-                                        },
-                                        onRemove = { removeSelectedClipTimedEffectSegment() },
-                                    )
-                                }
-                            }
-                        }
-                    }
-                } else if (activeTool == "Filters" || activeTool == "Adjust") {
-                    Column(
-                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp)).padding(horizontal = VyroCutVisualPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutVisualPanelMetrics.VerticalPaddingDp.dp),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutVisualPanelMetrics.SectionGapDp.dp)
-                    ) {
-                        Text(
-                            if (activeTool == "Filters") "FILTERS" else "CLIP ADJUSTMENTS",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = VyroCutVisualPanelMetrics.HeaderLetterSpacingSp.sp
-                        )
-                        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
-                            val options = if (activeTool == "Filters") {
-                                ClipVisualPreset.values().map { it.label }
-                            } else {
-                                listOf("Brightness", "Contrast", "Saturation")
-                            }
-                            options.forEach { item ->
-                                FilterChip(
-                                    selected = if (activeTool == "Filters") {
-                                        selectedClip?.visualAdjustments == clipVisualPresetAdjustments(item)
-                                    } else {
-                                        selectedAdjustment == item
-                                    },
-                                    onClick = {
-                                        if (activeTool == "Filters") {
-                                            val preset = clipVisualPresetAdjustments(item)
-                                            if (preset != null && selectedClip != null) {
-                                                clipBrightnessDraft = preset.brightness.toFloat()
-                                                clipContrastDraft = preset.contrast.toFloat()
-                                                clipSaturationDraft = preset.saturation.toFloat()
-                                                commitSelectedClipVisualAdjustments(
-                                                    brightness = preset.brightness,
-                                                    contrast = preset.contrast,
-                                                    saturation = preset.saturation,
-                                                )
-                                            }
-                                        } else {
-                                            selectedAdjustment = item
-                                        }
-                                    },
-                                    label = { Text(item, fontSize = VyroCutTypography.LabelSp.sp) }
-                                )
-                            }
-                        }
-                        if (activeTool == "Adjust") {
-                            if (selectedClip == null) {
-                                Text("Select a video clip to adjust its colour.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
-                            } else {
-                                val adjustmentValue = when (selectedAdjustment) {
-                                    "Contrast" -> clipContrastDraft
-                                    "Saturation" -> clipSaturationDraft
-                                    else -> clipBrightnessDraft
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(selectedAdjustment, color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
-                                    Spacer(Modifier.weight(1f))
-                                    Text("${adjustmentValue.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                                    TextButton(
-                                        onClick = {
-                                            clipBrightnessDraft = 0f
-                                            clipContrastDraft = 0f
-                                            clipSaturationDraft = 0f
-                                            commitSelectedClipVisualAdjustments(0, 0, 0)
-                                        },
-                                        contentPadding = PaddingValues(horizontal = VyroCutVisualPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutVisualPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                    ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
-                                }
-                                Slider(
-                                    value = adjustmentValue.coerceIn(-100f, 100f),
-                                    onValueChange = { value ->
-                                        when (selectedAdjustment) {
-                                            "Contrast" -> clipContrastDraft = value
-                                            "Saturation" -> clipSaturationDraft = value
-                                            else -> clipBrightnessDraft = value
-                                        }
-                                    },
-                                    onValueChangeFinished = {
-                                        commitSelectedClipVisualAdjustments(
-                                            brightness = clipBrightnessDraft.toInt(),
-                                            contrast = clipContrastDraft.toInt(),
-                                            saturation = clipSaturationDraft.toInt(),
-                                        )
-                                    },
-                                    valueRange = -100f..100f,
-                                    steps = 199,
-                                    colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent)
-                                )
-                                Text(
-                                    "Non-destructive • Applied to this clip in preview and MP4 export",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp
-                                )
-                            }
-                        } else {
-                            if (selectedClip == null) {
-                                Text("Select a video clip to apply a tonal preset.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
-                            } else {
-                                Text(
-                                    "Preset applied to this clip • Fine-tune it in Adjust",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp,
-                                )
-                            }
-                        }
-                    }
-                }
-                if (activeTool == "Audio" && selectedClip != null) {
-                    Column(
-                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp.dp, vertical = VyroCutAudioPanelMetrics.ClipVolumePanelVerticalPaddingDp.dp),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp.dp)
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
-                            Spacer(Modifier.weight(1f))
-                            Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                            TextButton(
-                                onClick = {
-                                    val nextVolume = if (clipVolumeDraft == 0f) 1f else 0f
-                                    clipVolumeDraft = nextVolume
-                                    commitSelectedClipAudioVolume(nextVolume)
-                                },
-                                contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.MuteButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                            ) {
-                                Text(if (clipVolumeDraft == 0f) "Unmute" else "Mute", fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                        }
-                        Slider(
-                            value = clipVolumeDraft.coerceIn(0f, 1f),
-                            onValueChange = { clipVolumeDraft = it },
-                            onValueChangeFinished = { commitSelectedClipAudioVolume(clipVolumeDraft) },
-                            valueRange = 0f..1f,
-                            steps = 19,
-                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                        )
-                        val fadeRangeMaxMs = selectedClip.durationMs.toFloat().coerceAtLeast(1f)
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
-                            Spacer(Modifier.weight(1f))
-                            Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                        }
-                        Slider(
-                            value = clipFadeInDraft.coerceIn(0f, fadeRangeMaxMs),
-                            onValueChange = { clipFadeInDraft = it },
-                            onValueChangeFinished = {
-                                commitSelectedClipAudioFades(clipFadeInDraft.toLong(), clipFadeOutDraft.toLong())
-                            },
-                            valueRange = 0f..fadeRangeMaxMs,
-                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                        )
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
-                            Spacer(Modifier.weight(1f))
-                            Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
-                        }
-                        Slider(
-                            value = clipFadeOutDraft.coerceIn(0f, fadeRangeMaxMs),
-                            onValueChange = { clipFadeOutDraft = it },
-                            onValueChangeFinished = {
-                                commitSelectedClipAudioFades(clipFadeInDraft.toLong(), clipFadeOutDraft.toLong())
-                            },
-                            valueRange = 0f..fadeRangeMaxMs,
-                            colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                        )
-                        Text("Non-destructive • Smooth fades apply to preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                    }
-                }
-                if (activeTool == "Audio") {
-                    Column(
-                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp.dp, vertical = VyroCutSpacing.SmallDp.dp),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneSectionGapDp.dp),
-                    ) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
-                            Spacer(Modifier.weight(1f))
-                            Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                        }
-                        Row(
-                            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                            horizontalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneChipGapDp.dp),
-                        ) {
-                            AudioTrackType.values().forEach { type ->
-                                FilterChip(
-                                    selected = selectedAudioTrackType == type,
-                                    onClick = { selectedAudioTrackType = type },
-                                    label = { Text(type.name.lowercase().replaceFirstChar { it.uppercase() }, fontSize = VyroCutTypography.CaptionSp.sp) },
-                                )
-                            }
-                        }
-                        Button(
-                            onClick = { audioPicker.launch(arrayOf("audio/*")) },
-                            enabled = clips.isNotEmpty() && !isReadingMedia && audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
-                            colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk),
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Icon(Icons.Default.Add, null)
-                            Text("Import ${selectedAudioTrackType.name.lowercase()} at playhead")
-                        }
-                        val laneClips = audioTrackClips.filter { it.type == selectedAudioTrackType }.sortedBy { it.startMs }
-                        if (laneClips.isEmpty()) {
-                            Text("No ${selectedAudioTrackType.name.lowercase()} clips yet. Imported audio stays local to this project.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                        } else {
-                            laneClips.forEach { trackClip ->
-                                Row(
-                                    Modifier.fillMaxWidth()
-                                        .background(
-                                            if (trackClip.id == selectedAudioTrackId) VyroCutPalette.SurfaceSelected else VyroCutPalette.SurfaceClip,
-                                            RoundedCornerShape(VyroCutAudioPanelMetrics.ClipCardCornerDp.dp),
-                                        )
-                                        .clickable { selectedAudioTrackId = trackClip.id },
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Column(Modifier.weight(1f).padding(horizontal = VyroCutSpacing.SmallDp.dp, vertical = VyroCutAudioPanelMetrics.ClipCardVerticalPaddingDp.dp)) {
-                                        Text(trackClip.name, color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        val waveformKey = audioWaveformMemoryCacheKey(trackClip)
-                                        val waveformAmplitudes = audioWaveforms[waveformKey]
-                                        AudioWaveformStrip(
-                                            amplitudes = waveformAmplitudes.orEmpty(),
-                                            color = if (trackClip.id == selectedAudioTrackId) StudioAccent else VyroCutPalette.TextSubtle,
-                                        )
-                                        audioWaveformStatusLabel(
-                                            audioWaveformLoadStates[waveformKey],
-                                            waveformAmplitudes,
-                                        )?.let { status ->
-                                            Text(
-                                                status,
-                                                color = StudioMuted,
-                                                fontSize = VyroCutTypography.BadgeSp.sp,
-                                            )
-                                        }
-                                        Text(
-                                            "${formatTime(trackClip.startMs)} – ${formatTime(trackClip.endMs)} • ${(trackClip.volume * 100f).toInt()}%",
-                                            color = StudioMuted,
-                                            fontSize = VyroCutTypography.BadgeSp.sp,
-                                        )
-                                    }
-                                    IconButton(
-                                        onClick = { changedAudioTracks(audioTrackClips.filterNot { it.id == trackClip.id }) },
-                                        modifier = Modifier.size(VyroCutAudioPanelMetrics.DeleteButtonSizeDp.dp),
-                                    ) {
-                                        Icon(Icons.Default.Delete, "Remove audio clip", tint = VyroCutPalette.Danger, modifier = Modifier.size(VyroCutAudioPanelMetrics.DeleteIconSizeDp.dp))
-                                    }
-                                }
-                            }
-                        }
-                        if (selectedAudioTrack != null && selectedAudioTrack.type == selectedAudioTrackType) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text("${(audioTrackVolumeDraft * 100f).toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            Slider(
-                                value = audioTrackVolumeDraft.coerceIn(0f, 1f),
-                                onValueChange = { audioTrackVolumeDraft = it },
-                                onValueChangeFinished = {
-                                    changedAudioTracks(audioTrackClips.map {
-                                        if (it.id == selectedAudioTrack.id) it.copy(volume = audioTrackVolumeDraft) else it
-                                    })
-                                },
-                                valueRange = 0f..1f,
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            Slider(
-                                value = audioTrackFadeInDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
-                                onValueChange = { audioTrackFadeInDraft = it },
-                                onValueChangeFinished = {
-                                    changedAudioTracks(audioTrackClips.map {
-                                        if (it.id == selectedAudioTrack.id) it.copy(
-                                            fadeInMs = audioTrackFadeInDraft.toLong(),
-                                            fadeOutMs = audioTrackFadeOutDraft.toLong(),
-                                        ) else it
-                                    })
-                                },
-                                valueRange = 0f..selectedAudioTrack.durationMs.toFloat().coerceAtLeast(1f),
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            Slider(
-                                value = audioTrackFadeOutDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
-                                onValueChange = { audioTrackFadeOutDraft = it },
-                                onValueChangeFinished = {
-                                    changedAudioTracks(audioTrackClips.map {
-                                        if (it.id == selectedAudioTrack.id) it.copy(
-                                            fadeInMs = audioTrackFadeInDraft.toLong(),
-                                            fadeOutMs = audioTrackFadeOutDraft.toLong(),
-                                        ) else it
-                                    })
-                                },
-                                valueRange = 0f..selectedAudioTrack.durationMs.toFloat().coerceAtLeast(1f),
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            val sourceDurationMs = selectedAudioTrack.sourceDurationMs
-                            val projectDurationMs = calculateTimelineDurationMs(clips.map { it.durationMs })
-                            val maximumTimelineStartMs = (projectDurationMs - selectedAudioTrack.durationMs).coerceAtLeast(0L)
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRIM MODE", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                FilterChip(
-                                    selected = !rippleAudioTrimEnabled,
-                                    onClick = { rippleAudioTrimEnabled = false },
-                                    label = { Text("Normal", fontSize = VyroCutTypography.ToolLabelSp.sp) },
-                                )
-                                FilterChip(
-                                    selected = rippleAudioTrimEnabled,
-                                    onClick = { rippleAudioTrimEnabled = true },
-                                    label = { Text("Ripple", fontSize = VyroCutTypography.ToolLabelSp.sp) },
-                                )
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackSourceStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            Slider(
-                                value = audioTrackSourceStartDraft.coerceIn(
-                                    0f,
-                                    (audioTrackSourceEndDraft - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(0f),
-                                ),
-                                onValueChange = {
-                                    audioTrackSourceStartDraft = it.coerceAtMost(
-                                        (audioTrackSourceEndDraft - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(0f),
-                                    )
-                                },
-                                onValueChangeFinished = {
-                                    applySelectedAudioTrackTrim(audioTrackSourceStartDraft.toLong(), audioTrackSourceEndDraft.toLong())
-                                },
-                                valueRange = 0f..(sourceDurationMs - MIN_AUDIO_TRACK_CLIP_DURATION_MS).coerceAtLeast(1L).toFloat(),
-                                enabled = sourceDurationMs > MIN_AUDIO_TRACK_CLIP_DURATION_MS,
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackSourceEndDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            val minimumSourceEndMs = (audioTrackSourceStartDraft.toLong() + MIN_AUDIO_TRACK_CLIP_DURATION_MS)
-                                .coerceAtMost(sourceDurationMs)
-                            Slider(
-                                value = audioTrackSourceEndDraft.coerceIn(minimumSourceEndMs.toFloat(), sourceDurationMs.toFloat()),
-                                onValueChange = {
-                                    audioTrackSourceEndDraft = it.coerceIn(
-                                        minimumSourceEndMs.toFloat(),
-                                        sourceDurationMs.toFloat(),
-                                    )
-                                },
-                                onValueChangeFinished = {
-                                    applySelectedAudioTrackTrim(audioTrackSourceStartDraft.toLong(), audioTrackSourceEndDraft.toLong())
-                                },
-                                valueRange = minimumSourceEndMs.toFloat()..sourceDurationMs.toFloat().coerceAtLeast(minimumSourceEndMs.toFloat() + 1f),
-                                enabled = sourceDurationMs > MIN_AUDIO_TRACK_CLIP_DURATION_MS,
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
-                            }
-                            Slider(
-                                value = audioTrackStartDraft.coerceIn(0f, maximumTimelineStartMs.toFloat()),
-                                onValueChange = { audioTrackStartDraft = it },
-                                onValueChangeFinished = { moveSelectedAudioTrack(audioTrackStartDraft.toLong()) },
-                                valueRange = 0f..maximumTimelineStartMs.toFloat().coerceAtLeast(1f),
-                                enabled = maximumTimelineStartMs > 0L,
-                                colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                            )
-                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
-                                TextButton(
-                                    onClick = { moveSelectedAudioTrack(timelinePositionMs.toLong()) },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Move to playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
-                                TextButton(
-                                    onClick = { splitSelectedAudioTrackAtPlayhead() },
-                                    enabled = timelinePositionMs.toLong() > selectedAudioTrack.startMs &&
-                                        timelinePositionMs.toLong() < selectedAudioTrack.endMs &&
-                                        audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Split at playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
-                                TextButton(
-                                    onClick = { duplicateSelectedAudioTrack() },
-                                    enabled = audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Duplicate", fontSize = VyroCutTypography.CaptionSp.sp) }
-                                TextButton(
-                                    onClick = { applySelectedAudioTrackTrim(0L, sourceDurationMs) },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Restore full source", fontSize = VyroCutTypography.CaptionSp.sp) }
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
-                                TextButton(
-                                    onClick = { rippleDeleteSelectedAudioTrack() },
-                                    contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) {
-                                    Text("Ripple delete", color = VyroCutPalette.Danger, fontSize = VyroCutTypography.CaptionSp.sp)
-                                }
-                            }
-                            Text("Ripple delete closes a removed clip duration; ripple trim shifts later clips by the source-range duration change.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                            Text("Non-destructive source trims and lane moves • independent lanes mix in preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                        }
-                    }
-                }
-                if (activeTool == "Stickers") {
-                    StickerOverlaysPanel(
-                        selectedClip = selectedClip,
-                        selectedStickerPosition = selectedStickerPosition,
-                        selectedStickerLayerIndex = selectedStickerLayerIndex,
-                        onSelectStickerLayer = { index -> selectedStickerLayerIndex = index },
-                        onDuplicateSticker = { index -> duplicateSelectedClipSticker(index) },
-                        onPositionSelected = { selectedStickerPosition = it },
-                        onAddSticker = { symbol, assetId ->
-                            addSelectedClipSticker(symbol, assetId)
-                        },
-                        onRemoveSticker = { index -> removeSelectedClipSticker(index) },
-                        onResetAppearance = { index -> resetSelectedClipStickerAppearance(index) },
-                        onResetFades = { index -> resetSelectedClipStickerFades(index) },
-                        onScaleChange = { index, scale ->
-                            updateSelectedClipStickerScale(index, scale)
-                        },
-                        onRotationChange = { index, degrees ->
-                            updateSelectedClipStickerRotation(index, degrees)
-                        },
-                        onOpacityChange = { index, opacity ->
-                            updateSelectedClipStickerOpacity(index, opacity)
-                        },
-                        onFadeInChange = { index, durationMs ->
-                            updateSelectedClipStickerFadeIn(index, durationMs)
-                        },
-                        onFadeOutChange = { index, durationMs ->
-                            updateSelectedClipStickerFadeOut(index, durationMs)
-                        },
-                        onTimingChange = { index, startMs, endMs ->
-                            updateSelectedClipStickerTiming(index, startMs, endMs)
-                        },
-                    )
-                }
-                if (activeTool == "Text") {
-                    Column(
-                        Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutTextPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutTextPanelMetrics.VerticalPaddingDp.dp),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.SectionGapDp.dp),
-                    ) {
-                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutTextPanelMetrics.HeaderLetterSpacingSp.sp)
-                        if (selectedClip == null) {
-                            Text("Select a video clip before adding text.", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.HelperFontSizeSp.sp)
-                        } else {
-                            Row(
-                                Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                selectedClip.allTextOverlays.forEachIndexed { index, _ ->
-                                    FilterChip(
-                                        selected = selectedTextLayerIndex == index,
-                                        onClick = { selectedTextLayerIndex = index },
-                                        label = { Text("Layer " + (index + 1), fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
-                                    )
-                                }
-                                if (selectedClip.allTextOverlays.size < MAX_CLIP_TEXT_OVERLAYS) {
-                                    FilterChip(
-                                        selected = selectedTextLayerIndex == selectedClip.allTextOverlays.size,
-                                        onClick = { selectedTextLayerIndex = selectedClip.allTextOverlays.size },
-                                        label = { Text("+ Add layer", fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
-                                    )
-                                }
-                            }
-                            OutlinedTextField(
-                                value = clipTextDraft,
-                                onValueChange = { value ->
-                                    if (value.length <= MAX_CLIP_TEXT_OVERLAY_LENGTH + 16) clipTextDraft = value
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                                label = { Text("Text shown over this clip") },
-                                placeholder = { Text("Type a title or caption") },
-                                minLines = 2,
-                                maxLines = 3,
-                                supportingText = {
-                                    Text(
-                                        "${clipTextDraft.trim().length}/${MAX_CLIP_TEXT_OVERLAY_LENGTH} characters • " +
-                                            "${clipTextScaleDraft.let { (it * 100).toInt() }}% size • " +
-                                            clipTextPositionDraft.name.lowercase(),
-                                    )
-                                },
-                            )
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SIZE", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
-                                    listOf("Small" to 0.8f, "Medium" to 1f, "Large" to 1.25f).forEach { (label, scale) ->
-                                        FilterChip(
-                                            selected = clipTextScaleDraft == scale,
-                                            onClick = { clipTextScaleDraft = scale },
-                                            label = { Text(label, fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
-                                        )
-                                    }
-                                }
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("POSITION", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
-                                Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
-                                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
-                                    ClipTextPosition.values().forEach { position ->
-                                        FilterChip(
-                                            selected = clipTextPositionDraft == position,
-                                            onClick = { clipTextPositionDraft = position },
-                                            label = { Text(position.name.lowercase().replaceFirstChar { it.uppercase() }, fontSize = VyroCutTextPanelMetrics.ChipLabelFontSizeSp.sp) },
-                                        )
-                                    }
-                                }
-                            }
-                            if (selectedClip.durationMs > MIN_CLIP_TEXT_OVERLAY_DURATION_MS) {
-                                val textDurationMs = selectedClip.durationMs
-                                val minimumSegmentMs = MIN_CLIP_TEXT_OVERLAY_DURATION_MS
-                                val maximumStartMs = (textDurationMs - minimumSegmentMs).toFloat()
-                                val safeStartMs = clipTextStartDraft.coerceIn(0f, maximumStartMs)
-                                val minimumEndMs = (safeStartMs.toLong() + minimumSegmentMs).toFloat()
-                                val safeEndMs = clipTextEndDraft.coerceIn(minimumEndMs, textDurationMs.toFloat())
-                                Text(
-                                    "TIMING • ${formatTime(safeStartMs.toLong())} – ${formatTime(safeEndMs.toLong())}",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("IN", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
-                                    Slider(
-                                        value = safeStartMs,
-                                        onValueChange = { value ->
-                                            clipTextStartDraft = value.coerceIn(0f, maximumStartMs)
-                                            if (clipTextEndDraft < clipTextStartDraft + minimumSegmentMs) {
-                                                clipTextEndDraft = clipTextStartDraft + minimumSegmentMs
-                                            }
-                                        },
-                                        valueRange = 0f..maximumStartMs,
-                                        modifier = Modifier.weight(1f),
-                                        colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                                    )
-                                }
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("OUT", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
-                                    Slider(
-                                        value = safeEndMs,
-                                        onValueChange = { value ->
-                                            clipTextEndDraft = value.coerceIn(minimumEndMs, textDurationMs.toFloat())
-                                        },
-                                        valueRange = minimumEndMs..textDurationMs.toFloat(),
-                                        modifier = Modifier.weight(1f),
-                                        colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
-                                    )
-                                }
-                            } else {
-                                Text(
-                                    "This short clip uses full-clip text timing.",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
-                                )
-                            }
-                            Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Button(
-                                    onClick = {
-                                        commitSelectedClipTextOverlay(
-                                            selectedTextLayerIndex,
-                                            clipTextDraft,
-                                            clipTextScaleDraft,
-                                            clipTextPositionDraft,
-                                            clipTextStartDraft.toLong(),
-                                            clipTextEndDraft.toLong(),
-                                        )
-                                    },
-                                    enabled = clipTextDraft.trim().length <= MAX_CLIP_TEXT_OVERLAY_LENGTH,
-                                    colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk),
-                                    modifier = Modifier.weight(1f),
-                                ) { Text("Apply layer") }
-                                TextButton(
-                                    onClick = {
-                                        clipTextDraft = ""
-                                        commitSelectedClipTextOverlay(
-                                            selectedTextLayerIndex,
-                                            "",
-                                            clipTextScaleDraft,
-                                            clipTextPositionDraft,
-                                            clipTextStartDraft.toLong(),
-                                            clipTextEndDraft.toLong(),
-                                        )
-                                    },
-                                    enabled = selectedTextOverlay != null || clipTextDraft.isNotBlank(),
-                                ) { Text("Remove layer") }
-                            }
-                            Text(
-                                "Non-destructive • Timed overlay is shared by preview and MP4 export",
-                                color = StudioMuted,
-                                fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
-                            )
-                        }
-                    }
-                }
-                if (activeTool == "Export") {
-                    Column(
-                        Modifier.fillMaxWidth()
-                            .background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
-                            .padding(
-                                horizontal = VyroCutExportPanelMetrics.CardPaddingDp.dp,
-                                vertical = VyroCutExportPanelMetrics.CardPaddingDp.dp,
-                            ),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
-                    ) {
-                        Text(
-                            "EXPORT SETTINGS",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
-                val displayedExportSize = exportCanvasSizeForPreset(
-                    exportSettingsForDisplay.aspectRatioPreset,
-                    exportResolutionPreset,
-                )
-                val displayedVideoBitrateTargetBps = exportTargetVideoBitrateBps(
-                    exportVideoBitratePreset,
-                    displayedExportSize,
-                    exportFrameRatePreset,
-                )
-                val displayedVideoBitrateSummary = displayedVideoBitrateTargetBps?.let { targetBps ->
-                    val tenthsOfMbps = (targetBps.toLong() + 50_000L) / 100_000L
-                    "Requested target: ${tenthsOfMbps / 10}.${tenthsOfMbps % 10} Mbps • device encoder may adjust to a supported value."
-                } ?: "Auto keeps Media3's device-selected video bitrate."
-                val displayedAudioBitrateTargetBps = exportRequestedAudioBitrateBps(exportAudioBitratePreset)
-                val displayedAutomaticVideoBitrateBps = exportTargetVideoBitrateBps(
-                    ExportVideoBitratePreset.BALANCED,
-                    displayedExportSize,
-                    exportFrameRatePreset,
-                )
-                val displayedExportSizeEstimate = estimateExportFileSize(
-                    durationMs = calculateTimelineDurationMs(clips.map { it.durationMs }),
-                    requestedVideoBitrateBps = displayedVideoBitrateTargetBps,
-                    requestedAudioBitrateBps = displayedAudioBitrateTargetBps,
-                    automaticVideoBitrateBps = displayedAutomaticVideoBitrateBps,
-                    automaticAudioBitrateBps = DEFAULT_AUTOMATIC_AUDIO_BITRATE_ESTIMATE_BPS,
-                )
-                Row(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(
-                        Modifier.weight(1f),
-                        verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SizeSummaryGapDp.dp),
-                    ) {
-                        Text(
-                            "EXPORT SIZE",
-                            color = StudioMuted,
-                            fontSize = VyroCutTypography.ToolLabelSp.sp,
-                            fontWeight = FontWeight.Bold,
-                        )
-                        Text(
-                            "${displayedExportSize.widthPx} × ${displayedExportSize.heightPx} • ${exportResolutionPreset.label}",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.CaptionSp.sp,
-                        )
-                    }
-                    ExportResolutionPreset.values().forEach { preset ->
-                        FilterChip(
-                            selected = exportResolutionPreset == preset,
-                            onClick = {
-                                exportResolutionPreset = preset
-                                preferences.edit()
-                                    .putString("project_${activeProjectId}_export_resolution", preset.id)
-                                    .apply()
-                            },
-                            enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
-                        )
-                    }
-                }
-                Text(
-                    "Resolution changes the MP4 output size without changing your canvas ratio or preview.",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                )
-                Text(
-                    "TARGET FPS",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
-                ) {
-                    ExportFrameRatePreset.values().forEach { preset ->
-                        FilterChip(
-                            selected = exportFrameRatePreset == preset,
-                            onClick = {
-                                exportFrameRatePreset = preset
-                                preferences.edit()
-                                    .putString("project_${activeProjectId}_export_frame_rate", preset.id)
-                                    .apply()
-                            },
-                            enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
-                        )
-                    }
-                }
-                Text(
-                    "Media3 targets the selected average frame rate by dropping frames using source timestamps; lower-rate clips are not interpolated.",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                )
-                Text(
-                    "VIDEO BITRATE",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
-                ) {
-                    ExportVideoBitratePreset.values().forEach { preset ->
-                        FilterChip(
-                            selected = exportVideoBitratePreset == preset,
-                            onClick = {
-                                exportVideoBitratePreset = preset
-                                preferences.edit()
-                                    .putString("project_${activeProjectId}_export_video_bitrate", preset.id)
-                                    .apply()
-                            },
-                            enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
-                        )
-                    }
-                }
-                Text(
-                    displayedVideoBitrateSummary,
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                )
-                Text(
-                    "AUDIO BITRATE",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
-                )
-                Row(
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
-                ) {
-                    ExportAudioBitratePreset.values().forEach { preset ->
-                        FilterChip(
-                            selected = exportAudioBitratePreset == preset,
-                            onClick = {
-                                exportAudioBitratePreset = preset
-                                preferences.edit()
-                                    .putString("project_${activeProjectId}_export_audio_bitrate", preset.id)
-                                    .apply()
-                            },
-                            enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
-                        )
-                    }
-                }
-                Text(
-                    exportAudioBitrateSummary(exportAudioBitratePreset),
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                )
-                displayedExportSizeEstimate?.let { estimate ->
-                    Text(
-                        "Estimated MP4 size: ${formatExportSizeMiB(estimate.estimatedBytes)}",
-                        color = StudioText,
-                        fontSize = VyroCutTypography.CaptionSp.sp,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    val estimateAssumptions = buildList {
-                        if (estimate.usesAutomaticVideoBitrate) add("Auto video assumes Balanced")
-                        if (estimate.usesAutomaticAudioBitrate) add("Auto audio assumes 128 kbps")
-                    }
-                    Text(
-                        (estimateAssumptions + "Approximate; content and device encoders change actual size.")
-                            .joinToString(" • "),
-                        color = StudioMuted,
-                        fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp), modifier = Modifier.fillMaxWidth()) {
-                    Button(
-                        onClick = { startExport() },
-                        enabled = clips.isNotEmpty() && !isExporting && !isReadingMedia,
-                        modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk)
-                    ) {
-                        Text(exportActionButtonLabel(exportUiStage, isExporting), fontWeight = FontWeight.Bold)
-                    }
-                    if (isExporting) {
-                        OutlinedButton(onClick = {
-                            activeExportCancellationToken?.cancel()
-                            activeExportCancellationToken = null
-                            exportSessionId = null
-                            exportUiStage = ExportUiStage.CANCELLED
-                            exportProgressPercent = null
-                            activeTransformer?.cancel()
-                            activeTransformer = null
-                            val cancelledOutputFile = activeExportFile
-                            val temporaryCleanupStatus = when {
-                                cancelledOutputFile == null -> ExportTemporaryCleanupStatus.NOT_CREATED
-                                !cancelledOutputFile.exists() -> ExportTemporaryCleanupStatus.DELETED
-                                cancelledOutputFile.delete() -> ExportTemporaryCleanupStatus.DELETED
-                                else -> ExportTemporaryCleanupStatus.DELETION_FAILED
-                            }
-                            activeExportFile = null
-                            isExporting = false
-                            completedExportSummary = null
-                            exportMessage = exportCancellationMessage(temporaryCleanupStatus)
-                        }) {
-                            Text("Cancel")
-                        }
-                    }
-                    exportedUri?.let { uri ->
-                        OutlinedButton(onClick = {
-                            exportMessage = null
-                            val share = Intent(Intent.ACTION_SEND).apply {
-                                type = "video/mp4"
-                                putExtra(Intent.EXTRA_STREAM, uri)
-                                clipData = ClipData.newUri(
-                                    context.contentResolver,
-                                    "VyroCut exported video",
-                                    uri,
-                                )
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            }
-                            val chooser = Intent.createChooser(share, "Share exported video").apply {
-                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            }
-                            try {
-                                context.startActivity(chooser)
-                            } catch (_: ActivityNotFoundException) {
-                                exportMessage = exportShareFailureMessage(
-                                    ExportShareFailureReason.NO_COMPATIBLE_APP,
-                                )
-                            } catch (_: SecurityException) {
-                                exportMessage = exportShareFailureMessage(
-                                    ExportShareFailureReason.URI_ACCESS_DENIED,
-                                )
-                            }
-                        }) { Text("Share MP4") }
-                    }
-                }
-                                    }
-                }
+                    EditorCanvasEffectsPanels()
+                    EditorAudioPanels()
+                    EditorOverlayPanels()
+                    EditorExportPanel()
                 }
                 if (shouldShowExportStatusCard(exportUiStage, isExporting)) {
                     Column(
