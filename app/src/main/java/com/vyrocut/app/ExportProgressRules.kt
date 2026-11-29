@@ -195,6 +195,20 @@ internal fun exportShareFailureMessage(reason: ExportShareFailureReason): String
         "Android denied access to the saved MP4. Export again, then retry sharing."
 }
 
+/** Reasons Android could not hand a verified export to a video viewer. */
+internal enum class ExportOpenFailureReason {
+    NO_COMPATIBLE_APP,
+    URI_ACCESS_DENIED,
+}
+
+/** Offers a specific recovery action without implying that playback started. */
+internal fun exportOpenFailureMessage(reason: ExportOpenFailureReason): String = when (reason) {
+    ExportOpenFailureReason.NO_COMPATIBLE_APP ->
+        "Android couldn't find a video player for this MP4. Install or enable a compatible app, then try again."
+    ExportOpenFailureReason.URI_ACCESS_DENIED ->
+        "Android denied access to the saved MP4. Export again, then retry opening it."
+}
+
 
 /**
  * Estimates remaining render time from the current Media3 percentage and time

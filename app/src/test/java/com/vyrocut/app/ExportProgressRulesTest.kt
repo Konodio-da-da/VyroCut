@@ -214,6 +214,18 @@ class ExportProgressRulesTest {
         )
     }
     @Test
+    fun openFailureMessagesOfferSpecificRecoveryWithoutClaimingPlayback() {
+        assertEquals(
+            "Android couldn't find a video player for this MP4. Install or enable a compatible app, then try again.",
+            exportOpenFailureMessage(ExportOpenFailureReason.NO_COMPATIBLE_APP),
+        )
+        assertEquals(
+            "Android denied access to the saved MP4. Export again, then retry opening it.",
+            exportOpenFailureMessage(ExportOpenFailureReason.URI_ACCESS_DENIED),
+        )
+    }
+
+    @Test
     fun cancellationMessageDistinguishesMissingDeletedAndUndeletableTemporaryFiles() {
         assertEquals(
             "Export cancelled before a temporary file was created.",

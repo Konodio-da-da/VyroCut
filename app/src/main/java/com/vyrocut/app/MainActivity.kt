@@ -4700,10 +4700,43 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )
                         }
                         Text(
-                            "Saved to Movies/VyroCut. Share MP4 opens Android's app chooser for this saved copy.",
+                            "Saved to Movies/VyroCut. Open MP4 asks Android to open this copy in a compatible video app; Share MP4 opens the sharing chooser.",
                             color = StudioMuted,
                             fontSize = VyroCutTypography.CaptionSp.sp,
                         )
+                        exportedUri?.let { uri ->
+                            OutlinedButton(
+                                onClick = {
+                                    exportMessage = null
+                                    val open = Intent(Intent.ACTION_VIEW).apply {
+                                        setDataAndType(uri, "video/mp4")
+                                        clipData = ClipData.newUri(
+                                            context.contentResolver,
+                                            "VyroCut exported video",
+                                            uri,
+                                        )
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                    val chooser = Intent.createChooser(open, "Open exported video").apply {
+                                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                    }
+                                    try {
+                                        context.startActivity(chooser)
+                                    } catch (_: ActivityNotFoundException) {
+                                        exportMessage = exportOpenFailureMessage(
+                                            ExportOpenFailureReason.NO_COMPATIBLE_APP,
+                                        )
+                                    } catch (_: SecurityException) {
+                                        exportMessage = exportOpenFailureMessage(
+                                            ExportOpenFailureReason.URI_ACCESS_DENIED,
+                                        )
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Text("Open MP4")
+                            }
+                        }
                         if (exportStartedAtElapsedRealtimeMs > 0L) {
                             Text(
                                 "Elapsed ${formatExportElapsedTime(exportElapsedMs)}",
