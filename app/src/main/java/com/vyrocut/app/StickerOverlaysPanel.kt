@@ -34,6 +34,7 @@ internal fun StickerOverlaysPanel(
     selectedStickerLayerIndex: Int,
     onSelectStickerLayer: (Int) -> Unit,
     onDuplicateSticker: (Int) -> Unit,
+    onMoveStickerLayer: (Int, ClipStickerLayerMoveDirection) -> Unit,
     onPositionSelected: (ClipStickerPosition) -> Unit,
     onAddSticker: (String, String?) -> Unit,
     onRemoveSticker: (Int) -> Unit,
@@ -93,6 +94,7 @@ internal fun StickerOverlaysPanel(
                 selectedLayerIndex = selectedStickerLayerIndex,
                 onSelectStickerLayer = onSelectStickerLayer,
                 onDuplicateSticker = onDuplicateSticker,
+                onMoveStickerLayer = onMoveStickerLayer,
                 onRemoveSticker = onRemoveSticker,
                 onResetAppearance = onResetAppearance,
                 onResetFades = onResetFades,
@@ -215,6 +217,7 @@ private fun StickerLayersEditor(
     selectedLayerIndex: Int,
     onSelectStickerLayer: (Int) -> Unit,
     onDuplicateSticker: (Int) -> Unit,
+    onMoveStickerLayer: (Int, ClipStickerLayerMoveDirection) -> Unit,
     onRemoveSticker: (Int) -> Unit,
     onResetAppearance: (Int) -> Unit,
     onResetFades: (Int) -> Unit,
@@ -230,6 +233,11 @@ private fun StickerLayersEditor(
         color = VyroCutPalette.TextMuted,
         fontSize = VyroCutTypography.ToolLabelSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
+    )
+    Text(
+        "Stack order: first is behind • last is in front",
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.CaptionSp.sp,
     )
     if (clip.allStickerOverlays.isEmpty()) {
         Text(
@@ -250,6 +258,9 @@ private fun StickerLayersEditor(
                 },
                 onDuplicate = { onDuplicateSticker(index) },
                 canDuplicate = clip.allStickerOverlays.size < MAX_CLIP_STICKER_OVERLAYS,
+                onMoveLayer = { direction -> onMoveStickerLayer(index, direction) },
+                canMoveBackward = index > 0,
+                canMoveForward = index < clip.allStickerOverlays.lastIndex,
                 onRemove = { onRemoveSticker(index) },
                 onResetAppearance = { onResetAppearance(index) },
                 onResetFades = { onResetFades(index) },
@@ -275,6 +286,9 @@ private fun StickerLayerEditor(
     onSelect: () -> Unit,
     onDuplicate: () -> Unit,
     canDuplicate: Boolean,
+    onMoveLayer: (ClipStickerLayerMoveDirection) -> Unit,
+    canMoveBackward: Boolean,
+    canMoveForward: Boolean,
     onRemove: () -> Unit,
     onResetAppearance: () -> Unit,
     onResetFades: () -> Unit,
@@ -421,6 +435,46 @@ private fun StickerLayerEditor(
                     color = VyroCutPalette.Danger,
                     fontSize = VyroCutTypography.CaptionSp.sp,
                 )
+            }
+        }
+        if (selected) {
+            Row(
+                Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "LAYER ORDER",
+                    color = VyroCutPalette.TextMuted,
+                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    fontWeight = VyroCutTypography.StrongWeight,
+                )
+                Spacer(Modifier.weight(1f))
+                TextButton(
+                    onClick = { onMoveLayer(ClipStickerLayerMoveDirection.BACKWARD) },
+                    enabled = canMoveBackward,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Send sticker backward"
+                    },
+                    contentPadding = PaddingValues(
+                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
+                        vertical = VyroCutSpacing.NoneDp.dp,
+                    ),
+                ) {
+                    Text("Send back", fontSize = VyroCutTypography.CaptionSp.sp)
+                }
+                TextButton(
+                    onClick = { onMoveLayer(ClipStickerLayerMoveDirection.FORWARD) },
+                    enabled = canMoveForward,
+                    modifier = Modifier.semantics {
+                        contentDescription = "Bring sticker forward"
+                    },
+                    contentPadding = PaddingValues(
+                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
+                        vertical = VyroCutSpacing.NoneDp.dp,
+                    ),
+                ) {
+                    Text("Bring forward", fontSize = VyroCutTypography.CaptionSp.sp)
+                }
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {

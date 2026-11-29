@@ -162,6 +162,46 @@ internal data class ClipStickerOverlayDuplicateResult(
     val selectedIndex: Int,
 )
 
+/** Media3 OverlayEffect applies overlays FIFO; the final list item is visually on top. */
+internal enum class ClipStickerLayerMoveDirection {
+    BACKWARD,
+    FORWARD,
+}
+
+internal data class ClipStickerOverlayLayerMoveResult(
+    val overlays: List<ClipStickerOverlay>,
+    val selectedIndex: Int,
+)
+
+/**
+ * Reorders one sticker layer without changing the layer's data or clip-local timing.
+ * Moving forward advances toward the end of the FIFO list (visually above other layers).
+ * Invalid indices, oversized lists, and moves beyond either stack boundary fail closed.
+ */
+internal fun moveClipStickerOverlayLayer(
+    overlays: List<ClipStickerOverlay>,
+    selectedIndex: Int,
+    direction: ClipStickerLayerMoveDirection,
+): ClipStickerOverlayLayerMoveResult? {
+    if (overlays.isEmpty() || overlays.size > MAX_CLIP_STICKER_OVERLAYS ||
+        selectedIndex !in overlays.indices
+    ) return null
+
+    val targetIndex = when (direction) {
+        ClipStickerLayerMoveDirection.BACKWARD -> selectedIndex - 1
+        ClipStickerLayerMoveDirection.FORWARD -> selectedIndex + 1
+    }
+    if (targetIndex !in overlays.indices) return null
+
+    val reordered = overlays.toMutableList()
+    val selected = reordered.removeAt(selectedIndex)
+    reordered.add(targetIndex, selected)
+    return ClipStickerOverlayLayerMoveResult(
+        overlays = reordered,
+        selectedIndex = targetIndex,
+    )
+}
+
 /**
  * Duplicates a layer without changing its source-time interval or visual settings.
  * The copy is placed at the first unused preset position so it remains visible

@@ -1911,6 +1911,28 @@ private fun VyroCutApp() {
         )
         selectedStickerLayerIndex = duplicate.selectedIndex
     }
+    fun moveSelectedClipStickerLayer(
+        overlayIndex: Int,
+        direction: ClipStickerLayerMoveDirection,
+    ) {
+        if (selectedStickerLayerIndex != overlayIndex) return
+        val clip = clips.getOrNull(selectedIndex) ?: return
+        val moved = moveClipStickerOverlayLayer(
+            overlays = clip.allStickerOverlays,
+            selectedIndex = overlayIndex,
+            direction = direction,
+        ) ?: return
+        commitSelectedClipStickerOverlays(
+            clip,
+            moved.overlays,
+            if (direction == ClipStickerLayerMoveDirection.FORWARD) {
+                "Sticker brought forward"
+            } else {
+                "Sticker sent backward"
+            },
+        )
+        selectedStickerLayerIndex = moved.selectedIndex
+    }
     fun removeSelectedClipSticker(overlayIndex: Int) {
         val clip = clips.getOrNull(selectedIndex) ?: return
         if (overlayIndex !in clip.allStickerOverlays.indices) return
@@ -3619,6 +3641,9 @@ private fun VyroCutApp() {
                         selectedStickerLayerIndex = selectedStickerLayerIndex,
                         onSelectStickerLayer = { index -> selectedStickerLayerIndex = index },
                         onDuplicateSticker = { index -> duplicateSelectedClipSticker(index) },
+                        onMoveStickerLayer = { index, direction ->
+                            moveSelectedClipStickerLayer(index, direction)
+                        },
                         onPositionSelected = { selectedStickerPosition = it },
                         onAddSticker = { symbol, assetId ->
                             addSelectedClipSticker(symbol, assetId)

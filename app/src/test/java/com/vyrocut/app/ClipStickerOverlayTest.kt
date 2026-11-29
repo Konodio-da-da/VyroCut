@@ -882,4 +882,106 @@ class ClipStickerOverlayTest {
         )
     }
 
+    @Test
+    fun stickerLayerMovesForwardAndBackwardWithoutChangingLayerData() {
+        val bottom = ClipStickerOverlay(
+            symbol = "⭐",
+            position = ClipStickerPosition.TOP_LEFT,
+            startMs = 150L,
+            endMs = 1_250L,
+            scale = 1.25f,
+        )
+        val middle = ClipStickerOverlay(
+            symbol = "🔥",
+            position = ClipStickerPosition.CENTER,
+            startMs = 400L,
+            endMs = 2_000L,
+            opacity = 0.6f,
+        )
+        val top = ClipStickerOverlay(
+            symbol = "✨",
+            position = ClipStickerPosition.BOTTOM_RIGHT,
+            startMs = 0L,
+            endMs = 3_000L,
+            rotationDegrees = 25,
+        )
+        val original = listOf(bottom, middle, top)
+
+        val forward = moveClipStickerOverlayLayer(
+            overlays = original,
+            selectedIndex = 0,
+            direction = ClipStickerLayerMoveDirection.FORWARD,
+        )
+        assertNotNull(forward)
+        assertEquals(listOf(middle, bottom, top), forward?.overlays)
+        assertEquals(1, forward?.selectedIndex)
+        assertEquals(listOf(bottom, middle, top), original)
+
+        val backward = moveClipStickerOverlayLayer(
+            overlays = forward!!.overlays,
+            selectedIndex = forward.selectedIndex,
+            direction = ClipStickerLayerMoveDirection.BACKWARD,
+        )
+        assertNotNull(backward)
+        assertEquals(original, backward?.overlays)
+        assertEquals(0, backward?.selectedIndex)
+    }
+
+    @Test
+    fun stickerLayerForwardMovePlacesLayerAtTopOfMedia3FifoStack() {
+        val lower = ClipStickerOverlay("⭐")
+        val upper = ClipStickerOverlay("🔥")
+        val moved = moveClipStickerOverlayLayer(
+            overlays = listOf(lower, upper),
+            selectedIndex = 0,
+            direction = ClipStickerLayerMoveDirection.FORWARD,
+        )
+
+        assertEquals(listOf(upper, lower), moved?.overlays)
+        assertEquals(lower, moved?.overlays?.last())
+    }
+
+    @Test
+    fun stickerLayerMoveRejectsInvalidIndicesOversizedListsAndStackBoundaries() {
+        val first = ClipStickerOverlay("⭐")
+        val second = ClipStickerOverlay("🔥")
+        val layers = listOf(first, second)
+
+        assertNull(
+            moveClipStickerOverlayLayer(
+                emptyList(),
+                0,
+                ClipStickerLayerMoveDirection.FORWARD,
+            ),
+        )
+        assertNull(
+            moveClipStickerOverlayLayer(
+                layers,
+                -1,
+                ClipStickerLayerMoveDirection.FORWARD,
+            ),
+        )
+        assertNull(
+            moveClipStickerOverlayLayer(
+                layers,
+                0,
+                ClipStickerLayerMoveDirection.BACKWARD,
+            ),
+        )
+        assertNull(
+            moveClipStickerOverlayLayer(
+                layers,
+                1,
+                ClipStickerLayerMoveDirection.FORWARD,
+            ),
+        )
+        assertNull(
+            moveClipStickerOverlayLayer(
+                List(MAX_CLIP_STICKER_OVERLAYS + 1) { first },
+                0,
+                ClipStickerLayerMoveDirection.FORWARD,
+            ),
+        )
+    }
+
 }
