@@ -166,6 +166,23 @@ internal fun resetClipCreativeEffect(
     creativeEffectIntensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
 )
 
+/**
+ * Copies only the selected creative look to every clip. Manual tonal adjustments
+ * remain clip-specific so applying a shared look never overwrites per-clip work.
+ */
+internal fun applyCreativeEffectToAllClipAdjustments(
+    adjustments: List<ClipVisualAdjustments>,
+    source: ClipVisualAdjustments,
+): List<ClipVisualAdjustments>? {
+    if (adjustments.isEmpty()) return null
+    return adjustments.map { current ->
+        current.copy(
+            creativeEffectPreset = source.creativeEffectPreset,
+            creativeEffectIntensity = source.creativeEffectIntensity,
+        )
+    }
+}
+
 internal fun isValidClipVisualAdjustments(
     brightness: Int,
     contrast: Int,

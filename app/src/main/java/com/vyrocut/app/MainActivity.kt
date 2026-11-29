@@ -1650,6 +1650,42 @@ private fun VyroCutApp() {
         }
         exportMessage = "Clip visual effects updated"
     }
+    fun applySelectedClipCreativeEffectToAllClips() {
+        val sourceClip = clips.getOrNull(selectedIndex) ?: return
+        val sourceEffect = sourceClip.visualAdjustments.copy(
+            creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt().coerceIn(
+                MIN_CREATIVE_EFFECT_INTENSITY,
+                MAX_CREATIVE_EFFECT_INTENSITY,
+            ),
+        )
+        val nextAdjustments = applyCreativeEffectToAllClipAdjustments(
+            adjustments = clips.map { it.visualAdjustments },
+            source = sourceEffect,
+        ) ?: return
+        if (nextAdjustments == clips.map { it.visualAdjustments }) {
+            exportMessage = "This effect is already applied to every clip"
+            return
+        }
+        val nextClips = clips.toMutableList().apply {
+            indices.forEach { index ->
+                this[index] = this[index].copy(visualAdjustments = nextAdjustments[index])
+            }
+        }
+        changed(nextClips)
+        if (player.currentMediaItem?.mediaId == sourceClip.id) {
+            player.setVideoEffects(
+                createClipVisualEffects(nextAdjustments[selectedIndex]) +
+                    createClipTimedCreativeEffects(
+                        sourceClip.timedEffectSegments,
+                        sourceClip.durationMs,
+                        calculateTimelinePositionMs(clipDurationsMs, selectedIndex, 0L),
+                    ) +
+                    createClipTextOverlayEffects(sourceClip.allTextOverlays) +
+                    createClipStickerOverlayEffects(sourceClip.allStickerOverlays, context, sourceClip.durationMs),
+            )
+        }
+        exportMessage = "${sourceEffect.creativeEffectPreset.label} applied to ${nextClips.size} clips"
+    }
     fun addSelectedClipTimedEffectSegment() {
         val clip = clips.getOrNull(selectedIndex) ?: return
         if (clip.durationMs <= 0L) {
@@ -2994,6 +3030,24 @@ private fun VyroCutApp() {
                                     steps = 99,
                                     colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                                 )
+                                if (clips.size > 1) {
+                                    TextButton(
+                                        onClick = { applySelectedClipCreativeEffectToAllClips() },
+                                        enabled = clips.any { clip ->
+                                            clip.visualAdjustments.creativeEffectPreset !=
+                                                selectedClip.visualAdjustments.creativeEffectPreset ||
+                                                clip.visualAdjustments.creativeEffectIntensity !=
+                                                clipCreativeEffectIntensityDraft.toInt()
+                                        },
+                                        modifier = Modifier.align(Alignment.End),
+                                        contentPadding = PaddingValues(
+                                            horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp,
+                                            vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
+                                        ),
+                                    ) {
+                                        Text("Apply to all clips", fontSize = VyroCutTypography.CaptionSp.sp)
+                                    }
+                                }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("Hue shift", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)

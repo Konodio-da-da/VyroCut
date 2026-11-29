@@ -568,4 +568,91 @@ class ClipVisualAdjustmentsTest {
         }
     }
 
+
+    @Test
+    fun applyingCreativeEffectToAllClipsPreservesEachClipsManualAdjustments() {
+        val first = ClipVisualAdjustments(
+            brightness = 12,
+            contrast = -8,
+            saturation = 24,
+            hueShiftDegrees = 30,
+            creativeEffectPreset = ClipCreativeEffectPreset.WARM,
+            creativeEffectIntensity = 25,
+        )
+        val source = ClipVisualAdjustments(
+            brightness = -5,
+            contrast = 17,
+            saturation = -20,
+            hueShiftDegrees = -45,
+            creativeEffectPreset = ClipCreativeEffectPreset.SEPIA,
+            creativeEffectIntensity = 42,
+        )
+        val third = ClipVisualAdjustments(
+            brightness = 40,
+            contrast = -35,
+            saturation = 10,
+            hueShiftDegrees = 90,
+        )
+
+        assertEquals(
+            listOf(
+                first.copy(
+                    creativeEffectPreset = ClipCreativeEffectPreset.SEPIA,
+                    creativeEffectIntensity = 42,
+                ),
+                source,
+                third.copy(
+                    creativeEffectPreset = ClipCreativeEffectPreset.SEPIA,
+                    creativeEffectIntensity = 42,
+                ),
+            ),
+            applyCreativeEffectToAllClipAdjustments(
+                adjustments = listOf(first, source, third),
+                source = source,
+            ),
+        )
+        assertEquals(ClipCreativeEffectPreset.WARM, first.creativeEffectPreset)
+    }
+
+    @Test
+    fun applyingOriginalCreativeEffectClearsLooksWithoutResettingManualAdjustments() {
+        val first = ClipVisualAdjustments(
+            brightness = 18,
+            contrast = -12,
+            saturation = 27,
+            hueShiftDegrees = 45,
+            creativeEffectPreset = ClipCreativeEffectPreset.COOL,
+            creativeEffectIntensity = 38,
+        )
+        val source = ClipVisualAdjustments(
+            brightness = -9,
+            contrast = 11,
+            saturation = -20,
+            hueShiftDegrees = -30,
+            creativeEffectPreset = ClipCreativeEffectPreset.ORIGINAL,
+            creativeEffectIntensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
+        )
+
+        assertEquals(
+            listOf(
+                first.copy(
+                    creativeEffectPreset = ClipCreativeEffectPreset.ORIGINAL,
+                    creativeEffectIntensity = DEFAULT_CREATIVE_EFFECT_INTENSITY,
+                ),
+                source,
+            ),
+            applyCreativeEffectToAllClipAdjustments(listOf(first, source), source),
+        )
+    }
+
+    @Test
+    fun applyingCreativeEffectRejectsAnEmptyClipList() {
+        assertNull(
+            applyCreativeEffectToAllClipAdjustments(
+                adjustments = emptyList(),
+                source = ClipVisualAdjustments(creativeEffectPreset = ClipCreativeEffectPreset.CINEMATIC),
+            ),
+        )
+    }
+
 }
