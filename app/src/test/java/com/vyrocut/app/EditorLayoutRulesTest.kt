@@ -433,8 +433,14 @@ class EditorLayoutRulesTest {
         assertEquals(88, short.timelineViewportMaxHeightDp)
         assertEquals(96, short.toolPanelMaxHeightDp)
         assertEquals(19, short.previewHeightReductionDp)
-        assertEquals(160, invalid.timelineViewportMaxHeightDp)
-        assertEquals(128, invalid.toolPanelMaxHeightDp)
+
+        val fallback = editorWorkspaceVerticalMetrics(
+            EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP,
+            hasExpandedToolPanel = false,
+        )
+        assertEquals(fallback, invalid)
+        assertEquals(112, invalid.timelineViewportMaxHeightDp)
+        assertEquals(96, invalid.toolPanelMaxHeightDp)
     }
 
 }
