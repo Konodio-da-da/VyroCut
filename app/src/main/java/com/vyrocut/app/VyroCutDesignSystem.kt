@@ -340,7 +340,8 @@ internal object VyroCutStickerPanelMetrics {
     const val LayerSymbolFontSizeSp = 20
     const val AssetIconSizeDp = 18
     const val LayerAssetIconSizeDp = 24
-    const val RemoveButtonHorizontalPaddingDp = 6
+    const val CompactActionButtonHorizontalPaddingDp = 6
+    const val RemoveButtonHorizontalPaddingDp = CompactActionButtonHorizontalPaddingDp
 }
 
 /**

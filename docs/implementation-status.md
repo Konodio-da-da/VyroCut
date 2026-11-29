@@ -1,3 +1,8 @@
+## Selected sticker fade reset — 29 November 2026
+- The expanded controls for the selected sticker now provide a Reset action for both fade ramps. It clears fade-in and fade-out to the shared zero-duration default while preserving the sticker's symbol/asset, position, size, rotation, opacity, clip-local IN/OUT interval, and other layers.
+- The action is disabled when both fades are already zero and uses the existing project-change, undo, persistence, and active preview-effect refresh path. The panel's compact action-button padding is now named generically in the design system, with the old token retained as a compatibility alias.
+- Added pure JVM tests for preserving all non-fade metadata, default-state detection, and idempotence. Physical-device panel fit and preview behavior remain unverified.
+
 ## Selected sticker appearance reset — 29 November 2026
 - The selected sticker layer now has a Reset action for size, rotation, and opacity. It restores the shared defaults (1.0×, 0°, 100%) while preserving the sticker asset/symbol, preset position, clip-local IN/OUT interval, fade durations, and every other layer.
 - The action is shown only on the selected layer, disabled when those three appearance properties already match their defaults, and commits through the existing project-change, undo, persistence, and active Media3 preview-effect refresh path.

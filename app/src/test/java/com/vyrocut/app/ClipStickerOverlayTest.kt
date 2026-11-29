@@ -173,6 +173,48 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun resettingStickerFadesClearsBothRampsAndPreservesAppearanceAndTiming() {
+        val sticker = ClipStickerOverlay(
+            symbol = "✨",
+            scale = 1.6f,
+            position = ClipStickerPosition.TOP_LEFT,
+            startMs = 350L,
+            endMs = 2_750L,
+            assetId = "sparkle",
+            rotationDegrees = 45,
+            opacity = 0.35f,
+            fadeInMs = 420L,
+            fadeOutMs = 650L,
+        )
+
+        val reset = resetClipStickerOverlayFades(sticker)
+
+        assertEquals(sticker.copy(fadeInMs = 0L, fadeOutMs = 0L), reset)
+        assertFalse(isClipStickerOverlayFadeDefault(sticker))
+        assertTrue(isClipStickerOverlayFadeDefault(reset))
+        assertEquals(1.6f, reset.scale, 0f)
+        assertEquals(ClipStickerPosition.TOP_LEFT, reset.position)
+        assertEquals(350L, reset.startMs)
+        assertEquals(2_750L, reset.endMs)
+        assertEquals("sparkle", reset.assetId)
+        assertEquals(45, reset.rotationDegrees)
+        assertEquals(0.35f, reset.opacity, 0f)
+        assertEquals(420L, sticker.fadeInMs)
+        assertEquals(650L, sticker.fadeOutMs)
+    }
+
+    @Test
+    fun stickerFadeResetIsIdempotentAndLeavesDefaultOverlaysUnchanged() {
+        val sticker = ClipStickerOverlay("⭐")
+        assertTrue(isClipStickerOverlayFadeDefault(sticker))
+        assertEquals(sticker, resetClipStickerOverlayFades(sticker))
+        assertEquals(
+            resetClipStickerOverlayFades(sticker),
+            resetClipStickerOverlayFades(resetClipStickerOverlayFades(sticker)),
+        )
+    }
+
+    @Test
     fun stickerOpacityMapsToEightBitAlphaWithSafeBoundaries() {
         assertEquals(0, clipStickerOpacityAlpha(0f))
         assertEquals(128, clipStickerOpacityAlpha(0.5f))

@@ -31,6 +31,7 @@ internal const val MIN_CLIP_STICKER_OPACITY = 0f
 internal const val MAX_CLIP_STICKER_OPACITY = 1f
 internal const val DEFAULT_CLIP_STICKER_OPACITY = 1f
 internal const val MIN_CLIP_STICKER_FADE_DURATION_MS = 0L
+internal const val DEFAULT_CLIP_STICKER_FADE_DURATION_MS = 0L
 internal const val MAX_CLIP_STICKER_FADE_DURATION_MS = 3_000L
 internal const val MAX_CLIP_STICKER_BITMAP_DIMENSION_PX = 1_920
 
@@ -86,9 +87,9 @@ internal data class ClipStickerOverlay(
     /** Opacity from fully transparent (0) to fully opaque (1). */
     val opacity: Float = DEFAULT_CLIP_STICKER_OPACITY,
     /** Clip-local linear fade-in duration in milliseconds. */
-    val fadeInMs: Long = 0L,
+    val fadeInMs: Long = DEFAULT_CLIP_STICKER_FADE_DURATION_MS,
     /** Clip-local linear fade-out duration in milliseconds. */
-    val fadeOutMs: Long = 0L,
+    val fadeOutMs: Long = DEFAULT_CLIP_STICKER_FADE_DURATION_MS,
 ) {
     init {
         require(isValidClipStickerOverlaySymbol(symbol)) {
@@ -241,6 +242,21 @@ internal fun resetClipStickerOverlayAppearance(overlay: ClipStickerOverlay): Cli
         scale = DEFAULT_CLIP_STICKER_SCALE,
         rotationDegrees = DEFAULT_CLIP_STICKER_ROTATION_DEGREES,
         opacity = DEFAULT_CLIP_STICKER_OPACITY,
+    )
+
+/** True when both clip-local sticker fade ramps are at their zero-duration defaults. */
+internal fun isClipStickerOverlayFadeDefault(overlay: ClipStickerOverlay): Boolean =
+    overlay.fadeInMs == DEFAULT_CLIP_STICKER_FADE_DURATION_MS &&
+        overlay.fadeOutMs == DEFAULT_CLIP_STICKER_FADE_DURATION_MS
+
+/**
+ * Clears only the sticker's fade envelope. Appearance, position, asset identity,
+ * and clip-local IN/OUT timing remain unchanged.
+ */
+internal fun resetClipStickerOverlayFades(overlay: ClipStickerOverlay): ClipStickerOverlay =
+    overlay.copy(
+        fadeInMs = DEFAULT_CLIP_STICKER_FADE_DURATION_MS,
+        fadeOutMs = DEFAULT_CLIP_STICKER_FADE_DURATION_MS,
     )
 
 private fun clipStickerOverlayDurationMs(

@@ -38,6 +38,7 @@ internal fun StickerOverlaysPanel(
     onAddSticker: (String, String?) -> Unit,
     onRemoveSticker: (Int) -> Unit,
     onResetAppearance: (Int) -> Unit,
+    onResetFades: (Int) -> Unit,
     onScaleChange: (Int, Float) -> Unit,
     onRotationChange: (Int, Float) -> Unit,
     onOpacityChange: (Int, Float) -> Unit,
@@ -94,6 +95,7 @@ internal fun StickerOverlaysPanel(
                 onDuplicateSticker = onDuplicateSticker,
                 onRemoveSticker = onRemoveSticker,
                 onResetAppearance = onResetAppearance,
+                onResetFades = onResetFades,
                 onScaleChange = onScaleChange,
                 onRotationChange = onRotationChange,
                 onOpacityChange = onOpacityChange,
@@ -215,6 +217,7 @@ private fun StickerLayersEditor(
     onDuplicateSticker: (Int) -> Unit,
     onRemoveSticker: (Int) -> Unit,
     onResetAppearance: (Int) -> Unit,
+    onResetFades: (Int) -> Unit,
     onScaleChange: (Int, Float) -> Unit,
     onRotationChange: (Int, Float) -> Unit,
     onOpacityChange: (Int, Float) -> Unit,
@@ -249,6 +252,7 @@ private fun StickerLayersEditor(
                 canDuplicate = clip.allStickerOverlays.size < MAX_CLIP_STICKER_OVERLAYS,
                 onRemove = { onRemoveSticker(index) },
                 onResetAppearance = { onResetAppearance(index) },
+                onResetFades = { onResetFades(index) },
                 onScaleChange = { scale -> onScaleChange(index, scale) },
                 onRotationChange = { degrees -> onRotationChange(index, degrees) },
                 onOpacityChange = { opacity -> onOpacityChange(index, opacity) },
@@ -273,6 +277,7 @@ private fun StickerLayerEditor(
     canDuplicate: Boolean,
     onRemove: () -> Unit,
     onResetAppearance: () -> Unit,
+    onResetFades: () -> Unit,
     onScaleChange: (Float) -> Unit,
     onRotationChange: (Float) -> Unit,
     onOpacityChange: (Float) -> Unit,
@@ -370,7 +375,7 @@ private fun StickerLayerEditor(
                 onClick = onDuplicate,
                 enabled = canDuplicate,
                 contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
+                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
                     vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
@@ -393,7 +398,7 @@ private fun StickerLayerEditor(
                         contentDescription = "Reset sticker size, rotation and opacity"
                     },
                     contentPadding = PaddingValues(
-                        horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
+                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
                         vertical = VyroCutSpacing.NoneDp.dp,
                     ),
                 ) {
@@ -407,7 +412,7 @@ private fun StickerLayerEditor(
             TextButton(
                 onClick = onRemove,
                 contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
+                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
                     vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
@@ -489,10 +494,33 @@ private fun StickerLayerEditor(
                 fontWeight = VyroCutTypography.StrongWeight,
             )
             Spacer(Modifier.weight(1f))
+            if (selected && showFadeControls) {
+                TextButton(
+                    onClick = {
+                        fadeInDraft = DEFAULT_CLIP_STICKER_FADE_DURATION_MS / 1_000f
+                        fadeOutDraft = DEFAULT_CLIP_STICKER_FADE_DURATION_MS / 1_000f
+                        onResetFades()
+                    },
+                    enabled = !isClipStickerOverlayFadeDefault(sticker),
+                    modifier = Modifier.semantics {
+                        contentDescription = "Reset sticker fade-in and fade-out"
+                    },
+                    contentPadding = PaddingValues(
+                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
+                        vertical = VyroCutSpacing.NoneDp.dp,
+                    ),
+                ) {
+                    Text(
+                        "Reset",
+                        color = VyroCutPalette.TextPrimary,
+                        fontSize = VyroCutTypography.CaptionSp.sp,
+                    )
+                }
+            }
             TextButton(
                 onClick = { showFadeControls = !showFadeControls },
                 contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
+                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
                     vertical = VyroCutSpacing.NoneDp.dp,
                 ),
             ) {
