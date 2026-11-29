@@ -4346,6 +4346,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     )
                 }
 
+                if (activeTool == "Edit" || activeTool.isBlank()) {
                 Box(
                     modifier = Modifier.fillMaxWidth().then(
                         if (editorMetrics.scrollClipActionControlsHorizontally) {
@@ -4474,6 +4475,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
     
                         }
                     }
+                }
                 }
                 VyroCutToolDock(
                     activeTool = activeTool,
