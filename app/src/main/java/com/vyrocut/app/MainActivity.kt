@@ -6960,6 +6960,12 @@ private fun SelectedTimedEffectControls(
     onIntensityChangeFinished: () -> Unit,
     onRemove: () -> Unit,
 ) {
+    val strengthValue = intensity.toInt().coerceIn(0, 100)
+    val strengthState = timelineTimedEffectStrengthState(strengthValue)
+    val strengthColor = when (strengthState) {
+        TimelineTimedEffectStrengthState.ENABLED -> VyroCutPalette.TimedEffectStatusEnabled
+        TimelineTimedEffectStrengthState.DISABLED -> VyroCutPalette.TimedEffectStatusDisabled
+    }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(
             "Selected effect strength",
@@ -6968,8 +6974,8 @@ private fun SelectedTimedEffectControls(
         )
         Spacer(Modifier.weight(1f))
         Text(
-            "${intensity.toInt()}%",
-            color = StudioAccent,
+            "$strengthValue% · ${strengthState.label}",
+            color = strengthColor,
             fontSize = VyroCutTypography.LabelSp.sp,
         )
     }

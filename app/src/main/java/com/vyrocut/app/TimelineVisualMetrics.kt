@@ -244,6 +244,22 @@ internal fun timelineTimedEffectDisplayLabel(
     }
 }
 
+/**
+ * Describes whether the selected timed-effect strength contributes to preview/export.
+ * Invalid values fail closed so the panel never advertises an invalid setting as enabled.
+ */
+internal enum class TimelineTimedEffectStrengthState(val label: String) {
+    ENABLED("Enabled"),
+    DISABLED("Disabled"),
+}
+
+internal fun timelineTimedEffectStrengthState(intensity: Int): TimelineTimedEffectStrengthState =
+    if (intensity in 1..100) {
+        TimelineTimedEffectStrengthState.ENABLED
+    } else {
+        TimelineTimedEffectStrengthState.DISABLED
+    }
+
 /** Keeps the complete effect identity and strength available to screen readers. */
 internal fun timelineTimedEffectAccessibilityLabel(
     presetLabel: String,

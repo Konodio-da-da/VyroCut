@@ -51,6 +51,8 @@ internal object VyroCutPalette {
     val TextMuted = Color(0xFFA0B0A9)
     val TimelineTimedEffectDisabledFill = SurfaceBadge
     val TimelineTimedEffectDisabledAccent = TextMuted
+    val TimedEffectStatusEnabled = Accent
+    val TimedEffectStatusDisabled = TextMuted
     val TextSubtle = Color(0xFF71827B)
     val Danger = Color(0xFFFF8A80)
     val OnDanger = Color.Black

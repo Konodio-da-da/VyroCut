@@ -320,6 +320,32 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun selectedTimedEffectStrengthStatusMatchesTheRendererEnablementBoundary() {
+        assertEquals(
+            TimelineTimedEffectStrengthState.DISABLED,
+            timelineTimedEffectStrengthState(0),
+        )
+        assertEquals(
+            TimelineTimedEffectStrengthState.ENABLED,
+            timelineTimedEffectStrengthState(1),
+        )
+        assertEquals(
+            TimelineTimedEffectStrengthState.ENABLED,
+            timelineTimedEffectStrengthState(100),
+        )
+        assertEquals(
+            TimelineTimedEffectStrengthState.DISABLED,
+            timelineTimedEffectStrengthState(-1),
+        )
+        assertEquals(
+            TimelineTimedEffectStrengthState.DISABLED,
+            timelineTimedEffectStrengthState(101),
+        )
+        assertEquals("Enabled", TimelineTimedEffectStrengthState.ENABLED.label)
+        assertEquals("Disabled", TimelineTimedEffectStrengthState.DISABLED.label)
+    }
+
+    @Test
     fun stickerAndEffectTrimHandlesShareVisibleGripMetricsWithoutChangingHitTargets() {
         assertEquals(48, VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp)
         assertEquals(

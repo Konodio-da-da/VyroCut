@@ -57,6 +57,18 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun selectedTimedEffectStatusColorsUseSemanticTokensWithReadableContrast() {
+        assertEquals(VyroCutPalette.Accent, VyroCutPalette.TimedEffectStatusEnabled)
+        assertEquals(VyroCutPalette.TextMuted, VyroCutPalette.TimedEffectStatusDisabled)
+        assertTrue(
+            contrastRatio(VyroCutPalette.TimedEffectStatusEnabled, VyroCutPalette.Surface) >= 4.5,
+        )
+        assertTrue(
+            contrastRatio(VyroCutPalette.TimedEffectStatusDisabled, VyroCutPalette.SurfaceBadge) >= 4.5,
+        )
+    }
+
+    @Test
     fun semanticCanvasAndMediaColorsStayCentralized() {
         assertEquals(Color.Black, VyroCutPalette.CanvasBlack)
         assertEquals(Color.White, VyroCutPalette.CanvasWhite)
