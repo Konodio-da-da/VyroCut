@@ -6,6 +6,13 @@ import org.junit.Test
 
 class ToolDockLayoutRulesTest {
     @Test
+    fun tappingTheActiveToolClosesItsPanelAndAnotherToolSwitchesPanels() {
+        assertEquals("", nextEditorToolSelection("Audio", "Audio"))
+        assertEquals("Export", nextEditorToolSelection("Audio", "Export"))
+        assertEquals("Audio", nextEditorToolSelection("", "Audio"))
+    }
+
+    @Test
     fun compactWindowReducesDockFootprintWithoutShrinkingTouchTargets() {
         val metrics = toolDockLayoutMetrics(479f, 1f)
 
