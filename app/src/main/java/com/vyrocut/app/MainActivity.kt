@@ -2761,8 +2761,8 @@ private fun VyroCutApp() {
                 VyroCutToolDock(
                     activeTool = activeTool,
                     onToolSelected = { tool ->
-                        activeTool = tool
-                        if (tool == "Adjust" && selectedAdjustment !in setOf("Brightness", "Contrast", "Saturation")) {
+                        activeTool = nextEditorToolSelection(activeTool, tool)
+                        if (activeTool == "Adjust" && selectedAdjustment !in setOf("Brightness", "Contrast", "Saturation")) {
                             selectedAdjustment = "Brightness"
                         }
                     }
@@ -3673,7 +3673,23 @@ private fun VyroCutApp() {
                         }
                     }
                 }
-                val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
+                if (activeTool == "Export") {
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .background(StudioPanel, RoundedCornerShape(VyroCutShapes.MediumCornerDp.dp))
+                            .padding(
+                                horizontal = VyroCutExportPanelMetrics.CardPaddingDp.dp,
+                                vertical = VyroCutExportPanelMetrics.CardPaddingDp.dp,
+                            ),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
+                    ) {
+                        Text(
+                            "EXPORT SETTINGS",
+                            color = StudioText,
+                            fontSize = VyroCutTypography.LabelSp.sp,
+                            fontWeight = FontWeight.Bold,
+                        )
+val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
                 val displayedExportSize = exportCanvasSizeForPreset(
                     exportSettingsForDisplay.aspectRatioPreset,
                     exportResolutionPreset,
@@ -3846,8 +3862,7 @@ private fun VyroCutApp() {
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp), modifier = Modifier.fillMaxWidth()) {
-                    Button(
-                        onClick = {
+                    fun startExport() {
                             if (clips.isNotEmpty() && !isExporting && !isReadingMedia) {
                                 val exportSession = java.util.UUID.randomUUID().toString()
                                 val exportCancellationToken = ExportCancellationToken()
@@ -4372,7 +4387,9 @@ private fun VyroCutApp() {
                                         }
                                 }
                             }
-                        },
+                    }
+                    Button(
+                        onClick = { startExport() },
                         enabled = clips.isNotEmpty() && !isExporting && !isReadingMedia,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk)
@@ -4432,6 +4449,8 @@ private fun VyroCutApp() {
                             }
                         }) { Text("Share MP4") }
                     }
+                }
+                                    }
                 }
                 if (shouldShowExportStatusCard(exportUiStage, isExporting)) {
                     Column(
