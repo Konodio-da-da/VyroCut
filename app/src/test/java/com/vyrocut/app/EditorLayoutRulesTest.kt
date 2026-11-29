@@ -412,8 +412,6 @@ class EditorLayoutRulesTest {
         assertEquals(editorHeaderShowsBrandTitle(608, 4f), editorHeaderShowsBrandTitle(608, 4.5f))
         assertTrue(editorHeaderShowsBrandTitle(416, Float.POSITIVE_INFINITY))
     }
-}
-
     @Test
     fun fixedWorkspaceKeepsTimelineAndToolPanelsInsideBoundedViewports() {
         val closed = editorWorkspaceVerticalMetrics(800, hasExpandedToolPanel = false)
@@ -438,3 +436,5 @@ class EditorLayoutRulesTest {
         assertEquals(240, invalid.timelineViewportMaxHeightDp)
         assertEquals(180, invalid.toolPanelMaxHeightDp)
     }
+
+}
