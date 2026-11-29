@@ -130,6 +130,49 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun resettingStickerAppearanceRestoresOnlyScaleRotationAndOpacity() {
+        val sticker = ClipStickerOverlay(
+            symbol = "✨",
+            scale = 1.6f,
+            position = ClipStickerPosition.TOP_LEFT,
+            startMs = 350L,
+            endMs = 2_750L,
+            assetId = "sparkle",
+            rotationDegrees = 45,
+            opacity = 0.35f,
+            fadeInMs = 420L,
+            fadeOutMs = 650L,
+        )
+
+        val reset = resetClipStickerOverlayAppearance(sticker)
+
+        assertEquals(
+            sticker.copy(
+                scale = DEFAULT_CLIP_STICKER_SCALE,
+                rotationDegrees = DEFAULT_CLIP_STICKER_ROTATION_DEGREES,
+                opacity = DEFAULT_CLIP_STICKER_OPACITY,
+            ),
+            reset,
+        )
+        assertFalse(isClipStickerOverlayAppearanceDefault(sticker))
+        assertTrue(isClipStickerOverlayAppearanceDefault(reset))
+        assertEquals(1.6f, sticker.scale, 0f)
+        assertEquals(45, sticker.rotationDegrees)
+        assertEquals(0.35f, sticker.opacity, 0f)
+    }
+
+    @Test
+    fun stickerAppearanceResetIsIdempotentAndLeavesDefaultOverlaysUnchanged() {
+        val sticker = ClipStickerOverlay("⭐")
+        assertTrue(isClipStickerOverlayAppearanceDefault(sticker))
+        assertEquals(sticker, resetClipStickerOverlayAppearance(sticker))
+        assertEquals(
+            resetClipStickerOverlayAppearance(sticker),
+            resetClipStickerOverlayAppearance(resetClipStickerOverlayAppearance(sticker)),
+        )
+    }
+
+    @Test
     fun stickerOpacityMapsToEightBitAlphaWithSafeBoundaries() {
         assertEquals(0, clipStickerOpacityAlpha(0f))
         assertEquals(128, clipStickerOpacityAlpha(0.5f))

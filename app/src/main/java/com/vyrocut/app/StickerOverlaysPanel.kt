@@ -21,6 +21,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.util.Locale
@@ -35,6 +37,7 @@ internal fun StickerOverlaysPanel(
     onPositionSelected: (ClipStickerPosition) -> Unit,
     onAddSticker: (String, String?) -> Unit,
     onRemoveSticker: (Int) -> Unit,
+    onResetAppearance: (Int) -> Unit,
     onScaleChange: (Int, Float) -> Unit,
     onRotationChange: (Int, Float) -> Unit,
     onOpacityChange: (Int, Float) -> Unit,
@@ -90,6 +93,7 @@ internal fun StickerOverlaysPanel(
                 onSelectStickerLayer = onSelectStickerLayer,
                 onDuplicateSticker = onDuplicateSticker,
                 onRemoveSticker = onRemoveSticker,
+                onResetAppearance = onResetAppearance,
                 onScaleChange = onScaleChange,
                 onRotationChange = onRotationChange,
                 onOpacityChange = onOpacityChange,
@@ -210,6 +214,7 @@ private fun StickerLayersEditor(
     onSelectStickerLayer: (Int) -> Unit,
     onDuplicateSticker: (Int) -> Unit,
     onRemoveSticker: (Int) -> Unit,
+    onResetAppearance: (Int) -> Unit,
     onScaleChange: (Int, Float) -> Unit,
     onRotationChange: (Int, Float) -> Unit,
     onOpacityChange: (Int, Float) -> Unit,
@@ -243,6 +248,7 @@ private fun StickerLayersEditor(
                 onDuplicate = { onDuplicateSticker(index) },
                 canDuplicate = clip.allStickerOverlays.size < MAX_CLIP_STICKER_OVERLAYS,
                 onRemove = { onRemoveSticker(index) },
+                onResetAppearance = { onResetAppearance(index) },
                 onScaleChange = { scale -> onScaleChange(index, scale) },
                 onRotationChange = { degrees -> onRotationChange(index, degrees) },
                 onOpacityChange = { opacity -> onOpacityChange(index, opacity) },
@@ -266,6 +272,7 @@ private fun StickerLayerEditor(
     onDuplicate: () -> Unit,
     canDuplicate: Boolean,
     onRemove: () -> Unit,
+    onResetAppearance: () -> Unit,
     onScaleChange: (Float) -> Unit,
     onRotationChange: (Float) -> Unit,
     onOpacityChange: (Float) -> Unit,
@@ -372,6 +379,30 @@ private fun StickerLayerEditor(
                     color = VyroCutPalette.TextPrimary,
                     fontSize = VyroCutTypography.CaptionSp.sp,
                 )
+            }
+            if (selected) {
+                TextButton(
+                    onClick = {
+                        scaleDraft = DEFAULT_CLIP_STICKER_SCALE
+                        rotationDraft = DEFAULT_CLIP_STICKER_ROTATION_DEGREES.toFloat()
+                        opacityDraft = DEFAULT_CLIP_STICKER_OPACITY
+                        onResetAppearance()
+                    },
+                    enabled = !isClipStickerOverlayAppearanceDefault(sticker),
+                    modifier = Modifier.semantics {
+                        contentDescription = "Reset sticker size, rotation and opacity"
+                    },
+                    contentPadding = PaddingValues(
+                        horizontal = VyroCutStickerPanelMetrics.RemoveButtonHorizontalPaddingDp.dp,
+                        vertical = VyroCutSpacing.NoneDp.dp,
+                    ),
+                ) {
+                    Text(
+                        "Reset",
+                        color = VyroCutPalette.TextPrimary,
+                        fontSize = VyroCutTypography.CaptionSp.sp,
+                    )
+                }
             }
             TextButton(
                 onClick = onRemove,

@@ -23,10 +23,13 @@ internal const val MAX_CLIP_STICKER_OVERLAYS = 5
 internal const val MAX_CLIP_STICKER_SYMBOL_CODE_POINTS = 8
 internal const val MIN_CLIP_STICKER_SCALE = 0.5f
 internal const val MAX_CLIP_STICKER_SCALE = 2f
+internal const val DEFAULT_CLIP_STICKER_SCALE = 1f
 internal const val MIN_CLIP_STICKER_ROTATION_DEGREES = -180
 internal const val MAX_CLIP_STICKER_ROTATION_DEGREES = 180
+internal const val DEFAULT_CLIP_STICKER_ROTATION_DEGREES = 0
 internal const val MIN_CLIP_STICKER_OPACITY = 0f
 internal const val MAX_CLIP_STICKER_OPACITY = 1f
+internal const val DEFAULT_CLIP_STICKER_OPACITY = 1f
 internal const val MIN_CLIP_STICKER_FADE_DURATION_MS = 0L
 internal const val MAX_CLIP_STICKER_FADE_DURATION_MS = 3_000L
 internal const val MAX_CLIP_STICKER_BITMAP_DIMENSION_PX = 1_920
@@ -70,7 +73,7 @@ internal fun isValidClipStickerAssetId(assetId: String?): Boolean =
 
 internal data class ClipStickerOverlay(
     val symbol: String,
-    val scale: Float = 1f,
+    val scale: Float = DEFAULT_CLIP_STICKER_SCALE,
     val position: ClipStickerPosition = ClipStickerPosition.BOTTOM_RIGHT,
     /** Clip-local start time in milliseconds, inclusive. */
     val startMs: Long = 0L,
@@ -79,9 +82,9 @@ internal data class ClipStickerOverlay(
     /** Stable optional ID for a bundled vector asset; null keeps legacy Unicode stickers. */
     val assetId: String? = null,
     /** Clockwise rotation applied around the sticker's canvas position. */
-    val rotationDegrees: Int = 0,
+    val rotationDegrees: Int = DEFAULT_CLIP_STICKER_ROTATION_DEGREES,
     /** Opacity from fully transparent (0) to fully opaque (1). */
-    val opacity: Float = 1f,
+    val opacity: Float = DEFAULT_CLIP_STICKER_OPACITY,
     /** Clip-local linear fade-in duration in milliseconds. */
     val fadeInMs: Long = 0L,
     /** Clip-local linear fade-out duration in milliseconds. */
@@ -222,6 +225,23 @@ internal fun updateClipStickerOverlayOpacity(
         opacity = requestedOpacity.coerceIn(MIN_CLIP_STICKER_OPACITY, MAX_CLIP_STICKER_OPACITY),
     )
 }
+
+/** True when size, rotation and opacity are already at their shared defaults. */
+internal fun isClipStickerOverlayAppearanceDefault(overlay: ClipStickerOverlay): Boolean =
+    overlay.scale == DEFAULT_CLIP_STICKER_SCALE &&
+        overlay.rotationDegrees == DEFAULT_CLIP_STICKER_ROTATION_DEGREES &&
+        overlay.opacity == DEFAULT_CLIP_STICKER_OPACITY
+
+/**
+ * Restores only a sticker's visual transform. Position, asset identity, source
+ * interval and fade envelope remain untouched so this action cannot alter timing.
+ */
+internal fun resetClipStickerOverlayAppearance(overlay: ClipStickerOverlay): ClipStickerOverlay =
+    overlay.copy(
+        scale = DEFAULT_CLIP_STICKER_SCALE,
+        rotationDegrees = DEFAULT_CLIP_STICKER_ROTATION_DEGREES,
+        opacity = DEFAULT_CLIP_STICKER_OPACITY,
+    )
 
 private fun clipStickerOverlayDurationMs(
     overlay: ClipStickerOverlay,

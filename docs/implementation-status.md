@@ -1,3 +1,9 @@
+## Selected sticker appearance reset — 29 November 2026
+- The selected sticker layer now has a Reset action for size, rotation, and opacity. It restores the shared defaults (1.0×, 0°, 100%) while preserving the sticker asset/symbol, preset position, clip-local IN/OUT interval, fade durations, and every other layer.
+- The action is shown only on the selected layer, disabled when those three appearance properties already match their defaults, and commits through the existing project-change, undo, persistence, and active Media3 preview-effect refresh path.
+- Added pure JVM tests for resetting a modified sticker, preserving composition/timing/fades, default-state detection, and idempotence. Physical-device panel fit and preview behavior remain unverified.
+- The previous selected-effect reset implementation passed Android debug compilation, JVM unit tests, and APK upload in [Android build run #1003](https://github.com/Konodio-da-da/VyroCut/actions/runs/46237513545). This sticker change requires its own Actions verification.
+
 ## Selected timed-effect strength reset — 29 November 2026
 - The selected timed-effect controls now offer a compact Reset action when strength differs from the shared 100% default. Reset restores only the selected segment's strength; its ID, preset, clip-local IN/OUT interval, ordering, and all other effect segments remain unchanged.
 - The reset path uses the same project-change/undo and Media3 preview-effect refresh flow as manual intensity changes. The action is disabled at the default strength and updates the slider draft immediately.

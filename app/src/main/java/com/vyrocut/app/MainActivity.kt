@@ -1944,6 +1944,18 @@ private fun VyroCutApp() {
             "Sticker opacity updated",
         )
     }
+    fun resetSelectedClipStickerAppearance(overlayIndex: Int) {
+        val clip = clips.getOrNull(selectedIndex) ?: return
+        if (selectedStickerLayerIndex != overlayIndex) return
+        val sticker = clip.allStickerOverlays.getOrNull(overlayIndex) ?: return
+        val updated = resetClipStickerOverlayAppearance(sticker)
+        if (updated == sticker) return
+        commitSelectedClipStickerOverlays(
+            clip,
+            clip.allStickerOverlays.toMutableList().apply { this[overlayIndex] = updated },
+            "Sticker appearance reset",
+        )
+    }
     fun updateSelectedClipStickerFadeIn(overlayIndex: Int, durationMs: Long) {
         val clip = clips.getOrNull(selectedIndex) ?: return
         val sticker = clip.allStickerOverlays.getOrNull(overlayIndex) ?: return
@@ -3468,6 +3480,7 @@ private fun VyroCutApp() {
                             addSelectedClipSticker(symbol, assetId)
                         },
                         onRemoveSticker = { index -> removeSelectedClipSticker(index) },
+                        onResetAppearance = { index -> resetSelectedClipStickerAppearance(index) },
                         onScaleChange = { index, scale ->
                             updateSelectedClipStickerScale(index, scale)
                         },
