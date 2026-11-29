@@ -236,13 +236,35 @@ internal fun editorWorkspaceVerticalMetrics(
     hasExpandedToolPanel: Boolean,
 ): EditorWorkspaceVerticalMetrics {
     val safeHeight = windowHeightDp.takeIf { it > 0 } ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
-    val timelineFraction = if (hasExpandedToolPanel) 0.14f else 0.20f
+    val timelineFraction = if (hasExpandedToolPanel) {
+        VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportFraction
+    } else {
+        VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportFraction
+    }
     return EditorWorkspaceVerticalMetrics(
         timelineViewportMaxHeightDp = (safeHeight * timelineFraction).roundToInt()
-            .coerceIn(if (hasExpandedToolPanel) 88 else 112, if (hasExpandedToolPanel) 144 else 240),
-        toolPanelMaxHeightDp = (safeHeight * 0.16f).roundToInt().coerceIn(96, 144),
+            .coerceIn(
+                if (hasExpandedToolPanel) {
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp
+                } else {
+                    VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp
+                },
+                if (hasExpandedToolPanel) {
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp
+                } else {
+                    VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp
+                },
+            ),
+        toolPanelMaxHeightDp = (safeHeight * VyroCutEditorWorkspaceMetrics.ToolPanelViewportFraction)
+            .roundToInt()
+            .coerceIn(
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp,
+            ),
         previewHeightReductionDp = if (hasExpandedToolPanel) {
-            (safeHeight * 0.04f).roundToInt().coerceAtLeast(12)
+            (safeHeight * VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction)
+                .roundToInt()
+                .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
         } else {
             0
         },

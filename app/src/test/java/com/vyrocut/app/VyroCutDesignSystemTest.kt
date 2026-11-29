@@ -690,6 +690,43 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun editorWorkspaceViewportTokensPreserveCurrentFixedChromeAllocation() {
+        assertEquals(
+            listOf(0.14f, 0.20f, 0.16f, 0.04f),
+            listOf(
+                VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportFraction,
+                VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportFraction,
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportFraction,
+                VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction,
+            ),
+        )
+        assertEquals(
+            listOf(88, 112, 144, 240, 96, 144, 12),
+            listOf(
+                VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp,
+                VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp,
+                VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp,
+                VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp,
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp,
+                VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp,
+            ),
+        )
+        assertTrue(
+            VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp <=
+                VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp,
+        )
+        assertTrue(
+            VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp <=
+                VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp,
+        )
+        assertTrue(
+            VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp <=
+                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp,
+        )
+    }
+
+    @Test
     fun editorSpacingAndThumbnailCornerTokensPreserveExistingDimensions() {
         assertEquals(8, VyroCutSpacing.SmallDp)
         assertEquals(6, VyroCutEditorChromeMetrics.RelinkButtonHorizontalPaddingDp)

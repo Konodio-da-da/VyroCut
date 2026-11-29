@@ -225,6 +225,25 @@ internal object VyroCutEditorLayoutMetrics {
 }
 
 /**
+ * Vertical allocation for the fixed editor workspace.
+ * These bounds preserve the current panel-open and panel-closed composition;
+ * changing them should be paired with window-size regression coverage.
+ */
+internal object VyroCutEditorWorkspaceMetrics {
+    const val ExpandedToolTimelineViewportFraction = 0.14f
+    const val DefaultTimelineViewportFraction = 0.20f
+    const val ExpandedToolTimelineViewportMinHeightDp = 88
+    const val DefaultTimelineViewportMinHeightDp = 112
+    const val ExpandedToolTimelineViewportMaxHeightDp = 144
+    const val DefaultTimelineViewportMaxHeightDp = 240
+    const val ToolPanelViewportFraction = 0.16f
+    const val ToolPanelViewportMinHeightDp = 96
+    const val ToolPanelViewportMaxHeightDp = 144
+    const val ExpandedToolPreviewReductionFraction = 0.04f
+    const val ExpandedToolPreviewReductionMinDp = 12
+}
+
+/**
  * Geometry for the video import/split/trim action row.
  * Values preserve the current button spacing and corner shape.
  */

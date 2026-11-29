@@ -1,3 +1,8 @@
+## Editor workspace sizing tokens — 29 November 2026
+- Moved the fixed workspace's timeline viewport fractions, minimum/maximum heights, tool-panel bounds, and expanded-tool preview reduction into `VyroCutEditorWorkspaceMetrics`.
+- `editorWorkspaceVerticalMetrics()` now consumes those shared tokens. All numeric values and `roundToInt()` calculations are preserved; this is a safe consolidation, not a layout redesign.
+- Added JVM regression coverage for the token values and bound ordering. Existing layout tests continue to cover compact, standard, and invalid-window calculations. Actual screen fit and touch behavior still require physical-device validation.
+
 ## Fixed workspace refinement — 29 November 2026
 - The page-level vertical scroll is removed. The timeline and tool panel each own a bounded vertical scroll region; the preview, header, transport and dock remain in the fixed editor chrome.
 - Opening a contextual tool reduces the preview and timeline viewport. The Add/Split/Trim clip-action row is hidden while non-Edit tools are active, returning that space to the active tool panel.
