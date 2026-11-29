@@ -1,3 +1,9 @@
+## Fixed workspace refinement — 29 November 2026
+- The page-level vertical scroll is removed. The timeline and tool panel each own a bounded vertical scroll region; the preview, header, transport and dock remain in the fixed editor chrome.
+- Opening a contextual tool reduces the preview and timeline viewport. The Add/Split/Trim clip-action row is hidden while non-Edit tools are active, returning that space to the active tool panel.
+- Contextual panels are split into focused local composables (canvas/effects, audio, overlays, export) to keep the large Compose editor lambda below Kotlin's JVM method-size limit. The export execution callback is also moved out of the Compose layout lambda.
+- Updated pure layout tests cover panel-open/closed viewport sizes and compact-window fallbacks. CI and device verification are still required.
+
 ## Fixed editor workspace — 29 November 2026
 - Removed the editor's page-level vertical scroll. Header, preview, playback controls, timeline actions, and tool dock now remain in the fixed workspace.
 - The timeline track stack has its own bounded vertical scroll viewport. Opening a contextual tool panel reduces the timeline viewport and preview height to make room without scrolling the entire page.
