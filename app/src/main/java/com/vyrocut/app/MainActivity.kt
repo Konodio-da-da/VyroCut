@@ -6618,6 +6618,18 @@ private fun TimelineEditorStrip(
                         ) {
                             val waveformKey = audioWaveformMemoryCacheKey(trackClip)
                             val waveformAmplitudes = audioWaveforms[waveformKey]
+                            val displayWaveformAmplitudes = remember(
+                                waveformKey,
+                                waveformAmplitudes,
+                                trackClip.volume,
+                                trackClip.fadeInMs,
+                                trackClip.fadeOutMs,
+                            ) {
+                                audioWaveformAmplitudesForClipGain(
+                                    waveformAmplitudes.orEmpty(),
+                                    trackClip,
+                                )
+                            }
                             val waveformColor = audioWaveformForegroundColor(
                                 trackClip.id == selectedAudioTrackId,
                             )
@@ -6654,7 +6666,7 @@ private fun TimelineEditorStrip(
                                 contentAlignment = Alignment.CenterStart,
                             ) {
                                 AudioWaveformStrip(
-                                    amplitudes = waveformAmplitudes.orEmpty(),
+                                    amplitudes = displayWaveformAmplitudes,
                                     color = waveformColor,
                                     height = timelineMetrics.audioWaveformHeightDp.dp,
                                 )

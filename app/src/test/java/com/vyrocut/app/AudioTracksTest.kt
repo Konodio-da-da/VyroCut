@@ -209,6 +209,67 @@ class AudioTracksTest {
     }
 
     @Test
+    fun timelineWaveformReflectsVolumeAndFadeEnvelopeWithoutChangingCachedPeaks() {
+        val sourcePeaks = listOf(0.8f, 0.8f, 0.8f, 0.8f)
+        val track = clip(
+            "faded",
+            sourceEndMs = 1_000L,
+            volume = 0.5f,
+            fadeInMs = 500L,
+            fadeOutMs = 500L,
+        )
+
+        val displayPeaks = audioWaveformAmplitudesForClipGain(sourcePeaks, track)
+
+        listOf(0.1f, 0.3f, 0.3f, 0.1f).zip(displayPeaks).forEach { (expected, actual) ->
+            assertEquals(expected, actual, 0.0001f)
+        }
+        assertEquals(listOf(0.8f, 0.8f, 0.8f, 0.8f), sourcePeaks)
+    }
+
+    @Test
+    fun timelineWaveformShowsOverlappingFadesAndMutedClips() {
+        val sourcePeaks = listOf(1f, 1f, 1f, 1f)
+        val overlapping = clip(
+            "overlap",
+            sourceEndMs = 1_000L,
+            fadeInMs = 800L,
+            fadeOutMs = 800L,
+        )
+        val overlappingPeaks = audioWaveformAmplitudesForClipGain(sourcePeaks, overlapping)
+
+        assertEquals(
+            listOf(0.15625f, 0.46875f, 0.46875f, 0.15625f),
+            overlappingPeaks,
+        )
+        assertEquals(
+            listOf(0f, 0f, 0f, 0f),
+            audioWaveformAmplitudesForClipGain(sourcePeaks, overlapping.copy(volume = 0f)),
+        )
+    }
+
+    @Test
+    fun timelineWaveformKeepsInvalidSamplesSkippableAndFailsOpenForInvalidClipSettings() {
+        val sourcePeaks = listOf(Float.NaN, -0.2f, 1.2f, 0.8f)
+        val reduced = audioWaveformAmplitudesForClipGain(
+            sourcePeaks,
+            clip("reduced", sourceEndMs = 1_000L, volume = 0.5f),
+        )
+
+        assertTrue(reduced[0].isNaN())
+        assertEquals(-0.2f, reduced[1], 0f)
+        assertEquals(0.5f, reduced[2], 0f)
+        assertEquals(0.4f, reduced[3], 0.0001f)
+
+        val invalidClip = clip("invalid", sourceEndMs = 1_000L, volume = 1.5f)
+        assertEquals(sourcePeaks, audioWaveformAmplitudesForClipGain(sourcePeaks, invalidClip))
+        assertEquals(
+            sourcePeaks,
+            audioWaveformAmplitudesForClipGain(sourcePeaks, invalidClip.copy(sourceEndMs = 0L)),
+        )
+    }
+
+    @Test
     fun audioTrackPersistenceRoundTripsAndRejectsCorruptOrOutOfRangeData() {
         val expected = listOf(
             clip("music", AudioTrackType.MUSIC, 0L, sourceEndMs = 5_000L, volume = 0.75f, fadeInMs = 400L),

@@ -444,6 +444,48 @@ internal fun audioTrackGainAtTimelinePosition(
     )
 }
 
+/**
+ * Derives timeline-only waveform peaks from the clip's effective mix envelope.
+ * Cached peaks remain source-normalized; volume and fades are applied only to
+ * this presentation copy, so playback, export and cache identity are unchanged.
+ */
+internal fun audioWaveformAmplitudesForClipGain(
+    sourceAmplitudes: List<Float>,
+    clip: AudioTrackClip,
+): List<Float> {
+    val durationMs = clip.durationMs
+    if (sourceAmplitudes.isEmpty() ||
+        durationMs <= 0L ||
+        !isValidClipAudioVolume(clip.volume) ||
+        !isValidClipAudioFades(clip.fadeInMs, clip.fadeOutMs)
+    ) return sourceAmplitudes
+
+    if (clip.volume == 1f && clip.fadeInMs == 0L && clip.fadeOutMs == 0L) {
+        return sourceAmplitudes
+    }
+
+    val bucketCount = sourceAmplitudes.size.toDouble()
+    return sourceAmplitudes.mapIndexed { index, amplitude ->
+        if (!amplitude.isFinite() || amplitude < 0f) {
+            amplitude
+        } else {
+            // Sample each bucket at its center so the first/last bars show the
+            // fade ramp without being forced to the exact zero-gain boundary.
+            val positionMs = (
+                (index.toDouble() + 0.5) * durationMs.toDouble() / bucketCount
+            ).toLong().coerceIn(0L, durationMs - 1L)
+            val gain = clipAudioPlaybackGain(
+                volume = clip.volume,
+                positionMs = positionMs,
+                clipDurationMs = durationMs,
+                fadeInMs = clip.fadeInMs,
+                fadeOutMs = clip.fadeOutMs,
+            )
+            (amplitude.coerceIn(0f, 1f) * gain).coerceIn(0f, 1f)
+        }
+    }
+}
+
 
 internal const val AUDIO_TRACK_SYNC_TOLERANCE_MS = 180L
 internal const val AUDIO_TRACK_RESYNC_COOLDOWN_MS = 250L
