@@ -1,3 +1,10 @@
+## Fixed editor workspace — 29 November 2026
+- Removed the editor's page-level vertical scroll. Header, preview, playback controls, timeline actions, and tool dock now remain in the fixed workspace.
+- The timeline track stack has its own bounded vertical scroll viewport. Opening a contextual tool panel reduces the timeline viewport and preview height to make room without scrolling the entire page.
+- Contextual tool controls now share a bounded, independently vertically scrollable panel. Export progress and completion status remain outside that panel so render state stays visible while navigating.
+- Added pure layout metrics and regression tests for compact windows, panel-open space allocation, and invalid dimension fallbacks.
+- This is a responsive layout implementation based on Compose window constraints; final visual fit and touch behavior still require CI plus physical-device validation.
+
 ## Contextual editor panels and export drawer — 29 November 2026
 - The bottom tool dock now behaves contextually: tapping the active tool closes its panel, while tapping another tool switches directly to that panel. Export resolution, FPS, bitrate, size estimate, and Export MP4 controls are hidden from the default editing workspace and appear only after selecting Export.
 - Export progress, cancellation, completion, and failure status remain visible independently of the selected tool so an active render is never hidden by panel navigation.
