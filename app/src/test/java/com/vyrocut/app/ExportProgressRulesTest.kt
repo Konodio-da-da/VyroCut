@@ -256,7 +256,16 @@ class ExportProgressRulesTest {
 
         assertEquals(90_000L, estimateExportRemainingTimeMs(25, 30_000L))
         assertEquals(120_000L, estimateExportRemainingTimeMs(50, 120_000L))
-        assertEquals(204L, estimateExportRemainingTimeMs(98, 10_000L))
+        assertNull(estimateExportRemainingTimeMs(98, 10_000L))
+    }
+
+    @Test
+    fun remainingRenderEstimateHidesCountdownsShorterThanFiveSeconds() {
+        assertNull(estimateExportRemainingTimeMs(98, 196_000L))
+        assertEquals(
+            MIN_EXPORT_ETA_DISPLAY_MS,
+            estimateExportRemainingTimeMs(98, 245_000L),
+        )
     }
 
     @Test

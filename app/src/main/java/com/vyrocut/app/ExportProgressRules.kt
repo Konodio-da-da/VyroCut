@@ -199,11 +199,12 @@ internal fun exportShareFailureMessage(reason: ExportShareFailureReason): String
 /**
  * Estimates remaining render time from the current Media3 percentage and time
  * spent in the rendering phase. Preparation and verification are excluded.
- * The estimate is intentionally hidden until at least 5% progress and 10 seconds
- * of render time have elapsed, avoiding noisy estimates from early codec updates.
+ * The estimate is hidden until progress and elapsed-time samples are meaningful,
+ * and while fewer than five seconds remain, avoiding a misleading "00:00" countdown.
  */
 internal const val MIN_EXPORT_ETA_PROGRESS_PERCENT = 5
 internal const val MIN_EXPORT_ETA_ELAPSED_RENDER_MS = 10_000L
+internal const val MIN_EXPORT_ETA_DISPLAY_MS = 5_000L
 
 internal fun estimateExportRemainingTimeMs(
     reportedPercent: Int?,
@@ -217,11 +218,12 @@ internal fun estimateExportRemainingTimeMs(
     } ?: return null
 
     val estimate = elapsed.toDouble() * (100 - percent).toDouble() / percent.toDouble()
-    return if (!estimate.isFinite() || estimate >= Long.MAX_VALUE.toDouble()) {
+    val remainingMs = if (!estimate.isFinite() || estimate >= Long.MAX_VALUE.toDouble()) {
         Long.MAX_VALUE
     } else {
         estimate.roundToLong().coerceAtLeast(0L)
     }
+    return remainingMs.takeIf { it >= MIN_EXPORT_ETA_DISPLAY_MS }
 }
 
 /**
