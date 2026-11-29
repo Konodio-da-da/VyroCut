@@ -1,0 +1,93 @@
+package com.vyrocut.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ExportHistoryTest {
+    private fun item(
+        name: String,
+        dateAddedSeconds: Long,
+        uri: String = "content://media/external/video/media/$dateAddedSeconds",
+        sizeBytes: Long = 1_048_576L,
+        durationMs: Long = 10_000L,
+        widthPx: Int = 1920,
+        heightPx: Int = 1080,
+    ) = ExportHistoryItem(
+        contentUri = uri,
+        displayName = name,
+        dateAddedSeconds = dateAddedSeconds,
+        sizeBytes = sizeBytes,
+        durationMs = durationMs,
+        widthPx = widthPx,
+        heightPx = heightPx,
+    )
+
+    @Test
+    fun historyIsNewestFirstWithDeterministicNameOrderingForTies() {
+        val result = recentExportHistory(
+            listOf(
+                item("older.mp4", 10),
+                item("zulu.mp4", 20),
+                item("alpha.mp4", 20),
+                item("newest.mp4", 30),
+            ),
+        )
+        assertEquals(
+            listOf("newest.mp4", "alpha.mp4", "zulu.mp4", "older.mp4"),
+            result.map { it.displayName },
+        )
+    }
+
+    @Test
+    fun historyRejectsNonContentUrisAndUnsafeOrNonMp4Names() {
+        val result = recentExportHistory(
+            listOf(
+                item("valid.mp4", 5),
+                item("escape.mp4", 4, uri = "file:///Movies/VyroCut/escape.mp4"),
+                item("../outside.mp4", 3),
+                item("not-video.mov", 2),
+            ),
+        )
+        assertEquals(listOf("valid.mp4"), result.map { it.displayName })
+    }
+
+    @Test
+    fun historyLimitIsAppliedAfterFilteringAndNeverReturnsNegativeCounts() {
+        val items = listOf(
+            item("../invalid.mp4", 40),
+            item("first.mp4", 30),
+            item("second.mp4", 20),
+            item("third.mp4", 10),
+        )
+        assertEquals(
+            listOf("first.mp4", "second.mp4"),
+            recentExportHistory(items, limit = 2).map { it.displayName },
+        )
+        assertTrue(recentExportHistory(items, limit = 0).isEmpty())
+        assertTrue(recentExportHistory(items, limit = -1).isEmpty())
+    }
+
+    @Test
+    fun durationFormattingHandlesMinutesHoursAndNegativeValues() {
+        assertEquals("00:00", formatExportHistoryDuration(-1L))
+        assertEquals("00:01", formatExportHistoryDuration(1_000L))
+        assertEquals("01:01", formatExportHistoryDuration(61_000L))
+        assertEquals("1:02:03", formatExportHistoryDuration(3_723_000L))
+    }
+
+    @Test
+    fun fileSizeFormattingUsesBinaryUnitsAndClampsNegativeValues() {
+        assertEquals("0 B", formatExportHistorySize(-1L))
+        assertEquals("512 B", formatExportHistorySize(512L))
+        assertEquals("1.0 KiB", formatExportHistorySize(1_024L))
+        assertEquals("1.5 MiB", formatExportHistorySize(1_572_864L))
+    }
+
+    @Test
+    fun resolutionFormattingDoesNotInventMissingDimensions() {
+        assertEquals("1920 × 1080", formatExportHistoryResolution(1920, 1080))
+        assertEquals("Dimensions unavailable", formatExportHistoryResolution(0, 1080))
+        assertEquals("Dimensions unavailable", formatExportHistoryResolution(1920, -1))
+    }
+}

@@ -41,6 +41,12 @@ internal fun VyroCutProjectsHome(
     onOpenProject: (String) -> Unit,
     onRenameProject: (String, String) -> Unit,
     onDeleteProject: (String) -> Unit,
+    recentExports: List<ExportHistoryItem> = emptyList(),
+    isLoadingRecentExports: Boolean = false,
+    recentExportsLoadFailed: Boolean = false,
+    onRefreshExports: () -> Unit = {},
+    onOpenExport: (ExportHistoryItem) -> Unit = {},
+    onShareExport: (ExportHistoryItem) -> Unit = {},
 ) {
     var query by remember { mutableStateOf("") }
     var ascending by remember { mutableStateOf(true) }
@@ -272,6 +278,99 @@ internal fun VyroCutProjectsHome(
                                 leadingIcon = { Icon(Icons.Default.Delete, null) },
                                 onClick = { menuProject = null; deleteTarget = project },
                             )
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "Recent exports",
+                        color = VyroCutPalette.TextPrimary,
+                        fontSize = VyroCutTypography.SectionTitleSp.sp,
+                        fontWeight = VyroCutTypography.StrongWeight,
+                    )
+                    Text(
+                        "MP4 files saved to Movies/VyroCut",
+                        color = HomeMuted,
+                        fontSize = VyroCutTypography.LabelSp.sp,
+                    )
+                }
+                TextButton(
+                    onClick = onRefreshExports,
+                    enabled = !isLoadingRecentExports,
+                ) {
+                    Text("Refresh", color = HomeAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                }
+            }
+        }
+        when {
+            isLoadingRecentExports -> item {
+                Text(
+                    "Checking Movies/VyroCut…",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+            recentExportsLoadFailed -> item {
+                Text(
+                    "Couldn't read saved exports. Check access to the Movies library and refresh.",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+            recentExports.isEmpty() -> item {
+                Text(
+                    "No recent MP4 exports found.",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+            else -> items(recentExports, key = { it.contentUri }) { export ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    color = HomePanel,
+                    shape = RoundedCornerShape(VyroCutHomeMetrics.ProjectCardCornerDp.dp),
+                ) {
+                    Column(
+                        modifier = Modifier.fillMaxWidth().padding(VyroCutHomeMetrics.ProjectCardPaddingDp.dp),
+                        verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp),
+                    ) {
+                        Text(
+                            export.displayName,
+                            color = VyroCutPalette.TextPrimary,
+                            fontWeight = VyroCutTypography.EmphasisWeight,
+                            fontSize = VyroCutTypography.BodySp.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Text(
+                            listOf(
+                                formatExportHistoryDuration(export.durationMs),
+                                formatExportHistorySize(export.sizeBytes),
+                                formatExportHistoryResolution(export.widthPx, export.heightPx),
+                            ).joinToString(" • "),
+                            color = HomeMuted,
+                            fontSize = VyroCutTypography.CaptionSp.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            TextButton(onClick = { onOpenExport(export) }) {
+                                Text("Open", color = HomeAccent)
+                            }
+                            TextButton(onClick = { onShareExport(export) }) {
+                                Text("Share", color = HomeAccent)
+                            }
                         }
                     }
                 }

@@ -13,6 +13,7 @@ import android.graphics.BitmapFactory
 import android.os.Environment
 import android.os.SystemClock
 import android.os.StatFs
+import android.widget.Toast
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 import java.security.MessageDigest
@@ -106,6 +107,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
 import kotlin.math.roundToInt
 
 private val StudioBackground = VyroCutPalette.Background
@@ -445,6 +447,27 @@ private fun VyroCutApp() {
     var exportElapsedMs by remember { mutableStateOf(0L) }
     var exportRenderingStartedAtElapsedRealtimeMs by remember { mutableStateOf(0L) }
     var exportRenderingElapsedMs by remember { mutableStateOf(0L) }
+    var recentExports by remember { mutableStateOf(emptyList<ExportHistoryItem>()) }
+    var isLoadingRecentExports by remember { mutableStateOf(false) }
+    var recentExportsLoadFailed by remember { mutableStateOf(false) }
+    var recentExportsRefreshKey by remember { mutableIntStateOf(0) }
+    LaunchedEffect(showHome, recentExportsRefreshKey) {
+        if (!showHome) return@LaunchedEffect
+        isLoadingRecentExports = true
+        recentExportsLoadFailed = false
+        try {
+            recentExports = withContext(Dispatchers.IO) {
+                queryRecentVyroCutExports(context)
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            recentExports = emptyList()
+            recentExportsLoadFailed = true
+        } finally {
+            isLoadingRecentExports = false
+        }
+    }
     LaunchedEffect(
         isExporting,
         exportStartedAtElapsedRealtimeMs,
@@ -2787,6 +2810,7 @@ private fun VyroCutApp() {
                                                         exportSessionId = null
                                                         publishResult.onSuccess { (uri, verifiedMedia) ->
                                                             exportedUri = uri
+                                                            recentExportsRefreshKey++
                                                             val measuredOutputSummary = formatVerifiedExportOutputSummary(
                                                                 verifiedMedia.trackSummary,
                                                                 verifiedMedia.fingerprint.byteCount,
@@ -4101,6 +4125,63 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 VyroCutProjectsHome(
                     projects = projects.map { it.id to it.name },
                     activeProjectId = activeProjectId,
+                    recentExports = recentExports,
+                    isLoadingRecentExports = isLoadingRecentExports,
+                    recentExportsLoadFailed = recentExportsLoadFailed,
+                    onRefreshExports = { recentExportsRefreshKey++ },
+                    onOpenExport = { export ->
+                        val uri = Uri.parse(export.contentUri)
+                        val open = Intent(Intent.ACTION_VIEW).apply {
+                            setDataAndType(uri, "video/mp4")
+                            clipData = ClipData.newUri(context.contentResolver, "VyroCut exported video", uri)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        val chooser = Intent.createChooser(open, "Open exported video").apply {
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        try {
+                            context.startActivity(chooser)
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(
+                                context,
+                                exportOpenFailureMessage(ExportOpenFailureReason.NO_COMPATIBLE_APP),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        } catch (_: SecurityException) {
+                            Toast.makeText(
+                                context,
+                                exportOpenFailureMessage(ExportOpenFailureReason.URI_ACCESS_DENIED),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        }
+                    },
+                    onShareExport = { export ->
+                        val uri = Uri.parse(export.contentUri)
+                        val share = Intent(Intent.ACTION_SEND).apply {
+                            type = "video/mp4"
+                            putExtra(Intent.EXTRA_STREAM, uri)
+                            clipData = ClipData.newUri(context.contentResolver, "VyroCut exported video", uri)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        val chooser = Intent.createChooser(share, "Share exported video").apply {
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                        try {
+                            context.startActivity(chooser)
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(
+                                context,
+                                exportShareFailureMessage(ExportShareFailureReason.NO_COMPATIBLE_APP),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        } catch (_: SecurityException) {
+                            Toast.makeText(
+                                context,
+                                exportShareFailureMessage(ExportShareFailureReason.URI_ACCESS_DENIED),
+                                Toast.LENGTH_LONG,
+                            ).show()
+                        }
+                    },
                     onNewProject = {
                         newProjectName = "Untitled project"
                         createProject()
