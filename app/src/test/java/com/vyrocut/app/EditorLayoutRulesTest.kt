@@ -423,6 +423,8 @@ class EditorLayoutRulesTest {
         assertEquals(128, open.toolPanelMaxHeightDp)
         assertEquals(0, closed.previewHeightReductionDp)
         assertEquals(32, open.previewHeightReductionDp)
+        assertEquals(EditorWorkspacePrimaryScrollableRegion.TIMELINE, closed.primaryScrollableRegion)
+        assertEquals(EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL, open.primaryScrollableRegion)
     }
 
     @Test

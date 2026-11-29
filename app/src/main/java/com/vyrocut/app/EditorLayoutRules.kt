@@ -225,10 +225,17 @@ internal fun editorPreviewHeightDp(windowHeightDp: Int): Int =
 
 
 /** Bounded vertical regions keep the editor chrome fixed while only timeline/tool content scrolls. */
+internal enum class EditorWorkspacePrimaryScrollableRegion {
+    TIMELINE,
+    TOOL_PANEL,
+}
+
 internal data class EditorWorkspaceVerticalMetrics(
     val timelineViewportMaxHeightDp: Int,
     val toolPanelMaxHeightDp: Int,
     val previewHeightReductionDp: Int,
+    /** Gives the active editing surface the remaining bounded column height. */
+    val primaryScrollableRegion: EditorWorkspacePrimaryScrollableRegion,
 )
 
 internal fun editorWorkspaceVerticalMetrics(
@@ -267,6 +274,11 @@ internal fun editorWorkspaceVerticalMetrics(
                 .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
         } else {
             0
+        },
+        primaryScrollableRegion = if (hasExpandedToolPanel) {
+            EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL
+        } else {
+            EditorWorkspacePrimaryScrollableRegion.TIMELINE
         },
     )
 }

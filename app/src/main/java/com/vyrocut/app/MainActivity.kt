@@ -4316,6 +4316,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Box(
                     Modifier.fillMaxWidth()
+                        .then(
+                            if (workspaceVerticalMetrics.primaryScrollableRegion ==
+                                EditorWorkspacePrimaryScrollableRegion.TIMELINE
+                            ) Modifier.weight(1f, fill = false) else Modifier,
+                        )
                         .heightIn(max = workspaceVerticalMetrics.timelineViewportMaxHeightDp.dp)
                         .verticalScroll(rememberScrollState()),
                 ) {
@@ -4488,6 +4493,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 )
                 Column(
                     Modifier.fillMaxWidth()
+                        .then(
+                            if (workspaceVerticalMetrics.primaryScrollableRegion ==
+                                EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL
+                            ) Modifier.weight(1f, fill = false) else Modifier,
+                        )
                         .heightIn(max = workspaceVerticalMetrics.toolPanelMaxHeightDp.dp)
                         .verticalScroll(rememberScrollState()),
                 ) {
