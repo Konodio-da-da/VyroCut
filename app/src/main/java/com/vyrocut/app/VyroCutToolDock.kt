@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.AudioFile
 import androidx.compose.material.icons.filled.ContentCut
 import androidx.compose.material.icons.filled.EmojiEmotions
 import androidx.compose.material.icons.filled.FilterVintage
+import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material.icons.filled.Tune
@@ -61,6 +62,7 @@ internal fun VyroCutToolDock(
             EditorTool("Ratio", Icons.Default.AspectRatio),
             EditorTool("Canvas", Icons.Default.Palette),
             EditorTool("Adjust", Icons.Default.Tune),
+            EditorTool("Export", Icons.Default.Save),
         )
         Row(
             Modifier.background(
