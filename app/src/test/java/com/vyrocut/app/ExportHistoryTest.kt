@@ -48,6 +48,8 @@ class ExportHistoryTest {
             listOf(
                 item("valid.mp4", 5),
                 item("escape.mp4", 4, uri = "file:///Movies/VyroCut/escape.mp4"),
+                item("wrong-collection.mp4", 3, uri = "content://media/external/images/media/3"),
+                item("wrong-authority.mp4", 2, uri = "content://other/external/video/media/2"),
                 item("../outside.mp4", 3),
                 item("not-video.mov", 2),
             ),
@@ -126,6 +128,36 @@ class ExportHistoryTest {
         assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE - 1))
         assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE))
     }
+    @Test
+    fun deletionRequiresAValidMediaStoreVideoUriAndSafeMp4Name() {
+        assertTrue(isSafeVyroCutExportForDeletion(item("valid.mp4", 1)))
+        assertTrue(!isSafeVyroCutExportForDeletion(
+            item("file.mp4", 1, uri = "file:///Movies/VyroCut/file.mp4"),
+        ))
+        assertTrue(!isSafeVyroCutExportForDeletion(
+            item("image.mp4", 1, uri = "content://media/external/images/media/1"),
+        ))
+        assertTrue(!isSafeVyroCutExportForDeletion(
+            item("other.mp4", 1, uri = "content://other/external/video/media/1"),
+        ))
+        assertTrue(!isSafeVyroCutExportForDeletion(
+            item("zero.mp4", 1, uri = "content://media/external/video/media/0"),
+        ))
+        assertTrue(!isSafeVyroCutExportForDeletion(item("../outside.mp4", 1)))
+        assertTrue(!isSafeVyroCutExportForDeletion(
+            item("query.mp4", 1, uri = "content://media/external/video/media/1?query=1"),
+        ))
+    }
+
+    @Test
+    fun deletionPathMustRemainInsideVyroCutMoviesFolder() {
+        assertTrue(isVyroCutExportRelativePath("Movies/VyroCut/export.mp4"))
+        assertTrue(isVyroCutExportRelativePath("Movies/VyroCut/archive/export.mp4"))
+        assertTrue(!isVyroCutExportRelativePath("Movies/Other/export.mp4"))
+        assertTrue(!isVyroCutExportRelativePath("Movies/VyroCut"))
+        assertTrue(!isVyroCutExportRelativePath("../Movies/VyroCut/export.mp4"))
+    }
+
     @Test
     fun savedDateUsesRequestedTimeZoneAndRejectsMissingOrOutOfRangeTimestamps() {
         val savedAt = Instant.parse("2026-11-29T21:23:00Z").epochSecond

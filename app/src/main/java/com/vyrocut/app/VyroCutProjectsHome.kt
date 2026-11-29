@@ -49,6 +49,7 @@ internal fun VyroCutProjectsHome(
     onLoadMoreExports: () -> Unit = {},
     onOpenExport: (ExportHistoryItem) -> Unit = {},
     onShareExport: (ExportHistoryItem) -> Unit = {},
+    onDeleteExport: (ExportHistoryItem) -> Unit = {},
 ) {
     var query by remember { mutableStateOf("") }
     var ascending by remember { mutableStateOf(true) }
@@ -56,6 +57,7 @@ internal fun VyroCutProjectsHome(
     var renameTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     var renameValue by remember { mutableStateOf("") }
     var deleteTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var deleteExportTarget by remember { mutableStateOf<ExportHistoryItem?>(null) }
     val visibleProjects = remember(projects, query, ascending) {
         projects.filter { it.second.contains(query.trim(), ignoreCase = true) }
             .sortedBy { it.second.lowercase() }.let { if (ascending) it else it.reversed() }
@@ -361,6 +363,14 @@ internal fun VyroCutProjectsHome(
                             TextButton(onClick = { onShareExport(export) }) {
                                 Text("Share", color = HomeAccent)
                             }
+                            TextButton(
+                                onClick = { deleteExportTarget = export },
+                                colors = ButtonDefaults.textButtonColors(
+                                    contentColor = MaterialTheme.colorScheme.error,
+                                ),
+                            ) {
+                                Text("Delete")
+                            }
                         }
                     }
                 }
@@ -466,6 +476,27 @@ internal fun VyroCutProjectsHome(
             },
             dismissButton = {
                 TextButton(onClick = { deleteTarget = null }) { Text("Cancel") }
+            },
+        )
+    }
+    deleteExportTarget?.let { target ->
+        AlertDialog(
+            onDismissRequest = { deleteExportTarget = null },
+            title = { Text("Delete exported video?") },
+            text = {
+                Text(
+                    "“${target.displayName}” will be removed from Movies/VyroCut. " +
+                        "Your project and original source media will remain unchanged.",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { onDeleteExport(target); deleteExportTarget = null },
+                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                ) { Text("Delete") }
+            },
+            dismissButton = {
+                TextButton(onClick = { deleteExportTarget = null }) { Text("Cancel") }
             },
         )
     }

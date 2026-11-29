@@ -1,7 +1,11 @@
 package com.vyrocut.app
 
+import android.app.RecoverableSecurityException
 import android.content.ContentUris
 import android.content.Context
+import android.content.IntentSender
+import android.net.Uri
+import android.os.Build
 import android.database.Cursor
 import android.os.Environment
 import android.provider.MediaStore
@@ -29,6 +33,22 @@ internal data class ExportHistoryPage(
     val hasMore: Boolean,
 )
 
+private const val VYROCUT_EXPORT_RELATIVE_PATH_LIKE = "Movies/VyroCut/%"
+private const val VYROCUT_EXPORT_RELATIVE_PATH_PREFIX = "Movies/VyroCut/"
+private const val VYROCUT_EXPORT_MIME_TYPE = "video/mp4"
+private val MEDIASTORE_VIDEO_ITEM_URI_PATTERN =
+    Regex("""^content://media/external/video/media/[1-9][0-9]*$""")
+
+internal fun isSafeVyroCutExportUri(contentUri: String): Boolean =
+    MEDIASTORE_VIDEO_ITEM_URI_PATTERN.matches(contentUri)
+
+internal fun isSafeVyroCutExportForDeletion(item: ExportHistoryItem): Boolean =
+    isSafeVyroCutExportUri(item.contentUri) &&
+        normalizePublishedExportFileName(item.displayName) != null
+
+internal fun isVyroCutExportRelativePath(relativePath: String?): Boolean =
+    relativePath?.startsWith(VYROCUT_EXPORT_RELATIVE_PATH_PREFIX) == true
+
 /**
  * Keeps only valid MediaStore content URIs and MP4 display names, then orders
  * entries newest-first. Ties are deterministic so the visible list is stable.
@@ -40,7 +60,7 @@ internal fun recentExportHistoryPage(
     if (limit <= 0) return ExportHistoryPage(emptyList(), hasMore = false)
     val filtered = items.asSequence()
         .filter { item ->
-            item.contentUri.startsWith("content://") &&
+            isSafeVyroCutExportUri(item.contentUri) &&
                 normalizePublishedExportFileName(item.displayName) != null
         }
         .sortedWith(
@@ -136,8 +156,8 @@ internal fun queryRecentVyroCutExports(
     val selection =
         MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " + MediaStore.MediaColumns.MIME_TYPE + " = ? AND " + MediaStore.MediaColumns.IS_PENDING + " = 0"
     val selectionArgs = arrayOf(
-        Environment.DIRECTORY_MOVIES + "/VyroCut/%",
-        "video/mp4",
+        VYROCUT_EXPORT_RELATIVE_PATH_LIKE,
+        VYROCUT_EXPORT_MIME_TYPE,
     )
     val sortOrder = MediaStore.Video.Media.DATE_ADDED + " DESC"
     val items = mutableListOf<ExportHistoryItem>()
@@ -176,6 +196,90 @@ internal fun queryRecentVyroCutExports(
         }
     }
     return recentExportHistoryPage(items, limit)
+}
+
+internal sealed class ExportHistoryDeleteResult {
+    object Deleted : ExportHistoryDeleteResult()
+    object Missing : ExportHistoryDeleteResult()
+    object InvalidItem : ExportHistoryDeleteResult()
+    object PermissionDenied : ExportHistoryDeleteResult()
+    object Failed : ExportHistoryDeleteResult()
+    data class RequiresUserConfirmation(val intentSender: IntentSender) : ExportHistoryDeleteResult()
+}
+
+/**
+ * Deletes only a still-published MP4 inside Movies/VyroCut.
+ * Android 11+ receives the system delete-confirmation request; Android 10
+ * deletes app-owned media directly and surfaces RecoverableSecurityException
+ * consent for media the app does not own.
+ */
+internal fun deleteVyroCutExport(
+    context: Context,
+    export: ExportHistoryItem,
+): ExportHistoryDeleteResult {
+    if (!isSafeVyroCutExportForDeletion(export)) {
+        return ExportHistoryDeleteResult.InvalidItem
+    }
+
+    val uri = Uri.parse(export.contentUri)
+    val selection =
+        MediaStore.MediaColumns.RELATIVE_PATH + " LIKE ? AND " +
+            MediaStore.MediaColumns.MIME_TYPE + " = ? AND " +
+            MediaStore.MediaColumns.IS_PENDING + " = 0 AND " +
+            MediaStore.MediaColumns.DISPLAY_NAME + " = ?"
+    val selectionArgs = arrayOf(
+        VYROCUT_EXPORT_RELATIVE_PATH_LIKE,
+        VYROCUT_EXPORT_MIME_TYPE,
+        export.displayName,
+    )
+    val projection = arrayOf(
+        MediaStore.MediaColumns.RELATIVE_PATH,
+        MediaStore.MediaColumns.MIME_TYPE,
+        MediaStore.MediaColumns.DISPLAY_NAME,
+    )
+
+    val rowMatches = try {
+        context.contentResolver.query(uri, projection, selection, selectionArgs, null)?.use { cursor ->
+            val pathIndex = cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
+            val mimeIndex = cursor.getColumnIndex(MediaStore.MediaColumns.MIME_TYPE)
+            val nameIndex = cursor.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
+            cursor.moveToFirst() &&
+                pathIndex >= 0 && mimeIndex >= 0 && nameIndex >= 0 &&
+                isVyroCutExportRelativePath(cursor.getString(pathIndex)) &&
+                cursor.getString(mimeIndex) == VYROCUT_EXPORT_MIME_TYPE &&
+                cursor.getString(nameIndex) == export.displayName
+        } ?: false
+    } catch (_: SecurityException) {
+        return ExportHistoryDeleteResult.PermissionDenied
+    } catch (_: Exception) {
+        return ExportHistoryDeleteResult.Failed
+    }
+
+    if (!rowMatches) return ExportHistoryDeleteResult.Missing
+
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        try {
+            val request = MediaStore.createDeleteRequest(context.contentResolver, listOf(uri))
+            ExportHistoryDeleteResult.RequiresUserConfirmation(request.intentSender)
+        } catch (_: SecurityException) {
+            ExportHistoryDeleteResult.PermissionDenied
+        } catch (_: Exception) {
+            ExportHistoryDeleteResult.Failed
+        }
+    } else {
+        try {
+            val deleted = context.contentResolver.delete(uri, selection, selectionArgs)
+            if (deleted > 0) ExportHistoryDeleteResult.Deleted else ExportHistoryDeleteResult.Missing
+        } catch (recoverable: RecoverableSecurityException) {
+            ExportHistoryDeleteResult.RequiresUserConfirmation(
+                recoverable.userAction.actionIntent.intentSender,
+            )
+        } catch (_: SecurityException) {
+            ExportHistoryDeleteResult.PermissionDenied
+        } catch (_: Exception) {
+            ExportHistoryDeleteResult.Failed
+        }
+    }
 }
 
 private fun Cursor.longOrZero(index: Int): Long =

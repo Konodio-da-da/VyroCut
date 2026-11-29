@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Intent
@@ -20,6 +21,7 @@ import java.security.MessageDigest
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.Canvas
@@ -453,6 +455,16 @@ private fun VyroCutApp() {
     var isLoadingRecentExports by remember { mutableStateOf(false) }
     var recentExportsLoadFailed by remember { mutableStateOf(false) }
     var recentExportsRefreshKey by remember { mutableIntStateOf(0) }
+    val exportDeleteConfirmationLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+    ) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            recentExportsRefreshKey++
+            Toast.makeText(context, "Export deleted", Toast.LENGTH_SHORT).show()
+        } else {
+            Toast.makeText(context, "Export deletion cancelled; the video was kept.", Toast.LENGTH_SHORT).show()
+        }
+    }
     LaunchedEffect(showHome, recentExportsRefreshKey, recentExportsLimit) {
         if (!showHome) return@LaunchedEffect
         isLoadingRecentExports = true
@@ -4191,6 +4203,40 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 exportShareFailureMessage(ExportShareFailureReason.URI_ACCESS_DENIED),
                                 Toast.LENGTH_LONG,
                             ).show()
+                        }
+                    },
+                    onDeleteExport = { export ->
+                        exportScope.launch {
+                            when (val deletion = withContext(Dispatchers.IO) {
+                                deleteVyroCutExport(context, export)
+                            }) {
+                                ExportHistoryDeleteResult.Deleted -> {
+                                    recentExportsRefreshKey++
+                                    Toast.makeText(context, "Export deleted", Toast.LENGTH_SHORT).show()
+                                }
+                                ExportHistoryDeleteResult.Missing -> {
+                                    recentExportsRefreshKey++
+                                    Toast.makeText(context, "Export is no longer available. History refreshed.", Toast.LENGTH_LONG).show()
+                                }
+                                ExportHistoryDeleteResult.InvalidItem -> {
+                                    Toast.makeText(context, "This item is not a valid VyroCut MP4 export.", Toast.LENGTH_LONG).show()
+                                }
+                                ExportHistoryDeleteResult.PermissionDenied -> {
+                                    Toast.makeText(context, "Android denied permission to delete this export.", Toast.LENGTH_LONG).show()
+                                }
+                                ExportHistoryDeleteResult.Failed -> {
+                                    Toast.makeText(context, "Could not delete this export. Refresh the history and try again.", Toast.LENGTH_LONG).show()
+                                }
+                                is ExportHistoryDeleteResult.RequiresUserConfirmation -> {
+                                    try {
+                                        exportDeleteConfirmationLauncher.launch(
+                                            IntentSenderRequest.Builder(deletion.intentSender).build(),
+                                        )
+                                    } catch (_: Exception) {
+                                        Toast.makeText(context, "Android could not open the delete confirmation.", Toast.LENGTH_LONG).show()
+                                    }
+                                }
+                            }
                         }
                     },
                     onNewProject = {
