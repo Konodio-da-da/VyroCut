@@ -236,7 +236,7 @@ internal fun editorWorkspaceVerticalMetrics(
     hasExpandedToolPanel: Boolean,
 ): EditorWorkspaceVerticalMetrics {
     val safeHeight = windowHeightDp.takeIf { it > 0 } ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
-    val timelineFraction = if (hasExpandedToolPanel) 0.16f else 0.24f
+    val timelineFraction = if (hasExpandedToolPanel) 0.14f else 0.20f
     return EditorWorkspaceVerticalMetrics(
         timelineViewportMaxHeightDp = (safeHeight * timelineFraction).roundToInt()
             .coerceIn(if (hasExpandedToolPanel) 88 else 112, if (hasExpandedToolPanel) 144 else 240),
