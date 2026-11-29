@@ -448,21 +448,25 @@ private fun VyroCutApp() {
     var exportRenderingStartedAtElapsedRealtimeMs by remember { mutableStateOf(0L) }
     var exportRenderingElapsedMs by remember { mutableStateOf(0L) }
     var recentExports by remember { mutableStateOf(emptyList<ExportHistoryItem>()) }
+    var recentExportsHasMore by remember { mutableStateOf(false) }
+    var recentExportsLimit by remember { mutableIntStateOf(DEFAULT_EXPORT_HISTORY_LIMIT) }
     var isLoadingRecentExports by remember { mutableStateOf(false) }
     var recentExportsLoadFailed by remember { mutableStateOf(false) }
     var recentExportsRefreshKey by remember { mutableIntStateOf(0) }
-    LaunchedEffect(showHome, recentExportsRefreshKey) {
+    LaunchedEffect(showHome, recentExportsRefreshKey, recentExportsLimit) {
         if (!showHome) return@LaunchedEffect
         isLoadingRecentExports = true
         recentExportsLoadFailed = false
         try {
-            recentExports = withContext(Dispatchers.IO) {
-                queryRecentVyroCutExports(context)
+            val page = withContext(Dispatchers.IO) {
+                queryRecentVyroCutExports(context, limit = recentExportsLimit)
             }
+            recentExports = page.items
+            recentExportsHasMore = page.hasMore
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            recentExports = emptyList()
+            recentExportsHasMore = false
             recentExportsLoadFailed = true
         } finally {
             isLoadingRecentExports = false
@@ -4128,7 +4132,14 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     recentExports = recentExports,
                     isLoadingRecentExports = isLoadingRecentExports,
                     recentExportsLoadFailed = recentExportsLoadFailed,
-                    onRefreshExports = { recentExportsRefreshKey++ },
+                    recentExportsHasMore = recentExportsHasMore,
+                    onRefreshExports = {
+                        recentExportsLimit = DEFAULT_EXPORT_HISTORY_LIMIT
+                        recentExportsRefreshKey++
+                    },
+                    onLoadMoreExports = {
+                        recentExportsLimit = nextExportHistoryLimit(recentExportsLimit)
+                    },
                     onOpenExport = { export ->
                         val uri = Uri.parse(export.contentUri)
                         val open = Intent(Intent.ACTION_VIEW).apply {

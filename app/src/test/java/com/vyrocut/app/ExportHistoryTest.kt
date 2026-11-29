@@ -90,4 +90,37 @@ class ExportHistoryTest {
         assertEquals("Dimensions unavailable", formatExportHistoryResolution(0, 1080))
         assertEquals("Dimensions unavailable", formatExportHistoryResolution(1920, -1))
     }
+
+    @Test
+    fun historyPageReportsMoreOnlyForAdditionalValidExports() {
+        val allItems = listOf(
+            item("newest.mp4", 30),
+            item("../unsafe.mp4", 25),
+            item("middle.mp4", 20),
+            item("oldest.mp4", 10),
+        )
+        val page = recentExportHistoryPage(allItems, limit = 2)
+        assertEquals(listOf("newest.mp4", "middle.mp4"), page.items.map { it.displayName })
+        assertTrue(page.hasMore)
+
+        val completePage = recentExportHistoryPage(allItems, limit = 3)
+        assertEquals(
+            listOf("newest.mp4", "middle.mp4", "oldest.mp4"),
+            completePage.items.map { it.displayName },
+        )
+        assertTrue(!completePage.hasMore)
+        assertTrue(recentExportHistoryPage(emptyList(), limit = 2).items.isEmpty())
+        assertTrue(!recentExportHistoryPage(emptyList(), limit = 2).hasMore)
+        assertTrue(!recentExportHistoryPage(listOf(item("only.mp4", 1)), limit = 1).hasMore)
+        assertTrue(!recentExportHistoryPage(listOf(item("only.mp4", 1)), limit = 0).hasMore)
+    }
+
+    @Test
+    fun nextHistoryLimitAdvancesByFiveAndSaturatesSafely() {
+        assertEquals(10, nextExportHistoryLimit(5))
+        assertEquals(15, nextExportHistoryLimit(10))
+        assertEquals(10, nextExportHistoryLimit(-1))
+        assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE - 1))
+        assertEquals(Int.MAX_VALUE, nextExportHistoryLimit(Int.MAX_VALUE))
+    }
 }

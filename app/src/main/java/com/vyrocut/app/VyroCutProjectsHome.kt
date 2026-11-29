@@ -44,7 +44,9 @@ internal fun VyroCutProjectsHome(
     recentExports: List<ExportHistoryItem> = emptyList(),
     isLoadingRecentExports: Boolean = false,
     recentExportsLoadFailed: Boolean = false,
+    recentExportsHasMore: Boolean = false,
     onRefreshExports: () -> Unit = {},
+    onLoadMoreExports: () -> Unit = {},
     onOpenExport: (ExportHistoryItem) -> Unit = {},
     onShareExport: (ExportHistoryItem) -> Unit = {},
 ) {
@@ -311,28 +313,7 @@ internal fun VyroCutProjectsHome(
             }
         }
         when {
-            isLoadingRecentExports -> item {
-                Text(
-                    "Checking Movies/VyroCut…",
-                    color = HomeMuted,
-                    fontSize = VyroCutTypography.LabelSp.sp,
-                )
-            }
-            recentExportsLoadFailed -> item {
-                Text(
-                    "Couldn't read saved exports. Check access to the Movies library and refresh.",
-                    color = HomeMuted,
-                    fontSize = VyroCutTypography.LabelSp.sp,
-                )
-            }
-            recentExports.isEmpty() -> item {
-                Text(
-                    "No recent MP4 exports found.",
-                    color = HomeMuted,
-                    fontSize = VyroCutTypography.LabelSp.sp,
-                )
-            }
-            else -> items(recentExports, key = { it.contentUri }) { export ->
+            recentExports.isNotEmpty() -> items(recentExports, key = { it.contentUri }) { export ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
                     color = HomePanel,
@@ -373,6 +354,59 @@ internal fun VyroCutProjectsHome(
                             }
                         }
                     }
+                }
+            }
+            isLoadingRecentExports -> item {
+                Text(
+                    "Checking Movies/VyroCut…",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+            recentExportsLoadFailed -> item {
+                Text(
+                    "Couldn't read saved exports. Check access to the Movies library and refresh.",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+            else -> item {
+                Text(
+                    "No recent MP4 exports found.",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+        }
+        if (recentExports.isNotEmpty() && isLoadingRecentExports) {
+            item {
+                Text(
+                    "Checking for more exports…",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+        }
+        if (recentExports.isNotEmpty() && recentExportsLoadFailed) {
+            item {
+                Text(
+                    "Couldn't refresh saved exports. Your loaded list is still shown.",
+                    color = HomeMuted,
+                    fontSize = VyroCutTypography.LabelSp.sp,
+                )
+            }
+        }
+        if (recentExportsHasMore) {
+            item {
+                TextButton(
+                    onClick = onLoadMoreExports,
+                    enabled = !isLoadingRecentExports,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(
+                        if (isLoadingRecentExports) "Loading…" else "Show 5 more",
+                        color = HomeAccent,
+                    )
                 }
             }
         }

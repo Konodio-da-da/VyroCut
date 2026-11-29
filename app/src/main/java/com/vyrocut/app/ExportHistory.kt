@@ -20,16 +20,21 @@ internal data class ExportHistoryItem(
     val heightPx: Int,
 )
 
+internal data class ExportHistoryPage(
+    val items: List<ExportHistoryItem>,
+    val hasMore: Boolean,
+)
+
 /**
  * Keeps only valid MediaStore content URIs and MP4 display names, then orders
- * entries newest-first. Ties are deterministic so recomposition is stable.
+ * entries newest-first. Ties are deterministic so the visible list is stable.
  */
-internal fun recentExportHistory(
+internal fun recentExportHistoryPage(
     items: List<ExportHistoryItem>,
     limit: Int = DEFAULT_EXPORT_HISTORY_LIMIT,
-): List<ExportHistoryItem> {
-    if (limit <= 0) return emptyList()
-    return items.asSequence()
+): ExportHistoryPage {
+    if (limit <= 0) return ExportHistoryPage(emptyList(), hasMore = false)
+    val filtered = items.asSequence()
         .filter { item ->
             item.contentUri.startsWith("content://") &&
                 normalizePublishedExportFileName(item.displayName) != null
@@ -39,8 +44,25 @@ internal fun recentExportHistory(
                 .thenBy { it.displayName.lowercase(Locale.ROOT) }
                 .thenBy { it.contentUri },
         )
-        .take(limit)
         .toList()
+    return ExportHistoryPage(
+        items = filtered.take(limit),
+        hasMore = filtered.size > limit,
+    )
+}
+
+internal fun recentExportHistory(
+    items: List<ExportHistoryItem>,
+    limit: Int = DEFAULT_EXPORT_HISTORY_LIMIT,
+): List<ExportHistoryItem> = recentExportHistoryPage(items, limit).items
+
+internal fun nextExportHistoryLimit(currentLimit: Int): Int {
+    val current = currentLimit.coerceAtLeast(DEFAULT_EXPORT_HISTORY_LIMIT)
+    return if (current > Int.MAX_VALUE - DEFAULT_EXPORT_HISTORY_LIMIT) {
+        Int.MAX_VALUE
+    } else {
+        current + DEFAULT_EXPORT_HISTORY_LIMIT
+    }
 }
 
 internal fun formatExportHistoryDuration(durationMs: Long): String {
@@ -79,8 +101,8 @@ internal fun formatExportHistoryResolution(widthPx: Int, heightPx: Int): String 
 internal fun queryRecentVyroCutExports(
     context: Context,
     limit: Int = DEFAULT_EXPORT_HISTORY_LIMIT,
-): List<ExportHistoryItem> {
-    if (limit <= 0) return emptyList()
+): ExportHistoryPage {
+    if (limit <= 0) return ExportHistoryPage(emptyList(), hasMore = false)
     val projection = arrayOf(
         MediaStore.Video.Media._ID,
         MediaStore.Video.Media.DISPLAY_NAME,
@@ -132,7 +154,7 @@ internal fun queryRecentVyroCutExports(
             }
         }
     }
-    return recentExportHistory(items, limit)
+    return recentExportHistoryPage(items, limit)
 }
 
 private fun Cursor.longOrZero(index: Int): Long =
