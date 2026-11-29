@@ -222,3 +222,29 @@ internal fun editorHeaderShowsBrandTitle(
 /** Kept as a small compatibility helper for callers that only need the preview height. */
 internal fun editorPreviewHeightDp(windowHeightDp: Int): Int =
     editorLayoutMetrics(windowHeightDp).previewHeightDp
+
+
+/** Bounded vertical regions keep the editor chrome fixed while only timeline/tool content scrolls. */
+internal data class EditorWorkspaceVerticalMetrics(
+    val timelineViewportMaxHeightDp: Int,
+    val toolPanelMaxHeightDp: Int,
+    val previewHeightReductionDp: Int,
+)
+
+internal fun editorWorkspaceVerticalMetrics(
+    windowHeightDp: Int,
+    hasExpandedToolPanel: Boolean,
+): EditorWorkspaceVerticalMetrics {
+    val safeHeight = windowHeightDp.takeIf { it > 0 } ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
+    val timelineFraction = if (hasExpandedToolPanel) 0.16f else 0.24f
+    return EditorWorkspaceVerticalMetrics(
+        timelineViewportMaxHeightDp = (safeHeight * timelineFraction).roundToInt()
+            .coerceIn(112, if (hasExpandedToolPanel) 160 else 240),
+        toolPanelMaxHeightDp = (safeHeight * 0.20f).roundToInt().coerceIn(112, 180),
+        previewHeightReductionDp = if (hasExpandedToolPanel) {
+            (safeHeight * 0.04f).roundToInt().coerceAtLeast(12)
+        } else {
+            0
+        },
+    )
+}
