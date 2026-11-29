@@ -1,3 +1,10 @@
+## Contextual editor panels and export drawer — 29 November 2026
+- The bottom tool dock now behaves contextually: tapping the active tool closes its panel, while tapping another tool switches directly to that panel. Export resolution, FPS, bitrate, size estimate, and Export MP4 controls are hidden from the default editing workspace and appear only after selecting Export.
+- Export progress, cancellation, completion, and failure status remain visible independently of the selected tool so an active render is never hidden by panel navigation.
+- The export-start callback is extracted from the deeply nested Compose click lambda into a regular local function. This addresses CI run #1007, which failed with Kotlin's JVM MethodTooLargeException in the editor BoxWithConstraints lambda.
+- Added a pure JVM regression test for panel toggle/switch behavior. The outer editor remains vertically scrollable when opened content exceeds the viewport; this change removes always-visible export settings from the default workspace rather than claiming device-level fixed-height fit.
+- CapCut mobile workflow references show a stable preview/timeline workspace with a context-sensitive bottom toolbar and selection-specific sub-tools; VyroCut adopts that interaction pattern without copying CapCut assets or implementation.
+
 ## Selected sticker fade reset — 29 November 2026
 - The expanded controls for the selected sticker now provide a Reset action for both fade ramps. It clears fade-in and fade-out to the shared zero-duration default while preserving the sticker's symbol/asset, position, size, rotation, opacity, clip-local IN/OUT interval, and other layers.
 - The action is disabled when both fades are already zero and uses the existing project-change, undo, persistence, and active preview-effect refresh path. The panel's compact action-button padding is now named generically in the design system, with the old token retained as a compatibility alias.
