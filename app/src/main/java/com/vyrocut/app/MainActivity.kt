@@ -2347,6 +2347,13 @@ private fun VyroCutApp() {
                         fontScale = LocalDensity.current.fontScale,
                         hasPreviewRelinkAction = selectedClip?.uri?.let { it in missingMediaUris } == true,
                     )
+                    val workspaceVerticalMetrics = editorWorkspaceVerticalMetrics(
+                        windowHeightDp = maxHeight.value.roundToInt(),
+                        hasExpandedToolPanel = activeTool !in setOf("Edit", ""),
+                    )
+                    val workspacePreviewHeightDp = (
+                        editorMetrics.previewHeightDp - workspaceVerticalMetrics.previewHeightReductionDp
+                    ).coerceAtLeast(MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP)
                     val compactClipActionLabels = editorMetrics.useCompactClipActionLabels
                     val clipActionScrollState = rememberScrollState()
                     val clipActionContentPadding = PaddingValues(
@@ -2372,7 +2379,6 @@ private fun VyroCutApp() {
                     ).sp
             Column(
                 Modifier.fillMaxSize()
-                    .verticalScroll(rememberScrollState())
                     .padding(horizontal = editorMetrics.contentPaddingHorizontalDp.dp, vertical = editorMetrics.contentPaddingVerticalDp.dp),
                 verticalArrangement = Arrangement.spacedBy(editorMetrics.sectionSpacingDp.dp)
             ) {
@@ -2389,7 +2395,7 @@ private fun VyroCutApp() {
                     onSave = { saveProject(clips) },
                 )
                 Box(
-                    Modifier.fillMaxWidth().height(editorMetrics.previewHeightDp.dp)
+                    Modifier.fillMaxWidth().height(workspacePreviewHeightDp.dp)
                         .background(canvasBackground, RoundedCornerShape(VyroCutEditorChromeMetrics.PreviewCanvasCornerDp.dp)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -2603,8 +2609,13 @@ private fun VyroCutApp() {
                         }
                     }
                 }
-                TimelineEditorStrip(
-                    clips = clips,
+                Box(
+                    Modifier.fillMaxWidth()
+                        .heightIn(max = workspaceVerticalMetrics.timelineViewportMaxHeightDp.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    TimelineEditorStrip(
+                        clips = clips,
                     audioTracks = audioTrackClips,
                     audioWaveforms = audioWaveforms,
                     audioWaveformLoadStates = audioWaveformLoadStates,
@@ -2627,7 +2638,8 @@ private fun VyroCutApp() {
                     onSelectTimedEffect = timelineEditorCallbacks.onSelectTimedEffect,
                     onEditTimedEffectSegment = timelineEditorCallbacks.onEditTimedEffectSegment,
                     onEditStickerOverlay = timelineEditorCallbacks.onEditStickerOverlay,
-                )
+                    )
+                }
 
                 Box(
                     modifier = Modifier.fillMaxWidth().then(
@@ -2767,6 +2779,11 @@ private fun VyroCutApp() {
                         }
                     }
                 )
+                Column(
+                    Modifier.fillMaxWidth()
+                        .heightIn(max = workspaceVerticalMetrics.toolPanelMaxHeightDp.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
                 if (activeTool == "Ratio" || activeTool == "Canvas") {
                     Column(
                         Modifier.fillMaxWidth().background(
@@ -4451,6 +4468,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     }
                 }
                                     }
+                }
                 }
                 if (shouldShowExportStatusCard(exportUiStage, isExporting)) {
                     Column(
