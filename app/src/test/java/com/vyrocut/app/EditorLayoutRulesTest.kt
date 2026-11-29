@@ -418,9 +418,9 @@ class EditorLayoutRulesTest {
         val open = editorWorkspaceVerticalMetrics(800, hasExpandedToolPanel = true)
 
         assertEquals(192, closed.timelineViewportMaxHeightDp)
-        assertEquals(128, open.timelineViewportMaxHeightDp)
-        assertEquals(160, closed.toolPanelMaxHeightDp)
-        assertEquals(160, open.toolPanelMaxHeightDp)
+        assertEquals(112, open.timelineViewportMaxHeightDp)
+        assertEquals(128, closed.toolPanelMaxHeightDp)
+        assertEquals(128, open.toolPanelMaxHeightDp)
         assertEquals(0, closed.previewHeightReductionDp)
         assertEquals(32, open.previewHeightReductionDp)
     }
@@ -430,11 +430,11 @@ class EditorLayoutRulesTest {
         val short = editorWorkspaceVerticalMetrics(480, hasExpandedToolPanel = true)
         val invalid = editorWorkspaceVerticalMetrics(0, hasExpandedToolPanel = false)
 
-        assertEquals(112, short.timelineViewportMaxHeightDp)
-        assertEquals(112, short.toolPanelMaxHeightDp)
+        assertEquals(88, short.timelineViewportMaxHeightDp)
+        assertEquals(96, short.toolPanelMaxHeightDp)
         assertEquals(20, short.previewHeightReductionDp)
-        assertEquals(240, invalid.timelineViewportMaxHeightDp)
-        assertEquals(180, invalid.toolPanelMaxHeightDp)
+        assertEquals(192, invalid.timelineViewportMaxHeightDp)
+        assertEquals(128, invalid.toolPanelMaxHeightDp)
     }
 
 }
