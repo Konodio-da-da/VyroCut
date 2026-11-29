@@ -279,7 +279,7 @@ class TimelineVisualMetricsTest {
         assertNull(timelineTimedEffectDisplayLabel("Vignette", 40, 120f, true, 48f, 1f))
         assertEquals(
             "Vignette",
-            timelineTimedEffectDisplayLabel("Vignette", 40, 100f, false, 0f, 2f),
+            timelineTimedEffectDisplayLabel("Vignette", 40, 102f, false, 0f, 2f),
         )
         assertEquals(
             "40%",
