@@ -6440,6 +6440,7 @@ private fun TimelineEditorStrip(
                                 )
                                 bounds?.let { effectBounds ->
                                     val isSelected = selectedTimedEffectSelection == (clip.id to segment.id)
+                                    val isEnabled = isClipTimedEffectSegmentEnabled(segment)
                                     val handleHitWidthDp = timelineTrimHandleHitWidthDp(effectBounds.widthPx)
                                     val labelInsetDp = timelineTimedEffectLabelHorizontalInsetDp(
                                         isSelected = isSelected,
@@ -6463,7 +6464,11 @@ private fun TimelineEditorStrip(
                                             .width(effectBounds.widthPx.dp)
                                             .fillMaxHeight()
                                             .background(
-                                                VyroCutPalette.TimelineTimedEffectFill,
+                                                if (isEnabled) {
+                                                    VyroCutPalette.TimelineTimedEffectFill
+                                                } else {
+                                                    VyroCutPalette.TimelineTimedEffectDisabledFill
+                                                },
                                                 RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
                                             )
                                             .border(
@@ -6493,7 +6498,11 @@ private fun TimelineEditorStrip(
                                                                 VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp
                                                             ).dp,
                                                     ),
-                                                color = VyroCutPalette.TimelineTimedEffectAccent,
+                                                color = if (isEnabled) {
+                                                    VyroCutPalette.TimelineTimedEffectAccent
+                                                } else {
+                                                    VyroCutPalette.TimelineTimedEffectDisabledAccent
+                                                },
                                                 fontSize = TIMELINE_CLIP_META_FONT_SP.sp,
                                                 maxLines = 1,
                                                 softWrap = false,

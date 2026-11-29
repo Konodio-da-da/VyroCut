@@ -85,6 +85,10 @@ internal fun isClipTimedEffectSegmentActiveAtUs(
     presentationTimeUs >= 0L &&
         isClipTimedEffectSegmentActiveAtMs(segment, presentationTimeUs / 1_000L)
 
+/** A zero-strength interval remains editable but contributes no rendered effect. */
+internal fun isClipTimedEffectSegmentEnabled(segment: ClipTimedEffectSegment): Boolean =
+    segment.intensity > MIN_CREATIVE_EFFECT_INTENSITY
+
 /** Maps a clip-local effect interval to a future effect-track row. */
 internal fun calculateClipTimedEffectSegmentTimelineBounds(
     trackWidthPx: Float,

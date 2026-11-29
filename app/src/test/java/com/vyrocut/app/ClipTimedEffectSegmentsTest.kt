@@ -455,6 +455,35 @@ class ClipTimedEffectSegmentsTest {
         assertNull(calculateClipTimedEffectDragDeltaMs(1f, 100f, 0L))
     }
     @Test
+    fun zeroStrengthTimedEffectRemainsTimedButProducesNoRendererEffect() {
+        val disabled = ClipTimedEffectSegment(
+            "disabled",
+            ClipCreativeEffectPreset.VIGNETTE,
+            intensity = 0,
+            startMs = 1_000L,
+            endMs = 3_000L,
+        )
+
+        assertFalse(isClipTimedEffectSegmentEnabled(disabled))
+        assertTrue(isClipTimedEffectSegmentActiveAtMs(disabled, 1_500L))
+        assertEquals(
+            listOf(disabled),
+            activeClipTimedEffectSegmentsAtMs(listOf(disabled), 1_500L, 5_000L),
+        )
+        assertEquals(
+            emptyList<ClipVisualEffectSpec>(),
+            createClipTimedEffectSpecsAtMs(listOf(disabled), 1_500L, 5_000L),
+        )
+
+        val enabled = disabled.copy(intensity = 1)
+        assertTrue(isClipTimedEffectSegmentEnabled(enabled))
+        assertEquals(
+            listOf(ClipVisualEffectSpec(ClipVisualEffectType.VIGNETTE, 0.01f)),
+            createClipTimedEffectSpecsAtMs(listOf(enabled), 1_500L, 5_000L),
+        )
+    }
+
+    @Test
     fun updatingTimedEffectIntensityPreservesPresetIntervalAndOtherSegments() {
         val selected = ClipTimedEffectSegment(
             "selected",

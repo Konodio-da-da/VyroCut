@@ -257,7 +257,13 @@ internal fun timelineTimedEffectAccessibilityLabel(
         else -> "Timed effect"
     }
     val selectionPrefix = if (isSelected) "Selected " else ""
-    return selectionPrefix + effectName + ", " + intensity.coerceIn(0, 100) + " percent intensity"
+    val safeIntensity = intensity.coerceIn(0, 100)
+    val intensityDescription = if (safeIntensity == 0) {
+        "disabled, 0 percent intensity"
+    } else {
+        "$safeIntensity percent intensity"
+    }
+    return selectionPrefix + effectName + ", " + intensityDescription
 }
 
 

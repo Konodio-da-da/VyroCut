@@ -696,3 +696,9 @@ A control is only considered complete when its operation is connected to the pro
 - Export status and completion cards now show monotonic elapsed time measured with Android's `SystemClock.elapsedRealtime()`. No ETA is shown because Media3's percentage callback does not provide a reliable completion estimate.
 - Timing includes preparation, rendering, verification, and publication, then freezes when the export completes, fails, or is cancelled.
 - Added pure JVM formatting coverage for sub-second, minute, hour, multi-hour, and negative values. Transformer progress, cancellation, validation, and MediaStore publication are unchanged; on-device timing/display still requires device verification.
+
+## 2026-11-29 — Zero-strength timed-effect timeline state
+- Timed-effect segments at 0% intensity remain on their original clip-local interval so users can restore strength without recreating the segment, but they contribute no preview/export effect.
+- The timeline now uses a dedicated muted fill and label token for those zero-strength intervals; selected borders and trim handles continue to communicate selection.
+- Accessibility descriptions explicitly identify 0% segments as disabled. Added pure JVM tests for interval retention, empty renderer specs at 0%, the 1% enabled boundary, label wording, and disabled-palette text contrast.
+- Media3 effect construction, preview/export timing, source-time rebasing, undo/redo, project persistence, and interval edit operations are unchanged. Actual timeline appearance and preview/export behavior still require device validation.

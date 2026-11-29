@@ -45,6 +45,18 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun disabledTimedEffectPaletteUsesReadableMutedTokens() {
+        assertEquals(VyroCutPalette.SurfaceBadge, VyroCutPalette.TimelineTimedEffectDisabledFill)
+        assertEquals(VyroCutPalette.TextMuted, VyroCutPalette.TimelineTimedEffectDisabledAccent)
+        assertTrue(
+            contrastRatio(
+                VyroCutPalette.TimelineTimedEffectDisabledAccent,
+                VyroCutPalette.TimelineTimedEffectDisabledFill,
+            ) >= 4.5,
+        )
+    }
+
+    @Test
     fun semanticCanvasAndMediaColorsStayCentralized() {
         assertEquals(Color.Black, VyroCutPalette.CanvasBlack)
         assertEquals(Color.White, VyroCutPalette.CanvasWhite)
