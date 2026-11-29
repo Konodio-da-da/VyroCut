@@ -166,19 +166,38 @@ internal fun exportCancellationMessage(status: ExportTemporaryCleanupStatus): St
 internal data class ExportCompletionSummary(
     val verifiedOutput: String?,
     val exportSettings: List<String>,
+    val publishedFileName: String? = null,
 )
 
 internal fun buildExportCompletionSummary(
     verifiedOutput: String?,
     exportSettings: List<String>,
+    publishedFileName: String? = null,
 ): ExportCompletionSummary? {
     val cleanOutput = verifiedOutput?.trim()?.takeIf { it.isNotEmpty() }
     val cleanSettings = exportSettings.map { it.trim() }.filter { it.isNotEmpty() }
-    if (cleanOutput == null && cleanSettings.isEmpty()) return null
+    val cleanFileName = normalizePublishedExportFileName(publishedFileName)
+    if (cleanOutput == null && cleanSettings.isEmpty() && cleanFileName == null) return null
     return ExportCompletionSummary(
         verifiedOutput = cleanOutput,
         exportSettings = cleanSettings,
+        publishedFileName = cleanFileName,
     )
+}
+
+/**
+ * Accepts a single MP4 display name, never a path or control-character payload.
+ * MediaStore DISPLAY_NAME is the same source filename used by the publisher.
+ */
+internal fun normalizePublishedExportFileName(fileName: String?): String? {
+    val candidate = fileName?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+    if (candidate == "." || candidate == "..") return null
+    if (candidate.any { character ->
+        character == '/' || character == '\\' ||
+            character.code in 0..31 || character.code in 127..159
+    }) return null
+    if (candidate.substringBeforeLast('.', "").isBlank()) return null
+    return candidate.takeIf { it.endsWith(".mp4", ignoreCase = true) }
 }
 
 /** Reasons the Android Sharesheet could not be opened for a verified export. */

@@ -203,6 +203,58 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun completionSummaryIncludesTheExactPublishedMediaStoreFileName() {
+        val verifiedOutput = "1920 × 1080 • 00:10 • 1.0 MiB actual • H.264 + AAC"
+        val fileName = "VyroCut_1764440000000.mp4"
+
+        assertEquals(
+            ExportCompletionSummary(
+                verifiedOutput = verifiedOutput,
+                exportSettings = listOf("1080p", "MP4"),
+                publishedFileName = fileName,
+            ),
+            buildExportCompletionSummary(
+                verifiedOutput = verifiedOutput,
+                exportSettings = listOf("1080p", "MP4"),
+                publishedFileName = "  $fileName  ",
+            ),
+        )
+    }
+
+    @Test
+    fun publishedFileNameValidationRejectsPathsControlsAndNonMp4Names() {
+        assertEquals(
+            "VyroCut_1764440000000.MP4",
+            normalizePublishedExportFileName(" VyroCut_1764440000000.MP4 "),
+        )
+        listOf(
+            null,
+            "",
+            "   ",
+            "../clip.mp4",
+            "folder/clip.mp4",
+            "folder\\clip.mp4",
+            "clip\nname.mp4",
+            "clip.mov",
+            ".mp4",
+        ).forEach { fileName ->
+            assertNull(normalizePublishedExportFileName(fileName))
+        }
+    }
+
+    @Test
+    fun publishedFileNameCanStandAloneWhenOtherCompletionMetadataIsUnavailable() {
+        assertEquals(
+            ExportCompletionSummary(
+                verifiedOutput = null,
+                exportSettings = emptyList(),
+                publishedFileName = "clip.mp4",
+            ),
+            buildExportCompletionSummary(null, emptyList(), "clip.mp4"),
+        )
+    }
+
+    @Test
     fun shareFailureMessagesOfferSpecificRecoveryWithoutClaimingSuccess() {
         assertEquals(
             "Android couldn't find an app to share this MP4. Install or enable a sharing app, then try again.",

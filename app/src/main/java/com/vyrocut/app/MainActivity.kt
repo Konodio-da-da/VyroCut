@@ -2800,6 +2800,8 @@ private fun VyroCutApp() {
                                                                     exportAudioBitrate.summaryLabel,
                                                                     "MP4",
                                                                 ),
+                                                                // publishExportToMovies uses this exact name for MediaStore DISPLAY_NAME.
+                                                                publishedFileName = outputFile.name,
                                                             )
                                                             exportUiStage = ExportUiStage.COMPLETE
                                                             exportMessage = "Export complete • Video frames and saved MP4 copy verified; " +
@@ -4671,6 +4673,23 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             fontSize = VyroCutTypography.CaptionSp.sp,
                             fontWeight = FontWeight.Bold,
                         )
+                        summary.publishedFileName?.let { fileName ->
+                            Text(
+                                "SAVED FILE",
+                                color = StudioMuted,
+                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Text(
+                                fileName,
+                                color = StudioText,
+                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
                         summary.verifiedOutput?.let { output ->
                             Text(
                                 "VERIFIED OUTPUT",
