@@ -43,9 +43,9 @@ private fun safeEditorFontScale(fontScale: Float): Float =
 /**
  * Small, pure layout values shared by the editor screen.
  *
- * The whole editor remains vertically scrollable. Tight windows reclaim a
- * little more space from outer padding and section gaps without hiding tools,
- * reducing touch targets, or changing timeline/playback geometry.
+ * The editor chrome stays fixed. The timeline and contextual tool panel use
+ * separate bounded vertical viewports so only dense content scrolls; compact
+ * windows reclaim space without reducing interactive touch targets.
  */
 internal data class EditorLayoutMetrics(
     val previewHeightDp: Int,
@@ -239,8 +239,8 @@ internal fun editorWorkspaceVerticalMetrics(
     val timelineFraction = if (hasExpandedToolPanel) 0.16f else 0.24f
     return EditorWorkspaceVerticalMetrics(
         timelineViewportMaxHeightDp = (safeHeight * timelineFraction).roundToInt()
-            .coerceIn(112, if (hasExpandedToolPanel) 160 else 240),
-        toolPanelMaxHeightDp = (safeHeight * 0.20f).roundToInt().coerceIn(112, 180),
+            .coerceIn(if (hasExpandedToolPanel) 88 else 112, if (hasExpandedToolPanel) 144 else 240),
+        toolPanelMaxHeightDp = (safeHeight * 0.16f).roundToInt().coerceIn(96, 144),
         previewHeightReductionDp = if (hasExpandedToolPanel) {
             (safeHeight * 0.04f).roundToInt().coerceAtLeast(12)
         } else {
