@@ -1,3 +1,8 @@
+## Export status semantic color consolidation — 29 November 2026
+- The export progress label now uses semantic design-system colors: active/preparing/rendering/verifying and completed states use the active accent, failures use the danger role, cancellations use muted text, and idle uses the existing muted text role.
+- The mapping is centralized in `exportProgressStatusColor()` and the palette aliases preserve existing ARGB values. This corrects failed/cancelled labels appearing in the same accent color as successful progress without changing progress percentages, stage transitions, Transformer callbacks, cancellation, verification, or MediaStore publication.
+- Added a pure JVM regression test for every export stage. Color contrast continues to rely on the existing design-system contrast tests; actual UI rendering still requires Android-device validation.
+
 ## Export remaining-time confidence guard — 29 November 2026
 - The render-time estimate stays hidden until Media3 reports at least 5% progress and at least 10 seconds have elapsed in the rendering phase. This avoids presenting extreme, unstable estimates from the first few progress callbacks while preserving the existing elapsed/progress estimate after both thresholds are met.
 - The guard is presentation-only: Media3 progress polling, monotonic percentage handling, the 99% rendering cap, preparation/verification stages, cancellation, decoded-media validation, and MediaStore publication are unchanged.

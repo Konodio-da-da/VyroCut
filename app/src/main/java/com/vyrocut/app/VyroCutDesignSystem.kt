@@ -54,6 +54,11 @@ internal object VyroCutPalette {
     val OnDanger = Color.Black
     val Outline = Color(0xFF39423F)
 
+    // Export status labels distinguish active, failed, and cancelled work.
+    val ExportStatusActive = Accent
+    val ExportStatusFailed = Danger
+    val ExportStatusCancelled = TextMuted
+
     // Semantic media/canvas colors: keep true black/white distinct from UI text.
     val CanvasBlack = Color.Black
     val CanvasWhite = Color.White

@@ -4410,7 +4410,7 @@ private fun VyroCutApp() {
                             Spacer(Modifier.weight(1f))
                             Text(
                                 progressPresentation.percent?.let { "$it%" } ?: progressPresentation.progressLabel,
-                                color = StudioAccent,
+                                color = exportProgressStatusColor(exportUiStage),
                                 fontSize = VyroCutTypography.LabelSp.sp,
                                 fontWeight = FontWeight.Bold,
                             )

@@ -231,6 +231,21 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun exportProgressStatusUsesSemanticPaletteColorsForEveryStage() {
+        assertEquals(VyroCutPalette.TextMuted, exportProgressStatusColor(ExportUiStage.IDLE))
+        listOf(
+            ExportUiStage.PREPARING,
+            ExportUiStage.RENDERING,
+            ExportUiStage.VERIFYING,
+            ExportUiStage.COMPLETE,
+        ).forEach { stage ->
+            assertEquals(stage.name, VyroCutPalette.ExportStatusActive, exportProgressStatusColor(stage))
+        }
+        assertEquals(VyroCutPalette.Danger, exportProgressStatusColor(ExportUiStage.FAILED))
+        assertEquals(VyroCutPalette.TextMuted, exportProgressStatusColor(ExportUiStage.CANCELLED))
+    }
+
+    @Test
     fun remainingRenderEstimateUsesOnlyValidIntermediateProgress() {
         assertNull(estimateExportRemainingTimeMs(null, 30_000L))
         assertNull(estimateExportRemainingTimeMs(0, 30_000L))

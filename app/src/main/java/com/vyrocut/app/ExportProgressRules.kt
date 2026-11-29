@@ -26,6 +26,17 @@ internal enum class ExportUiStage(val label: String) {
     CANCELLED("Export cancelled"),
 }
 
+/** Uses semantic palette roles so terminal export states cannot look successful. */
+internal fun exportProgressStatusColor(stage: ExportUiStage) = when (stage) {
+    ExportUiStage.IDLE -> VyroCutPalette.TextMuted
+    ExportUiStage.PREPARING,
+    ExportUiStage.RENDERING,
+    ExportUiStage.VERIFYING,
+    ExportUiStage.COMPLETE -> VyroCutPalette.ExportStatusActive
+    ExportUiStage.FAILED -> VyroCutPalette.ExportStatusFailed
+    ExportUiStage.CANCELLED -> VyroCutPalette.ExportStatusCancelled
+}
+
 /**
  * Accepts only valid Media3 percentage values and prevents a delayed callback
  * from making the visible progress move backwards.
