@@ -6904,6 +6904,7 @@ private fun TimelineEditorStrip(
                                                 } else {
                                                     VyroCutPalette.TimelineTimedEffectDisabledAccent
                                                 },
+                                                fontWeight = timelineTimedEffectLabelWeight(isSelected),
                                                 fontSize = TIMELINE_CLIP_META_FONT_SP.sp,
                                                 maxLines = 1,
                                                 softWrap = false,

@@ -256,6 +256,21 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun selectedTimedEffectLabelUsesStrongWeightAndReservesExtraGlyphWidth() {
+        assertEquals(VyroCutTypography.StrongWeight, timelineTimedEffectLabelWeight(true))
+        assertEquals(VyroCutTypography.RegularWeight, timelineTimedEffectLabelWeight(false))
+
+        assertEquals(
+            "Vignette",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 56f, false, 0f, 1f),
+        )
+        assertEquals(
+            "40%",
+            timelineTimedEffectDisplayLabel("Vignette", 40, 56f, true, 0f, 1f),
+        )
+    }
+
+    @Test
     fun timedEffectTimelineLabelsDegradeGracefullyAsSegmentsGetNarrower() {
         assertEquals(
             "Vignette 40%",

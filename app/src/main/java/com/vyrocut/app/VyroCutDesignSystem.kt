@@ -486,6 +486,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val TimedEffectTrackHeightDp = 48
     const val TimedEffectLabelHorizontalPaddingDp = 4
     const val TimedEffectLabelGlyphWidthFactor = 0.58f
+    const val TimedEffectSelectedLabelGlyphWidthFactor = 0.64f
     // Shared edge-handle geometry for sticker overlays and timed effects.
     const val TrimHandleHitWidthDp = 48
     const val TrimHandleVisualWidthDp = 6

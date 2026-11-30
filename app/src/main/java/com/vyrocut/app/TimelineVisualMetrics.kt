@@ -70,6 +70,7 @@ internal const val TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP = VyroCutTimelineVisu
 internal const val TIMELINE_RULER_MIN_TICK_SPACING_DP = VyroCutTimelineVisualMetrics.RulerMinimumTickSpacingDp
 
 private const val TIMELINE_RULER_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.RulerLabelGlyphWidthFactor
+private const val TIMED_EFFECT_SELECTED_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.TimedEffectSelectedLabelGlyphWidthFactor
 private const val TIMELINE_RULER_LABEL_GAP_DP = VyroCutTimelineVisualMetrics.RulerLabelGapDp
 private const val MAX_TIMELINE_RULER_LABEL_CHARACTERS = VyroCutTimelineVisualMetrics.MaximumRulerLabelCharacters
 
@@ -154,6 +155,10 @@ internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
 
 /** Keeps selected text overlay labels distinct from neighboring inactive layers. */
 internal fun timelineTextOverlayLabelWeight(isSelected: Boolean) =
+    if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
+
+/** Keeps the active timed-effect label distinct from neighboring effect segments. */
+internal fun timelineTimedEffectLabelWeight(isSelected: Boolean) =
     if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
 
 /** Gives the active sticker a little more visual prominence without changing its track geometry. */
@@ -241,9 +246,13 @@ internal fun timelineTimedEffectDisplayLabel(
     val availableWidth = safeWidth - (handleInset * 2f) - (safetyPadding * 2f)
     if (!availableWidth.isFinite() || availableWidth <= 0f) return null
 
+    val glyphWidthFactor = if (isSelected) {
+        TIMED_EFFECT_SELECTED_LABEL_GLYPH_WIDTH_FACTOR
+    } else {
+        VyroCutTimelineVisualMetrics.TimedEffectLabelGlyphWidthFactor
+    }
     val estimatedCharacterWidth =
-        VyroCutTimelineVisualMetrics.ClipMetaFontSp.toFloat() *
-            VyroCutTimelineVisualMetrics.TimedEffectLabelGlyphWidthFactor * safeScale
+        VyroCutTimelineVisualMetrics.ClipMetaFontSp.toFloat() * glyphWidthFactor * safeScale
     fun fits(value: String): Boolean =
         value.length.toFloat() * estimatedCharacterWidth <= availableWidth + 0.01f
 
