@@ -57,7 +57,7 @@ class ExportProgressRulesTest {
     }
 
     @Test
-    fun preparationAndVerificationStayIndeterminateWithAccuratePhaseCopy() {
+    fun preparationVerificationAndPublicationStayIndeterminateWithAccuratePhaseCopy() {
         assertEquals(
             ExportProgressPresentation(
                 percent = null,
@@ -72,7 +72,7 @@ class ExportProgressRulesTest {
                 percent = null,
                 isIndeterminate = true,
                 progressLabel = "Verifying…",
-                detailText = "Checking the rendered video, audio and saved MP4 copy before it appears in Movies.",
+                detailText = "Checking the rendered video and audio before the MP4 is published to Movies.",
             ),
             exportProgressPresentation(ExportUiStage.VERIFYING, 100),
         )
