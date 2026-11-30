@@ -6448,9 +6448,9 @@ private fun TimelineEditorStrip(
         gapPx = gap,
         minimumTickSpacingDp = timelineRulerMinimumTickSpacingDp(density.fontScale),
     )
+    // The endpoint can now receive a label even when it is a minor tick,
+    // so include it when estimating the widest timecode pill.
     val maxRulerLabelCharacters = timelineRulerTicks
-        .asSequence()
-        .filter { it.isMajor }
         .maxOfOrNull { formatTimelineRulerTimecode(it.timeMs).length }
         ?: 5
     val rulerLabelWidthDp = timelineRulerLabelWidthDp(
