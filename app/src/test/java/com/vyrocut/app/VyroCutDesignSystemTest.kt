@@ -14,6 +14,7 @@ class VyroCutDesignSystemTest {
         assertEquals(FontWeight.Medium, VyroCutTypography.MediumWeight)
         assertEquals(FontWeight.SemiBold, VyroCutTypography.EmphasisWeight)
         assertEquals(FontWeight.Bold, VyroCutTypography.StrongWeight)
+        assertEquals(FontWeight.ExtraBold, VyroCutTypography.ExtraStrongWeight)
     }
 
     @Test

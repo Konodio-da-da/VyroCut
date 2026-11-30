@@ -70,7 +70,6 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -2950,7 +2949,7 @@ private fun VyroCutApp() {
                             if (activeTool == "Ratio") "ASPECT RATIO" else "CANVAS BACKGROUND",
                             color = StudioText,
                             fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = VyroCutTypography.StrongWeight,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                             if (activeTool == "Ratio") {
@@ -2990,7 +2989,7 @@ private fun VyroCutApp() {
                                 "VIDEO EFFECTS",
                                 color = StudioText,
                                 fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = VyroCutTypography.StrongWeight,
                                 letterSpacing = VyroCutEffectsPanelMetrics.HeaderLetterSpacingSp.sp,
                             )
                             Spacer(Modifier.weight(1f))
@@ -3032,7 +3031,7 @@ private fun VyroCutApp() {
                                         category.label,
                                         color = StudioMuted,
                                         fontSize = VyroCutTypography.CaptionSp.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = VyroCutTypography.StrongWeight,
                                         letterSpacing = VyroCutEffectsPanelMetrics.CategoryLetterSpacingSp.sp,
                                     )
                                     Row(
@@ -3168,7 +3167,7 @@ private fun VyroCutApp() {
                                         "TIMED EFFECTS",
                                         color = StudioText,
                                         fontSize = VyroCutTypography.LabelSp.sp,
-                                        fontWeight = FontWeight.Bold,
+                                        fontWeight = VyroCutTypography.StrongWeight,
                                     )
                                     Spacer(Modifier.weight(1f))
                                     Text(
@@ -3263,7 +3262,7 @@ private fun VyroCutApp() {
                             if (activeTool == "Filters") "FILTERS" else "CLIP ADJUSTMENTS",
                             color = StudioText,
                             fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = VyroCutTypography.StrongWeight,
                             letterSpacing = VyroCutVisualPanelMetrics.HeaderLetterSpacingSp.sp
                         )
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
@@ -3368,7 +3367,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                             TextButton(
@@ -3392,7 +3391,7 @@ private fun VyroCutApp() {
                         )
                         val fadeRangeMaxMs = selectedClip.durationMs.toFloat().coerceAtLeast(1f)
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3406,7 +3405,7 @@ private fun VyroCutApp() {
                             colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3433,7 +3432,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneSectionGapDp.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
                         }
@@ -3507,7 +3506,7 @@ private fun VyroCutApp() {
                         }
                         if (selectedAudioTrack != null && selectedAudioTrack.type == selectedAudioTrackType) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text("${(audioTrackVolumeDraft * 100f).toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3523,7 +3522,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3542,7 +3541,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3564,7 +3563,7 @@ private fun VyroCutApp() {
                             val projectDurationMs = calculateTimelineDurationMs(clips.map { it.durationMs })
                             val maximumTimelineStartMs = (projectDurationMs - selectedAudioTrack.durationMs).coerceAtLeast(0L)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRIM MODE", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("TRIM MODE", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 FilterChip(
                                     selected = !rippleAudioTrimEnabled,
@@ -3578,7 +3577,7 @@ private fun VyroCutApp() {
                                 )
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackSourceStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3600,7 +3599,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackSourceEndDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3622,7 +3621,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = FontWeight.Bold)
+                                Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
                             }
@@ -3718,7 +3717,7 @@ private fun VyroCutApp() {
                         Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutTextPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutTextPanelMetrics.VerticalPaddingDp.dp),
                         verticalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.SectionGapDp.dp),
                     ) {
-                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = FontWeight.Bold, letterSpacing = VyroCutTextPanelMetrics.HeaderLetterSpacingSp.sp)
+                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutTextPanelMetrics.HeaderLetterSpacingSp.sp)
                         if (selectedClip == null) {
                             Text("Select a video clip before adding text.", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.HelperFontSizeSp.sp)
                         } else {
@@ -3761,7 +3760,7 @@ private fun VyroCutApp() {
                                 },
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SIZE", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                Text("SIZE", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
                                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
                                     listOf("Small" to 0.8f, "Medium" to 1f, "Large" to 1.25f).forEach { (label, scale) ->
@@ -3774,7 +3773,7 @@ private fun VyroCutApp() {
                                 }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("POSITION", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                Text("POSITION", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
                                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
                                     ClipTextPosition.values().forEach { position ->
@@ -3797,10 +3796,10 @@ private fun VyroCutApp() {
                                     "TIMING • ${formatTime(safeStartMs.toLong())} – ${formatTime(safeEndMs.toLong())}",
                                     color = StudioMuted,
                                     fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
-                                    fontWeight = FontWeight.Bold,
+                                    fontWeight = VyroCutTypography.StrongWeight,
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("IN", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                    Text("IN", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                     Slider(
                                         value = safeStartMs,
                                         onValueChange = { value ->
@@ -3815,7 +3814,7 @@ private fun VyroCutApp() {
                                     )
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("OUT", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = FontWeight.Bold)
+                                    Text("OUT", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                     Slider(
                                         value = safeEndMs,
                                         onValueChange = { value ->
@@ -3891,7 +3890,7 @@ private fun VyroCutApp() {
                             "EXPORT SETTINGS",
                             color = StudioText,
                             fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = VyroCutTypography.StrongWeight,
                         )
 val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
                 val displayedExportSize = exportCanvasSizeForPreset(
@@ -3933,7 +3932,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             "EXPORT SIZE",
                             color = StudioMuted,
                             fontSize = VyroCutTypography.ToolLabelSp.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = VyroCutTypography.StrongWeight,
                         )
                         Text(
                             "${displayedExportSize.widthPx} × ${displayedExportSize.heightPx} • ${exportResolutionPreset.label}",
@@ -3964,7 +3963,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     "TARGET FPS",
                     color = StudioMuted,
                     fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = VyroCutTypography.StrongWeight,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -3993,7 +3992,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     "VIDEO BITRATE",
                     color = StudioMuted,
                     fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = VyroCutTypography.StrongWeight,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -4022,7 +4021,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     "AUDIO BITRATE",
                     color = StudioMuted,
                     fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = VyroCutTypography.StrongWeight,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -4052,7 +4051,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         "Estimated MP4 size: ${formatExportSizeMiB(estimate.estimatedBytes)}",
                         color = StudioText,
                         fontSize = VyroCutTypography.CaptionSp.sp,
-                        fontWeight = FontWeight.SemiBold,
+                        fontWeight = VyroCutTypography.EmphasisWeight,
                     )
                     val estimateAssumptions = buildList {
                         if (estimate.usesAutomaticVideoBitrate) add("Auto video assumes Balanced")
@@ -4072,7 +4071,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.buttonColors(containerColor = StudioAccent, contentColor = VyroCutPalette.AccentInk)
                     ) {
-                        Text(exportActionButtonLabel(exportUiStage, isExporting), fontWeight = FontWeight.Bold)
+                        Text(exportActionButtonLabel(exportUiStage, isExporting), fontWeight = VyroCutTypography.StrongWeight)
                     }
                     if (isExporting) {
                         OutlinedButton(onClick = {
@@ -4476,7 +4475,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("TIMELINE", color = StudioMuted, fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp, letterSpacing = VyroCutTypography.TimelineSectionLetterSpacingSp.sp, fontWeight = FontWeight.Bold)
+                    Text("TIMELINE", color = StudioMuted, fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp, letterSpacing = VyroCutTypography.TimelineSectionLetterSpacingSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
                         Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
@@ -4746,14 +4745,14 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 exportUiStage.label,
                                 color = StudioText,
                                 fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = VyroCutTypography.EmphasisWeight,
                             )
                             Spacer(Modifier.weight(1f))
                             Text(
                                 progressPresentation.percent?.let { "$it%" } ?: progressPresentation.progressLabel,
                                 color = exportProgressStatusColor(exportUiStage),
                                 fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = VyroCutTypography.StrongWeight,
                             )
                         }
                         if (isExporting) {
@@ -4809,20 +4808,20 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             "EXPORT READY",
                             color = StudioAccent,
                             fontSize = VyroCutTypography.CaptionSp.sp,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = VyroCutTypography.StrongWeight,
                         )
                         summary.publishedFileName?.let { fileName ->
                             Text(
                                 "SAVED FILE",
                                 color = StudioMuted,
                                 fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = VyroCutTypography.StrongWeight,
                             )
                             Text(
                                 fileName,
                                 color = StudioText,
                                 fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = VyroCutTypography.EmphasisWeight,
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
@@ -4833,13 +4832,13 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 "VERIFIED OUTPUT",
                                 color = StudioMuted,
                                 fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = VyroCutTypography.StrongWeight,
                             )
                             Text(
                                 output,
                                 color = StudioText,
                                 fontSize = VyroCutTypography.BodySp.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = VyroCutTypography.EmphasisWeight,
                             )
                         }
                         if (summary.exportSettings.isNotEmpty()) {
@@ -4847,13 +4846,13 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 "EXPORT SETTINGS",
                                 color = StudioMuted,
                                 fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = VyroCutTypography.StrongWeight,
                             )
                             Text(
                                 summary.exportSettings.joinToString(" • "),
                                 color = StudioText,
                                 fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = VyroCutTypography.EmphasisWeight,
                             )
                         }
                         Text(
@@ -6415,7 +6414,7 @@ private fun TimelineEditorStrip(
 
     if (clips.isEmpty()) {
         Column(verticalArrangement = Arrangement.spacedBy(VyroCutTimelinePanelMetrics.EmptyStateSectionGapDp.dp)) {
-            Text("VIDEO", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp, fontWeight = FontWeight.Bold)
+            Text("VIDEO", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp, fontWeight = VyroCutTypography.StrongWeight)
             Text("Import footage to build your timeline", color = StudioMuted, fontSize = VyroCutTypography.SmallBodySp.sp, modifier = Modifier.padding(vertical = VyroCutTimelinePanelMetrics.EmptyStateVerticalPaddingDp.dp))
         }
         return
@@ -6499,7 +6498,7 @@ private fun TimelineEditorStrip(
                         color = VyroCutPalette.TextPrimary,
                         fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
                         fontFamily = FontFamily.Monospace,
-                        fontWeight = FontWeight.Medium,
+                        fontWeight = VyroCutTypography.MediumWeight,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Clip,
@@ -6543,7 +6542,7 @@ private fun TimelineEditorStrip(
                         Box(Modifier.fillMaxWidth().height(TIMELINE_VIDEO_THUMBNAIL_HEIGHT_DP.dp)) {
                             ClipThumbnail(clip, Modifier.fillMaxSize())
                             Text(
-                                "V" + (index + 1), color = VyroCutPalette.MediaOverlayText, fontSize = TIMELINE_CLIP_META_FONT_SP.sp, fontWeight = FontWeight.Bold,
+                                "V" + (index + 1), color = VyroCutPalette.MediaOverlayText, fontSize = TIMELINE_CLIP_META_FONT_SP.sp, fontWeight = VyroCutTypography.StrongWeight,
                                 modifier = Modifier.align(Alignment.TopStart).background(VyroCutPalette.MediaOverlayScrim, RoundedCornerShape(TIMELINE_MEDIA_BADGE_CORNER_RADIUS_DP.dp)).padding(
                                     horizontal = VyroCutTimelinePanelMetrics.ClipMetaBadgeHorizontalPaddingDp.dp,
                                     vertical = VyroCutTimelinePanelMetrics.ClipMetaBadgeVerticalPaddingDp.dp,
@@ -7173,7 +7172,7 @@ private fun TimelineLaneRow(
                 },
                 color = accentColor,
                 fontSize = TIMELINE_LANE_LABEL_FONT_SP.sp,
-                fontWeight = if (isActive) FontWeight.ExtraBold else FontWeight.Bold,
+                fontWeight = if (isActive) VyroCutTypography.ExtraStrongWeight else VyroCutTypography.StrongWeight,
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis,
@@ -7294,7 +7293,7 @@ private fun TimelineTrackHeaderBadge(
             text = label,
             color = accentColor,
             fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp,
-            fontWeight = FontWeight.Bold,
+            fontWeight = VyroCutTypography.StrongWeight,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -7320,7 +7319,7 @@ private fun EditorPreviewMetadata(
             Text(
                 title,
                 color = StudioText,
-                fontWeight = FontWeight.SemiBold,
+                fontWeight = VyroCutTypography.EmphasisWeight,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

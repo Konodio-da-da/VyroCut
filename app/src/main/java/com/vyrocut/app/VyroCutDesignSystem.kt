@@ -110,6 +110,7 @@ internal object VyroCutTypography {
     val MediumWeight = FontWeight.Medium
     val EmphasisWeight = FontWeight.SemiBold
     val StrongWeight = FontWeight.Bold
+    val ExtraStrongWeight = FontWeight.ExtraBold
 
     const val BadgeSp = 8
     const val ToolLabelSp = 9
