@@ -103,6 +103,11 @@ internal object VyroCutShapes {
     const val CircularIndicatorCornerDp = 50
 }
 
+/** Shared horizontal inset for editor tool panels. */
+internal object VyroCutPanelMetrics {
+    const val StandardHorizontalPaddingDp = 10
+}
+
 /** Small, explicit type scale shared by the home, editor, and timeline. */
 internal object VyroCutTypography {
     // Semantic weight roles shared by the home and editor surfaces.
@@ -297,7 +302,7 @@ internal object VyroCutHomeMetrics {
  * the existing editor panel so token adoption does not alter its geometry.
  */
 internal object VyroCutEffectsPanelMetrics {
-    const val HorizontalPaddingDp = 10
+    const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 9
     const val SectionGapDp = 6
     const val AddActionIconSizeDp = 16
@@ -312,7 +317,7 @@ internal object VyroCutEffectsPanelMetrics {
  * while moving repeated styling literals into the shared design system.
  */
 internal object VyroCutVisualPanelMetrics {
-    const val HorizontalPaddingDp = 10
+    const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 7
     const val SectionGapDp = 10
     const val HeaderLetterSpacingSp = VyroCutTypography.PanelHeaderLetterSpacingSp
@@ -325,7 +330,7 @@ internal object VyroCutVisualPanelMetrics {
  * existing panel dimensions while keeping its spacing in the shared system.
  */
 internal object VyroCutCanvasPanelMetrics {
-    const val HorizontalPaddingDp = 10
+    const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 7
     const val SectionGapDp = 8
 }
@@ -335,7 +340,7 @@ internal object VyroCutCanvasPanelMetrics {
  * editor panel while moving repeated styling literals into shared tokens.
  */
 internal object VyroCutTextPanelMetrics {
-    const val HorizontalPaddingDp = 10
+    const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 8
     const val SectionGapDp = 7
     const val HeaderFontSizeSp = VyroCutTypography.CaptionSp
@@ -351,7 +356,7 @@ internal object VyroCutTextPanelMetrics {
  * the shared scales; these tokens cover only the panel's existing unique values.
  */
 internal object VyroCutStickerPanelMetrics {
-    const val HorizontalPaddingDp = 10
+    const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 9
     const val ChipGapDp = 6
     const val LayerVerticalPaddingDp = 6
@@ -369,7 +374,7 @@ internal object VyroCutStickerPanelMetrics {
  * reused where possible; these values preserve the current Audio panel geometry.
  */
 internal object VyroCutAudioPanelMetrics {
-    const val PanelHorizontalPaddingDp = 10
+    const val PanelHorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val LaneSectionGapDp = 7
     const val LaneChipGapDp = 6
     const val ClipCardCornerDp = 6
@@ -394,7 +399,7 @@ internal object VyroCutExportPanelMetrics {
     const val PresetChipGapDp = 6
     const val ProgressCardSectionGapDp = 8
     const val CompletionCardSectionGapDp = 4
-    const val CardCornerDp = 10
+    const val CardCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CardPaddingDp = 12
 }
 

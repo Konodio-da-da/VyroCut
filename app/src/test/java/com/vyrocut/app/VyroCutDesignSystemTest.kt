@@ -746,4 +746,17 @@ class VyroCutDesignSystemTest {
         assertEquals(0, VyroCutSpacing.NoneDp)
     }
 
+    
+    @Test
+    fun panelMetricsReuseTheSharedHorizontalInsetAndCompactCardCorner() {
+        assertEquals(10, VyroCutPanelMetrics.StandardHorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutEffectsPanelMetrics.HorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutVisualPanelMetrics.HorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutCanvasPanelMetrics.HorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutTextPanelMetrics.HorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutStickerPanelMetrics.HorizontalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp)
+        assertEquals(VyroCutShapes.CompactPanelCornerDp, VyroCutExportPanelMetrics.CardCornerDp)
+    }
+
 }
