@@ -661,9 +661,9 @@ class ClipStickerOverlayTest {
     fun builtInVectorStickerPackHasUniqueStableIdsAndDrawableResources() {
         val assets = ClipStickerAsset.values().toList()
 
-        assertEquals(10, assets.size)
+        assertEquals(11, assets.size)
         assertEquals(
-            listOf("star", "heart", "sparkle", "bolt", "crown", "flower", "clapper", "camera", "fire", "like"),
+            listOf("star", "heart", "sparkle", "bolt", "crown", "flower", "clapper", "camera", "fire", "like", "location"),
             assets.map { it.id },
         )
         assertEquals(assets.size, assets.map { it.id }.toSet().size)

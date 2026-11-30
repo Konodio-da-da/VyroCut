@@ -59,7 +59,8 @@ internal enum class ClipStickerAsset(
     CLAPPER("clapper", "Clapper", "🎬", R.drawable.vyro_sticker_clapper),
     CAMERA("camera", "Camera", "📷", R.drawable.vyro_sticker_camera),
     FIRE("fire", "Fire", "🔥", R.drawable.vyro_sticker_fire),
-    LIKE("like", "Like", "👍", R.drawable.vyro_sticker_like);
+    LIKE("like", "Like", "👍", R.drawable.vyro_sticker_like),
+    LOCATION("location", "Location", "📍", R.drawable.vyro_sticker_location);
 
     companion object {
         fun fromId(id: String?): ClipStickerAsset? =
