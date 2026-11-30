@@ -2863,7 +2863,12 @@ private fun VyroCutApp() {
                                                             exportedUri = null
                                                             completedExportSummary = null
                                                             exportUiStage = ExportUiStage.FAILED
-                                                            exportMessage = "Export failed: ${diagnoseExportFailure(ExportFailureStage.VERIFYING_OR_PUBLISHING, error).userMessage}"
+                                                            val failureStage = if (exportUiStage == ExportUiStage.PUBLISHING) {
+                                                                ExportFailureStage.PUBLISHING
+                                                            } else {
+                                                                ExportFailureStage.VERIFYING
+                                                            }
+                                                            exportMessage = "Export failed: ${diagnoseExportFailure(failureStage, error).userMessage}"
                                                         }
                                                         outputFile.delete()
                                                     }
