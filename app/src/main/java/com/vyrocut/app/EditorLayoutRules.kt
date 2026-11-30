@@ -150,10 +150,12 @@ internal fun editorLayoutMetrics(
         sectionSpacingDp = sectionSpacing,
         contentPaddingVerticalDp = contentPadding,
         stackPreviewMetadataAboveTransportControls = stackPreviewMetadata,
-        previewMetadataSubtitleMaxLines = if (stackPreviewMetadata) {
-            EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES
-        } else {
-            EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES
+        previewMetadataSubtitleMaxLines = when {
+            // On tight-height windows, keep the subtitle to one line so the
+            // stacked metadata does not consume space needed by the editor.
+            tight -> EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES
+            stackPreviewMetadata -> EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES
+            else -> EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES
         },
         useCompactClipActionLabels = safeWidth < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
             safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,

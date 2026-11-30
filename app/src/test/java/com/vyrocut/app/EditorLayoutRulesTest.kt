@@ -142,6 +142,31 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun tightWindowStacksPreviewMetadataWithoutSpendingTwoSubtitleLines() {
+        val tightWithRelink = editorLayoutMetrics(
+            windowHeightDp = EDITOR_TIGHT_WINDOW_HEIGHT_DP - 1,
+            windowWidthDp = 360,
+            hasPreviewRelinkAction = true,
+        )
+        val atTightBoundary = editorLayoutMetrics(
+            windowHeightDp = EDITOR_TIGHT_WINDOW_HEIGHT_DP,
+            windowWidthDp = 360,
+            hasPreviewRelinkAction = true,
+        )
+
+        assertTrue(tightWithRelink.stackPreviewMetadataAboveTransportControls)
+        assertEquals(
+            EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES,
+            tightWithRelink.previewMetadataSubtitleMaxLines,
+        )
+        assertTrue(atTightBoundary.stackPreviewMetadataAboveTransportControls)
+        assertEquals(
+            EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES,
+            atTightBoundary.previewMetadataSubtitleMaxLines,
+        )
+    }
+
+    @Test
     fun clipActionLabelsCompactBeforeTheSplitControlLosesReadableWidth() {
         assertEquals(true, editorLayoutMetrics(640, EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP - 1).useCompactClipActionLabels)
         assertEquals(false, editorLayoutMetrics(640, EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP).useCompactClipActionLabels)
