@@ -479,6 +479,12 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun selectedVideoClipLabelUsesStrongWeightAndInactiveLabelKeepsRegularWeight() {
+        assertEquals(VyroCutTypography.StrongWeight, timelineVideoClipLabelWeight(true))
+        assertEquals(VyroCutTypography.RegularWeight, timelineVideoClipLabelWeight(false))
+    }
+
+    @Test
     fun timelineTypographyUsesSharedDesignSystemTokens() {
         assertEquals(VyroCutTypography.LabelSp, TIMELINE_TRACK_LABEL_FONT_SP)
         assertEquals(VyroCutTypography.CaptionSp, TIMELINE_TRACK_DETAIL_FONT_SP)
