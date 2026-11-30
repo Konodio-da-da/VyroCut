@@ -5,7 +5,8 @@ import java.util.Locale
 internal enum class ExportFailureStage {
     PREPARATION,
     RENDERING,
-    VERIFYING_OR_PUBLISHING,
+    VERIFYING,
+    PUBLISHING,
 }
 
 internal enum class ExportFailureCategory {
@@ -63,7 +64,7 @@ internal fun diagnoseExportFailure(
             details.containsAny("permission denied", "eacces", "not permitted", "uri permission") ->
             ExportFailureCategory.SOURCE_PERMISSION
 
-        stage == ExportFailureStage.VERIFYING_OR_PUBLISHING && details.containsAny(
+        stage == ExportFailureStage.VERIFYING && details.containsAny(
             "no video track",
             "no readable video",
             "no audio samples",
@@ -99,7 +100,8 @@ internal fun diagnoseExportFailure(
         } || CODEC_TOKEN_REGEX.containsMatchIn(details) || details.contains("unsupported format") ->
             ExportFailureCategory.UNSUPPORTED_CODEC
 
-        stage != ExportFailureStage.VERIFYING_OR_PUBLISHING &&
+        stage != ExportFailureStage.VERIFYING &&
+            stage != ExportFailureStage.PUBLISHING &&
             (classNames.any { it.contains("filenotfoundexception") || it.contains("nosuchfileexception") } ||
                 details.containsAny("enoent", "source file not found", "failed to open source")) ->
             ExportFailureCategory.SOURCE_UNAVAILABLE
@@ -111,12 +113,15 @@ internal fun diagnoseExportFailure(
         ExportFailureCategory.STORAGE ->
             "Not enough free storage is available. Free space and try exporting again."
 
-        ExportFailureCategory.SOURCE_PERMISSION ->
-            if (stage == ExportFailureStage.VERIFYING_OR_PUBLISHING) {
-                "Android denied access while verifying or saving the export. Check storage access and try again."
-            } else {
+        ExportFailureCategory.SOURCE_PERMISSION -> when (stage) {
+            ExportFailureStage.VERIFYING ->
+                "Android denied access while verifying the rendered MP4. The unverified file was not published; try exporting again."
+            ExportFailureStage.PUBLISHING ->
+                "Android denied access while saving the verified MP4 to Movies. Check destination access and try again."
+            ExportFailureStage.PREPARATION,
+            ExportFailureStage.RENDERING ->
                 "VyroCut could not read a source file. Re-import or relink the clip and grant access."
-            }
+        }
 
         ExportFailureCategory.SOURCE_UNAVAILABLE ->
             "A source file is missing or unreadable. Relink the affected clip and try again."
@@ -140,8 +145,11 @@ internal fun diagnoseExportFailure(
             ExportFailureStage.RENDERING ->
                 "The device encoder could not complete the render. Try again or reduce export quality."
 
-            ExportFailureStage.VERIFYING_OR_PUBLISHING ->
-                "The rendered MP4 could not be verified or saved to Movies. Nothing was published; check storage and try again."
+            ExportFailureStage.VERIFYING ->
+                "The rendered MP4 could not be verified. It was not published; try exporting again."
+
+            ExportFailureStage.PUBLISHING ->
+                "The verified MP4 could not be saved to Movies. Check available storage and retry the export."
         }
     }
 
