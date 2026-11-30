@@ -419,12 +419,30 @@ class EditorLayoutRulesTest {
 
         assertEquals(160, closed.timelineViewportMaxHeightDp)
         assertEquals(112, open.timelineViewportMaxHeightDp)
-        assertEquals(128, closed.toolPanelMaxHeightDp)
-        assertEquals(128, open.toolPanelMaxHeightDp)
+        assertEquals(160, closed.toolPanelMaxHeightDp)
+        assertEquals(160, open.toolPanelMaxHeightDp)
         assertEquals(0, closed.previewHeightReductionDp)
         assertEquals(32, open.previewHeightReductionDp)
         assertEquals(EditorWorkspacePrimaryScrollableRegion.TIMELINE, closed.primaryScrollableRegion)
         assertEquals(EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL, open.primaryScrollableRegion)
+    }
+
+    @Test
+    fun activeToolPanelViewportGrowsWithWindowHeightAndStopsAtSharedCap() {
+        val compact = editorWorkspaceVerticalMetrics(480, hasExpandedToolPanel = true)
+        val medium = editorWorkspaceVerticalMetrics(560, hasExpandedToolPanel = true)
+        val tall = editorWorkspaceVerticalMetrics(800, hasExpandedToolPanel = true)
+        val atCap = editorWorkspaceVerticalMetrics(880, hasExpandedToolPanel = true)
+        val beyondCap = editorWorkspaceVerticalMetrics(1200, hasExpandedToolPanel = true)
+
+        assertEquals(96, compact.toolPanelMaxHeightDp)
+        assertEquals(112, medium.toolPanelMaxHeightDp)
+        assertEquals(160, tall.toolPanelMaxHeightDp)
+        assertEquals(176, atCap.toolPanelMaxHeightDp)
+        assertEquals(176, beyondCap.toolPanelMaxHeightDp)
+        assertEquals(112, tall.timelineViewportMaxHeightDp)
+        assertEquals(32, tall.previewHeightReductionDp)
+        assertEquals(EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL, tall.primaryScrollableRegion)
     }
 
     @Test

@@ -248,9 +248,11 @@ internal object VyroCutEditorWorkspaceMetrics {
     const val DefaultTimelineViewportMinHeightDp = 112
     const val ExpandedToolTimelineViewportMaxHeightDp = 144
     const val DefaultTimelineViewportMaxHeightDp = 240
-    const val ToolPanelViewportFraction = 0.16f
+    // Give the active contextual panel a larger bounded viewport; the
+    // existing preview reduction funds this space without shrinking controls.
+    const val ToolPanelViewportFraction = 0.20f
     const val ToolPanelViewportMinHeightDp = 96
-    const val ToolPanelViewportMaxHeightDp = 144
+    const val ToolPanelViewportMaxHeightDp = 176
     const val ExpandedToolPreviewReductionFraction = 0.04f
     const val ExpandedToolPreviewReductionMinDp = 12
 }
