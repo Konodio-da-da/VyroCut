@@ -2784,11 +2784,11 @@ private fun VyroCutApp() {
                                                     }
                                                     exportUiStage = ExportUiStage.VERIFYING
                                                     exportProgressPercent = null
-                                                    exportMessage = "Verifying MP4 and saved copy…"
+                                                    exportMessage = "Verifying rendered MP4…"
                                                     exportScope.launch exportPublishing@ {
                                                         val publishResult = runCatching {
-                                                            withContext(Dispatchers.IO) {
-                                                                val verifiedMedia = verifyExportedMp4(
+                                                            val verifiedMedia = withContext(Dispatchers.IO) {
+                                                                verifyExportedMp4(
                                                                     context = context,
                                                                     file = outputFile,
                                                                     sourceUris = sourceUris,
@@ -2799,15 +2799,24 @@ private fun VyroCutApp() {
                                                                     expectedBackgroundArgb = expectedBackgroundForVerification,
                                                                     cancellationToken = exportCancellationToken,
                                                                 )
+                                                            }
+                                                            if (!isExportSessionCurrent(exportSessionId, exportSession)) {
+                                                                throw ExportCancelledException()
+                                                            }
+                                                            exportCancellationToken.throwIfCancelled()
+                                                            exportUiStage = ExportUiStage.PUBLISHING
+                                                            exportProgressPercent = null
+                                                            exportMessage = "Saving verified MP4 to Movies…"
+                                                            val uri = withContext(Dispatchers.IO) {
                                                                 exportCancellationToken.throwIfCancelled()
-                                                                val uri = publishExportToMovies(
+                                                                publishExportToMovies(
                                                                     context,
                                                                     outputFile,
                                                                     verifiedMedia.fingerprint,
                                                                     cancellationToken = exportCancellationToken,
                                                                 )
-                                                                uri to verifiedMedia
                                                             }
+                                                            uri to verifiedMedia
                                                         }
                                                         if (!isExportSessionCurrent(exportSessionId, exportSession)) {
                                                             publishResult.getOrNull()?.first?.let { uri ->

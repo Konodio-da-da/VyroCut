@@ -1,3 +1,9 @@
+## Separate export verification and MediaStore publication stages — 30 November 2026
+- Export progress now exposes four distinct phases: preparation, rendering, MP4 verification, and saving to Movies/VyroCut.
+- The UI enters the saving phase only after rendered-media verification succeeds. The existing MediaStore publisher still performs its copy-integrity checks and observes the same cancellation token.
+- Verification and publication remain indeterminate; Media3 render progress remains capped at 99% until the verified MP4 has been published successfully.
+- Added pure JVM regression coverage for phase ordering, the post-verification save state, status colors, and accessibility labels. This does not claim device-level export verification or playback.
+
 ## Editor workspace sizing tokens — 29 November 2026
 - Moved the fixed workspace's timeline viewport fractions, minimum/maximum heights, tool-panel bounds, and expanded-tool preview reduction into `VyroCutEditorWorkspaceMetrics`.
 - `editorWorkspaceVerticalMetrics()` now consumes those shared tokens. All numeric values and `roundToInt()` calculations are preserved; this is a safe consolidation, not a layout redesign.

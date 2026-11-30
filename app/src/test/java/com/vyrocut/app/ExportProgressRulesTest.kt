@@ -40,7 +40,8 @@ class ExportProgressRulesTest {
         assertEquals("Export is ready to start", exportProgressAccessibilityLabel(ExportUiStage.IDLE))
         assertEquals("Export preparation in progress", exportProgressAccessibilityLabel(ExportUiStage.PREPARING))
         assertEquals("MP4 rendering in progress", exportProgressAccessibilityLabel(ExportUiStage.RENDERING))
-        assertEquals("Verifying the MP4 and saving it to Movies", exportProgressAccessibilityLabel(ExportUiStage.VERIFYING))
+        assertEquals("Verifying the rendered MP4", exportProgressAccessibilityLabel(ExportUiStage.VERIFYING))
+        assertEquals("Saving the verified MP4 to Movies", exportProgressAccessibilityLabel(ExportUiStage.PUBLISHING))
         assertEquals(
             "Export complete. The verified MP4 was saved to Movies/VyroCut.",
             exportProgressAccessibilityLabel(ExportUiStage.COMPLETE),
@@ -74,6 +75,15 @@ class ExportProgressRulesTest {
                 detailText = "Checking the rendered video, audio and saved MP4 copy before it appears in Movies.",
             ),
             exportProgressPresentation(ExportUiStage.VERIFYING, 100),
+        )
+        assertEquals(
+            ExportProgressPresentation(
+                percent = null,
+                isIndeterminate = true,
+                progressLabel = "Saving…",
+                detailText = "The rendered MP4 passed verification. Saving the verified copy to Movies/VyroCut.",
+            ),
+            exportProgressPresentation(ExportUiStage.PUBLISHING, 100),
         )
     }
 
@@ -148,6 +158,7 @@ class ExportProgressRulesTest {
         assertTrue(shouldShowExportStatusCard(ExportUiStage.PREPARING, isExporting = true))
         assertTrue(shouldShowExportStatusCard(ExportUiStage.RENDERING, isExporting = true))
         assertTrue(shouldShowExportStatusCard(ExportUiStage.VERIFYING, isExporting = true))
+        assertTrue(shouldShowExportStatusCard(ExportUiStage.PUBLISHING, isExporting = true))
         assertTrue(shouldShowExportStatusCard(ExportUiStage.FAILED, isExporting = false))
         assertTrue(shouldShowExportStatusCard(ExportUiStage.CANCELLED, isExporting = false))
         assertFalse(shouldShowExportStatusCard(ExportUiStage.IDLE, isExporting = false))
@@ -301,6 +312,7 @@ class ExportProgressRulesTest {
             ExportUiStage.PREPARING,
             ExportUiStage.RENDERING,
             ExportUiStage.VERIFYING,
+            ExportUiStage.PUBLISHING,
             ExportUiStage.COMPLETE,
         ).forEach { stage ->
             assertEquals(stage.name, VyroCutPalette.ExportStatusActive, exportProgressStatusColor(stage))
@@ -360,12 +372,14 @@ class ExportProgressRulesTest {
     }
 
     @Test
-    fun progressPhaseStepperAdvancesThroughPreparationRenderingAndVerification() {
+    fun progressPhaseStepperSeparatesVerificationFromMediaStorePublication() {
+        val expectedLabels = listOf("Prepare", "Render", "Verify", "Save")
         val preparing = exportProgressPhases(ExportUiStage.PREPARING)
-        assertEquals(listOf("Prepare", "Render", "Verify & save"), preparing.map { it.label })
+        assertEquals(expectedLabels, preparing.map { it.label })
         assertEquals(
             listOf(
                 ExportProgressPhaseState.ACTIVE,
+                ExportProgressPhaseState.UPCOMING,
                 ExportProgressPhaseState.UPCOMING,
                 ExportProgressPhaseState.UPCOMING,
             ),
@@ -378,6 +392,7 @@ class ExportProgressRulesTest {
                 ExportProgressPhaseState.COMPLETE,
                 ExportProgressPhaseState.ACTIVE,
                 ExportProgressPhaseState.UPCOMING,
+                ExportProgressPhaseState.UPCOMING,
             ),
             rendering.map { it.state },
         )
@@ -388,15 +403,23 @@ class ExportProgressRulesTest {
                 ExportProgressPhaseState.COMPLETE,
                 ExportProgressPhaseState.COMPLETE,
                 ExportProgressPhaseState.ACTIVE,
+                ExportProgressPhaseState.UPCOMING,
             ),
             verifying.map { it.state },
         )
+
+        val publishing = exportProgressPhases(ExportUiStage.PUBLISHING)
         assertEquals(
             listOf(
                 ExportProgressPhaseState.COMPLETE,
                 ExportProgressPhaseState.COMPLETE,
                 ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.ACTIVE,
             ),
+            publishing.map { it.state },
+        )
+        assertEquals(
+            List(4) { ExportProgressPhaseState.COMPLETE },
             exportProgressPhases(ExportUiStage.COMPLETE).map { it.state },
         )
     }
@@ -416,11 +439,11 @@ class ExportProgressRulesTest {
     fun exportProgressPhaseAccessibilityAndColorsReflectEachState() {
         val complete = ExportProgressPhase("Prepare", ExportProgressPhaseState.COMPLETE)
         val active = ExportProgressPhase("Render", ExportProgressPhaseState.ACTIVE)
-        val upcoming = ExportProgressPhase("Verify & save", ExportProgressPhaseState.UPCOMING)
+        val upcoming = ExportProgressPhase("Save", ExportProgressPhaseState.UPCOMING)
 
         assertEquals("Prepare: complete", exportProgressPhaseAccessibilityLabel(complete))
         assertEquals("Render: in progress", exportProgressPhaseAccessibilityLabel(active))
-        assertEquals("Verify & save: not started", exportProgressPhaseAccessibilityLabel(upcoming))
+        assertEquals("Save: not started", exportProgressPhaseAccessibilityLabel(upcoming))
 
         assertEquals(VyroCutPalette.AccentSoft, exportProgressPhaseColor(complete.state))
         assertEquals(VyroCutPalette.ExportStatusActive, exportProgressPhaseColor(active.state))

@@ -10,7 +10,8 @@ internal fun exportProgressAccessibilityLabel(stage: ExportUiStage): String = wh
     ExportUiStage.IDLE -> "Export is ready to start"
     ExportUiStage.PREPARING -> "Export preparation in progress"
     ExportUiStage.RENDERING -> "MP4 rendering in progress"
-    ExportUiStage.VERIFYING -> "Verifying the MP4 and saving it to Movies"
+    ExportUiStage.VERIFYING -> "Verifying the rendered MP4"
+    ExportUiStage.PUBLISHING -> "Saving the verified MP4 to Movies"
     ExportUiStage.COMPLETE -> "Export complete. The verified MP4 was saved to Movies/VyroCut."
     ExportUiStage.FAILED -> "Export failed. No verified MP4 was saved."
     ExportUiStage.CANCELLED -> "Export cancelled. Temporary-file cleanup status is shown in the export message."
@@ -20,7 +21,8 @@ internal enum class ExportUiStage(val label: String) {
     IDLE("Ready"),
     PREPARING("Preparing export"),
     RENDERING("Rendering MP4"),
-    VERIFYING("Verifying and saving"),
+    VERIFYING("Verifying MP4"),
+    PUBLISHING("Saving to Movies"),
     COMPLETE("Export complete"),
     FAILED("Export failed"),
     CANCELLED("Export cancelled"),
@@ -38,7 +40,7 @@ internal data class ExportProgressPhase(
     val state: ExportProgressPhaseState,
 )
 
-private val EXPORT_PROGRESS_PHASE_LABELS = listOf("Prepare", "Render", "Verify & save")
+private val EXPORT_PROGRESS_PHASE_LABELS = listOf("Prepare", "Render", "Verify", "Save")
 
 /**
  * Shows only phases whose ordering is known. Failed/cancelled states deliberately
@@ -49,6 +51,7 @@ internal fun exportProgressPhases(stage: ExportUiStage): List<ExportProgressPhas
         ExportUiStage.PREPARING -> 0
         ExportUiStage.RENDERING -> 1
         ExportUiStage.VERIFYING -> 2
+        ExportUiStage.PUBLISHING -> 3
         ExportUiStage.COMPLETE -> EXPORT_PROGRESS_PHASE_LABELS.size
         ExportUiStage.IDLE,
         ExportUiStage.FAILED,
@@ -85,6 +88,7 @@ internal fun exportProgressStatusColor(stage: ExportUiStage) = when (stage) {
     ExportUiStage.PREPARING,
     ExportUiStage.RENDERING,
     ExportUiStage.VERIFYING,
+    ExportUiStage.PUBLISHING,
     ExportUiStage.COMPLETE -> VyroCutPalette.ExportStatusActive
     ExportUiStage.FAILED -> VyroCutPalette.ExportStatusFailed
     ExportUiStage.CANCELLED -> VyroCutPalette.ExportStatusCancelled
@@ -109,7 +113,7 @@ internal fun isExportSessionCurrent(activeSessionId: String?, expectedSessionId:
 /**
  * Describes what the export UI may truthfully show for the current stage.
  * Rendering is capped at 99% until verification and MediaStore publication
- * have completed; preparation and verification remain indeterminate.
+ * have completed; preparation, verification and publication remain indeterminate.
  */
 internal data class ExportProgressPresentation(
     val percent: Int?,
@@ -134,7 +138,13 @@ internal fun exportProgressPresentation(
         percent = null,
         isIndeterminate = true,
         progressLabel = "Verifying…",
-        detailText = "Checking the rendered video, audio and saved MP4 copy before it appears in Movies.",
+        detailText = "Checking the rendered video and audio before the MP4 is published to Movies.",
+    )
+    ExportUiStage.PUBLISHING -> ExportProgressPresentation(
+        percent = null,
+        isIndeterminate = true,
+        progressLabel = "Saving…",
+        detailText = "The rendered MP4 passed verification. Saving the verified copy to Movies/VyroCut.",
     )
     ExportUiStage.RENDERING -> {
         val visiblePercent = reportedPercent?.coerceIn(0, 99)
