@@ -54,11 +54,13 @@ class ExportFailureDiagnosticsTest {
     fun identifiesInvalidOutputOnlyDuringVerification() {
         val error = IllegalStateException("The exported MP4 contains no video track")
 
-        val verifying = diagnoseExportFailure(ExportFailureStage.VERIFYING_OR_PUBLISHING, error)
+        val verifying = diagnoseExportFailure(ExportFailureStage.VERIFYING, error)
+        val publishing = diagnoseExportFailure(ExportFailureStage.PUBLISHING, error)
         val rendering = diagnoseExportFailure(ExportFailureStage.RENDERING, error)
 
         assertEquals(ExportFailureCategory.INVALID_OUTPUT, verifying.category)
         assertTrue(verifying.userMessage.contains("was not published"))
+        assertEquals(ExportFailureCategory.UNKNOWN, publishing.category)
         assertEquals(ExportFailureCategory.UNKNOWN, rendering.category)
     }
 
@@ -72,16 +74,22 @@ class ExportFailureDiagnosticsTest {
             ExportFailureStage.RENDERING,
             IllegalStateException("provider returned opaque failure"),
         )
+        val verifying = diagnoseExportFailure(
+            ExportFailureStage.VERIFYING,
+            IllegalStateException("provider returned opaque failure"),
+        )
         val publishing = diagnoseExportFailure(
-            ExportFailureStage.VERIFYING_OR_PUBLISHING,
+            ExportFailureStage.PUBLISHING,
             IllegalStateException("provider returned opaque failure"),
         )
 
         assertEquals(ExportFailureCategory.UNKNOWN, preparation.category)
         assertEquals(ExportFailureCategory.UNKNOWN, rendering.category)
+        assertEquals(ExportFailureCategory.UNKNOWN, verifying.category)
         assertEquals(ExportFailureCategory.UNKNOWN, publishing.category)
         assertTrue(preparation.userMessage.contains("source clips"))
         assertTrue(rendering.userMessage.contains("device encoder"))
+        assertTrue(verifying.userMessage.contains("not published"))
         assertTrue(publishing.userMessage.contains("Movies"))
     }
 
@@ -110,7 +118,7 @@ class ExportFailureDiagnosticsTest {
     @Test
     fun decoderFailureDuringOutputVerificationIsReportedAsInvalidOutput() {
         val diagnostic = diagnoseExportFailure(
-            ExportFailureStage.VERIFYING_OR_PUBLISHING,
+            ExportFailureStage.VERIFYING,
             IllegalStateException("Could not decode exported video"),
         )
 
@@ -140,6 +148,23 @@ class ExportFailureDiagnosticsTest {
         val diagnostic = diagnoseExportFailure(ExportFailureStage.RENDERING, error)
 
         assertEquals(ExportFailureCategory.UNKNOWN, diagnostic.category)
+    }
+
+
+    @Test
+    fun permissionFailuresDistinguishVerificationFromPublicationWithoutLeakingUris() {
+        val error = SecurityException("Permission denied for content://private/export")
+
+        val verifying = diagnoseExportFailure(ExportFailureStage.VERIFYING, error)
+        val publishing = diagnoseExportFailure(ExportFailureStage.PUBLISHING, error)
+
+        assertEquals(ExportFailureCategory.SOURCE_PERMISSION, verifying.category)
+        assertEquals(ExportFailureCategory.SOURCE_PERMISSION, publishing.category)
+        assertTrue(verifying.userMessage.contains("verifying the rendered MP4"))
+        assertTrue(verifying.userMessage.contains("not published"))
+        assertTrue(publishing.userMessage.contains("saving the verified MP4 to Movies"))
+        assertFalse(verifying.userMessage.contains("content://"))
+        assertFalse(publishing.userMessage.contains("content://"))
     }
 
     private class TestEncoderException(message: String) : Exception(message)
