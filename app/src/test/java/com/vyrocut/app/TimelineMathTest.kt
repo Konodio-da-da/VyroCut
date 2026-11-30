@@ -1276,6 +1276,43 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelSelectionIncludesNonMajorProjectEndpointWhenSpaceAllows() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 100f, true),
+            TimelineRulerTick(7_250L, 150f, false),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L, 7_250L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 37,
+                contentWidthDp = 200f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
+    fun nonMajorProjectEndpointDisplacesCrowdedIntermediateRulerLabels() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 80f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+            TimelineRulerTick(11_250L, 110f, false),
+        )
+
+        assertEquals(
+            listOf(0L, 11_250L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 38,
+                contentWidthDp = 200f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun invalidRulerLabelSpacingUsesTheSharedGapWithoutAllowingCollisions() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
