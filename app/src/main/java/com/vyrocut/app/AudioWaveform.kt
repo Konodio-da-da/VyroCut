@@ -484,6 +484,47 @@ internal fun audioWaveformBarHalfHeightPx(
         .coerceAtMost(maximumHalfHeight)
 }
 
+/**
+ * Calculates how many waveform bars fit without forcing the minimum stroke
+ * wider than its bucket. Invalid geometry returns zero so callers can skip drawing.
+ */
+internal fun audioWaveformDisplayBarLimit(
+    canvasWidthPx: Float,
+    minimumBucketWidthPx: Float,
+): Int {
+    if (!canvasWidthPx.isFinite() || canvasWidthPx <= 0f ||
+        !minimumBucketWidthPx.isFinite() || minimumBucketWidthPx <= 0f
+    ) return 0
+
+    return (canvasWidthPx / minimumBucketWidthPx).toInt().coerceAtLeast(1)
+}
+
+/**
+ * Reduces waveform density for narrow clips by merging adjacent source buckets.
+ * Each display bucket keeps its strongest source peak, so short transients remain visible.
+ * Cached source amplitudes and the audio signal are never modified.
+ */
+internal fun audioWaveformDisplayBuckets(
+    amplitudes: List<Float>,
+    maxBarCount: Int,
+): List<Float> {
+    if (amplitudes.isEmpty() || maxBarCount <= 0) return emptyList()
+    if (amplitudes.size <= maxBarCount) return amplitudes
+
+    return List(maxBarCount) { displayIndex ->
+        val startIndex = (displayIndex.toLong() * amplitudes.size / maxBarCount).toInt()
+        val endIndex = ((displayIndex + 1L) * amplitudes.size / maxBarCount).toInt()
+        var strongestPeak = 0f
+        for (sourceIndex in startIndex until endIndex) {
+            val amplitude = amplitudes[sourceIndex]
+            if (amplitude.isFinite() && amplitude >= 0f) {
+                strongestPeak = maxOf(strongestPeak, amplitude.coerceAtMost(1f))
+            }
+        }
+        strongestPeak
+    }
+}
+
 @androidx.compose.runtime.Composable
 internal fun AudioWaveformStrip(
     amplitudes: List<Float>,
@@ -502,12 +543,17 @@ internal fun AudioWaveformStrip(
         )
         if (amplitudes.isEmpty()) return@Canvas
 
-        val bucketWidth = size.width / amplitudes.size.toFloat()
+        val minimumBucketWidthPx = VyroCutWaveformMetrics.StripMinimumBucketWidthDp.dp.toPx()
+        val maxBarCount = audioWaveformDisplayBarLimit(size.width, minimumBucketWidthPx)
+        val displayAmplitudes = audioWaveformDisplayBuckets(amplitudes, maxBarCount)
+        if (displayAmplitudes.isEmpty()) return@Canvas
+
+        val bucketWidth = size.width / displayAmplitudes.size.toFloat()
         val strokeWidth = (bucketWidth * VyroCutWaveformMetrics.StripStrokeWidthRatio).coerceIn(
             VyroCutWaveformMetrics.StripMinimumStrokeWidthDp.dp.toPx(),
             VyroCutWaveformMetrics.StripMaximumStrokeWidthDp.dp.toPx(),
         )
-        amplitudes.forEachIndexed { index, amplitude ->
+        displayAmplitudes.forEachIndexed { index, amplitude ->
             val halfHeight = audioWaveformBarHalfHeightPx(
                 amplitude = amplitude,
                 canvasHeightPx = size.height,

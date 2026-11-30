@@ -529,6 +529,8 @@ internal object VyroCutWaveformMetrics {
     const val StripBaselineAlpha = 0.28f
     const val StripBaselineStrokeWidthDp = 1f
     const val StripStrokeWidthRatio = 0.58f
+    // Keep compact clips readable by leaving a small gap between visible bars.
+    const val StripMinimumBucketWidthDp = 1.75f
     const val StripMinimumStrokeWidthDp = 1f
     const val StripMaximumStrokeWidthDp = 3f
     const val StripMinimumBarHalfHeightDp = 1f

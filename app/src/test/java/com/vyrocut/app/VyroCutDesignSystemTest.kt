@@ -543,6 +543,16 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun waveformMinimumBucketWidthPreservesAVisibleGapBetweenCompactBars() {
+        assertEquals(1.75f, VyroCutWaveformMetrics.StripMinimumBucketWidthDp, 0f)
+        assertTrue(
+            VyroCutWaveformMetrics.StripMinimumBucketWidthDp >
+                VyroCutWaveformMetrics.StripMinimumStrokeWidthDp /
+                VyroCutWaveformMetrics.StripStrokeWidthRatio,
+        )
+    }
+
+    @Test
     fun timelinePanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
             listOf(6, 18, 6, 3, 4, 2, 6, 6, 6, 4, 5),

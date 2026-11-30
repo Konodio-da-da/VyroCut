@@ -297,6 +297,41 @@ class AudioWaveformTest {
     }
 
     @Test
+    fun waveformDisplayBarLimitFitsAvailableWidthAndRejectsInvalidGeometry() {
+        assertEquals(10, audioWaveformDisplayBarLimit(100f, 10f))
+        assertEquals(1, audioWaveformDisplayBarLimit(9f, 10f))
+        assertEquals(0, audioWaveformDisplayBarLimit(0f, 10f))
+        assertEquals(0, audioWaveformDisplayBarLimit(Float.NaN, 10f))
+        assertEquals(0, audioWaveformDisplayBarLimit(100f, 0f))
+        assertEquals(0, audioWaveformDisplayBarLimit(100f, Float.POSITIVE_INFINITY))
+    }
+
+    @Test
+    fun narrowWaveformBucketsMergeNeighborsWithoutLosingTheirStrongestPeaks() {
+        val source = listOf(0.1f, 0.25f, 0.5f, 0.2f, 0.75f, 0.4f, 0.3f, 0.2f)
+        val reduced = audioWaveformDisplayBuckets(source, maxBarCount = 4)
+
+        assertEquals(listOf(0.25f, 0.5f, 0.75f, 0.3f), reduced)
+        assertEquals(source.maxOrNull(), reduced.maxOrNull())
+        assertEquals(4, reduced.size)
+    }
+
+    @Test
+    fun waveformDisplayBucketsPreserveFullResolutionAndIgnoreInvalidSamplesWhenReduced() {
+        val original = listOf(0.1f, 0.5f)
+        assertEquals(original, audioWaveformDisplayBuckets(original, maxBarCount = 2))
+        assertEquals(emptyList<Float>(), audioWaveformDisplayBuckets(original, maxBarCount = 0))
+        assertEquals(
+            listOf(0f, 0.5f),
+            audioWaveformDisplayBuckets(
+                listOf(Float.NaN, -0.5f, 0f, 0.5f),
+                maxBarCount = 2,
+            ),
+        )
+        assertEquals(listOf(1f), audioWaveformDisplayBuckets(listOf(0.1f, 1.5f, 0.2f), 1))
+    }
+
+    @Test
     fun waveformBarsScalePositivePeaksAndRespectCanvasBounds() {
         assertEquals(26.42006f, audioWaveformBarHalfHeightPx(0.5f, 100f, 1f)!!, 0.0001f)
         assertEquals(46f, audioWaveformBarHalfHeightPx(2f, 100f, 1f)!!, 0.0001f)
