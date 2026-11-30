@@ -655,4 +655,12 @@ class ClipVisualAdjustmentsTest {
         )
     }
 
+
+    @Test
+    fun everyCreativeEffectPresetHasAUsefulDescriptionForTheEffectBrowser() {
+        ClipCreativeEffectPreset.values().forEach { preset ->
+            assertFalse("Missing effect description for ${preset.id}", preset.description.isBlank())
+        }
+    }
+
 }

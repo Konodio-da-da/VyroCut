@@ -3074,7 +3074,7 @@ private fun VyroCutApp() {
                             Text(
                                 selectedClip.visualAdjustments.creativeEffectPreset.description,
                                 color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                fontSize = VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp,
                             )
                             if (selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -3197,7 +3197,7 @@ private fun VyroCutApp() {
                                 )
                                 Row(
                                     modifier = Modifier.horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(VyroCutEffectsPanelMetrics.TimedPresetChipGapDp.dp),
                                 ) {
                                     clipTimedCreativeEffectPresets().forEach { preset ->
                                         FilterChip(
@@ -3212,6 +3212,11 @@ private fun VyroCutApp() {
                                         )
                                     }
                                 }
+                                Text(
+                                    timedEffectPresetDraft.description,
+                                    color = StudioMuted,
+                                    fontSize = VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp,
+                                )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("New effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
                                     Spacer(Modifier.weight(1f))

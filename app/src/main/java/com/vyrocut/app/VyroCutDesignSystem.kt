@@ -318,6 +318,8 @@ internal object VyroCutEffectsPanelMetrics {
     const val ResetButtonVerticalPaddingDp = 0
     const val HeaderLetterSpacingSp = VyroCutTypography.PanelHeaderLetterSpacingSp
     const val CategoryLetterSpacingSp = VyroCutTypography.PanelCategoryLetterSpacingSp
+    const val TimedPresetChipGapDp = VyroCutSpacing.SmallDp
+    const val PresetDescriptionFontSizeSp = VyroCutTypography.CaptionSp
 }
 
 /**
