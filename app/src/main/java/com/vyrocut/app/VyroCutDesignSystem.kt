@@ -502,6 +502,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val ClipLabelFontSp = VyroCutTypography.LabelSp
     const val ClipMetaFontSp = VyroCutTypography.CaptionSp
     const val StickerSymbolFontSp = VyroCutTypography.TimelineStickerSymbolSp
+    const val SelectedStickerSymbolFontSp = 16
 
     const val PlayheadLineWidthDp = 2
     const val PlayheadOutlineWidthDp = 4

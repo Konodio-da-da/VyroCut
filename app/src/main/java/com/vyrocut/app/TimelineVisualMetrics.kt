@@ -50,6 +50,7 @@ internal const val TIMELINE_RULER_LABEL_FONT_SP = VyroCutTimelineVisualMetrics.R
 internal const val TIMELINE_CLIP_LABEL_FONT_SP = VyroCutTimelineVisualMetrics.ClipLabelFontSp
 internal const val TIMELINE_CLIP_META_FONT_SP = VyroCutTimelineVisualMetrics.ClipMetaFontSp
 internal const val TIMELINE_STICKER_SYMBOL_FONT_SP = VyroCutTimelineVisualMetrics.StickerSymbolFontSp
+internal const val TIMELINE_SELECTED_STICKER_SYMBOL_FONT_SP = VyroCutTimelineVisualMetrics.SelectedStickerSymbolFontSp
 
 internal const val TIMELINE_PLAYHEAD_LINE_WIDTH_DP = VyroCutTimelineVisualMetrics.PlayheadLineWidthDp
 internal const val TIMELINE_PLAYHEAD_OUTLINE_WIDTH_DP = VyroCutTimelineVisualMetrics.PlayheadOutlineWidthDp
@@ -150,6 +151,14 @@ internal fun timelineVideoClipBorderWidthDp(isSelected: Boolean): Int =
 /** Uses semantic type weights to make the active video clip label easier to scan. */
 internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
     if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
+
+/** Keeps selected text overlay labels distinct from neighboring inactive layers. */
+internal fun timelineTextOverlayLabelWeight(isSelected: Boolean) =
+    if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
+
+/** Gives the active sticker a little more visual prominence without changing its track geometry. */
+internal fun timelineStickerSymbolFontSizeSp(isSelected: Boolean): Int =
+    if (isSelected) TIMELINE_SELECTED_STICKER_SYMBOL_FONT_SP else TIMELINE_STICKER_SYMBOL_FONT_SP
 
 /**
  * Returns the shared selection outline width for an audio clip only when its

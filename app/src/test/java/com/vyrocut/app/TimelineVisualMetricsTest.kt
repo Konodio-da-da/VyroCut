@@ -485,6 +485,23 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun selectedTextOverlayLabelUsesStrongWeightAndInactiveLabelKeepsRegularWeight() {
+        assertEquals(VyroCutTypography.StrongWeight, timelineTextOverlayLabelWeight(true))
+        assertEquals(VyroCutTypography.RegularWeight, timelineTextOverlayLabelWeight(false))
+    }
+
+    @Test
+    fun selectedStickerSymbolGetsExtraEmphasisWithoutChangingInactiveSize() {
+        assertEquals(14, timelineStickerSymbolFontSizeSp(false))
+        assertEquals(16, timelineStickerSymbolFontSizeSp(true))
+        assertEquals(
+            TIMELINE_STICKER_SYMBOL_FONT_SP,
+            timelineStickerSymbolFontSizeSp(false),
+        )
+        assertTrue(timelineStickerSymbolFontSizeSp(true) > timelineStickerSymbolFontSizeSp(false))
+    }
+
+    @Test
     fun timelineTypographyUsesSharedDesignSystemTokens() {
         assertEquals(VyroCutTypography.LabelSp, TIMELINE_TRACK_LABEL_FONT_SP)
         assertEquals(VyroCutTypography.CaptionSp, TIMELINE_TRACK_DETAIL_FONT_SP)
@@ -492,6 +509,7 @@ class TimelineVisualMetricsTest {
         assertEquals(VyroCutTypography.LabelSp, TIMELINE_CLIP_LABEL_FONT_SP)
         assertEquals(VyroCutTypography.CaptionSp, TIMELINE_CLIP_META_FONT_SP)
         assertEquals(VyroCutTypography.TimelineStickerSymbolSp, TIMELINE_STICKER_SYMBOL_FONT_SP)
+        assertEquals(16, TIMELINE_SELECTED_STICKER_SYMBOL_FONT_SP)
         assertEquals(0.62f, VyroCutTimelineVisualMetrics.LaneLabelGlyphWidthFactor, 0f)
         assertEquals(1.3f, VyroCutTypography.TimelineSectionLetterSpacingSp, 0f)
     }

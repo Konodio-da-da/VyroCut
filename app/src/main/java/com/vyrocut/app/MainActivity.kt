@@ -6271,7 +6271,7 @@ private fun TimelineStickerSegment(
         Text(
             overlay.symbol,
             color = StudioAccent,
-            fontSize = TIMELINE_STICKER_SYMBOL_FONT_SP.sp,
+            fontSize = timelineStickerSymbolFontSizeSp(isSelected).sp,
             maxLines = 1,
             modifier = Modifier.padding(
                 horizontal = VyroCutTimelinePanelMetrics.StickerSegmentHorizontalPaddingDp.dp,
@@ -6702,6 +6702,9 @@ private fun TimelineEditorStrip(
                                             Text(
                                                 overlay.text.replace('\n', ' '),
                                                 color = StudioAccent,
+                                                fontWeight = timelineTextOverlayLabelWeight(
+                                                    index == selectedIndex && layerIndex == selectedTextLayerIndex,
+                                                ),
                                                 fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis,
