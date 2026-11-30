@@ -693,7 +693,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun editorWorkspaceViewportTokensPreserveCurrentFixedChromeAllocation() {
         assertEquals(
-            listOf(0.14f, 0.20f, 0.16f, 0.04f),
+            listOf(0.14f, 0.20f, 0.20f, 0.04f),
             listOf(
                 VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportFraction,
                 VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportFraction,
@@ -702,7 +702,7 @@ class VyroCutDesignSystemTest {
             ),
         )
         assertEquals(
-            listOf(88, 112, 144, 240, 96, 144, 12),
+            listOf(88, 112, 144, 240, 96, 176, 12),
             listOf(
                 VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp,
                 VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp,

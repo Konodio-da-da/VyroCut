@@ -460,7 +460,7 @@ class EditorLayoutRulesTest {
         )
         assertEquals(fallback, invalid)
         assertEquals(112, invalid.timelineViewportMaxHeightDp)
-        assertEquals(96, invalid.toolPanelMaxHeightDp)
+        assertEquals(112, invalid.toolPanelMaxHeightDp)
     }
 
 }
