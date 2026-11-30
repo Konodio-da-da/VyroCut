@@ -359,4 +359,72 @@ class ExportProgressRulesTest {
         assertEquals("27:03:04", formatExportElapsedTime(97_384_000L))
     }
 
+    @Test
+    fun progressPhaseStepperAdvancesThroughPreparationRenderingAndVerification() {
+        val preparing = exportProgressPhases(ExportUiStage.PREPARING)
+        assertEquals(listOf("Prepare", "Render", "Verify & save"), preparing.map { it.label })
+        assertEquals(
+            listOf(
+                ExportProgressPhaseState.ACTIVE,
+                ExportProgressPhaseState.UPCOMING,
+                ExportProgressPhaseState.UPCOMING,
+            ),
+            preparing.map { it.state },
+        )
+
+        val rendering = exportProgressPhases(ExportUiStage.RENDERING)
+        assertEquals(
+            listOf(
+                ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.ACTIVE,
+                ExportProgressPhaseState.UPCOMING,
+            ),
+            rendering.map { it.state },
+        )
+
+        val verifying = exportProgressPhases(ExportUiStage.VERIFYING)
+        assertEquals(
+            listOf(
+                ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.ACTIVE,
+            ),
+            verifying.map { it.state },
+        )
+        assertEquals(
+            listOf(
+                ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.COMPLETE,
+                ExportProgressPhaseState.COMPLETE,
+            ),
+            exportProgressPhases(ExportUiStage.COMPLETE).map { it.state },
+        )
+    }
+
+    @Test
+    fun terminalAndIdleExportStatesDoNotInventAnActivePhase() {
+        listOf(
+            ExportUiStage.IDLE,
+            ExportUiStage.FAILED,
+            ExportUiStage.CANCELLED,
+        ).forEach { stage ->
+            assertTrue(exportProgressPhases(stage).isEmpty())
+        }
+    }
+
+    @Test
+    fun exportProgressPhaseAccessibilityAndColorsReflectEachState() {
+        val complete = ExportProgressPhase("Prepare", ExportProgressPhaseState.COMPLETE)
+        val active = ExportProgressPhase("Render", ExportProgressPhaseState.ACTIVE)
+        val upcoming = ExportProgressPhase("Verify & save", ExportProgressPhaseState.UPCOMING)
+
+        assertEquals("Prepare: complete", exportProgressPhaseAccessibilityLabel(complete))
+        assertEquals("Render: in progress", exportProgressPhaseAccessibilityLabel(active))
+        assertEquals("Verify & save: not started", exportProgressPhaseAccessibilityLabel(upcoming))
+
+        assertEquals(VyroCutPalette.AccentSoft, exportProgressPhaseColor(complete.state))
+        assertEquals(VyroCutPalette.ExportStatusActive, exportProgressPhaseColor(active.state))
+        assertEquals(VyroCutPalette.Outline, exportProgressPhaseColor(upcoming.state))
+    }
+
 }

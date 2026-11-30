@@ -26,6 +26,59 @@ internal enum class ExportUiStage(val label: String) {
     CANCELLED("Export cancelled"),
 }
 
+/** A compact, truthful stepper for the active export pipeline. */
+internal enum class ExportProgressPhaseState {
+    COMPLETE,
+    ACTIVE,
+    UPCOMING,
+}
+
+internal data class ExportProgressPhase(
+    val label: String,
+    val state: ExportProgressPhaseState,
+)
+
+private val EXPORT_PROGRESS_PHASE_LABELS = listOf("Prepare", "Render", "Verify & save")
+
+/**
+ * Shows only phases whose ordering is known. Failed/cancelled states deliberately
+ * omit the stepper because the terminal stage does not retain which phase failed.
+ */
+internal fun exportProgressPhases(stage: ExportUiStage): List<ExportProgressPhase> {
+    val activeIndex = when (stage) {
+        ExportUiStage.PREPARING -> 0
+        ExportUiStage.RENDERING -> 1
+        ExportUiStage.VERIFYING -> 2
+        ExportUiStage.COMPLETE -> EXPORT_PROGRESS_PHASE_LABELS.size
+        ExportUiStage.IDLE,
+        ExportUiStage.FAILED,
+        ExportUiStage.CANCELLED -> return emptyList()
+    }
+    return EXPORT_PROGRESS_PHASE_LABELS.mapIndexed { index, label ->
+        val state = when {
+            index < activeIndex -> ExportProgressPhaseState.COMPLETE
+            index == activeIndex -> ExportProgressPhaseState.ACTIVE
+            else -> ExportProgressPhaseState.UPCOMING
+        }
+        ExportProgressPhase(label, state)
+    }
+}
+
+internal fun exportProgressPhaseAccessibilityLabel(phase: ExportProgressPhase): String {
+    val status = when (phase.state) {
+        ExportProgressPhaseState.COMPLETE -> "complete"
+        ExportProgressPhaseState.ACTIVE -> "in progress"
+        ExportProgressPhaseState.UPCOMING -> "not started"
+    }
+    return "${phase.label}: $status"
+}
+
+internal fun exportProgressPhaseColor(state: ExportProgressPhaseState) = when (state) {
+    ExportProgressPhaseState.COMPLETE -> VyroCutPalette.AccentSoft
+    ExportProgressPhaseState.ACTIVE -> VyroCutPalette.ExportStatusActive
+    ExportProgressPhaseState.UPCOMING -> VyroCutPalette.Outline
+}
+
 /** Uses semantic palette roles so terminal export states cannot look successful. */
 internal fun exportProgressStatusColor(stage: ExportUiStage) = when (stage) {
     ExportUiStage.IDLE -> VyroCutPalette.TextMuted

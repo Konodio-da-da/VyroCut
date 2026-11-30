@@ -4755,6 +4755,51 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 fontWeight = VyroCutTypography.StrongWeight,
                             )
                         }
+                        val progressPhases = exportProgressPhases(exportUiStage)
+                        if (progressPhases.isNotEmpty()) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(
+                                    VyroCutExportPanelMetrics.ProgressPhaseGapDp.dp,
+                                ),
+                            ) {
+                                progressPhases.forEach { phase ->
+                                    val phaseColor = exportProgressPhaseColor(phase.state)
+                                    Column(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .semantics {
+                                                contentDescription = exportProgressPhaseAccessibilityLabel(phase)
+                                            },
+                                        verticalArrangement = Arrangement.spacedBy(
+                                            VyroCutExportPanelMetrics.ProgressPhaseLabelGapDp.dp,
+                                        ),
+                                    ) {
+                                        Text(
+                                            phase.label,
+                                            color = phaseColor,
+                                            fontSize = VyroCutTypography.ToolLabelSp.sp,
+                                            fontWeight = if (phase.state == ExportProgressPhaseState.ACTIVE) {
+                                                VyroCutTypography.StrongWeight
+                                            } else {
+                                                VyroCutTypography.MediumWeight
+                                            },
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .height(VyroCutExportPanelMetrics.ProgressPhaseIndicatorHeightDp.dp)
+                                                .background(
+                                                    phaseColor,
+                                                    RoundedCornerShape(VyroCutShapes.PillCornerDp.dp),
+                                                ),
+                                        )
+                                    }
+                                }
+                            }
+                        }
                         if (isExporting) {
                             val progressModifier = Modifier
                                 .fillMaxWidth()

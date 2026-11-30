@@ -406,6 +406,9 @@ internal object VyroCutExportPanelMetrics {
     const val SizeSummaryGapDp = 2
     const val PresetChipGapDp = 6
     const val ProgressCardSectionGapDp = 8
+    const val ProgressPhaseGapDp = 8
+    const val ProgressPhaseLabelGapDp = 3
+    const val ProgressPhaseIndicatorHeightDp = 3
     const val CompletionCardSectionGapDp = 4
     const val CardCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CardPaddingDp = 12
