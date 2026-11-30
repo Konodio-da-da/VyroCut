@@ -6560,6 +6560,7 @@ private fun TimelineEditorStrip(
                             text = timelineMediaDisplayLabel(clip.name),
                             modifier = Modifier.semantics { contentDescription = clip.name },
                             color = if (index == selectedIndex) StudioAccent else StudioText,
+                            fontWeight = timelineVideoClipLabelWeight(index == selectedIndex),
                             fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
