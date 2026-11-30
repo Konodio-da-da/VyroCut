@@ -51,7 +51,7 @@ class ExportProgressRulesTest {
             exportProgressAccessibilityLabel(ExportUiStage.FAILED),
         )
         assertEquals(
-            "Export cancelled. Temporary-file cleanup status is shown in the export message.",
+            "Export cancelled. The stage and temporary-file cleanup status are shown in the export message.",
             exportProgressAccessibilityLabel(ExportUiStage.CANCELLED),
         )
     }
