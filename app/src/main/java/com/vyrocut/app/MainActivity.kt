@@ -6557,7 +6557,13 @@ private fun TimelineEditorStrip(
                             )
                         }
                         Text(
-                            text = timelineMediaDisplayLabel(clip.name),
+                            text = timelineMediaDisplayLabel(
+                                clip.name,
+                                maxCharacters = timelineVideoClipLabelMaxCharacters(
+                                    clipWidthDp = clipWidths[index],
+                                    fontScale = density.fontScale,
+                                ),
+                            ),
                             modifier = Modifier.semantics { contentDescription = clip.name },
                             color = if (index == selectedIndex) StudioAccent else StudioText,
                             fontWeight = timelineVideoClipLabelWeight(index == selectedIndex),

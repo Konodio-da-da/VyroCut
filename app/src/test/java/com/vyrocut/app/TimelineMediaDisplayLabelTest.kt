@@ -30,4 +30,41 @@ class TimelineMediaDisplayLabelTest {
         assertEquals(".mp4", timelineMediaDisplayLabel("  .mp4  "))
         assertEquals("", timelineMediaDisplayLabel("   "))
     }
+
+    @Test
+    fun middleElisionKeepsTheBeginningAndDistinguishingEndOfLongNames() {
+        assertEquals(
+            "launch…final",
+            timelineMediaDisplayLabel("launch.version.final.MP4", maxCharacters = 12),
+        )
+        assertEquals(
+            "arc…ovx",
+            timelineMediaDisplayLabel("archive.movx", maxCharacters = 7),
+        )
+        assertEquals("…", timelineMediaDisplayLabel("clip.mp4", maxCharacters = 1))
+    }
+
+    @Test
+    fun middleElisionDoesNotSplitSupplementaryUnicodeCharacters() {
+        assertEquals(
+            "🎬sum…dit",
+            timelineMediaDisplayLabel("🎬summer-edit.mp4", maxCharacters = 8),
+        )
+    }
+
+    @Test
+    fun videoClipLabelCharacterBudgetAdaptsToWidthAndAccessibilityScale() {
+        assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, 1f))
+        assertEquals(48, timelineVideoClipLabelMaxCharacters(320f, 1f))
+        assertEquals(8, timelineVideoClipLabelMaxCharacters(120f, 2f))
+        assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, 4f))
+    }
+
+    @Test
+    fun videoClipLabelCharacterBudgetFailsSafelyForInvalidGeometryAndFontScale() {
+        assertEquals(3, timelineVideoClipLabelMaxCharacters(Float.NaN, 1f))
+        assertEquals(3, timelineVideoClipLabelMaxCharacters(-10f, 1f))
+        assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, Float.NaN))
+        assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, Float.MAX_VALUE))
+    }
 }
