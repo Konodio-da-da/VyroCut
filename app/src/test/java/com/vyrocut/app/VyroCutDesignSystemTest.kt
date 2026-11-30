@@ -756,6 +756,9 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutTextPanelMetrics.HorizontalPaddingDp)
         assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutStickerPanelMetrics.HorizontalPaddingDp)
         assertEquals(VyroCutPanelMetrics.StandardHorizontalPaddingDp, VyroCutAudioPanelMetrics.PanelHorizontalPaddingDp)
+        assertEquals(9, VyroCutPanelMetrics.ComfortableVerticalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.ComfortableVerticalPaddingDp, VyroCutEffectsPanelMetrics.VerticalPaddingDp)
+        assertEquals(VyroCutPanelMetrics.ComfortableVerticalPaddingDp, VyroCutStickerPanelMetrics.VerticalPaddingDp)
         assertEquals(VyroCutShapes.CompactPanelCornerDp, VyroCutExportPanelMetrics.CardCornerDp)
     }
 

@@ -106,6 +106,7 @@ internal object VyroCutShapes {
 /** Shared horizontal inset for editor tool panels. */
 internal object VyroCutPanelMetrics {
     const val StandardHorizontalPaddingDp = 10
+    const val ComfortableVerticalPaddingDp = 9
 }
 
 /** Small, explicit type scale shared by the home, editor, and timeline. */
@@ -303,7 +304,7 @@ internal object VyroCutHomeMetrics {
  */
 internal object VyroCutEffectsPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val VerticalPaddingDp = 9
+    const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
     const val SectionGapDp = 6
     const val AddActionIconSizeDp = 16
     const val ResetButtonHorizontalPaddingDp = 6
@@ -357,7 +358,7 @@ internal object VyroCutTextPanelMetrics {
  */
 internal object VyroCutStickerPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val VerticalPaddingDp = 9
+    const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
     const val ChipGapDp = 6
     const val LayerVerticalPaddingDp = 6
     const val LayerItemGapDp = 3
