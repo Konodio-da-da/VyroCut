@@ -103,9 +103,14 @@ internal object VyroCutShapes {
     const val CircularIndicatorCornerDp = 50
 }
 
-/** Shared horizontal inset for editor tool panels. */
+/** Shared horizontal inset used by editor chrome and tool panels. */
+internal object VyroCutInsets {
+    const val StandardHorizontalDp = 10
+}
+
+/** Panel-specific vertical padding and a semantic alias for the shared inset. */
 internal object VyroCutPanelMetrics {
-    const val StandardHorizontalPaddingDp = 10
+    const val StandardHorizontalPaddingDp = VyroCutInsets.StandardHorizontalDp
     const val ComfortableVerticalPaddingDp = 9
 }
 
@@ -168,7 +173,7 @@ internal object VyroCutControlMetrics {
  * repeated styling literals for safe future refinement.
  */
 internal object VyroCutEditorChromeMetrics {
-    const val HorizontalContentPaddingDp = 10
+    const val HorizontalContentPaddingDp = VyroCutInsets.StandardHorizontalDp
     const val ProjectNavigationButtonHorizontalPaddingDp = 4
     const val BrandIconSizeDp = 28
     const val BrandTitleStartPaddingDp = 9
