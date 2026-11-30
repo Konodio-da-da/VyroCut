@@ -6039,7 +6039,24 @@ private fun TimelineTrimHandleGrip() {
                 color = VyroCutPalette.TimelineSelectionOutline,
                 shape = shape,
             ),
-    )
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(TIMELINE_TRIM_HANDLE_GRIP_MARK_SPACING_DP.dp),
+        ) {
+            repeat(TIMELINE_TRIM_HANDLE_GRIP_MARK_COUNT) {
+                Box(
+                    Modifier.width(TIMELINE_TRIM_HANDLE_GRIP_MARK_WIDTH_DP.dp)
+                        .height(TIMELINE_TRIM_HANDLE_GRIP_MARK_HEIGHT_DP.dp)
+                        .background(
+                            color = VyroCutPalette.TextPrimary,
+                            shape = RoundedCornerShape(TIMELINE_TRIM_HANDLE_GRIP_MARK_HEIGHT_DP.dp),
+                        ),
+                )
+            }
+        }
+    }
 }
 
 private data class TimelineEditorCallbacks(

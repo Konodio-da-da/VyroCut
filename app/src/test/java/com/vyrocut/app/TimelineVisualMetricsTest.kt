@@ -387,6 +387,25 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun trimHandleGripMarksAreVisibleAndFitInsideTheExistingHandle() {
+        assertEquals(3, TIMELINE_TRIM_HANDLE_GRIP_MARK_COUNT)
+        assertEquals(3, TIMELINE_TRIM_HANDLE_GRIP_MARK_WIDTH_DP)
+        assertEquals(1.5f, TIMELINE_TRIM_HANDLE_GRIP_MARK_HEIGHT_DP, 0f)
+        assertEquals(2f, TIMELINE_TRIM_HANDLE_GRIP_MARK_SPACING_DP, 0f)
+
+        val markStackHeightDp =
+            TIMELINE_TRIM_HANDLE_GRIP_MARK_COUNT * TIMELINE_TRIM_HANDLE_GRIP_MARK_HEIGHT_DP +
+                (TIMELINE_TRIM_HANDLE_GRIP_MARK_COUNT - 1) * TIMELINE_TRIM_HANDLE_GRIP_MARK_SPACING_DP
+        val visualHandleHeightDp =
+            TIMED_EFFECT_TRIM_HANDLE_HEIGHT_FRACTION *
+                VyroCutTimelineVisualMetrics.TimedEffectTrackHeightDp
+
+        assertTrue(TIMELINE_TRIM_HANDLE_GRIP_MARK_WIDTH_DP < TIMED_EFFECT_TRIM_HANDLE_WIDTH_DP)
+        assertTrue(markStackHeightDp < visualHandleHeightDp)
+        assertEquals(48, VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp)
+    }
+
+    @Test
     fun largerSystemFontScaleExpandsRowsAndWaveformsTogether() {
         val baseline = timelineReadabilityMetrics(1f)
         val large = timelineReadabilityMetrics(1.5f)

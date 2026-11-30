@@ -493,6 +493,10 @@ internal object VyroCutTimelineVisualMetrics {
     const val TrimHandleVisualHeightFraction = 0.82f
     const val TrimHandleCornerRadiusDp = 2
     const val TrimHandleOutlineWidthDp = 1
+    const val TrimHandleGripMarkCount = 3
+    const val TrimHandleGripMarkWidthDp = 3
+    const val TrimHandleGripMarkHeightDp = 1.5f
+    const val TrimHandleGripMarkSpacingDp = 2f
     const val TimedEffectTrimHandleHitWidthDp = TrimHandleHitWidthDp
     const val TimedEffectTrimHandleWidthDp = TrimHandleVisualWidthDp
     const val TimedEffectTrimHandleHeightFraction = TrimHandleVisualHeightFraction
