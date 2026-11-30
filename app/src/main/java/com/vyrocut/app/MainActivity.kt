@@ -2860,14 +2860,14 @@ private fun VyroCutApp() {
                                                                 }) +
                                                                 "source audio decoded when present • Saved to Movies/VyroCut"
                                                         }.onFailure { error ->
-                                                            exportedUri = null
-                                                            completedExportSummary = null
-                                                            exportUiStage = ExportUiStage.FAILED
                                                             val failureStage = if (exportUiStage == ExportUiStage.PUBLISHING) {
                                                                 ExportFailureStage.PUBLISHING
                                                             } else {
                                                                 ExportFailureStage.VERIFYING
                                                             }
+                                                            exportedUri = null
+                                                            completedExportSummary = null
+                                                            exportUiStage = ExportUiStage.FAILED
                                                             exportMessage = "Export failed: ${diagnoseExportFailure(failureStage, error).userMessage}"
                                                         }
                                                         outputFile.delete()
