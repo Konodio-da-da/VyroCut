@@ -14,7 +14,7 @@ internal fun exportProgressAccessibilityLabel(stage: ExportUiStage): String = wh
     ExportUiStage.PUBLISHING -> "Saving the verified MP4 to Movies"
     ExportUiStage.COMPLETE -> "Export complete. The verified MP4 was saved to Movies/VyroCut."
     ExportUiStage.FAILED -> "Export failed. No verified MP4 was saved."
-    ExportUiStage.CANCELLED -> "Export cancelled. Temporary-file cleanup status is shown in the export message."
+    ExportUiStage.CANCELLED -> "Export cancelled. The stage and temporary-file cleanup status are shown in the export message."
 }
 
 internal enum class ExportUiStage(val label: String) {
@@ -210,14 +210,36 @@ internal enum class ExportTemporaryCleanupStatus {
  * A failed immediate delete remains in app-private storage and is eligible for the
  * existing stale-export cleanup after its retention window.
  */
-internal fun exportCancellationMessage(status: ExportTemporaryCleanupStatus): String = when (status) {
-    ExportTemporaryCleanupStatus.NOT_CREATED ->
-        "Export cancelled before a temporary file was created."
-    ExportTemporaryCleanupStatus.DELETED ->
-        "Export cancelled. Temporary file removed."
-    ExportTemporaryCleanupStatus.DELETION_FAILED -> {
-        val retentionHours = DEFAULT_STALE_EXPORT_RETENTION_MS / (60L * 60L * 1_000L)
-        "Export cancelled. The temporary file remains in app-private storage and may be removed by automatic cleanup after $retentionHours hours."
+private fun exportCancellationStageDescription(stage: ExportUiStage): String? = when (stage) {
+    ExportUiStage.PREPARING -> "during preparation"
+    ExportUiStage.RENDERING -> "during rendering"
+    ExportUiStage.VERIFYING -> "during verification"
+    ExportUiStage.PUBLISHING -> "while saving to Movies"
+    ExportUiStage.IDLE,
+    ExportUiStage.COMPLETE,
+    ExportUiStage.FAILED,
+    ExportUiStage.CANCELLED -> null
+}
+
+/**
+ * Identifies the phase interrupted by cancellation while keeping temporary-file
+ * cleanup outcomes explicit. Terminal or idle stages use a neutral fallback.
+ */
+internal fun exportCancellationMessage(
+    stage: ExportUiStage,
+    status: ExportTemporaryCleanupStatus,
+): String {
+    val stageDescription = exportCancellationStageDescription(stage)?.let { " $it" }.orEmpty()
+    val prefix = "Export cancelled$stageDescription."
+    return when (status) {
+        ExportTemporaryCleanupStatus.NOT_CREATED ->
+            "$prefix No temporary file was available for cleanup."
+        ExportTemporaryCleanupStatus.DELETED ->
+            "$prefix Temporary file removed."
+        ExportTemporaryCleanupStatus.DELETION_FAILED -> {
+            val retentionHours = DEFAULT_STALE_EXPORT_RETENTION_MS / (60L * 60L * 1_000L)
+            "$prefix The temporary file remains in app-private storage and may be removed by automatic cleanup after $retentionHours hours."
+        }
     }
 }
 

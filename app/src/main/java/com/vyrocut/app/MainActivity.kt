@@ -4084,6 +4084,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     }
                     if (isExporting) {
                         OutlinedButton(onClick = {
+                            val cancelledStage = exportUiStage
                             activeExportCancellationToken?.cancel()
                             activeExportCancellationToken = null
                             exportSessionId = null
@@ -4101,7 +4102,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             activeExportFile = null
                             isExporting = false
                             completedExportSummary = null
-                            exportMessage = exportCancellationMessage(temporaryCleanupStatus)
+                            exportMessage = exportCancellationMessage(cancelledStage, temporaryCleanupStatus)
                         }) {
                             Text("Cancel")
                         }

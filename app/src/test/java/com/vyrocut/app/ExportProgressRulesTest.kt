@@ -291,17 +291,46 @@ class ExportProgressRulesTest {
     @Test
     fun cancellationMessageDistinguishesMissingDeletedAndUndeletableTemporaryFiles() {
         assertEquals(
-            "Export cancelled before a temporary file was created.",
-            exportCancellationMessage(ExportTemporaryCleanupStatus.NOT_CREATED),
+            "Export cancelled during preparation. No temporary file was available for cleanup.",
+            exportCancellationMessage(
+                ExportUiStage.PREPARING,
+                ExportTemporaryCleanupStatus.NOT_CREATED,
+            ),
         )
         assertEquals(
-            "Export cancelled. Temporary file removed.",
-            exportCancellationMessage(ExportTemporaryCleanupStatus.DELETED),
+            "Export cancelled during rendering. Temporary file removed.",
+            exportCancellationMessage(
+                ExportUiStage.RENDERING,
+                ExportTemporaryCleanupStatus.DELETED,
+            ),
         )
         val retentionHours = DEFAULT_STALE_EXPORT_RETENTION_MS / (60L * 60L * 1_000L)
         assertEquals(
-            "Export cancelled. The temporary file remains in app-private storage and may be removed by automatic cleanup after $retentionHours hours.",
-            exportCancellationMessage(ExportTemporaryCleanupStatus.DELETION_FAILED),
+            "Export cancelled while saving to Movies. The temporary file remains in app-private storage and may be removed by automatic cleanup after $retentionHours hours.",
+            exportCancellationMessage(
+                ExportUiStage.PUBLISHING,
+                ExportTemporaryCleanupStatus.DELETION_FAILED,
+            ),
+        )
+    }
+
+    @Test
+    fun cancellationMessageIdentifiesEveryActiveExportPhase() {
+        val expected = mapOf(
+            ExportUiStage.PREPARING to "Export cancelled during preparation. Temporary file removed.",
+            ExportUiStage.RENDERING to "Export cancelled during rendering. Temporary file removed.",
+            ExportUiStage.VERIFYING to "Export cancelled during verification. Temporary file removed.",
+            ExportUiStage.PUBLISHING to "Export cancelled while saving to Movies. Temporary file removed.",
+        )
+        expected.forEach { (stage, message) ->
+            assertEquals(
+                message,
+                exportCancellationMessage(stage, ExportTemporaryCleanupStatus.DELETED),
+            )
+        }
+        assertEquals(
+            "Export cancelled. Temporary file removed.",
+            exportCancellationMessage(ExportUiStage.COMPLETE, ExportTemporaryCleanupStatus.DELETED),
         )
     }
 
