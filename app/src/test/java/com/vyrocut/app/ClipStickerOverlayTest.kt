@@ -673,8 +673,59 @@ class ClipStickerOverlayTest {
             assertTrue(asset.label.isNotBlank())
             assertTrue(asset.drawableResId > 0)
             assertTrue(isValidClipStickerOverlaySymbol(asset.fallbackSymbol))
+            assertTrue(asset.category != ClipStickerCategory.ALL)
             assertEquals(asset, ClipStickerAsset.fromId(asset.id))
         }
+    }
+
+    @Test
+    fun stickerCategoryFiltersExposeEveryBundledAssetExactlyOnce() {
+        assertEquals(
+            listOf(
+                ClipStickerCategory.ALL,
+                ClipStickerCategory.CREATIVE,
+                ClipStickerCategory.VIDEO,
+                ClipStickerCategory.REACTIONS,
+                ClipStickerCategory.PLACES,
+            ),
+            clipStickerCategories(),
+        )
+        assertEquals(
+            ClipStickerAsset.values().toList(),
+            clipStickerAssetsForCategory(ClipStickerCategory.ALL),
+        )
+        assertEquals(
+            listOf(
+                ClipStickerAsset.STAR,
+                ClipStickerAsset.SPARKLE,
+                ClipStickerAsset.CROWN,
+                ClipStickerAsset.FLOWER,
+            ),
+            clipStickerAssetsForCategory(ClipStickerCategory.CREATIVE),
+        )
+        assertEquals(
+            listOf(ClipStickerAsset.CLAPPER, ClipStickerAsset.CAMERA),
+            clipStickerAssetsForCategory(ClipStickerCategory.VIDEO),
+        )
+        assertEquals(
+            listOf(
+                ClipStickerAsset.HEART,
+                ClipStickerAsset.BOLT,
+                ClipStickerAsset.FIRE,
+                ClipStickerAsset.LIKE,
+            ),
+            clipStickerAssetsForCategory(ClipStickerCategory.REACTIONS),
+        )
+        assertEquals(
+            listOf(ClipStickerAsset.LOCATION),
+            clipStickerAssetsForCategory(ClipStickerCategory.PLACES),
+        )
+
+        val categorizedAssets = clipStickerCategories().drop(1).flatMap { category ->
+            clipStickerAssetsForCategory(category)
+        }
+        assertEquals(ClipStickerAsset.values().size, categorizedAssets.size)
+        assertEquals(ClipStickerAsset.values().toSet(), categorizedAssets.toSet())
     }
 
     @Test

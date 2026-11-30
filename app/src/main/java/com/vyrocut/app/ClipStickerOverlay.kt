@@ -43,30 +43,54 @@ internal enum class ClipStickerPosition {
     BOTTOM_RIGHT,
 }
 
+internal enum class ClipStickerCategory(val label: String) {
+    ALL("All"),
+    CREATIVE("Creative"),
+    VIDEO("Video"),
+    REACTIONS("Reactions"),
+    PLACES("Places"),
+}
+
 /** Small, bundled vector assets that work without network access. */
 internal enum class ClipStickerAsset(
     val id: String,
     val label: String,
     val fallbackSymbol: String,
     val drawableResId: Int,
+    val category: ClipStickerCategory,
 ) {
-    STAR("star", "Star", "⭐", R.drawable.vyro_sticker_star),
-    HEART("heart", "Heart", "❤️", R.drawable.vyro_sticker_heart),
-    SPARKLE("sparkle", "Sparkle", "✨", R.drawable.vyro_sticker_sparkle),
-    BOLT("bolt", "Bolt", "⚡", R.drawable.vyro_sticker_bolt),
-    CROWN("crown", "Crown", "👑", R.drawable.vyro_sticker_crown),
-    FLOWER("flower", "Flower", "🌼", R.drawable.vyro_sticker_flower),
-    CLAPPER("clapper", "Clapper", "🎬", R.drawable.vyro_sticker_clapper),
-    CAMERA("camera", "Camera", "📷", R.drawable.vyro_sticker_camera),
-    FIRE("fire", "Fire", "🔥", R.drawable.vyro_sticker_fire),
-    LIKE("like", "Like", "👍", R.drawable.vyro_sticker_like),
-    LOCATION("location", "Location", "📍", R.drawable.vyro_sticker_location);
+    STAR("star", "Star", "⭐", R.drawable.vyro_sticker_star, ClipStickerCategory.CREATIVE),
+    HEART("heart", "Heart", "❤️", R.drawable.vyro_sticker_heart, ClipStickerCategory.REACTIONS),
+    SPARKLE("sparkle", "Sparkle", "✨", R.drawable.vyro_sticker_sparkle, ClipStickerCategory.CREATIVE),
+    BOLT("bolt", "Bolt", "⚡", R.drawable.vyro_sticker_bolt, ClipStickerCategory.REACTIONS),
+    CROWN("crown", "Crown", "👑", R.drawable.vyro_sticker_crown, ClipStickerCategory.CREATIVE),
+    FLOWER("flower", "Flower", "🌼", R.drawable.vyro_sticker_flower, ClipStickerCategory.CREATIVE),
+    CLAPPER("clapper", "Clapper", "🎬", R.drawable.vyro_sticker_clapper, ClipStickerCategory.VIDEO),
+    CAMERA("camera", "Camera", "📷", R.drawable.vyro_sticker_camera, ClipStickerCategory.VIDEO),
+    FIRE("fire", "Fire", "🔥", R.drawable.vyro_sticker_fire, ClipStickerCategory.REACTIONS),
+    LIKE("like", "Like", "👍", R.drawable.vyro_sticker_like, ClipStickerCategory.REACTIONS),
+    LOCATION("location", "Location", "📍", R.drawable.vyro_sticker_location, ClipStickerCategory.PLACES);
 
     companion object {
         fun fromId(id: String?): ClipStickerAsset? =
             id?.let { candidate -> values().firstOrNull { it.id == candidate } }
     }
 }
+
+internal fun clipStickerCategories(): List<ClipStickerCategory> =
+    listOf(ClipStickerCategory.ALL) + ClipStickerCategory.values().filter { category ->
+        category != ClipStickerCategory.ALL &&
+            ClipStickerAsset.values().any { it.category == category }
+    }
+
+internal fun clipStickerAssetsForCategory(
+    category: ClipStickerCategory,
+): List<ClipStickerAsset> =
+    if (category == ClipStickerCategory.ALL) {
+        ClipStickerAsset.values().toList()
+    } else {
+        ClipStickerAsset.values().filter { it.category == category }
+    }
 
 private val CLIP_STICKER_ASSET_ID_PATTERN = Regex("[a-z][a-z0-9-]{0,47}")
 

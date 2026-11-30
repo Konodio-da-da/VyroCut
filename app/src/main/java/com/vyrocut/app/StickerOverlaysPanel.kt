@@ -143,6 +143,7 @@ private fun StickerAssetPicker(
     enabled: Boolean,
     onAddSticker: (String, String?) -> Unit,
 ) {
+    var selectedCategory by remember { mutableStateOf(ClipStickerCategory.ALL) }
     Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
         Text(
             "BUILT-IN VECTOR PACK",
@@ -154,7 +155,21 @@ private fun StickerAssetPicker(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
             horizontalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.ChipGapDp.dp),
         ) {
-            ClipStickerAsset.values().forEach { asset ->
+            clipStickerCategories().forEach { category ->
+                FilterChip(
+                    selected = selectedCategory == category,
+                    onClick = { selectedCategory = category },
+                    label = {
+                        Text(category.label, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                    },
+                )
+            }
+        }
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.ChipGapDp.dp),
+        ) {
+            clipStickerAssetsForCategory(selectedCategory).forEach { asset ->
                 FilterChip(
                     selected = false,
                     onClick = { onAddSticker(asset.fallbackSymbol, asset.id) },
