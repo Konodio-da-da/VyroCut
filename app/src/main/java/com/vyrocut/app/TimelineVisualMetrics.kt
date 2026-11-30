@@ -147,6 +147,10 @@ internal fun timelineClipSelectionBorderWidthDp(isSelected: Boolean): Int =
 internal fun timelineVideoClipBorderWidthDp(isSelected: Boolean): Int =
     if (isSelected) TIMELINE_SELECTED_CLIP_BORDER_WIDTH_DP else TIMELINE_VIDEO_CLIP_BOUNDARY_BORDER_WIDTH_DP
 
+/** Uses semantic type weights to make the active video clip label easier to scan. */
+internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
+    if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
+
 /**
  * Returns the shared selection outline width for an audio clip only when its
  * stable ID matches the currently selected audio clip.
