@@ -395,9 +395,10 @@ internal fun calculateTimelineRulerTicks(
  * Selects major ruler labels whose estimated text bounds do not overlap.
  *
  * Tick marks remain available at every interval; this helper only controls
- * which timecode labels are drawn. The first major label is retained; the final
- * major label takes priority over crowded intermediate labels when it fits
- * without overlapping the first.
+ * which timecode labels are drawn. The first major label is retained, and the
+ * final finite tick is treated as the project endpoint even when it is a minor
+ * tick. That endpoint takes priority over crowded intermediate labels when it
+ * fits without overlapping the first.
  * Offsets use the same coordinate unit as TimelineRulerTick.offsetPx.
  */
 internal fun selectTimelineRulerLabelTicks(
@@ -406,10 +407,15 @@ internal fun selectTimelineRulerLabelTicks(
     contentWidthDp: Float,
     minimumGapDp: Float = TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat(),
 ): List<TimelineRulerTick> {
-    val candidates = ticks.asSequence()
-        .filter { it.isMajor && it.offsetPx.isFinite() }
+    val finiteTicks = ticks.asSequence()
+        .filter { it.offsetPx.isFinite() }
         .sortedBy { it.timeMs }
         .toList()
+    // The final finite tick is the project endpoint, even when its duration
+    // does not land on a major interval. Label it when it can fit without
+    // colliding with the first label.
+    val lastTick = finiteTicks.lastOrNull()
+    val candidates = finiteTicks.filter { it.isMajor || it.timeMs == lastTick?.timeMs }
     if (candidates.size <= 1) return candidates
     // If the label width is unknown, showing several labels could create
     // collisions. Keep only the first major label as a conservative fallback.
