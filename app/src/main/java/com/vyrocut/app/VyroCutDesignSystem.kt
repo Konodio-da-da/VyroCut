@@ -242,6 +242,8 @@ internal object VyroCutEditorLayoutMetrics {
  * changing them should be paired with window-size regression coverage.
  */
 internal object VyroCutEditorWorkspaceMetrics {
+    const val ViewportMinimumScaleReferenceHeightDp = VyroCutEditorLayoutMetrics.TightWindowHeightDp
+    const val ViewportAbsoluteMinimumHeightDp = 48
     const val ExpandedToolTimelineViewportFraction = 0.14f
     const val DefaultTimelineViewportFraction = 0.20f
     const val ExpandedToolTimelineViewportMinHeightDp = 88

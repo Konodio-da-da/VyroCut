@@ -471,11 +471,32 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun workspaceViewportMinimumsScaleDownBelowTheTightWindowBreakpoint() {
+        val expandedAt320 = editorWorkspaceVerticalMetrics(320, hasExpandedToolPanel = true)
+        val defaultAt320 = editorWorkspaceVerticalMetrics(320, hasExpandedToolPanel = false)
+        val ultraShort = editorWorkspaceVerticalMetrics(200, hasExpandedToolPanel = true)
+        val justBelowBreakpoint = editorWorkspaceVerticalMetrics(519, hasExpandedToolPanel = true)
+        val atBreakpoint = editorWorkspaceVerticalMetrics(520, hasExpandedToolPanel = true)
+
+        assertEquals(54, expandedAt320.timelineViewportMaxHeightDp)
+        assertEquals(64, expandedAt320.toolPanelMaxHeightDp)
+        assertEquals(69, defaultAt320.timelineViewportMaxHeightDp)
+        assertEquals(48, ultraShort.timelineViewportMaxHeightDp)
+        assertEquals(48, ultraShort.toolPanelMaxHeightDp)
+
+        // Existing minimums are fully restored at the tight-window boundary.
+        assertEquals(88, justBelowBreakpoint.timelineViewportMaxHeightDp)
+        assertEquals(104, justBelowBreakpoint.toolPanelMaxHeightDp)
+        assertEquals(atBreakpoint.timelineViewportMaxHeightDp, justBelowBreakpoint.timelineViewportMaxHeightDp)
+        assertEquals(atBreakpoint.toolPanelMaxHeightDp, justBelowBreakpoint.toolPanelMaxHeightDp)
+    }
+
+    @Test
     fun fixedWorkspaceUsesSafeBoundsForShortAndInvalidWindows() {
         val short = editorWorkspaceVerticalMetrics(480, hasExpandedToolPanel = true)
         val invalid = editorWorkspaceVerticalMetrics(0, hasExpandedToolPanel = false)
 
-        assertEquals(88, short.timelineViewportMaxHeightDp)
+        assertEquals(81, short.timelineViewportMaxHeightDp)
         assertEquals(96, short.toolPanelMaxHeightDp)
         assertEquals(19, short.previewHeightReductionDp)
 

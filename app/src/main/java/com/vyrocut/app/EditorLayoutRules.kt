@@ -226,7 +226,12 @@ internal fun editorPreviewHeightDp(windowHeightDp: Int): Int =
     editorLayoutMetrics(windowHeightDp).previewHeightDp
 
 
-/** Bounded vertical regions keep the editor chrome fixed while only timeline/tool content scrolls. */
+/**
+ * Bounded vertical regions keep the editor chrome fixed while only
+ * timeline/tool content scrolls. Their minimum viewport floors scale down
+ * below the tight-window breakpoint so short windows do not reserve the
+ * normal-height minimum before the rest of the editor is measured.
+ */
 internal enum class EditorWorkspacePrimaryScrollableRegion {
     TIMELINE,
     TOOL_PANEL,
@@ -240,6 +245,40 @@ internal data class EditorWorkspaceVerticalMetrics(
     val primaryScrollableRegion: EditorWorkspacePrimaryScrollableRegion,
 )
 
+/**
+ * Scales a viewport's preferred minimum with short window heights. The
+ * absolute floor keeps the scroll region usable; at and above the reference
+ * height the existing minimum is preserved exactly.
+ */
+private fun scaledWorkspaceViewportMinimumHeightDp(
+    minimumHeightDp: Int,
+    windowHeightDp: Int,
+): Int {
+    val scale = (
+        windowHeightDp.toFloat() /
+            VyroCutEditorWorkspaceMetrics.ViewportMinimumScaleReferenceHeightDp
+        ).coerceIn(0f, 1f)
+    return (minimumHeightDp * scale)
+        .roundToInt()
+        .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ViewportAbsoluteMinimumHeightDp)
+}
+
+/** Returns the proportional viewport cap without forcing a full-size minimum onto short windows. */
+private fun workspaceViewportMaxHeightDp(
+    windowHeightDp: Int,
+    fraction: Float,
+    minimumHeightDp: Int,
+    maximumHeightDp: Int,
+): Int {
+    val scaledMinimum = scaledWorkspaceViewportMinimumHeightDp(
+        minimumHeightDp = minimumHeightDp,
+        windowHeightDp = windowHeightDp,
+    )
+    return (windowHeightDp * fraction)
+        .roundToInt()
+        .coerceIn(scaledMinimum, maximumHeightDp)
+}
+
 internal fun editorWorkspaceVerticalMetrics(
     windowHeightDp: Int,
     hasExpandedToolPanel: Boolean,
@@ -250,26 +289,29 @@ internal fun editorWorkspaceVerticalMetrics(
     } else {
         VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportFraction
     }
+    val timelineMinimum = if (hasExpandedToolPanel) {
+        VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp
+    } else {
+        VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp
+    }
+    val timelineMaximum = if (hasExpandedToolPanel) {
+        VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp
+    } else {
+        VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp
+    }
     return EditorWorkspaceVerticalMetrics(
-        timelineViewportMaxHeightDp = (safeHeight * timelineFraction).roundToInt()
-            .coerceIn(
-                if (hasExpandedToolPanel) {
-                    VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp
-                } else {
-                    VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMinHeightDp
-                },
-                if (hasExpandedToolPanel) {
-                    VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp
-                } else {
-                    VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp
-                },
-            ),
-        toolPanelMaxHeightDp = (safeHeight * VyroCutEditorWorkspaceMetrics.ToolPanelViewportFraction)
-            .roundToInt()
-            .coerceIn(
-                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
-                VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp,
-            ),
+        timelineViewportMaxHeightDp = workspaceViewportMaxHeightDp(
+            windowHeightDp = safeHeight,
+            fraction = timelineFraction,
+            minimumHeightDp = timelineMinimum,
+            maximumHeightDp = timelineMaximum,
+        ),
+        toolPanelMaxHeightDp = workspaceViewportMaxHeightDp(
+            windowHeightDp = safeHeight,
+            fraction = VyroCutEditorWorkspaceMetrics.ToolPanelViewportFraction,
+            minimumHeightDp = VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
+            maximumHeightDp = VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp,
+        ),
         previewHeightReductionDp = if (hasExpandedToolPanel) {
             (safeHeight * VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction)
                 .roundToInt()

@@ -725,6 +725,13 @@ class VyroCutDesignSystemTest {
                 VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp,
             ),
         )
+        assertEquals(
+            listOf(520, 48),
+            listOf(
+                VyroCutEditorWorkspaceMetrics.ViewportMinimumScaleReferenceHeightDp,
+                VyroCutEditorWorkspaceMetrics.ViewportAbsoluteMinimumHeightDp,
+            ),
+        )
         assertTrue(
             VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMinHeightDp <=
                 VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp,
