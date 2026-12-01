@@ -661,9 +661,9 @@ class ClipStickerOverlayTest {
     fun builtInVectorStickerPackHasUniqueStableIdsAndDrawableResources() {
         val assets = ClipStickerAsset.values().toList()
 
-        assertEquals(11, assets.size)
+        assertEquals(12, assets.size)
         assertEquals(
-            listOf("star", "heart", "sparkle", "bolt", "crown", "flower", "clapper", "camera", "fire", "like", "location"),
+            listOf("star", "heart", "sparkle", "bolt", "crown", "flower", "clapper", "camera", "microphone", "fire", "like", "location"),
             assets.map { it.id },
         )
         assertEquals(assets.size, assets.map { it.id }.toSet().size)
@@ -676,6 +676,16 @@ class ClipStickerOverlayTest {
             assertTrue(asset.category != ClipStickerCategory.ALL)
             assertEquals(asset, ClipStickerAsset.fromId(asset.id))
         }
+    }
+
+    @Test
+    fun microphoneStickerUsesTheBundledVideoAssetIdentity() {
+        val microphone = decodeClipStickerOverlay("🎤", assetId = "microphone")
+
+        assertEquals("microphone", microphone?.assetId)
+        assertEquals(ClipStickerAsset.MICROPHONE, ClipStickerAsset.fromId(microphone?.assetId))
+        assertEquals("Microphone", ClipStickerAsset.MICROPHONE.label)
+        assertEquals(ClipStickerCategory.VIDEO, ClipStickerAsset.MICROPHONE.category)
     }
 
     @Test
@@ -704,7 +714,7 @@ class ClipStickerOverlayTest {
             clipStickerAssetsForCategory(ClipStickerCategory.CREATIVE),
         )
         assertEquals(
-            listOf(ClipStickerAsset.CLAPPER, ClipStickerAsset.CAMERA),
+            listOf(ClipStickerAsset.CLAPPER, ClipStickerAsset.CAMERA, ClipStickerAsset.MICROPHONE),
             clipStickerAssetsForCategory(ClipStickerCategory.VIDEO),
         )
         assertEquals(

@@ -67,6 +67,7 @@ internal enum class ClipStickerAsset(
     FLOWER("flower", "Flower", "🌼", R.drawable.vyro_sticker_flower, ClipStickerCategory.CREATIVE),
     CLAPPER("clapper", "Clapper", "🎬", R.drawable.vyro_sticker_clapper, ClipStickerCategory.VIDEO),
     CAMERA("camera", "Camera", "📷", R.drawable.vyro_sticker_camera, ClipStickerCategory.VIDEO),
+    MICROPHONE("microphone", "Microphone", "🎤", R.drawable.vyro_sticker_microphone, ClipStickerCategory.VIDEO),
     FIRE("fire", "Fire", "🔥", R.drawable.vyro_sticker_fire, ClipStickerCategory.REACTIONS),
     LIKE("like", "Like", "👍", R.drawable.vyro_sticker_like, ClipStickerCategory.REACTIONS),
     LOCATION("location", "Location", "📍", R.drawable.vyro_sticker_location, ClipStickerCategory.PLACES);
