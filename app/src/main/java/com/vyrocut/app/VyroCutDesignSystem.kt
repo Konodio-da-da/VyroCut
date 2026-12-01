@@ -97,6 +97,7 @@ internal object VyroCutSpacing {
     const val NoneDp = 0
     const val XXSmallDp = 2
     const val XSmallDp = 4
+    const val CompactGapDp = 6
     const val SmallDp = 8
     const val MediumDp = 12
     const val LargeDp = 16
@@ -213,7 +214,7 @@ internal object VyroCutEditorChromeMetrics {
     const val BrandTitleStartPaddingDp = 9
     const val PreviewCanvasCornerDp = 8
     const val EmptyPreviewIconSizeDp = 38
-    const val EmptyPreviewIconGapDp = 6
+    const val EmptyPreviewIconGapDp = VyroCutSpacing.CompactGapDp
     const val CompactIconButtonSizeDp = 36
     const val TransportIconSizeDp = 18
     const val TransportSeekButtonSizeDp = 48
@@ -299,7 +300,7 @@ internal object VyroCutEditorWorkspaceMetrics {
  * Values preserve the current button spacing and corner shape.
  */
 internal object VyroCutClipActionMetrics {
-    const val ButtonGapDp = 6
+    const val ButtonGapDp = VyroCutSpacing.CompactGapDp
     const val ButtonCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CompactButtonHorizontalPaddingDp = 6
     const val StandardButtonHorizontalPaddingDp = 24
@@ -349,7 +350,7 @@ internal object VyroCutHomeMetrics {
 internal object VyroCutEffectsPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
-    const val SectionGapDp = 6
+    const val SectionGapDp = VyroCutSpacing.CompactGapDp
     const val AddActionIconSizeDp = 16
     const val ResetButtonHorizontalPaddingDp = 6
     const val ResetButtonVerticalPaddingDp = 0
@@ -396,7 +397,7 @@ internal object VyroCutTextPanelMetrics {
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val HelperFontSizeSp = VyroCutTypography.CaptionSp
     const val CaptionFontSizeSp = VyroCutTypography.ToolLabelSp
-    const val ChipGapDp = 6
+    const val ChipGapDp = VyroCutSpacing.CompactGapDp
     const val ChipLabelFontSizeSp = VyroCutTypography.CaptionSp
 }
 
@@ -407,7 +408,7 @@ internal object VyroCutTextPanelMetrics {
 internal object VyroCutStickerPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
-    const val ChipGapDp = 6
+    const val ChipGapDp = VyroCutSpacing.CompactGapDp
     const val LayerVerticalPaddingDp = 6
     const val LayerItemGapDp = 3
     const val SymbolChipFontSizeSp = 19
@@ -425,7 +426,7 @@ internal object VyroCutStickerPanelMetrics {
 internal object VyroCutAudioPanelMetrics {
     const val PanelHorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val LaneSectionGapDp = 7
-    const val LaneChipGapDp = 6
+    const val LaneChipGapDp = VyroCutSpacing.CompactGapDp
     const val ClipCardCornerDp = 6
     const val ClipCardVerticalPaddingDp = 6
     const val DeleteButtonSizeDp = 32
@@ -446,7 +447,7 @@ internal object VyroCutAudioPanelMetrics {
 internal object VyroCutExportPanelMetrics {
     const val SettingsRowGapDp = 8
     const val SizeSummaryGapDp = 2
-    const val PresetChipGapDp = 6
+    const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
     const val ProgressCardSectionGapDp = 8
     const val ProgressPhaseGapDp = 8
     const val ProgressPhaseLabelGapDp = 3
@@ -462,9 +463,9 @@ internal object VyroCutExportPanelMetrics {
  * timeline composition while keeping its repeated geometry centrally editable.
  */
 internal object VyroCutTimelinePanelMetrics {
-    const val EmptyStateSectionGapDp = 6
+    const val EmptyStateSectionGapDp = VyroCutSpacing.CompactGapDp
     const val EmptyStateVerticalPaddingDp = 18
-    const val TrackVerticalGapDp = 6
+    const val TrackVerticalGapDp = VyroCutSpacing.CompactGapDp
     const val VideoClipContentPaddingDp = 3
     const val ClipMetaBadgeHorizontalPaddingDp = 4
     const val ClipMetaBadgeVerticalPaddingDp = 2

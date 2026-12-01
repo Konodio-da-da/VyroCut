@@ -166,10 +166,11 @@ class VyroCutDesignSystemTest {
     @Test
     fun sharedLayoutTokensKeepTheExistingSpacingAndShapeScaleOrdered() {
         assertEquals(
-            listOf(2, 4, 8, 12, 16, 24),
+            listOf(2, 4, 6, 8, 12, 16, 24),
             listOf(
                 VyroCutSpacing.XXSmallDp,
                 VyroCutSpacing.XSmallDp,
+                VyroCutSpacing.CompactGapDp,
                 VyroCutSpacing.SmallDp,
                 VyroCutSpacing.MediumDp,
                 VyroCutSpacing.LargeDp,
@@ -187,6 +188,21 @@ class VyroCutDesignSystemTest {
                 VyroCutShapes.PillCornerDp,
             ),
         )
+    }
+
+
+    @Test
+    fun compactEditorGapsReuseOneCanonicalSpacingToken() {
+        assertEquals(6, VyroCutSpacing.CompactGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutEditorChromeMetrics.EmptyPreviewIconGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutClipActionMetrics.ButtonGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutEffectsPanelMetrics.SectionGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutTextPanelMetrics.ChipGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutStickerPanelMetrics.ChipGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutAudioPanelMetrics.LaneChipGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutExportPanelMetrics.PresetChipGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutTimelinePanelMetrics.EmptyStateSectionGapDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutTimelinePanelMetrics.TrackVerticalGapDp)
     }
 
     @Test
