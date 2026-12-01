@@ -1195,16 +1195,18 @@ class TimelineMathTest {
     }
 
     @Test
-    fun densityCappedRulerKeepsRegularTicksAlignedToTheMajorMarkGrid() {
+    fun densityCappedLongProjectRulerKeepsRegularTicksAlignedToTheMajorMarkGrid() {
+        // 11h 40m at 1 px/second forces the 2,000-tick density cap to expand
+        // the 1-second base interval from 21 seconds to the next 5-second grid step.
         val ticks = calculateTimelineRulerTicks(
-            clipDurationsMs = listOf(840_000L),
-            clipWidthsPx = listOf(840f),
+            clipDurationsMs = listOf(42_000_000L),
+            clipWidthsPx = listOf(42_000f),
             gapPx = 0f,
         )
 
-        assertEquals(840_000L, ticks.last().timeMs)
+        assertEquals(42_000_000L, ticks.last().timeMs)
         val regularTicks = ticks.dropLast(1)
-        assertTrue(regularTicks.size in 2..40)
+        assertTrue(regularTicks.size in 2..2_000)
         assertTrue(regularTicks.all { it.isMajor && it.timeMs % 5_000L == 0L })
         assertEquals(25_000L, regularTicks[1].timeMs - regularTicks[0].timeMs)
         assertTrue(
