@@ -699,4 +699,36 @@ class TimelineVisualMetricsTest {
             timelineClipAccessibilityLabel("", isSelected = true),
         )
     }
+    @Test
+    fun textOverlayAccessibilityLabelsExposeFullContentAndSelectionState() {
+        assertEquals(
+            "Text overlay: New release",
+            timelineTextOverlayAccessibilityLabel("New release", isSelected = false),
+        )
+        assertEquals(
+            "Text overlay: First line Second line, selected",
+            timelineTextOverlayAccessibilityLabel("First line\\nSecond line", isSelected = true),
+        )
+        assertEquals(
+            "Text overlay: Untitled text overlay",
+            timelineTextOverlayAccessibilityLabel("   ", isSelected = false),
+        )
+    }
+
+    @Test
+    fun stickerOverlayAccessibilityLabelsUseHumanReadableNamesAndSelectionState() {
+        assertEquals(
+            "Sticker: Star",
+            timelineStickerOverlayAccessibilityLabel("Star", isSelected = false),
+        )
+        assertEquals(
+            "Sticker: Heart, selected",
+            timelineStickerOverlayAccessibilityLabel("Heart", isSelected = true),
+        )
+        assertEquals(
+            "Sticker: Unnamed sticker",
+            timelineStickerOverlayAccessibilityLabel(" ", isSelected = false),
+        )
+    }
+
 }
