@@ -146,7 +146,7 @@ private fun StickerAssetPicker(
     var selectedCategory by remember { mutableStateOf(ClipStickerCategory.ALL) }
     Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
         Text(
-            "BUILT-IN VECTOR PACK",
+            "BUILT-IN VECTOR PACK · ${clipStickerAssetCountForCategory(ClipStickerCategory.ALL)}",
             color = VyroCutPalette.TextMuted,
             fontSize = VyroCutTypography.ToolLabelSp.sp,
             fontWeight = VyroCutTypography.StrongWeight,
@@ -160,7 +160,10 @@ private fun StickerAssetPicker(
                     selected = selectedCategory == category,
                     onClick = { selectedCategory = category },
                     label = {
-                        Text(category.label, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                        Text(
+                            "${category.label} · ${clipStickerAssetCountForCategory(category)}",
+                            fontSize = VyroCutTypography.ToolLabelSp.sp,
+                        )
                     },
                 )
             }

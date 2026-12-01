@@ -93,6 +93,10 @@ internal fun clipStickerAssetsForCategory(
         ClipStickerAsset.values().filter { it.category == category }
     }
 
+/** Returns the number of bundled assets visible in a sticker-browser category. */
+internal fun clipStickerAssetCountForCategory(category: ClipStickerCategory): Int =
+    clipStickerAssetsForCategory(category).size
+
 private val CLIP_STICKER_ASSET_ID_PATTERN = Regex("[a-z][a-z0-9-]{0,47}")
 
 internal fun isValidClipStickerAssetId(assetId: String?): Boolean =

@@ -689,6 +689,21 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun stickerCategoryCountsMatchTheVisibleBundledAssets() {
+        assertEquals(12, clipStickerAssetCountForCategory(ClipStickerCategory.ALL))
+        assertEquals(4, clipStickerAssetCountForCategory(ClipStickerCategory.CREATIVE))
+        assertEquals(3, clipStickerAssetCountForCategory(ClipStickerCategory.VIDEO))
+        assertEquals(4, clipStickerAssetCountForCategory(ClipStickerCategory.REACTIONS))
+        assertEquals(1, clipStickerAssetCountForCategory(ClipStickerCategory.PLACES))
+        assertEquals(
+            ClipStickerAsset.values().size,
+            clipStickerCategories()
+                .filter { it != ClipStickerCategory.ALL }
+                .sumOf(::clipStickerAssetCountForCategory),
+        )
+    }
+
+    @Test
     fun stickerCategoryFiltersExposeEveryBundledAssetExactlyOnce() {
         assertEquals(
             listOf(
