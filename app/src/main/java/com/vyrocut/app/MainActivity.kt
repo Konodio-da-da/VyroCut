@@ -4319,7 +4319,10 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         editorMetrics.previewHeightDp - workspaceVerticalMetrics.previewHeightReductionDp
                     ).coerceAtLeast(MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP)
                     val compactClipActionLabels = editorMetrics.useCompactClipActionLabels
-                    val clipActionScrollState = rememberScrollState()
+                    val clipActionIconOnly = editorMetrics.useClipActionIconOnlyButtons
+                    var clipActionOverflowExpanded by remember(editorMetrics.useClipActionOverflowMenu) {
+                        mutableStateOf(false)
+                    }
                     val clipActionContentPadding = PaddingValues(
                         horizontal = (
                             if (compactClipActionLabels) {
@@ -4606,22 +4609,10 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
 
                 if (activeTool == "Edit" || activeTool.isBlank()) {
-                Box(
-                    modifier = Modifier.fillMaxWidth().then(
-                        if (editorMetrics.scrollClipActionControlsHorizontally) {
-                            Modifier.horizontalScroll(clipActionScrollState)
-                        } else {
-                            Modifier
-                        },
-                    ),
-                ) {
+                Box(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(VyroCutClipActionMetrics.ButtonGapDp.dp),
-                        modifier = if (editorMetrics.scrollClipActionControlsHorizontally) {
-                            Modifier.width(editorMetrics.clipActionControlsMinimumContentWidthDp.dp)
-                        } else {
-                            Modifier.fillMaxWidth()
-                        },
+                        modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         OutlinedButton(
@@ -4631,14 +4622,20 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             contentPadding = clipActionContentPadding,
                             shape = RoundedCornerShape(VyroCutClipActionMetrics.ButtonCornerDp.dp)
                         ) {
-                            Icon(Icons.Default.Add, null, modifier = Modifier.size(clipActionIconSize))
-                            Text(
-                                if (compactClipActionLabels) "Add" else "Import",
-                                fontSize = clipActionLabelFontSize,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis,
+                            Icon(
+                                Icons.Default.Add,
+                                if (clipActionIconOnly) "Add video" else null,
+                                modifier = Modifier.size(clipActionIconSize),
                             )
+                            if (!clipActionIconOnly) {
+                                Text(
+                                    if (compactClipActionLabels) "Add" else "Import",
+                                    fontSize = clipActionLabelFontSize,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
                         OutlinedButton(onClick = {
                             val clip = selectedClip ?: return@OutlinedButton
@@ -4702,36 +4699,98 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                     player.currentPosition,
                                 ) != null
                         } == true, modifier = Modifier.weight(1f), contentPadding = clipActionContentPadding, shape = RoundedCornerShape(VyroCutClipActionMetrics.ButtonCornerDp.dp)) {
-                            Icon(Icons.Default.ContentCut, null, modifier = Modifier.size(clipActionIconSize))
-                            Text(
-                                if (compactClipActionLabels) "Split" else "Split at playhead",
-                                fontSize = clipActionLabelFontSize,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis,
+                            Icon(
+                                Icons.Default.ContentCut,
+                                if (clipActionIconOnly) "Split at playhead" else null,
+                                modifier = Modifier.size(clipActionIconSize),
                             )
+                            if (!clipActionIconOnly) {
+                                Text(
+                                    if (compactClipActionLabels) "Split" else "Split at playhead",
+                                    fontSize = clipActionLabelFontSize,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
                         }
-                        OutlinedButton(
-                            onClick = { selectedClip?.let { openTrimDialog(it) } },
-                            enabled = selectedClip != null &&
-                                selectedClip.durationMs >= MIN_CLIP_DURATION_MS &&
-                                selectedClip.uri !in missingMediaUris &&
-                                !isReadingMedia,
-                            modifier = Modifier.weight(1f),
-                            contentPadding = clipActionContentPadding,
-                            shape = RoundedCornerShape(VyroCutClipActionMetrics.ButtonCornerDp.dp)
-                        ) {
-                            Text(
-                                "Trim",
-                                fontSize = clipActionLabelFontSize,
-                                maxLines = 1,
-                                softWrap = false,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                        IconButton(onClick = { if (selectedClip != null) changed(clips.toMutableList().apply { removeAt(selectedIndex) }) }, enabled = selectedClip != null) {
-                            Icon(Icons.Default.Delete, "Delete selected clip", tint = VyroCutPalette.Danger)
-    
+                        if (editorMetrics.useClipActionOverflowMenu) {
+                            Box(
+                                modifier = Modifier.size(VyroCutControlMetrics.MinimumTouchTargetDp.dp),
+                            ) {
+                                IconButton(
+                                    onClick = { clipActionOverflowExpanded = true },
+                                    modifier = Modifier.size(VyroCutControlMetrics.MinimumTouchTargetDp.dp),
+                                ) {
+                                    Icon(
+                                        Icons.Default.MoreHoriz,
+                                        "More clip actions",
+                                        tint = VyroCutPalette.Accent,
+                                    )
+                                }
+                                DropdownMenu(
+                                    expanded = clipActionOverflowExpanded,
+                                    onDismissRequest = { clipActionOverflowExpanded = false },
+                                ) {
+                                    DropdownMenuItem(
+                                        text = { Text("Trim") },
+                                        enabled = selectedClip != null &&
+                                            selectedClip.durationMs >= MIN_CLIP_DURATION_MS &&
+                                            selectedClip.uri !in missingMediaUris &&
+                                            !isReadingMedia,
+                                        onClick = {
+                                            clipActionOverflowExpanded = false
+                                            selectedClip?.let { openTrimDialog(it) }
+                                        },
+                                    )
+                                    DropdownMenuItem(
+                                        text = { Text("Delete clip") },
+                                        leadingIcon = {
+                                            Icon(
+                                                Icons.Default.Delete,
+                                                contentDescription = null,
+                                                tint = VyroCutPalette.Danger,
+                                            )
+                                        },
+                                        enabled = selectedClip != null,
+                                        onClick = {
+                                            clipActionOverflowExpanded = false
+                                            if (selectedClip != null) {
+                                                changed(clips.toMutableList().apply { removeAt(selectedIndex) })
+                                            }
+                                        },
+                                    )
+                                }
+                            }
+                        } else {
+                            OutlinedButton(
+                                onClick = { selectedClip?.let { openTrimDialog(it) } },
+                                enabled = selectedClip != null &&
+                                    selectedClip.durationMs >= MIN_CLIP_DURATION_MS &&
+                                    selectedClip.uri !in missingMediaUris &&
+                                    !isReadingMedia,
+                                modifier = Modifier.weight(1f),
+                                contentPadding = clipActionContentPadding,
+                                shape = RoundedCornerShape(VyroCutClipActionMetrics.ButtonCornerDp.dp)
+                            ) {
+                                Text(
+                                    "Trim",
+                                    fontSize = clipActionLabelFontSize,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            IconButton(
+                                onClick = {
+                                    if (selectedClip != null) {
+                                        changed(clips.toMutableList().apply { removeAt(selectedIndex) })
+                                    }
+                                },
+                                enabled = selectedClip != null,
+                            ) {
+                                Icon(Icons.Default.Delete, "Delete selected clip", tint = VyroCutPalette.Danger)
+                            }
                         }
                     }
                 }

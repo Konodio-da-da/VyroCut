@@ -235,6 +235,7 @@ internal object VyroCutEditorLayoutMetrics {
     const val ClipActionStandardLabelMinWidthDp = 680
     const val ClipActionControlsMinimumContentWidthDp = 336
     const val ClipActionControlsFontScaleWidthGrowthDp = 48
+    const val ClipActionIconOnlyFontScaleThreshold = 2f
     const val PreviewInlineSubtitleMaxLines = 1
     const val PreviewStackedSubtitleMaxLines = 2
     const val LargeFontScaleThreshold = 1.15f

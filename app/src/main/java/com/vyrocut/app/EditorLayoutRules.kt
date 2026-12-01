@@ -56,7 +56,8 @@ internal data class EditorLayoutMetrics(
     val previewMetadataSubtitleMaxLines: Int,
     val useCompactClipActionLabels: Boolean,
     val clipActionControlsMinimumContentWidthDp: Int,
-    val scrollClipActionControlsHorizontally: Boolean,
+    val useClipActionOverflowMenu: Boolean,
+    val useClipActionIconOnlyButtons: Boolean,
     val useTransportSeekOverflowMenu: Boolean,
 )
 
@@ -160,7 +161,9 @@ internal fun editorLayoutMetrics(
         useCompactClipActionLabels = safeWidth < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
             safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
         clipActionControlsMinimumContentWidthDp = clipActionMinimumContentWidthDp,
-        scrollClipActionControlsHorizontally = safeWidth < clipActionMinimumWindowWidthDp,
+        useClipActionOverflowMenu = safeWidth < clipActionMinimumWindowWidthDp,
+        useClipActionIconOnlyButtons = safeWidth < clipActionMinimumWindowWidthDp &&
+            safeFontScale >= VyroCutEditorLayoutMetrics.ClipActionIconOnlyFontScaleThreshold,
         useTransportSeekOverflowMenu = safeWidth < transportControlsMinimumWindowWidthDp,
     )
 }

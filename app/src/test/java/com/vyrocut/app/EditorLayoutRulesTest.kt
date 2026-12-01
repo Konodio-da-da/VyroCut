@@ -176,7 +176,7 @@ class EditorLayoutRulesTest {
     }
 
     @Test
-    fun clipActionRowScrollsBelowTheMinimumContentWidth() {
+    fun clipActionTrimAndDeleteMoveIntoOverflowBelowTheFullToolbarWidth() {
         val minimumWindowWidth =
             VyroCutEditorLayoutMetrics.ClipActionControlsMinimumContentWidthDp +
                 2 * VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
@@ -188,8 +188,10 @@ class EditorLayoutRulesTest {
             VyroCutEditorLayoutMetrics.ClipActionControlsMinimumContentWidthDp,
             atMinimum.clipActionControlsMinimumContentWidthDp,
         )
-        assertFalse(atMinimum.scrollClipActionControlsHorizontally)
-        assertTrue(belowMinimum.scrollClipActionControlsHorizontally)
+        assertFalse(atMinimum.useClipActionOverflowMenu)
+        assertTrue(belowMinimum.useClipActionOverflowMenu)
+        assertFalse(atMinimum.useClipActionIconOnlyButtons)
+        assertFalse(belowMinimum.useClipActionIconOnlyButtons)
     }
 
     @Test
@@ -206,8 +208,8 @@ class EditorLayoutRulesTest {
 
         val minimumWindowWidth = narrow.clipActionControlsMinimumContentWidthDp +
             2 * narrow.contentPaddingHorizontalDp
-        assertFalse(editorLayoutMetrics(640, minimumWindowWidth).scrollClipActionControlsHorizontally)
-        assertTrue(editorLayoutMetrics(640, minimumWindowWidth - 1).scrollClipActionControlsHorizontally)
+        assertFalse(editorLayoutMetrics(640, minimumWindowWidth).useClipActionOverflowMenu)
+        assertTrue(editorLayoutMetrics(640, minimumWindowWidth - 1).useClipActionOverflowMenu)
     }
 
     @Test
@@ -224,13 +226,26 @@ class EditorLayoutRulesTest {
             editorLayoutMetrics(640, 640, fontScale = 4f).clipActionControlsMinimumContentWidthDp,
             editorLayoutMetrics(640, 640, fontScale = 4.5f).clipActionControlsMinimumContentWidthDp,
         )
-        assertTrue(editorLayoutMetrics(640, base + insets + 23, fontScale = 1.5f).scrollClipActionControlsHorizontally)
-        assertFalse(editorLayoutMetrics(640, base + insets + 24, fontScale = 1.5f).scrollClipActionControlsHorizontally)
-        assertTrue(editorLayoutMetrics(640, base + insets + 143, fontScale = 4f).scrollClipActionControlsHorizontally)
-        assertFalse(editorLayoutMetrics(640, base + insets + 144, fontScale = 4f).scrollClipActionControlsHorizontally)
+        assertTrue(editorLayoutMetrics(640, base + insets + 23, fontScale = 1.5f).useClipActionOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, base + insets + 24, fontScale = 1.5f).useClipActionOverflowMenu)
+        assertTrue(editorLayoutMetrics(640, base + insets + 143, fontScale = 4f).useClipActionOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, base + insets + 144, fontScale = 4f).useClipActionOverflowMenu)
         assertEquals(
             editorLayoutMetrics(640, 640, fontScale = 1f).clipActionControlsMinimumContentWidthDp,
             editorLayoutMetrics(640, 640, fontScale = Float.NaN).clipActionControlsMinimumContentWidthDp,
+        )
+    }
+
+    @Test
+    fun narrowClipActionsUseIconOnlyButtonsAtLargeFontScales() {
+        assertFalse(editorLayoutMetrics(640, 400, fontScale = 1.5f).useClipActionIconOnlyButtons)
+        assertTrue(editorLayoutMetrics(640, 400, fontScale = 2f).useClipActionIconOnlyButtons)
+        assertTrue(editorLayoutMetrics(640, 400, fontScale = 4f).useClipActionIconOnlyButtons)
+        assertFalse(editorLayoutMetrics(640, 600, fontScale = 4f).useClipActionIconOnlyButtons)
+        assertFalse(editorLayoutMetrics(640, 400, fontScale = Float.NaN).useClipActionIconOnlyButtons)
+        assertEquals(
+            editorLayoutMetrics(640, 400, fontScale = 4f),
+            editorLayoutMetrics(640, 400, fontScale = 4.5f),
         )
     }
 
