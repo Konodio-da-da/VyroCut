@@ -1195,6 +1195,26 @@ class TimelineMathTest {
     }
 
     @Test
+    fun densityCappedRulerKeepsRegularTicksAlignedToTheMajorMarkGrid() {
+        val ticks = calculateTimelineRulerTicks(
+            clipDurationsMs = listOf(840_000L),
+            clipWidthsPx = listOf(840f),
+            gapPx = 0f,
+        )
+
+        assertEquals(840_000L, ticks.last().timeMs)
+        val regularTicks = ticks.dropLast(1)
+        assertTrue(regularTicks.size in 2..40)
+        assertTrue(regularTicks.all { it.isMajor && it.timeMs % 5_000L == 0L })
+        assertEquals(25_000L, regularTicks[1].timeMs - regularTicks[0].timeMs)
+        assertTrue(
+            ticks.zipWithNext().all { (previous, next) ->
+                next.offsetPx - previous.offsetPx >= TIMELINE_RULER_MIN_TICK_SPACING_DP - 0.001f
+            },
+        )
+    }
+
+    @Test
     fun rulerTickDensityFollowsRenderedWidthRatherThanOnlyProjectDuration() {
         val compressed = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(60_000L),
