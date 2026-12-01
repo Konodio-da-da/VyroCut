@@ -699,6 +699,7 @@ class TimelineVisualMetricsTest {
             timelineClipAccessibilityLabel("", isSelected = true),
         )
     }
+
     @Test
     fun textOverlayAccessibilityLabelsExposeFullContentAndSelectionState() {
         assertEquals(
@@ -707,7 +708,7 @@ class TimelineVisualMetricsTest {
         )
         assertEquals(
             "Text overlay: First line Second line, selected",
-            timelineTextOverlayAccessibilityLabel("First line\\nSecond line", isSelected = true),
+            timelineTextOverlayAccessibilityLabel("First line\nSecond line", isSelected = true),
         )
         assertEquals(
             "Text overlay: Untitled text overlay",
@@ -730,5 +731,4 @@ class TimelineVisualMetricsTest {
             timelineStickerOverlayAccessibilityLabel(" ", isSelected = false),
         )
     }
-
 }
