@@ -458,13 +458,41 @@ internal object VyroCutTimelinePanelMetrics {
  */
 
 /**
- * Timeline visual tokens shared by the ruler, track rows, clip segments, and
- * playhead. The adjacent TimelineVisualMetrics file keeps the pure layout
- * calculations; this object is the single source of truth for their geometry.
- * Values intentionally match the existing rendered dimensions.
+ * Canonical geometry and typography for the timeline ruler.
+ *
+ * Keep ruler height, tick density, and timecode-pill styling together so the
+ * ruler can be refined without scattering visual constants across the editor.
+ * Values preserve the existing rendered dimensions.
+ */
+internal object VyroCutTimelineRulerMetrics {
+    const val HeightDp = 28
+    const val TickCornerRadiusDp = 1
+    const val LabelFontSp = VyroCutTypography.CaptionSp
+
+    const val MajorTickWidthDp = 2
+    const val MinorTickWidthDp = 1
+    const val MajorTickHeightDp = 10
+    const val MinorTickHeightDp = 5
+
+    const val LabelHorizontalPaddingDp = 3
+    const val LabelVerticalPaddingDp = 1
+    const val LabelVerticalOffsetDp = 11
+    const val LabelCornerRadiusDp = 3
+    const val LabelInterLabelGapDp = 2
+    const val MinimumTickSpacingDp = 8
+
+    const val LabelGlyphWidthFactor = 0.62f
+    const val LabelGapDp = 8f
+    const val MaximumLabelCharacters = 32
+}
+
+/**
+ * Timeline visual tokens shared by track rows, clip segments, and the playhead.
+ * Ruler-specific geometry is owned by VyroCutTimelineRulerMetrics; these
+ * compatibility aliases keep existing timeline callers source-compatible.
  */
 internal object VyroCutTimelineVisualMetrics {
-    const val RulerHeightDp = 28
+    const val RulerHeightDp = VyroCutTimelineRulerMetrics.HeightDp
     const val VideoTrackHeightDp = 72
     const val VideoThumbnailHeightDp = 42
     const val TextRowHeightDp = 30
@@ -489,7 +517,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val PlayheadCapInnerCornerRadiusDp = 2
     const val PlayheadContentDescription = "Timeline playhead marker"
     const val MediaBadgeCornerRadiusDp = 2
-    const val RulerTickCornerRadiusDp = 1
+    const val RulerTickCornerRadiusDp = VyroCutTimelineRulerMetrics.TickCornerRadiusDp
     const val TrackHeaderDotSizeDp = 5
     const val TrackHeaderDotGapDp = 4
     const val TrackHeaderDetailGapDp = 8
@@ -525,7 +553,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val TimedEffectTrimHandleCornerRadiusDp = TrimHandleCornerRadiusDp
     const val TimedEffectSelectedBorderWidthDp = SelectedClipBorderWidthDp
 
-    const val RulerLabelFontSp = VyroCutTypography.CaptionSp
+    const val RulerLabelFontSp = VyroCutTimelineRulerMetrics.LabelFontSp
     const val ClipLabelFontSp = VyroCutTypography.LabelSp
     const val VideoClipLabelGlyphWidthFactor = 0.58f
     const val VideoClipLabelMinimumCharacters = 3
@@ -539,20 +567,20 @@ internal object VyroCutTimelineVisualMetrics {
     const val PlayheadCapWidthDp = 14
     const val PlayheadCapHeightDp = 9
 
-    const val RulerMajorTickWidthDp = 2
-    const val RulerMinorTickWidthDp = 1
-    const val RulerMajorTickHeightDp = 10
-    const val RulerMinorTickHeightDp = 5
-    const val RulerLabelHorizontalPaddingDp = 3
-    const val RulerLabelVerticalPaddingDp = 1
-    const val RulerLabelVerticalOffsetDp = 11
-    const val RulerLabelCornerRadiusDp = 3
-    const val RulerLabelInterLabelGapDp = 2
-    const val RulerMinimumTickSpacingDp = 8
+    const val RulerMajorTickWidthDp = VyroCutTimelineRulerMetrics.MajorTickWidthDp
+    const val RulerMinorTickWidthDp = VyroCutTimelineRulerMetrics.MinorTickWidthDp
+    const val RulerMajorTickHeightDp = VyroCutTimelineRulerMetrics.MajorTickHeightDp
+    const val RulerMinorTickHeightDp = VyroCutTimelineRulerMetrics.MinorTickHeightDp
+    const val RulerLabelHorizontalPaddingDp = VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp
+    const val RulerLabelVerticalPaddingDp = VyroCutTimelineRulerMetrics.LabelVerticalPaddingDp
+    const val RulerLabelVerticalOffsetDp = VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp
+    const val RulerLabelCornerRadiusDp = VyroCutTimelineRulerMetrics.LabelCornerRadiusDp
+    const val RulerLabelInterLabelGapDp = VyroCutTimelineRulerMetrics.LabelInterLabelGapDp
+    const val RulerMinimumTickSpacingDp = VyroCutTimelineRulerMetrics.MinimumTickSpacingDp
 
-    const val RulerLabelGlyphWidthFactor = 0.62f
-    const val RulerLabelGapDp = 8f
-    const val MaximumRulerLabelCharacters = 32
+    const val RulerLabelGlyphWidthFactor = VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor
+    const val RulerLabelGapDp = VyroCutTimelineRulerMetrics.LabelGapDp
+    const val MaximumRulerLabelCharacters = VyroCutTimelineRulerMetrics.MaximumLabelCharacters
 }
 
 internal object VyroCutWaveformMetrics {

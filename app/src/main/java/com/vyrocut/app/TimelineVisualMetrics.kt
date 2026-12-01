@@ -6,7 +6,7 @@ import kotlin.math.ceil
  * Compatibility names keep the pure timeline layout API stable while all
  * visual values are owned by VyroCutTimelineVisualMetrics in the design system.
  */
-internal const val TIMELINE_RULER_HEIGHT_DP = VyroCutTimelineVisualMetrics.RulerHeightDp
+internal const val TIMELINE_RULER_HEIGHT_DP = VyroCutTimelineRulerMetrics.HeightDp
 internal const val TIMELINE_VIDEO_TRACK_HEIGHT_DP = VyroCutTimelineVisualMetrics.VideoTrackHeightDp
 internal const val TIMELINE_VIDEO_THUMBNAIL_HEIGHT_DP = VyroCutTimelineVisualMetrics.VideoThumbnailHeightDp
 internal const val TIMELINE_TEXT_ROW_HEIGHT_DP = VyroCutTimelineVisualMetrics.TextRowHeightDp
@@ -34,7 +34,7 @@ internal const val TIMELINE_VIDEO_CLIP_BOUNDARY_BORDER_WIDTH_DP = VyroCutTimelin
 internal const val TIMELINE_PLAYHEAD_CAP_OUTER_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.PlayheadCapOuterCornerRadiusDp
 internal const val TIMELINE_PLAYHEAD_CAP_INNER_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.PlayheadCapInnerCornerRadiusDp
 internal const val TIMELINE_MEDIA_BADGE_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.MediaBadgeCornerRadiusDp
-internal const val TIMELINE_RULER_TICK_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.RulerTickCornerRadiusDp
+internal const val TIMELINE_RULER_TICK_CORNER_RADIUS_DP = VyroCutTimelineRulerMetrics.TickCornerRadiusDp
 internal const val TIMELINE_TRACK_HEADER_DOT_SIZE_DP = VyroCutTimelineVisualMetrics.TrackHeaderDotSizeDp
 internal const val TIMELINE_TRACK_HEADER_DOT_GAP_DP = VyroCutTimelineVisualMetrics.TrackHeaderDotGapDp
 internal const val TIMELINE_TRACK_HEADER_DETAIL_GAP_DP = VyroCutTimelineVisualMetrics.TrackHeaderDetailGapDp
@@ -50,7 +50,7 @@ internal const val TIMELINE_TRIM_HANDLE_GRIP_MARK_HEIGHT_DP = VyroCutTimelineVis
 internal const val TIMELINE_TRIM_HANDLE_GRIP_MARK_SPACING_DP = VyroCutTimelineVisualMetrics.TrimHandleGripMarkSpacingDp
 internal const val TIMED_EFFECT_SELECTED_BORDER_WIDTH_DP = VyroCutTimelineVisualMetrics.TimedEffectSelectedBorderWidthDp
 
-internal const val TIMELINE_RULER_LABEL_FONT_SP = VyroCutTimelineVisualMetrics.RulerLabelFontSp
+internal const val TIMELINE_RULER_LABEL_FONT_SP = VyroCutTimelineRulerMetrics.LabelFontSp
 internal const val TIMELINE_CLIP_LABEL_FONT_SP = VyroCutTimelineVisualMetrics.ClipLabelFontSp
 internal const val TIMELINE_CLIP_META_FONT_SP = VyroCutTimelineVisualMetrics.ClipMetaFontSp
 internal const val TIMELINE_STICKER_SYMBOL_FONT_SP = VyroCutTimelineVisualMetrics.StickerSymbolFontSp
@@ -62,21 +62,21 @@ internal const val TIMELINE_PLAYHEAD_CAP_WIDTH_DP = VyroCutTimelineVisualMetrics
 internal const val TIMELINE_PLAYHEAD_CAP_HEIGHT_DP = VyroCutTimelineVisualMetrics.PlayheadCapHeightDp
 internal const val TIMELINE_SELECTED_CLIP_BORDER_WIDTH_DP = VyroCutTimelineVisualMetrics.SelectedClipBorderWidthDp
 
-internal const val TIMELINE_RULER_MAJOR_TICK_WIDTH_DP = VyroCutTimelineVisualMetrics.RulerMajorTickWidthDp
-internal const val TIMELINE_RULER_MINOR_TICK_WIDTH_DP = VyroCutTimelineVisualMetrics.RulerMinorTickWidthDp
-internal const val TIMELINE_RULER_MAJOR_TICK_HEIGHT_DP = VyroCutTimelineVisualMetrics.RulerMajorTickHeightDp
-internal const val TIMELINE_RULER_MINOR_TICK_HEIGHT_DP = VyroCutTimelineVisualMetrics.RulerMinorTickHeightDp
-internal const val TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP = VyroCutTimelineVisualMetrics.RulerLabelHorizontalPaddingDp
-internal const val TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP = VyroCutTimelineVisualMetrics.RulerLabelVerticalPaddingDp
-internal const val TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP = VyroCutTimelineVisualMetrics.RulerLabelVerticalOffsetDp
-internal const val TIMELINE_RULER_LABEL_CORNER_RADIUS_DP = VyroCutTimelineVisualMetrics.RulerLabelCornerRadiusDp
-internal const val TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP = VyroCutTimelineVisualMetrics.RulerLabelInterLabelGapDp
-internal const val TIMELINE_RULER_MIN_TICK_SPACING_DP = VyroCutTimelineVisualMetrics.RulerMinimumTickSpacingDp
+internal const val TIMELINE_RULER_MAJOR_TICK_WIDTH_DP = VyroCutTimelineRulerMetrics.MajorTickWidthDp
+internal const val TIMELINE_RULER_MINOR_TICK_WIDTH_DP = VyroCutTimelineRulerMetrics.MinorTickWidthDp
+internal const val TIMELINE_RULER_MAJOR_TICK_HEIGHT_DP = VyroCutTimelineRulerMetrics.MajorTickHeightDp
+internal const val TIMELINE_RULER_MINOR_TICK_HEIGHT_DP = VyroCutTimelineRulerMetrics.MinorTickHeightDp
+internal const val TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP = VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp
+internal const val TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP = VyroCutTimelineRulerMetrics.LabelVerticalPaddingDp
+internal const val TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP = VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp
+internal const val TIMELINE_RULER_LABEL_CORNER_RADIUS_DP = VyroCutTimelineRulerMetrics.LabelCornerRadiusDp
+internal const val TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP = VyroCutTimelineRulerMetrics.LabelInterLabelGapDp
+internal const val TIMELINE_RULER_MIN_TICK_SPACING_DP = VyroCutTimelineRulerMetrics.MinimumTickSpacingDp
 
-private const val TIMELINE_RULER_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.RulerLabelGlyphWidthFactor
+private const val TIMELINE_RULER_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor
 private const val TIMED_EFFECT_SELECTED_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.TimedEffectSelectedLabelGlyphWidthFactor
-private const val TIMELINE_RULER_LABEL_GAP_DP = VyroCutTimelineVisualMetrics.RulerLabelGapDp
-private const val MAX_TIMELINE_RULER_LABEL_CHARACTERS = VyroCutTimelineVisualMetrics.MaximumRulerLabelCharacters
+private const val TIMELINE_RULER_LABEL_GAP_DP = VyroCutTimelineRulerMetrics.LabelGapDp
+private const val MAX_TIMELINE_RULER_LABEL_CHARACTERS = VyroCutTimelineRulerMetrics.MaximumLabelCharacters
 
 /** Keeps timeline geometry in step with the shared accessibility text-scale policy. */
 private fun safeTimelineFontScale(fontScale: Float): Float =
@@ -92,8 +92,8 @@ internal data class TimelineRulerTickVisualMetrics(
 )
 
 internal fun timelineRulerTickVisualMetrics(isMajor: Boolean) = TimelineRulerTickVisualMetrics(
-    widthDp = if (isMajor) TIMELINE_RULER_MAJOR_TICK_WIDTH_DP else TIMELINE_RULER_MINOR_TICK_WIDTH_DP,
-    heightDp = if (isMajor) TIMELINE_RULER_MAJOR_TICK_HEIGHT_DP else TIMELINE_RULER_MINOR_TICK_HEIGHT_DP,
+    widthDp = if (isMajor) VyroCutTimelineRulerMetrics.MajorTickWidthDp else VyroCutTimelineRulerMetrics.MinorTickWidthDp,
+    heightDp = if (isMajor) VyroCutTimelineRulerMetrics.MajorTickHeightDp else VyroCutTimelineRulerMetrics.MinorTickHeightDp,
 )
 
 /**
@@ -102,7 +102,7 @@ internal fun timelineRulerTickVisualMetrics(isMajor: Boolean) = TimelineRulerTic
  * in project-time coordinates; this only thins rendered marks.
  */
 internal fun timelineRulerMinimumTickSpacingDp(fontScale: Float): Float =
-    TIMELINE_RULER_MIN_TICK_SPACING_DP * safeTimelineFontScale(fontScale)
+    VyroCutTimelineRulerMetrics.MinimumTickSpacingDp * safeTimelineFontScale(fontScale)
 
 internal enum class TimelineRulerLabelAlignment {
     START,
@@ -352,11 +352,11 @@ internal fun timelineRulerLabelMinimumSpacingDp(
     fontScale: Float,
 ): Int {
     val safeScale = safeTimelineFontScale(fontScale)
-    val safeCharacters = maxLabelCharacters.coerceIn(1, MAX_TIMELINE_RULER_LABEL_CHARACTERS)
+    val safeCharacters = maxLabelCharacters.coerceIn(1, VyroCutTimelineRulerMetrics.MaximumLabelCharacters)
     return ceil(
-        safeCharacters * TIMELINE_RULER_LABEL_FONT_SP *
-            TIMELINE_RULER_LABEL_GLYPH_WIDTH_FACTOR * safeScale +
-            TIMELINE_RULER_LABEL_GAP_DP,
+        safeCharacters * VyroCutTimelineRulerMetrics.LabelFontSp *
+            VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor * safeScale +
+            VyroCutTimelineRulerMetrics.LabelGapDp,
     ).toInt().coerceAtLeast(1)
 }
 
@@ -377,7 +377,7 @@ internal fun timelineRulerLabelWidthDp(
     fontScale: Float,
 ): Int = (
     timelineRulerLabelMinimumSpacingDp(maxLabelCharacters, fontScale) -
-        TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP
+        VyroCutTimelineRulerMetrics.LabelInterLabelGapDp
     ).coerceAtLeast(1)
 
 /**

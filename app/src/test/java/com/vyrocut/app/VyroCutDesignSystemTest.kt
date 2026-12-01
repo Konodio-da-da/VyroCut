@@ -861,4 +861,42 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutShapes.CompactPanelCornerDp, VyroCutExportPanelMetrics.CardCornerDp)
     }
 
+    @Test
+    fun timelineRulerTokensAreCentralizedWithoutChangingExistingDimensions() {
+        assertEquals(
+            listOf(28, 1, 10, 5, 2, 1, 3, 1, 11, 3, 2, 8, 32),
+            listOf(
+                VyroCutTimelineRulerMetrics.HeightDp,
+                VyroCutTimelineRulerMetrics.TickCornerRadiusDp,
+                VyroCutTimelineRulerMetrics.MajorTickHeightDp,
+                VyroCutTimelineRulerMetrics.MinorTickHeightDp,
+                VyroCutTimelineRulerMetrics.MajorTickWidthDp,
+                VyroCutTimelineRulerMetrics.MinorTickWidthDp,
+                VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp,
+                VyroCutTimelineRulerMetrics.LabelVerticalPaddingDp,
+                VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp,
+                VyroCutTimelineRulerMetrics.LabelCornerRadiusDp,
+                VyroCutTimelineRulerMetrics.LabelInterLabelGapDp,
+                VyroCutTimelineRulerMetrics.MinimumTickSpacingDp,
+                VyroCutTimelineRulerMetrics.MaximumLabelCharacters,
+            ),
+        )
+        assertEquals(VyroCutTypography.CaptionSp, VyroCutTimelineRulerMetrics.LabelFontSp)
+        assertEquals(0.62f, VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor, 0f)
+        assertEquals(8f, VyroCutTimelineRulerMetrics.LabelGapDp, 0f)
+
+        // Existing call sites keep their compatibility values while the new
+        // ruler-specific object becomes the single styling source of truth.
+        assertEquals(VyroCutTimelineRulerMetrics.HeightDp, VyroCutTimelineVisualMetrics.RulerHeightDp)
+        assertEquals(VyroCutTimelineRulerMetrics.TickCornerRadiusDp, VyroCutTimelineVisualMetrics.RulerTickCornerRadiusDp)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp, VyroCutTimelineVisualMetrics.RulerLabelFontSp)
+        assertEquals(VyroCutTimelineRulerMetrics.MajorTickWidthDp, VyroCutTimelineVisualMetrics.RulerMajorTickWidthDp)
+        assertEquals(VyroCutTimelineRulerMetrics.MinorTickWidthDp, VyroCutTimelineVisualMetrics.RulerMinorTickWidthDp)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp, VyroCutTimelineVisualMetrics.RulerLabelHorizontalPaddingDp)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelVerticalPaddingDp, VyroCutTimelineVisualMetrics.RulerLabelVerticalPaddingDp)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp, VyroCutTimelineVisualMetrics.RulerLabelVerticalOffsetDp)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelCornerRadiusDp, VyroCutTimelineVisualMetrics.RulerLabelCornerRadiusDp)
+        assertEquals(VyroCutTimelineRulerMetrics.MinimumTickSpacingDp, TIMELINE_RULER_MIN_TICK_SPACING_DP)
+    }
+
 }
