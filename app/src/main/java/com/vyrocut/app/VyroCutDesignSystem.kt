@@ -52,6 +52,8 @@ internal object VyroCutPalette {
     // Ruler hierarchy keeps its existing major/minor alpha while exposing semantic roles.
     val TimelineRulerMajorTick = AccentSoft.copy(alpha = 0.9f)
     val TimelineRulerMinorTick = TextMuted.copy(alpha = 0.45f)
+    val TimelineRulerLabelBackground = SurfaceBadge
+    val TimelineRulerLabelText = TextPrimary
     val TimelineTimedEffectDisabledFill = SurfaceBadge
     val TimelineTimedEffectDisabledAccent = TextMuted
     val TimedEffectStatusEnabled = Accent
