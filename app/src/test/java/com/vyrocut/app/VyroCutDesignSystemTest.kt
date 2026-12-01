@@ -917,6 +917,8 @@ class VyroCutDesignSystemTest {
         assertEquals(11, VyroCutPanelHeaderMetrics.StandardFontSizeSp)
         assertEquals(10, VyroCutPanelHeaderMetrics.CompactFontSizeSp)
         assertEquals(1f, VyroCutPanelHeaderMetrics.LetterSpacingSp, 0f)
+        assertEquals(FontWeight.Bold, VyroCutPanelHeaderMetrics.Weight)
+        assertEquals(VyroCutTypography.StrongWeight, VyroCutPanelHeaderMetrics.Weight)
         assertEquals(
             VyroCutTypography.LabelSp,
             VyroCutPanelHeaderMetrics.StandardFontSizeSp,

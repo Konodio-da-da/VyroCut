@@ -124,8 +124,9 @@ internal object VyroCutPanelMetrics {
     const val ComfortableVerticalPaddingDp = 9
 }
 
-/** Canonical tracking for uppercase section headings across editor tool panels. */
+/** Canonical typography for uppercase section headings across editor tool panels. */
 internal object VyroCutPanelHeaderMetrics {
+    val Weight = FontWeight.Bold
     const val StandardFontSizeSp = 11
     const val CompactFontSizeSp = 10
     const val LetterSpacingSp = 1f
