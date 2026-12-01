@@ -6549,9 +6549,9 @@ private fun TimelineEditorStrip(
                         .height(tickMetrics.heightDp.dp)
                         .background(
                             color = if (tick.isMajor) {
-                                VyroCutPalette.AccentSoft.copy(alpha = 0.9f)
+                                VyroCutPalette.TimelineRulerMajorTick
                             } else {
-                                StudioMuted.copy(alpha = 0.45f)
+                                VyroCutPalette.TimelineRulerMinorTick
                             },
                             shape = RoundedCornerShape(TIMELINE_RULER_TICK_CORNER_RADIUS_DP.dp),
                         ),

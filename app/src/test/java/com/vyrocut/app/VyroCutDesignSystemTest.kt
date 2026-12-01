@@ -36,6 +36,20 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun rulerTickColorsUseSemanticPaletteTokensWithoutChangingAppearance() {
+        assertEquals(
+            VyroCutPalette.AccentSoft.copy(alpha = 0.9f),
+            VyroCutPalette.TimelineRulerMajorTick,
+        )
+        assertEquals(
+            VyroCutPalette.TextMuted.copy(alpha = 0.45f),
+            VyroCutPalette.TimelineRulerMinorTick,
+        )
+        assertEquals(0.9f, VyroCutPalette.TimelineRulerMajorTick.alpha, 0f)
+        assertEquals(0.45f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0f)
+    }
+
+    @Test
     fun timedEffectTimelineColorsReuseTheSecondaryAccentWithoutChangingOpacity() {
         assertEquals(VyroCutPalette.AccentSecondary, VyroCutPalette.TimelineTimedEffectAccent)
         assertEquals(
