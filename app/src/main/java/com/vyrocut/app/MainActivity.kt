@@ -6296,6 +6296,7 @@ private fun TimelineStickerSegment(
     onEdit: (Int, Int, ClipStickerOverlayEditMode, Long) -> Unit,
 ) {
     val handleHitWidthDp = timelineTrimHandleHitWidthDp(bounds.widthPx)
+    val stickerAccessibilityName = ClipStickerAsset.fromId(overlay.assetId)?.label ?: overlay.symbol
     Box(
         Modifier.offset(x = bounds.startOffsetPx.dp)
             .width(bounds.widthPx.dp)
@@ -6320,7 +6321,13 @@ private fun TimelineStickerSegment(
                 mode = ClipStickerOverlayEditMode.MOVE,
                 onEdit = onEdit,
             )
-            .clickable(onClick = onSelect),
+            .clickable(onClick = onSelect)
+            .semantics {
+                contentDescription = timelineStickerOverlayAccessibilityLabel(
+                    stickerName = stickerAccessibilityName,
+                    isSelected = isSelected,
+                )
+            },
         contentAlignment = Alignment.CenterStart,
     ) {
         fadeMetrics?.let { fades ->
@@ -6799,6 +6806,12 @@ private fun TimelineEditorStrip(
                                         ) {
                                             Text(
                                                 overlay.text.replace('\n', ' '),
+                                                modifier = Modifier.semantics {
+                                                    contentDescription = timelineTextOverlayAccessibilityLabel(
+                                                        text = overlay.text,
+                                                        isSelected = index == selectedIndex && layerIndex == selectedTextLayerIndex,
+                                                    )
+                                                },
                                                 color = StudioAccent,
                                                 fontWeight = timelineTextOverlayLabelWeight(
                                                     index == selectedIndex && layerIndex == selectedTextLayerIndex,
