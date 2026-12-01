@@ -3012,7 +3012,7 @@ private fun VyroCutApp() {
                             Text(
                                 "VIDEO EFFECTS",
                                 color = StudioText,
-                                fontSize = VyroCutTypography.LabelSp.sp,
+                                fontSize = VyroCutEffectsPanelMetrics.HeaderFontSizeSp.sp,
                                 fontWeight = VyroCutTypography.StrongWeight,
                                 letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp,
                             )
@@ -3297,7 +3297,7 @@ private fun VyroCutApp() {
                         Text(
                             if (activeTool == "Filters") "FILTERS" else "CLIP ADJUSTMENTS",
                             color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
+                            fontSize = VyroCutVisualPanelMetrics.HeaderFontSizeSp.sp,
                             fontWeight = VyroCutTypography.StrongWeight,
                             letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp
                         )
@@ -3403,7 +3403,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
+                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutAudioPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                             TextButton(
@@ -3427,7 +3427,7 @@ private fun VyroCutApp() {
                         )
                         val fadeRangeMaxMs = selectedClip.durationMs.toFloat().coerceAtLeast(1f)
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
+                            Text("FADE IN", color = StudioText, fontSize = VyroCutAudioPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3441,7 +3441,7 @@ private fun VyroCutApp() {
                             colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
+                            Text("FADE OUT", color = StudioText, fontSize = VyroCutAudioPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3468,7 +3468,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneSectionGapDp.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
+                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutAudioPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
                         }

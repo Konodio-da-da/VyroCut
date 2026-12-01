@@ -913,12 +913,38 @@ class VyroCutDesignSystemTest {
 
 
     @Test
-    fun panelHeaderTrackingUsesOneCanonicalDesignToken() {
+    fun panelHeaderTypographyUsesCanonicalTokens() {
+        assertEquals(11, VyroCutPanelHeaderMetrics.StandardFontSizeSp)
+        assertEquals(10, VyroCutPanelHeaderMetrics.CompactFontSizeSp)
         assertEquals(1f, VyroCutPanelHeaderMetrics.LetterSpacingSp, 0f)
+        assertEquals(
+            VyroCutTypography.LabelSp,
+            VyroCutPanelHeaderMetrics.StandardFontSizeSp,
+        )
+        assertEquals(
+            VyroCutTypography.CaptionSp,
+            VyroCutPanelHeaderMetrics.CompactFontSizeSp,
+        )
         assertEquals(
             VyroCutPanelHeaderMetrics.LetterSpacingSp,
             VyroCutTypography.PanelHeaderLetterSpacingSp,
             0f,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.StandardFontSizeSp,
+            VyroCutEffectsPanelMetrics.HeaderFontSizeSp,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.StandardFontSizeSp,
+            VyroCutVisualPanelMetrics.HeaderFontSizeSp,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.CompactFontSizeSp,
+            VyroCutTextPanelMetrics.HeaderFontSizeSp,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.CompactFontSizeSp,
+            VyroCutAudioPanelMetrics.HeaderFontSizeSp,
         )
         assertEquals(
             VyroCutPanelHeaderMetrics.LetterSpacingSp,

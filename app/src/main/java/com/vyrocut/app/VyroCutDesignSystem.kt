@@ -126,6 +126,8 @@ internal object VyroCutPanelMetrics {
 
 /** Canonical tracking for uppercase section headings across editor tool panels. */
 internal object VyroCutPanelHeaderMetrics {
+    const val StandardFontSizeSp = 11
+    const val CompactFontSizeSp = 10
     const val LetterSpacingSp = 1f
 }
 
@@ -337,6 +339,7 @@ internal object VyroCutEffectsPanelMetrics {
     const val AddActionIconSizeDp = 16
     const val ResetButtonHorizontalPaddingDp = 6
     const val ResetButtonVerticalPaddingDp = 0
+    const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val CategoryLetterSpacingSp = VyroCutTypography.PanelCategoryLetterSpacingSp
     const val TimedPresetChipGapDp = VyroCutSpacing.SmallDp
@@ -351,6 +354,7 @@ internal object VyroCutVisualPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 7
     const val SectionGapDp = 10
+    const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val ResetButtonHorizontalPaddingDp = 6
     const val ResetButtonVerticalPaddingDp = 0
@@ -374,7 +378,7 @@ internal object VyroCutTextPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = 8
     const val SectionGapDp = 7
-    const val HeaderFontSizeSp = VyroCutTypography.CaptionSp
+    const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val HelperFontSizeSp = VyroCutTypography.CaptionSp
     const val CaptionFontSizeSp = VyroCutTypography.ToolLabelSp
@@ -416,6 +420,7 @@ internal object VyroCutAudioPanelMetrics {
     const val ClipVolumeSectionGapDp = 5
     const val MuteButtonHorizontalPaddingDp = 6
     const val ActionButtonHorizontalPaddingDp = 4
+    const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
 }
 
