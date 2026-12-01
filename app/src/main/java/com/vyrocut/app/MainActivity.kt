@@ -6570,14 +6570,14 @@ private fun TimelineEditorStrip(
                         )
                             .width(rulerLabelWidthDp.dp)
                             .background(
-                                VyroCutPalette.SurfaceBadge,
+                                VyroCutPalette.TimelineRulerLabelBackground,
                                 RoundedCornerShape(TIMELINE_RULER_LABEL_CORNER_RADIUS_DP.dp),
                             )
                             .padding(
                                 horizontal = TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP.dp,
                                 vertical = TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP.dp,
                             ),
-                        color = VyroCutPalette.TextPrimary,
+                        color = VyroCutPalette.TimelineRulerLabelText,
                         fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
                         fontFamily = FontFamily.Monospace,
                         fontWeight = VyroCutTypography.MediumWeight,
