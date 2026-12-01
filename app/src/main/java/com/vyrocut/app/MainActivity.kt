@@ -4409,13 +4409,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
-                val transportControlsModifier = if (editorMetrics.scrollTransportControlsHorizontally) {
-                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())
-                } else {
-                    Modifier
-                }
                 Row(
-                    modifier = transportControlsModifier,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (!editorMetrics.stackPreviewMetadataAboveTransportControls) {
@@ -4436,6 +4430,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         isResolvingFrameStep = isResolvingFrameStep,
                         isPlaying = isPlaying,
                         playbackSpeedLabel = previewPlaybackSpeedLabel(previewPlaybackSpeed),
+                        useSeekOverflowMenu = editorMetrics.useTransportSeekOverflowMenu,
                         onPreviousFrame = {
                             stepPreviewFrame(PreviewFrameStepDirection.PREVIOUS)
                         },

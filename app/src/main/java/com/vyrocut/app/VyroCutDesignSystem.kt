@@ -227,8 +227,8 @@ internal object VyroCutEditorLayoutMetrics {
     const val ProjectNavigationLabelMinimumWindowWidthDp = 360
     const val ProjectNavigationLabelFontScaleWidthGrowthDp = 32
     const val HeaderBrandTitleMaxFontScale = VyroCutAccessibilityMetrics.MaxSupportedFontScale
-    // The transport row contains four frame/seek controls, speed, and play.
-    // Below this window width the row scrolls instead of clipping its actions.
+    // Below this width, move the two 5-second seek actions into an overflow menu.
+    // This keeps the primary transport controls visible without horizontal scrolling.
     const val TransportControlsMinimumWindowWidthDp = 340
     const val TransportControlsFontScaleWidthGrowthDp = 40
     const val RelinkActionExtraWidthDp = 64

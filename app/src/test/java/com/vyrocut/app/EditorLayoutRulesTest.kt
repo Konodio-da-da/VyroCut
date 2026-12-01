@@ -246,22 +246,26 @@ class EditorLayoutRulesTest {
     }
 
     @Test
-    fun narrowWindowsScrollTransportControlsInsteadOfClippingThem() {
-        assertEquals(true, editorLayoutMetrics(640, 339).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 340).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 360).scrollTransportControlsHorizontally)
+    fun narrowWindowsMoveSeekActionsIntoOverflowInsteadOfScrollingTransportControls() {
+        assertTrue(editorLayoutMetrics(640, 339).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 340).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 360).useTransportSeekOverflowMenu)
+        assertTrue(
+            VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp >=
+                VyroCutControlMetrics.MinimumTouchTargetDp,
+        )
     }
 
     @Test
-    fun transportControlScrollThresholdGrowsThroughFourTimesFontScale() {
-        assertEquals(true, editorLayoutMetrics(640, 359, fontScale = 1.5f).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 360, fontScale = 1.5f).scrollTransportControlsHorizontally)
-        assertEquals(true, editorLayoutMetrics(640, 379, fontScale = 2f).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 380, fontScale = 2f).scrollTransportControlsHorizontally)
-        assertEquals(true, editorLayoutMetrics(640, 399, fontScale = 2.5f).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 400, fontScale = 2.5f).scrollTransportControlsHorizontally)
-        assertEquals(true, editorLayoutMetrics(640, 459, fontScale = 4f).scrollTransportControlsHorizontally)
-        assertEquals(false, editorLayoutMetrics(640, 460, fontScale = 4f).scrollTransportControlsHorizontally)
+    fun transportSeekOverflowThresholdGrowsThroughFourTimesFontScale() {
+        assertTrue(editorLayoutMetrics(640, 359, fontScale = 1.5f).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 360, fontScale = 1.5f).useTransportSeekOverflowMenu)
+        assertTrue(editorLayoutMetrics(640, 379, fontScale = 2f).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 380, fontScale = 2f).useTransportSeekOverflowMenu)
+        assertTrue(editorLayoutMetrics(640, 399, fontScale = 2.5f).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 400, fontScale = 2.5f).useTransportSeekOverflowMenu)
+        assertTrue(editorLayoutMetrics(640, 459, fontScale = 4f).useTransportSeekOverflowMenu)
+        assertFalse(editorLayoutMetrics(640, 460, fontScale = 4f).useTransportSeekOverflowMenu)
         assertEquals(
             editorLayoutMetrics(640, 460, fontScale = 4f),
             editorLayoutMetrics(640, 460, fontScale = 4.5f),

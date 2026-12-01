@@ -57,7 +57,7 @@ internal data class EditorLayoutMetrics(
     val useCompactClipActionLabels: Boolean,
     val clipActionControlsMinimumContentWidthDp: Int,
     val scrollClipActionControlsHorizontally: Boolean,
-    val scrollTransportControlsHorizontally: Boolean,
+    val useTransportSeekOverflowMenu: Boolean,
 )
 
 /**
@@ -161,7 +161,7 @@ internal fun editorLayoutMetrics(
             safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
         clipActionControlsMinimumContentWidthDp = clipActionMinimumContentWidthDp,
         scrollClipActionControlsHorizontally = safeWidth < clipActionMinimumWindowWidthDp,
-        scrollTransportControlsHorizontally = safeWidth < transportControlsMinimumWindowWidthDp,
+        useTransportSeekOverflowMenu = safeWidth < transportControlsMinimumWindowWidthDp,
     )
 }
 

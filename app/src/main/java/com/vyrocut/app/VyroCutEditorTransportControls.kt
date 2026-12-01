@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
@@ -10,13 +11,20 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -36,6 +44,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
     isResolvingFrameStep: Boolean,
     isPlaying: Boolean,
     playbackSpeedLabel: String,
+    useSeekOverflowMenu: Boolean,
     onPreviousFrame: () -> Unit,
     onSeekBackward: () -> Unit,
     onSeekForward: () -> Unit,
@@ -43,6 +52,8 @@ internal fun RowScope.VyroCutEditorTransportControls(
     onPlaybackSpeed: () -> Unit,
     onPlayPause: () -> Unit,
 ) {
+        var seekOverflowExpanded by remember(useSeekOverflowMenu) { mutableStateOf(false) }
+
         IconButton(
             onClick = onPreviousFrame,
             enabled = hasSelectedClip && !isResolvingFrameStep,
@@ -55,29 +66,69 @@ internal fun RowScope.VyroCutEditorTransportControls(
                 modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportIconSizeDp.dp),
             )
         }
-        IconButton(
-            onClick = onSeekBackward,
-            enabled = hasClips,
-            modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp),
-        ) {
-            Icon(
-                Icons.Default.ArrowBack,
-                contentDescription = "Back 5 seconds",
-                tint = VyroCutPalette.Accent,
-                modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
-            )
-        }
-        IconButton(
-            onClick = onSeekForward,
-            enabled = hasClips,
-            modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp),
-        ) {
-            Icon(
-                Icons.Default.ArrowForward,
-                contentDescription = "Forward 5 seconds",
-                tint = VyroCutPalette.Accent,
-                modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
-            )
+        if (useSeekOverflowMenu) {
+            Box(modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp)) {
+                IconButton(
+                    onClick = { seekOverflowExpanded = true },
+                    enabled = hasClips,
+                    modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp),
+                ) {
+                    Icon(
+                        Icons.Default.MoreHoriz,
+                        contentDescription = "More playback controls",
+                        tint = VyroCutPalette.Accent,
+                        modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
+                    )
+                }
+                DropdownMenu(
+                    expanded = seekOverflowExpanded,
+                    onDismissRequest = { seekOverflowExpanded = false },
+                ) {
+                    DropdownMenuItem(
+                        text = { Text("Back 5 seconds") },
+                        leadingIcon = { Icon(Icons.Default.ArrowBack, contentDescription = null) },
+                        enabled = hasClips,
+                        onClick = {
+                            seekOverflowExpanded = false
+                            onSeekBackward()
+                        },
+                    )
+                    DropdownMenuItem(
+                        text = { Text("Forward 5 seconds") },
+                        leadingIcon = { Icon(Icons.Default.ArrowForward, contentDescription = null) },
+                        enabled = hasClips,
+                        onClick = {
+                            seekOverflowExpanded = false
+                            onSeekForward()
+                        },
+                    )
+                }
+            }
+        } else {
+            IconButton(
+                onClick = onSeekBackward,
+                enabled = hasClips,
+                modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp),
+            ) {
+                Icon(
+                    Icons.Default.ArrowBack,
+                    contentDescription = "Back 5 seconds",
+                    tint = VyroCutPalette.Accent,
+                    modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
+                )
+            }
+            IconButton(
+                onClick = onSeekForward,
+                enabled = hasClips,
+                modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekButtonSizeDp.dp),
+            ) {
+                Icon(
+                    Icons.Default.ArrowForward,
+                    contentDescription = "Forward 5 seconds",
+                    tint = VyroCutPalette.Accent,
+                    modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
+                )
+            }
         }
         IconButton(
             onClick = onNextFrame,
