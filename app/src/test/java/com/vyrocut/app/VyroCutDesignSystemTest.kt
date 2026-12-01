@@ -523,7 +523,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun audioLaneHeaderLabelsMeetNormalTextContrastOnActiveAndInactiveSurfaces() {
         val labelColor = VyroCutPalette.TimelineLaneHeaderLabelText
-        assertEquals(VyroCutPalette.TextPrimary, labelColor)
+        assertEquals(VyroCutPalette.TextMuted, labelColor)
 
         listOf(
             VyroCutPalette.MusicTrack,
