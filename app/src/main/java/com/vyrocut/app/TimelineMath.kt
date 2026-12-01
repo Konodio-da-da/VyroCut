@@ -290,6 +290,27 @@ internal fun formatTimelineRulerTimecode(milliseconds: Long): String {
     }
 }
 
+/**
+ * Keeps the scrubber's current-position and project-duration readouts aligned
+ * with the hour-aware timecodes used by the timeline ruler.
+ */
+internal data class TimelineScrubberTimecodes(
+    val position: String,
+    val duration: String,
+)
+
+internal fun timelineScrubberTimecodes(
+    positionMs: Long,
+    durationMs: Long,
+): TimelineScrubberTimecodes {
+    val safeDurationMs = durationMs.coerceAtLeast(0L)
+    val safePositionMs = positionMs.coerceIn(0L, safeDurationMs)
+    return TimelineScrubberTimecodes(
+        position = formatTimelineRulerTimecode(safePositionMs),
+        duration = formatTimelineRulerTimecode(safeDurationMs),
+    )
+}
+
 internal data class TimelineRulerTick(
     val timeMs: Long,
     val offsetPx: Float,

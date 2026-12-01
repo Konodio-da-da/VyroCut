@@ -4504,9 +4504,25 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         enabled = clips.isNotEmpty(),
                         colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent)
                     )
+                    val scrubberTimecodes = timelineScrubberTimecodes(
+                        positionMs = timelinePositionMs.toLong(),
+                        durationMs = timelineDurationMs,
+                    )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(formatTime(timelinePositionMs.toLong()), color = StudioMuted, fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp)
-                        Text(formatTime(timelineDurationMs), color = StudioMuted, fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp)
+                        Text(
+                            text = scrubberTimecodes.position,
+                            color = VyroCutPalette.AccentSoft,
+                            fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
+                            fontWeight = VyroCutTypography.StrongWeight,
+                            fontFamily = FontFamily.Monospace,
+                        )
+                        Text(
+                            text = scrubberTimecodes.duration,
+                            color = StudioMuted,
+                            fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
+                            fontWeight = VyroCutTypography.MediumWeight,
+                            fontFamily = FontFamily.Monospace,
+                        )
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {

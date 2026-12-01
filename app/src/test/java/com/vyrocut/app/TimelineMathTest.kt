@@ -1087,6 +1087,22 @@ class TimelineMathTest {
     }
 
     @Test
+    fun scrubberTimecodesMatchTheRulerAndClampPositionToProjectDuration() {
+        assertEquals(
+            TimelineScrubberTimecodes(position = "00:12", duration = "01:30:00"),
+            timelineScrubberTimecodes(positionMs = 12_345L, durationMs = 5_400_000L),
+        )
+        assertEquals(
+            TimelineScrubberTimecodes(position = "01:30:00", duration = "01:30:00"),
+            timelineScrubberTimecodes(positionMs = 5_500_000L, durationMs = 5_400_000L),
+        )
+        assertEquals(
+            TimelineScrubberTimecodes(position = "00:00", duration = "00:00"),
+            timelineScrubberTimecodes(positionMs = -1L, durationMs = -1L),
+        )
+    }
+
+    @Test
     fun rulerTicksUseAbsoluteProjectTimeAcrossFractionalClipBoundaries() {
         val ticks = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(1_500L, 2_500L),
