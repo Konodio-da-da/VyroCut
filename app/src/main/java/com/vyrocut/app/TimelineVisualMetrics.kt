@@ -169,6 +169,27 @@ internal fun timelineClipAccessibilityLabel(
     return if (isSelected) "$safeName, selected" else safeName
 }
 
+/** Announces the complete text-overlay content and its selection state. */
+internal fun timelineTextOverlayAccessibilityLabel(
+    text: String,
+    isSelected: Boolean,
+): String {
+    val safeText = text.replace('\\r', ' ').replace('\\n', ' ').trim()
+        .ifEmpty { "Untitled text overlay" }
+    val label = "Text overlay: $safeText"
+    return if (isSelected) "$label, selected" else label
+}
+
+/** Uses the bundled sticker's human-readable name when available. */
+internal fun timelineStickerOverlayAccessibilityLabel(
+    stickerName: String,
+    isSelected: Boolean,
+): String {
+    val safeName = stickerName.trim().ifEmpty { "Unnamed sticker" }
+    val label = "Sticker: $safeName"
+    return if (isSelected) "$label, selected" else label
+}
+
 /** Keeps selected text overlay labels distinct from neighboring inactive layers. */
 internal fun timelineTextOverlayLabelWeight(isSelected: Boolean) =
     if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
