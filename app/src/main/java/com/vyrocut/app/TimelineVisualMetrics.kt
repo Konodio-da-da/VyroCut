@@ -174,7 +174,7 @@ internal fun timelineTextOverlayAccessibilityLabel(
     text: String,
     isSelected: Boolean,
 ): String {
-    val safeText = text.replace('\\r', ' ').replace('\\n', ' ').trim()
+    val safeText = text.replace('\r', ' ').replace('\n', ' ').trim()
         .ifEmpty { "Untitled text overlay" }
     val label = "Text overlay: $safeText"
     return if (isSelected) "$label, selected" else label
