@@ -6547,18 +6547,17 @@ private fun TimelineEditorStrip(
         gapPx = gap,
         minimumTickSpacingDp = timelineRulerMinimumTickSpacingDp(density.fontScale),
     )
-    // The endpoint can now receive a label even when it is a minor tick,
-    // so include it when estimating the widest timecode pill.
-    val maxRulerLabelCharacters = timelineRulerTicks
-        .maxOfOrNull { formatTimelineRulerTimecode(it.timeMs).length }
-        ?: 5
-    val rulerLabelWidthDp = timelineRulerLabelWidthDp(
-        maxLabelCharacters = maxRulerLabelCharacters,
-        fontScale = density.fontScale,
-    )
-    val visibleRulerLabelTimes = selectTimelineRulerLabelTicks(
+    // Size each timecode pill from its own formatted label. Early labels in a
+    // multi-hour project remain compact instead of inheriting the final HH:MM:SS width.
+    val rulerLabelWidthForTick: (TimelineRulerTick) -> Int = { tick ->
+        timelineRulerLabelWidthDp(
+            maxLabelCharacters = formatTimelineRulerTimecode(tick.timeMs).length,
+            fontScale = density.fontScale,
+        )
+    }
+    val visibleRulerLabelTimes = selectTimelineRulerLabelTicksWithWidths(
         ticks = timelineRulerTicks,
-        labelWidthDp = rulerLabelWidthDp,
+        labelWidthForTick = rulerLabelWidthForTick,
         contentWidthDp = totalWidthPx,
     ).mapTo(mutableSetOf()) { it.timeMs }
     val markerX = calculateTimelinePlayheadOffsetPx(
@@ -6656,9 +6655,10 @@ private fun TimelineEditorStrip(
                         ),
                 )
                 if (tick.timeMs in visibleRulerLabelTimes) {
+                    val labelWidthDp = rulerLabelWidthForTick(tick)
                     val labelPlacement = timelineRulerLabelPlacement(
                         tickOffsetDp = tickOffsetDp,
-                        labelWidthDp = rulerLabelWidthDp,
+                        labelWidthDp = labelWidthDp,
                         contentWidthDp = totalWidthPx,
                     )
                     Text(
@@ -6667,7 +6667,7 @@ private fun TimelineEditorStrip(
                             x = labelPlacement.offsetDp.dp,
                             y = TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP.dp,
                         )
-                            .width(rulerLabelWidthDp.dp)
+                            .width(labelWidthDp.dp)
                             .background(
                                 VyroCutPalette.TimelineRulerLabelBackground,
                                 RoundedCornerShape(TIMELINE_RULER_LABEL_CORNER_RADIUS_DP.dp),

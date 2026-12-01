@@ -1314,6 +1314,55 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelsUseTheirOwnTimecodeWidthsBeforeTheProjectReachesOneHour() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 50f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+            TimelineRulerTick(15_000L, 150f, true),
+            TimelineRulerTick(3_600_000L, 200f, true),
+        )
+        val widthForTick: (TimelineRulerTick) -> Int = { tick ->
+            if (tick.timeMs >= 3_600_000L) 50 else 30
+        }
+
+        val variableWidthLabels = selectTimelineRulerLabelTicksWithWidths(
+            ticks = ticks,
+            labelWidthForTick = widthForTick,
+            contentWidthDp = 250f,
+            minimumGapDp = 4f,
+        )
+        val fixedMaximumWidthLabels = selectTimelineRulerLabelTicks(
+            ticks = ticks,
+            labelWidthDp = 50,
+            contentWidthDp = 250f,
+            minimumGapDp = 4f,
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L, 10_000L, 15_000L, 3_600_000L),
+            variableWidthLabels.map { it.timeMs },
+        )
+        assertEquals(
+            listOf(0L, 3_600_000L),
+            fixedMaximumWidthLabels.map { it.timeMs },
+        )
+
+        val positioned = variableWidthLabels.map { tick ->
+            timelineRulerLabelPlacement(
+                tickOffsetDp = tick.offsetPx,
+                labelWidthDp = widthForTick(tick),
+                contentWidthDp = 250f,
+            ).offsetDp to widthForTick(tick)
+        }
+        assertTrue(
+            positioned.zipWithNext().all { (previous, next) ->
+                next.first - (previous.first + previous.second) >= 4f
+            },
+        )
+    }
+
+    @Test
     fun rulerLabelSelectionIncludesNonMajorProjectEndpointWhenSpaceAllows() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),

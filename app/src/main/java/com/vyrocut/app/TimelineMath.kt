@@ -458,67 +458,94 @@ internal fun selectTimelineRulerLabelTicks(
     labelWidthDp: Int,
     contentWidthDp: Float,
     minimumGapDp: Float = TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat(),
+): List<TimelineRulerTick> = selectTimelineRulerLabelTicksWithWidths(
+    ticks = ticks,
+    labelWidthForTick = { labelWidthDp },
+    contentWidthDp = contentWidthDp,
+    minimumGapDp = minimumGapDp,
+)
+
+/**
+ * Selects major ruler labels using each formatted timecode's own pill width.
+ * Long-project labels gain an hour field only after the first hour, so using
+ * the longest label's width for every tick unnecessarily hides earlier labels.
+ */
+internal fun selectTimelineRulerLabelTicksWithWidths(
+    ticks: List<TimelineRulerTick>,
+    labelWidthForTick: (TimelineRulerTick) -> Int,
+    contentWidthDp: Float,
+    minimumGapDp: Float = TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat(),
 ): List<TimelineRulerTick> {
     val finiteTicks = ticks.asSequence()
         .filter { it.offsetPx.isFinite() }
         .sortedBy { it.timeMs }
         .toList()
-    // The final finite tick is the project endpoint, even when its duration
-    // does not land on a major interval. Label it when it can fit without
-    // colliding with the first label.
     val lastTick = finiteTicks.lastOrNull()
     val candidates = finiteTicks.filter { it.isMajor || it.timeMs == lastTick?.timeMs }
     if (candidates.size <= 1) return candidates
-    // If the label width is unknown, showing several labels could create
-    // collisions. Keep only the first major label as a conservative fallback.
-    if (labelWidthDp <= 0) return listOf(candidates.first())
+
+    val firstCandidate = candidates.first()
+    val firstWidthDp = labelWidthForTick(firstCandidate)
+    if (firstWidthDp <= 0) return listOf(firstCandidate)
 
     // A missing/negative gap should use the shared visual token, not disable
     // collision filtering. Zero is valid for callers that want edge-to-edge pills.
     val safeMinimumGapDp = minimumGapDp
         .takeIf { it.isFinite() && it >= 0f }
         ?: TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat()
-
     val safeContentWidthDp = contentWidthDp
         .takeIf { it.isFinite() && it > 0f }
-        ?: labelWidthDp.toFloat()
-    val requiredSpacingDp = labelWidthDp + safeMinimumGapDp
+        ?: firstWidthDp.toFloat()
 
-    fun labelLeftDp(tick: TimelineRulerTick): Float = timelineRulerLabelPlacement(
-        tickOffsetDp = tick.offsetPx,
-        labelWidthDp = labelWidthDp,
-        contentWidthDp = safeContentWidthDp,
-    ).offsetDp
+    data class PositionedLabel(
+        val tick: TimelineRulerTick,
+        val widthDp: Int,
+        val leftDp: Float,
+    )
 
-    val selected = mutableListOf(candidates.first())
-    var previousLabelLeftDp = labelLeftDp(candidates.first())
+    fun positionLabel(tick: TimelineRulerTick): PositionedLabel? {
+        val widthDp = labelWidthForTick(tick)
+        if (widthDp <= 0 || widthDp.toFloat() > safeContentWidthDp) return null
+        val placement = timelineRulerLabelPlacement(
+            tickOffsetDp = tick.offsetPx,
+            labelWidthDp = widthDp,
+            contentWidthDp = safeContentWidthDp,
+        )
+        return PositionedLabel(tick, widthDp, placement.offsetDp)
+    }
+
+    val firstLabel = positionLabel(firstCandidate) ?: return listOf(firstCandidate)
+    val selected = mutableListOf(firstLabel)
 
     candidates.subList(1, candidates.lastIndex).forEach { candidate ->
-        val candidateLeftDp = labelLeftDp(candidate)
-        if (candidateLeftDp - previousLabelLeftDp >= requiredSpacingDp) {
-            selected += candidate
-            previousLabelLeftDp = candidateLeftDp
-        }
+        val nextLabel = positionLabel(candidate) ?: return@forEach
+        val previousLabel = selected.last()
+        val gap = nextLabel.leftDp - (previousLabel.leftDp + previousLabel.widthDp)
+        if (gap >= safeMinimumGapDp) selected += nextLabel
     }
 
     val lastCandidate = candidates.last()
-    if (lastCandidate.timeMs != selected.last().timeMs) {
-        val lastLabelLeftDp = labelLeftDp(lastCandidate)
-        // Keep the project endpoint when possible by removing only trailing
-        // intermediate labels that would collide with it. The first label is
-        // never removed; if the endpoints cannot fit together, keep the first.
-        while (
-            selected.size > 1 &&
-            lastLabelLeftDp - labelLeftDp(selected.last()) < requiredSpacingDp
-        ) {
-            selected.removeAt(selected.lastIndex)
-        }
-        val remainingPreviousLabelLeftDp = labelLeftDp(selected.last())
-        if (lastLabelLeftDp - remainingPreviousLabelLeftDp >= requiredSpacingDp) {
-            selected += lastCandidate
+    if (lastCandidate.timeMs != selected.last().tick.timeMs) {
+        val lastLabel = positionLabel(lastCandidate)
+        if (lastLabel != null) {
+            // Keep the project endpoint when possible by removing only trailing
+            // intermediate labels that would collide with it. The first label is
+            // never removed; if the endpoints cannot fit together, keep the first.
+            while (
+                selected.size > 1 &&
+                lastLabel.leftDp - (selected.last().leftDp + selected.last().widthDp) < safeMinimumGapDp
+            ) {
+                selected.removeAt(selected.lastIndex)
+            }
+            val previousLabel = selected.last()
+            if (
+                lastLabel.leftDp - (previousLabel.leftDp + previousLabel.widthDp) >= safeMinimumGapDp
+            ) {
+                selected += lastLabel
+            }
         }
     }
-    return selected
+    return selected.map { it.tick }
 }
 
 private const val MAX_TIMELINE_RULER_TICKS = 2_000
