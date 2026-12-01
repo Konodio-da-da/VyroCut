@@ -128,6 +128,11 @@ internal fun clipCreativeEffectPresetsForCategory(
 ): List<ClipCreativeEffectPreset> =
     ClipCreativeEffectPreset.values().filter { it.category == category }
 
+/** Returns the number of presets shown under one Effects browser category. */
+internal fun clipCreativeEffectPresetCountForCategory(
+    category: ClipCreativeEffectCategory,
+): Int = clipCreativeEffectPresetsForCategory(category).size
+
 internal fun clipCreativeEffectPresetFromId(id: String?): ClipCreativeEffectPreset? =
     if (id == null) {
         ClipCreativeEffectPreset.ORIGINAL

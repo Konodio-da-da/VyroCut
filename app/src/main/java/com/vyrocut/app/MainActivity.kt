@@ -3042,7 +3042,7 @@ private fun VyroCutApp() {
                                 val presets = clipCreativeEffectPresetsForCategory(category)
                                 if (presets.isNotEmpty()) {
                                     Text(
-                                        category.label,
+                                        "${category.label} · ${clipCreativeEffectPresetCountForCategory(category)}",
                                         color = StudioMuted,
                                         fontSize = VyroCutTypography.CaptionSp.sp,
                                         fontWeight = VyroCutTypography.StrongWeight,

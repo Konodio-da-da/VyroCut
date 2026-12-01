@@ -8,6 +8,19 @@ import org.junit.Test
 
 class ClipVisualAdjustmentsTest {
     @Test
+    fun creativeEffectCategoryCountsMatchThePresetBrowser() {
+        assertEquals(2, clipCreativeEffectPresetCountForCategory(ClipCreativeEffectCategory.COLOR))
+        assertEquals(1, clipCreativeEffectPresetCountForCategory(ClipCreativeEffectCategory.CINEMATIC))
+        assertEquals(2, clipCreativeEffectPresetCountForCategory(ClipCreativeEffectCategory.LENS))
+        assertEquals(3, clipCreativeEffectPresetCountForCategory(ClipCreativeEffectCategory.MONOCHROME))
+        assertEquals(2, clipCreativeEffectPresetCountForCategory(ClipCreativeEffectCategory.VINTAGE))
+        assertEquals(
+            ClipCreativeEffectPreset.values().size,
+            ClipCreativeEffectCategory.values().sumOf(::clipCreativeEffectPresetCountForCategory),
+        )
+    }
+
+    @Test
     fun tonalPresetsResolveToBoundedNonDestructiveAdjustments() {
         assertEquals(ClipVisualAdjustments(), clipVisualPresetAdjustments("Original"))
         assertEquals(
