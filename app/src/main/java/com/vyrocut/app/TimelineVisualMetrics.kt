@@ -3,8 +3,8 @@ package com.vyrocut.app
 import kotlin.math.ceil
 
 /**
- * Compatibility names keep the pure timeline layout API stable while all
- * visual values are owned by VyroCutTimelineVisualMetrics in the design system.
+ * Compatibility names keep the pure timeline layout API stable while visual
+ * values are owned by the semantic metric groups in the shared design system.
  */
 internal const val TIMELINE_RULER_HEIGHT_DP = VyroCutTimelineRulerMetrics.HeightDp
 internal const val TIMELINE_VIDEO_TRACK_HEIGHT_DP = VyroCutTimelineVisualMetrics.VideoTrackHeightDp
@@ -73,10 +73,7 @@ internal const val TIMELINE_RULER_LABEL_CORNER_RADIUS_DP = VyroCutTimelineRulerM
 internal const val TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP = VyroCutTimelineRulerMetrics.LabelInterLabelGapDp
 internal const val TIMELINE_RULER_MIN_TICK_SPACING_DP = VyroCutTimelineRulerMetrics.MinimumTickSpacingDp
 
-private const val TIMELINE_RULER_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor
 private const val TIMED_EFFECT_SELECTED_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.TimedEffectSelectedLabelGlyphWidthFactor
-private const val TIMELINE_RULER_LABEL_GAP_DP = VyroCutTimelineRulerMetrics.LabelGapDp
-private const val MAX_TIMELINE_RULER_LABEL_CHARACTERS = VyroCutTimelineRulerMetrics.MaximumLabelCharacters
 
 /** Keeps timeline geometry in step with the shared accessibility text-scale policy. */
 private fun safeTimelineFontScale(fontScale: Float): Float =

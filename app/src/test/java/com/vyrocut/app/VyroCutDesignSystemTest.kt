@@ -897,6 +897,18 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp, VyroCutTimelineVisualMetrics.RulerLabelVerticalOffsetDp)
         assertEquals(VyroCutTimelineRulerMetrics.LabelCornerRadiusDp, VyroCutTimelineVisualMetrics.RulerLabelCornerRadiusDp)
         assertEquals(VyroCutTimelineRulerMetrics.MinimumTickSpacingDp, TIMELINE_RULER_MIN_TICK_SPACING_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.HeightDp, TIMELINE_RULER_HEIGHT_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.TickCornerRadiusDp, TIMELINE_RULER_TICK_CORNER_RADIUS_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp, TIMELINE_RULER_LABEL_FONT_SP)
+        assertEquals(VyroCutTimelineRulerMetrics.MajorTickWidthDp, TIMELINE_RULER_MAJOR_TICK_WIDTH_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.MinorTickWidthDp, TIMELINE_RULER_MINOR_TICK_WIDTH_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.MajorTickHeightDp, TIMELINE_RULER_MAJOR_TICK_HEIGHT_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.MinorTickHeightDp, TIMELINE_RULER_MINOR_TICK_HEIGHT_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp, TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelVerticalPaddingDp, TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp, TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelCornerRadiusDp, TIMELINE_RULER_LABEL_CORNER_RADIUS_DP)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelInterLabelGapDp, TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP)
     }
 
 }
