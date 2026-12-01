@@ -21,6 +21,22 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun audioClipLabelWeightEmphasizesOnlyTheSelectedClip() {
+        assertEquals(
+            VyroCutTypography.TimelineAudioClipLabelWeight,
+            timelineAudioClipLabelWeight(isSelected = false),
+        )
+        assertEquals(
+            VyroCutTypography.TimelineSelectedAudioClipLabelWeight,
+            timelineAudioClipLabelWeight(isSelected = true),
+        )
+        assertTrue(
+            timelineAudioClipLabelWeight(isSelected = true).weight >
+                timelineAudioClipLabelWeight(isSelected = false).weight,
+        )
+    }
+
+    @Test
     fun selectedAudioLaneHeaderUsesClearTintAndExplicitAccessibilityLabel() {
         val active = timelineLaneHeaderEmphasis(" MUSIC ", isActive = true)
         assertEquals(0.22f, active.tintAlpha, 0f)

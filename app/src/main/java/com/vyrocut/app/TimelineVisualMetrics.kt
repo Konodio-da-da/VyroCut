@@ -611,6 +611,17 @@ internal fun shouldShowAudioSourceRangeLabel(
 }
 
 /**
+ * Give the selected audio clip a stronger title weight while keeping the
+ * remaining lane labels visually quiet. This affects display only.
+ */
+internal fun timelineAudioClipLabelWeight(isSelected: Boolean) =
+    if (isSelected) {
+        VyroCutTypography.TimelineSelectedAudioClipLabelWeight
+    } else {
+        VyroCutTypography.TimelineAudioClipLabelWeight
+    }
+
+/**
  * Visual and accessibility emphasis for the currently active audio lane.
  * Inactive lanes keep the existing compact header dimensions and semantics.
  */

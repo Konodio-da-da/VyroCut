@@ -132,6 +132,9 @@ internal object VyroCutTypography {
     val EmphasisWeight = FontWeight.SemiBold
     val StrongWeight = FontWeight.Bold
     val ExtraStrongWeight = FontWeight.ExtraBold
+    // Audio clip selection uses weight, not color alone, to keep the active clip easy to scan.
+    val TimelineAudioClipLabelWeight = MediumWeight
+    val TimelineSelectedAudioClipLabelWeight = EmphasisWeight
 
     const val BadgeSp = 8
     const val ToolLabelSp = 9

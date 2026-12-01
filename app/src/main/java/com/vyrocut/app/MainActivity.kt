@@ -7164,6 +7164,7 @@ private fun TimelineEditorStrip(
                                     },
                                     color = waveformColor,
                                     fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
+                                    fontWeight = timelineAudioClipLabelWeight(isSelected),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
