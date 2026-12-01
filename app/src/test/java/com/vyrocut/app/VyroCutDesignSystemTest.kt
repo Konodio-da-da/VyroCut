@@ -911,4 +911,35 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTimelineRulerMetrics.LabelInterLabelGapDp, TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP)
     }
 
+
+    @Test
+    fun panelHeaderTrackingUsesOneCanonicalDesignToken() {
+        assertEquals(1f, VyroCutPanelHeaderMetrics.LetterSpacingSp, 0f)
+        assertEquals(
+            VyroCutPanelHeaderMetrics.LetterSpacingSp,
+            VyroCutTypography.PanelHeaderLetterSpacingSp,
+            0f,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.LetterSpacingSp,
+            VyroCutEffectsPanelMetrics.HeaderLetterSpacingSp,
+            0f,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.LetterSpacingSp,
+            VyroCutVisualPanelMetrics.HeaderLetterSpacingSp,
+            0f,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.LetterSpacingSp,
+            VyroCutTextPanelMetrics.HeaderLetterSpacingSp,
+            0f,
+        )
+        assertEquals(
+            VyroCutPanelHeaderMetrics.LetterSpacingSp,
+            VyroCutAudioPanelMetrics.HeaderLetterSpacingSp,
+            0f,
+        )
+    }
+
 }

@@ -3014,7 +3014,7 @@ private fun VyroCutApp() {
                                 color = StudioText,
                                 fontSize = VyroCutTypography.LabelSp.sp,
                                 fontWeight = VyroCutTypography.StrongWeight,
-                                letterSpacing = VyroCutEffectsPanelMetrics.HeaderLetterSpacingSp.sp,
+                                letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp,
                             )
                             Spacer(Modifier.weight(1f))
                             if (selectedClip != null &&
@@ -3299,7 +3299,7 @@ private fun VyroCutApp() {
                             color = StudioText,
                             fontSize = VyroCutTypography.LabelSp.sp,
                             fontWeight = VyroCutTypography.StrongWeight,
-                            letterSpacing = VyroCutVisualPanelMetrics.HeaderLetterSpacingSp.sp
+                            letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp
                         )
                         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                             val options = if (activeTool == "Filters") {
@@ -3403,7 +3403,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp.dp)
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("CLIP VOLUME", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                             TextButton(
@@ -3427,7 +3427,7 @@ private fun VyroCutApp() {
                         )
                         val fadeRangeMaxMs = selectedClip.durationMs.toFloat().coerceAtLeast(1f)
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3441,7 +3441,7 @@ private fun VyroCutApp() {
                             colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
                         }
@@ -3468,7 +3468,7 @@ private fun VyroCutApp() {
                         verticalArrangement = Arrangement.spacedBy(VyroCutAudioPanelMetrics.LaneSectionGapDp.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutAudioPanelMetrics.HeaderLetterSpacingSp.sp)
+                            Text("AUDIO LANES", color = StudioText, fontSize = VyroCutTypography.CaptionSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                             Spacer(Modifier.weight(1f))
                             Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
                         }
@@ -3753,7 +3753,7 @@ private fun VyroCutApp() {
                         Modifier.fillMaxWidth().background(StudioPanel, RoundedCornerShape(VyroCutShapes.CompactPanelCornerDp.dp)).padding(horizontal = VyroCutTextPanelMetrics.HorizontalPaddingDp.dp, vertical = VyroCutTextPanelMetrics.VerticalPaddingDp.dp),
                         verticalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.SectionGapDp.dp),
                     ) {
-                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutTextPanelMetrics.HeaderLetterSpacingSp.sp)
+                        Text("TEXT LAYERS", color = StudioText, fontSize = VyroCutTextPanelMetrics.HeaderFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight, letterSpacing = VyroCutPanelHeaderMetrics.LetterSpacingSp.sp)
                         if (selectedClip == null) {
                             Text("Select a video clip before adding text.", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.HelperFontSizeSp.sp)
                         } else {
