@@ -6651,7 +6651,12 @@ private fun TimelineEditorStrip(
                                     fontScale = density.fontScale,
                                 ),
                             ),
-                            modifier = Modifier.semantics { contentDescription = clip.name },
+                            modifier = Modifier.semantics {
+                                contentDescription = timelineClipAccessibilityLabel(
+                                    clipName = clip.name,
+                                    isSelected = index == selectedIndex,
+                                )
+                            },
                             color = if (index == selectedIndex) StudioAccent else StudioText,
                             fontWeight = timelineVideoClipLabelWeight(index == selectedIndex),
                             fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
@@ -7165,7 +7170,10 @@ private fun TimelineEditorStrip(
                                 Text(
                                     timelineMediaDisplayLabel(trackClip.name),
                                     modifier = Modifier.weight(1f).semantics {
-                                        contentDescription = trackClip.name
+                                        contentDescription = timelineClipAccessibilityLabel(
+                                            clipName = trackClip.name,
+                                            isSelected = isSelected,
+                                        )
                                     },
                                     color = waveformColor,
                                     fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,

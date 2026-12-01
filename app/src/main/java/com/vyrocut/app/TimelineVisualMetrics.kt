@@ -157,6 +157,18 @@ internal fun timelineVideoClipBorderWidthDp(isSelected: Boolean): Int =
 internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
     if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight
 
+/**
+ * Keeps the full clip name available to accessibility services and announces
+ * selection without relying on the shortened visual label.
+ */
+internal fun timelineClipAccessibilityLabel(
+    clipName: String,
+    isSelected: Boolean,
+): String {
+    val safeName = clipName.trim().ifEmpty { "Untitled clip" }
+    return if (isSelected) "$safeName, selected" else safeName
+}
+
 /** Keeps selected text overlay labels distinct from neighboring inactive layers. */
 internal fun timelineTextOverlayLabelWeight(isSelected: Boolean) =
     if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.RegularWeight

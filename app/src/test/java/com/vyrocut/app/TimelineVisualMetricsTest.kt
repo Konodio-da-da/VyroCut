@@ -679,4 +679,24 @@ class TimelineVisualMetricsTest {
         assertEquals(0f, timelineTrackHeaderPinnedTranslationPx(Int.MIN_VALUE), 0f)
     }
 
+
+    @Test
+    fun timelineClipAccessibilityLabelsExposeFullNameAndSelectionState() {
+        assertEquals(
+            "interview_take_04.mov",
+            timelineClipAccessibilityLabel("interview_take_04.mov", isSelected = false),
+        )
+        assertEquals(
+            "interview_take_04.mov, selected",
+            timelineClipAccessibilityLabel("interview_take_04.mov", isSelected = true),
+        )
+        assertEquals(
+            "Untitled clip",
+            timelineClipAccessibilityLabel("   ", isSelected = false),
+        )
+        assertEquals(
+            "Untitled clip, selected",
+            timelineClipAccessibilityLabel("", isSelected = true),
+        )
+    }
 }
