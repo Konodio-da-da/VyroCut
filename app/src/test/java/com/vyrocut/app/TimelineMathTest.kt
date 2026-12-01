@@ -1344,7 +1344,7 @@ class TimelineMathTest {
             variableWidthLabels.map { it.timeMs },
         )
         assertEquals(
-            listOf(0L, 3_600_000L),
+            listOf(0L, 10_000L, 3_600_000L),
             fixedMaximumWidthLabels.map { it.timeMs },
         )
 
