@@ -80,6 +80,9 @@ internal object VyroCutPalette {
     val MediaOverlayScrim = Color.Black.copy(alpha = 0.68f)
     val WaveformForeground = Color.White.copy(alpha = 0.9f)
     val WaveformSelectedForeground = AccentSoft
+    // Audio-tool cards keep their existing muted/selected waveform treatment on card surfaces.
+    val AudioPanelWaveformForeground = TextSubtle
+    val AudioPanelWaveformSelectedForeground = Accent
 
     val MusicTrack = Color(0xFF185C48)
     val SfxTrack = Color(0xFF57452A)

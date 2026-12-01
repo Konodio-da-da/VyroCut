@@ -3496,7 +3496,7 @@ private fun VyroCutApp() {
                                         val waveformAmplitudes = audioWaveforms[waveformKey]
                                         AudioWaveformStrip(
                                             amplitudes = waveformAmplitudes.orEmpty(),
-                                            color = if (trackClip.id == selectedAudioTrackId) StudioAccent else VyroCutPalette.TextSubtle,
+                                            color = audioPanelWaveformForegroundColor(trackClip.id == selectedAudioTrackId),
                                         )
                                         audioWaveformStatusLabel(
                                             audioWaveformLoadStates[waveformKey],

@@ -450,6 +450,14 @@ private fun writeWaveformCache(directory: File, destination: File, values: List<
 internal fun audioWaveformForegroundColor(isSelected: Boolean): Color =
     if (isSelected) VyroCutPalette.WaveformSelectedForeground else VyroCutPalette.WaveformForeground
 
+/** Keeps the Audio tool's clip-card waveform colors tied to their own card surfaces. */
+internal fun audioPanelWaveformForegroundColor(isSelected: Boolean): Color =
+    if (isSelected) {
+        VyroCutPalette.AudioPanelWaveformSelectedForeground
+    } else {
+        VyroCutPalette.AudioPanelWaveformForeground
+    }
+
 /**
  * Applies a display-only curve to normalized peaks. A sub-linear exponent makes
  * quieter sections easier to distinguish without changing cached amplitudes,

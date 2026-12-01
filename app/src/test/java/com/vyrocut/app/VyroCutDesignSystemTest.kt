@@ -561,6 +561,28 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun audioToolWaveformColorsUseSemanticTokensAndPreserveCardContrast() {
+        assertEquals(VyroCutPalette.TextSubtle, VyroCutPalette.AudioPanelWaveformForeground)
+        assertEquals(VyroCutPalette.Accent, VyroCutPalette.AudioPanelWaveformSelectedForeground)
+        assertEquals(
+            VyroCutPalette.AudioPanelWaveformForeground,
+            audioPanelWaveformForegroundColor(isSelected = false),
+        )
+        assertEquals(
+            VyroCutPalette.AudioPanelWaveformSelectedForeground,
+            audioPanelWaveformForegroundColor(isSelected = true),
+        )
+        assertTrue(
+            "Unselected Audio tool waveform must remain distinguishable from its card",
+            contrastRatio(VyroCutPalette.AudioPanelWaveformForeground, VyroCutPalette.SurfaceClip) >= 3.0,
+        )
+        assertTrue(
+            "Selected Audio tool waveform must remain distinguishable from its card",
+            contrastRatio(VyroCutPalette.AudioPanelWaveformSelectedForeground, VyroCutPalette.SurfaceSelected) >= 3.0,
+        )
+    }
+
+    @Test
     fun waveformRendererTokensPreserveExistingAppearance() {
         assertEquals(
             listOf(24f, 0.28f, 1f, 0.58f, 1f, 3f, 1f),
