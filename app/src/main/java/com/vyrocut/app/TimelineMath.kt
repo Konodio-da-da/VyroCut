@@ -340,15 +340,46 @@ internal fun calculateTimelineRulerTicks(
     if (totalDurationMs <= 0L) return emptyList()
 
     val requestedTickCount = totalDurationMs / tickIntervalMs
-    val intervalMultiplier = if (requestedTickCount <= MAX_TIMELINE_RULER_TICKS) {
+    val minimumIntervalMultiplier = if (requestedTickCount <= MAX_TIMELINE_RULER_TICKS) {
         1L
     } else {
         requestedTickCount / MAX_TIMELINE_RULER_TICKS +
             if (requestedTickCount % MAX_TIMELINE_RULER_TICKS == 0L) 0L else 1L
     }
-    // When the multiplier is greater than one, requestedTickCount is also
-    // greater than the cap, so this product cannot exceed totalDurationMs.
-    val effectiveIntervalMs = tickIntervalMs * intervalMultiplier
+
+    // When the density cap expands the interval, keep the expanded step on
+    // the major-mark grid whenever that aligned step still fits in the project.
+    // Otherwise an interval such as 21 seconds can drift away from a 5-second
+    // major cadence and leave long-project rulers with very few major marks.
+    fun greatestCommonDivisor(first: Long, second: Long): Long {
+        var left = first
+        var right = second
+        while (right != 0L) {
+            val remainder = left % right
+            left = right
+            right = remainder
+        }
+        return left
+    }
+
+    val majorAlignmentMultiplier = majorIntervalMs /
+        greatestCommonDivisor(tickIntervalMs, majorIntervalMs)
+    val alignedIntervalMultiplier = if (minimumIntervalMultiplier > 1L) {
+        val remainder = minimumIntervalMultiplier % majorAlignmentMultiplier
+        val increment = if (remainder == 0L) 0L else majorAlignmentMultiplier - remainder
+        val candidate = if (minimumIntervalMultiplier <= Long.MAX_VALUE - increment) {
+            minimumIntervalMultiplier + increment
+        } else {
+            minimumIntervalMultiplier
+        }
+        candidate.takeIf { it <= totalDurationMs / tickIntervalMs }
+            ?: minimumIntervalMultiplier
+    } else {
+        minimumIntervalMultiplier
+    }
+    // The chosen multiplier is bounded by totalDurationMs / tickIntervalMs,
+    // so this multiplication cannot overflow or exceed the project duration.
+    val effectiveIntervalMs = tickIntervalMs * alignedIntervalMultiplier
 
     fun createTick(timeMs: Long) = TimelineRulerTick(
         timeMs = timeMs,
