@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -919,6 +920,12 @@ class VyroCutDesignSystemTest {
         assertEquals(1f, VyroCutPanelHeaderMetrics.LetterSpacingSp, 0f)
         assertEquals(FontWeight.Bold, VyroCutPanelHeaderMetrics.Weight)
         assertEquals(VyroCutTypography.StrongWeight, VyroCutPanelHeaderMetrics.Weight)
+        assertEquals(11.sp, VyroCutPanelHeaderMetrics.StandardStyle.fontSize)
+        assertEquals(FontWeight.Bold, VyroCutPanelHeaderMetrics.StandardStyle.fontWeight)
+        assertEquals(1.sp, VyroCutPanelHeaderMetrics.StandardStyle.letterSpacing)
+        assertEquals(10.sp, VyroCutPanelHeaderMetrics.CompactStyle.fontSize)
+        assertEquals(FontWeight.Bold, VyroCutPanelHeaderMetrics.CompactStyle.fontWeight)
+        assertEquals(1.sp, VyroCutPanelHeaderMetrics.CompactStyle.letterSpacing)
         assertEquals(
             VyroCutTypography.LabelSp,
             VyroCutPanelHeaderMetrics.StandardFontSizeSp,

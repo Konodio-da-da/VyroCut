@@ -5,7 +5,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 
 /**
  * Shared visual tokens for the home screen, editor, and Material components.
@@ -126,10 +128,21 @@ internal object VyroCutPanelMetrics {
 
 /** Canonical typography for uppercase section headings across editor tool panels. */
 internal object VyroCutPanelHeaderMetrics {
-    val Weight = FontWeight.Bold
     const val StandardFontSizeSp = 11
     const val CompactFontSizeSp = 10
     const val LetterSpacingSp = 1f
+
+    val Weight = FontWeight.Bold
+    val StandardStyle = TextStyle(
+        fontSize = StandardFontSizeSp.sp,
+        fontWeight = Weight,
+        letterSpacing = LetterSpacingSp.sp,
+    )
+    val CompactStyle = TextStyle(
+        fontSize = CompactFontSizeSp.sp,
+        fontWeight = Weight,
+        letterSpacing = LetterSpacingSp.sp,
+    )
 }
 
 /** Small, explicit type scale shared by the home, editor, and timeline. */
