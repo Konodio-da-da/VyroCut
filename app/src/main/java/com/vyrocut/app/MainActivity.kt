@@ -515,6 +515,16 @@ private fun VyroCutApp() {
     var missingMediaUris by remember { mutableStateOf<Set<String>>(emptySet()) }
     var isReadingMedia by remember { mutableStateOf(false) }
     val selectedClip = clips.getOrNull(selectedIndex)
+    var selectedCreativeEffectCategory by remember(
+        selectedClip?.id,
+        selectedClip?.visualAdjustments?.creativeEffectPreset,
+    ) {
+        mutableStateOf(
+            clipCreativeEffectBrowserCategoryForPreset(
+                selectedClip?.visualAdjustments?.creativeEffectPreset,
+            ),
+        )
+    }
     val selectedTimedEffectSegment = selectedClip?.let { clip ->
         selectedTimedEffectSelection?.takeIf { it.first == clip.id }?.let { selection ->
             clip.timedEffectSegments.firstOrNull { it.id == selection.second }
@@ -3038,37 +3048,44 @@ private fun VyroCutApp() {
                         if (selectedClip == null) {
                             Text("Select a video clip to apply an effect.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
                         } else {
-                            ClipCreativeEffectCategory.values().forEach { category ->
-                                val presets = clipCreativeEffectPresetsForCategory(category)
-                                if (presets.isNotEmpty()) {
-                                    Text(
-                                        "${category.label} · ${clipCreativeEffectPresetCountForCategory(category)}",
-                                        color = StudioMuted,
-                                        fontSize = VyroCutTypography.CaptionSp.sp,
-                                        fontWeight = VyroCutTypography.StrongWeight,
-                                        letterSpacing = VyroCutEffectsPanelMetrics.CategoryLetterSpacingSp.sp,
-                                    )
-                                    Row(
-                                        Modifier.horizontalScroll(rememberScrollState()),
-                                        horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
-                                    ) {
-                                        presets.forEach { preset ->
-                                            FilterChip(
-                                                selected = selectedClip.visualAdjustments.creativeEffectPreset == preset,
-                                                onClick = {
-                                                    commitSelectedClipVisualAdjustments(
-                                                        brightness = clipBrightnessDraft.toInt(),
-                                                        contrast = clipContrastDraft.toInt(),
-                                                        saturation = clipSaturationDraft.toInt(),
-                                                        hueShiftDegrees = clipHueShiftDraft.toInt(),
-                                                        creativeEffectPreset = preset,
-                                                        creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
-                                                    )
-                                                },
-                                                label = { Text(preset.label, fontSize = VyroCutTypography.LabelSp.sp) },
+                            Row(
+                                Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                clipCreativeEffectBrowserCategories().forEach { category ->
+                                    FilterChip(
+                                        selected = selectedCreativeEffectCategory == category,
+                                        onClick = { selectedCreativeEffectCategory = category },
+                                        label = {
+                                            Text(
+                                                "${category.label} · ${clipCreativeEffectPresetCountForCategory(category)}",
+                                                fontSize = VyroCutTypography.CaptionSp.sp,
                                             )
-                                        }
-                                    }
+                                        },
+                                    )
+                                }
+                            }
+                            val presets = clipCreativeEffectPresetsForCategory(selectedCreativeEffectCategory)
+                            Row(
+                                Modifier.horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+                            ) {
+                                presets.forEach { preset ->
+                                    FilterChip(
+                                        selected = selectedClip.visualAdjustments.creativeEffectPreset == preset,
+                                        onClick = {
+                                            commitSelectedClipVisualAdjustments(
+                                                brightness = clipBrightnessDraft.toInt(),
+                                                contrast = clipContrastDraft.toInt(),
+                                                saturation = clipSaturationDraft.toInt(),
+                                                hueShiftDegrees = clipHueShiftDraft.toInt(),
+                                                creativeEffectPreset = preset,
+                                                creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
+                                            )
+                                        },
+                                        label = { Text(preset.label, fontSize = VyroCutTypography.LabelSp.sp) },
+                                    )
                                 }
                             }
                             Text(

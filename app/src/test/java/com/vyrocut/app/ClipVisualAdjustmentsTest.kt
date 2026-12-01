@@ -21,6 +21,36 @@ class ClipVisualAdjustmentsTest {
     }
 
     @Test
+    fun creativeEffectBrowserCategoriesContainOnlyNonEmptyGroupsInStableOrder() {
+        assertEquals(
+            listOf(
+                ClipCreativeEffectCategory.COLOR,
+                ClipCreativeEffectCategory.CINEMATIC,
+                ClipCreativeEffectCategory.LENS,
+                ClipCreativeEffectCategory.MONOCHROME,
+                ClipCreativeEffectCategory.VINTAGE,
+            ),
+            clipCreativeEffectBrowserCategories(),
+        )
+        assertFalse(
+            clipCreativeEffectBrowserCategories().any {
+                clipCreativeEffectPresetsForCategory(it).isEmpty()
+            },
+        )
+    }
+
+    @Test
+    fun creativeEffectBrowserDefaultsToTheAppliedPresetCategory() {
+        ClipCreativeEffectPreset.values().forEach { preset ->
+            assertEquals(preset.category, clipCreativeEffectBrowserCategoryForPreset(preset))
+        }
+        assertEquals(
+            ClipCreativeEffectCategory.COLOR,
+            clipCreativeEffectBrowserCategoryForPreset(null),
+        )
+    }
+
+    @Test
     fun tonalPresetsResolveToBoundedNonDestructiveAdjustments() {
         assertEquals(ClipVisualAdjustments(), clipVisualPresetAdjustments("Original"))
         assertEquals(

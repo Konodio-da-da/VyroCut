@@ -133,6 +133,15 @@ internal fun clipCreativeEffectPresetCountForCategory(
     category: ClipCreativeEffectCategory,
 ): Int = clipCreativeEffectPresetsForCategory(category).size
 
+/** Categories shown by the compact Effects browser, in their stable display order. */
+internal fun clipCreativeEffectBrowserCategories(): List<ClipCreativeEffectCategory> =
+    ClipCreativeEffectCategory.values().filter { clipCreativeEffectPresetsForCategory(it).isNotEmpty() }
+
+/** Opens the browser on the selected clip's active look, or COLOR for a new selection. */
+internal fun clipCreativeEffectBrowserCategoryForPreset(
+    preset: ClipCreativeEffectPreset?,
+): ClipCreativeEffectCategory = preset?.category ?: ClipCreativeEffectCategory.COLOR
+
 internal fun clipCreativeEffectPresetFromId(id: String?): ClipCreativeEffectPreset? =
     if (id == null) {
         ClipCreativeEffectPreset.ORIGINAL

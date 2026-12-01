@@ -1,3 +1,9 @@
+## Compact Effects category selector — 1 December 2026
+- Replaced the stacked list of every effect category and its presets with a horizontal category selector plus one active category's preset row. This reduces the Effects panel's vertical footprint so the remaining selected-effect controls need less scrolling.
+- Category chips and counts are derived from non-empty preset groups. The browser opens in the selected clip's applied preset category; a new/unknown selection falls back to COLOR.
+- Selecting a preset still uses the existing non-destructive clip-adjustment commit path. Media3 effect construction, preview/export composition, intensity, timed effects, and project persistence are unchanged.
+- Added pure JVM coverage for stable non-empty category ordering and applied-preset category selection. The layout change still requires Android window/device verification.
+
 ## Separate export verification and MediaStore publication stages — 30 November 2026
 - Export progress now exposes four distinct phases: preparation, rendering, MP4 verification, and saving to Movies/VyroCut.
 - The UI enters the saving phase only after rendered-media verification succeeds. The existing MediaStore publisher still performs its copy-integrity checks and observes the same cancellation token.
