@@ -50,6 +50,12 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineRulerLabelColorsUseSemanticTokensWithoutChangingAppearance() {
+        assertEquals(VyroCutPalette.SurfaceBadge, VyroCutPalette.TimelineRulerLabelBackground)
+        assertEquals(VyroCutPalette.TextPrimary, VyroCutPalette.TimelineRulerLabelText)
+    }
+
+    @Test
     fun timedEffectTimelineColorsReuseTheSecondaryAccentWithoutChangingOpacity() {
         assertEquals(VyroCutPalette.AccentSecondary, VyroCutPalette.TimelineTimedEffectAccent)
         assertEquals(
