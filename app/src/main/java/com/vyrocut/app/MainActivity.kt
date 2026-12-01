@@ -6018,7 +6018,12 @@ private fun TimelinePlayheadMarker(
             Modifier.offset(x = geometry.capLeftDp.dp)
                 .width(metrics.capWidthDp.dp)
                 .height(metrics.capHeightDp.dp)
-                .background(VyroCutPalette.TimelinePlayheadOutline, RoundedCornerShape(TIMELINE_PLAYHEAD_CAP_OUTER_CORNER_RADIUS_DP.dp)),
+                .background(VyroCutPalette.TimelinePlayheadOutline, RoundedCornerShape(TIMELINE_PLAYHEAD_CAP_OUTER_CORNER_RADIUS_DP.dp))
+                // The capped video-row marker is the single accessible anchor;
+                // the repeated per-lane needles remain decorative.
+                .semantics {
+                    contentDescription = VyroCutTimelineVisualMetrics.PlayheadContentDescription
+                },
         )
         Box(
             Modifier.offset(x = (geometry.capLeftDp + 1f).dp)

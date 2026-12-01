@@ -59,6 +59,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelinePlayheadUsesAStableAccessibleMarkerDescription() {
+        assertEquals(
+            "Timeline playhead marker",
+            VyroCutTimelineVisualMetrics.PlayheadContentDescription,
+        )
+    }
+
+    @Test
     fun timedEffectTimelineColorsReuseTheSecondaryAccentWithoutChangingOpacity() {
         assertEquals(VyroCutPalette.AccentSecondary, VyroCutPalette.TimelineTimedEffectAccent)
         assertEquals(

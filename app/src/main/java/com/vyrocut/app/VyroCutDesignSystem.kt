@@ -486,6 +486,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val VideoThumbnailCornerRadiusDp = 6
     const val PlayheadCapOuterCornerRadiusDp = 3
     const val PlayheadCapInnerCornerRadiusDp = 2
+    const val PlayheadContentDescription = "Timeline playhead marker"
     const val MediaBadgeCornerRadiusDp = 2
     const val RulerTickCornerRadiusDp = 1
     const val TrackHeaderDotSizeDp = 5
