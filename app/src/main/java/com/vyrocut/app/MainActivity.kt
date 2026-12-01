@@ -7263,7 +7263,7 @@ private fun TimelineLaneRow(
                 modifier = Modifier.semantics {
                     contentDescription = headerEmphasis.accessibilityLabel
                 },
-                color = accentColor,
+                color = VyroCutPalette.TimelineLaneHeaderLabelText,
                 fontSize = TIMELINE_LANE_LABEL_FONT_SP.sp,
                 fontWeight = if (isActive) VyroCutTypography.ExtraStrongWeight else VyroCutTypography.StrongWeight,
                 maxLines = 1,

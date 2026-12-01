@@ -1,6 +1,7 @@
 package com.vyrocut.app
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import org.junit.Assert.assertEquals
@@ -517,6 +518,31 @@ class VyroCutDesignSystemTest {
         assertEquals(0x99000000.toInt(), VyroCutPalette.MediaOverlayTextShadow.toArgb())
         assertEquals(0xB8000000.toInt(), VyroCutPalette.MediaOverlayCaptionBackground.toArgb())
         assertEquals(0xAA000000.toInt(), VyroCutPalette.StickerFallbackTextShadow.toArgb())
+    }
+
+    @Test
+    fun audioLaneHeaderLabelsMeetNormalTextContrastOnActiveAndInactiveSurfaces() {
+        val labelColor = VyroCutPalette.TimelineLaneHeaderLabelText
+        assertEquals(VyroCutPalette.TextPrimary, labelColor)
+
+        listOf(
+            VyroCutPalette.MusicTrack,
+            VyroCutPalette.SfxTrack,
+            VyroCutPalette.VoiceoverTrack,
+        ).forEach { laneAccent ->
+            val selectedSurface = laneAccent.copy(
+                alpha = VyroCutTimelineVisualMetrics.SelectedAudioLaneHeaderTintAlpha,
+            ).compositeOver(VyroCutPalette.SurfaceTimeline)
+
+            assertTrue(
+                "Inactive lane header text must meet 4.5:1 contrast",
+                contrastRatio(labelColor, VyroCutPalette.SurfaceTimeline) >= 4.5,
+            )
+            assertTrue(
+                "Selected lane header text must meet 4.5:1 contrast over $selectedSurface",
+                contrastRatio(labelColor, selectedSurface) >= 4.5,
+            )
+        }
     }
 
     @Test
