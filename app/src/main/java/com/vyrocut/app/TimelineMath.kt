@@ -477,7 +477,9 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
     minimumGapDp: Float = TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat(),
 ): List<TimelineRulerTick> {
     val finiteTicks = ticks.asSequence()
-        .filter { it.offsetPx.isFinite() }
+        // Project time cannot be negative; reject malformed ticks instead of
+        // formatting them as a misleading zero-time label.
+        .filter { it.timeMs >= 0L && it.offsetPx.isFinite() }
         .sortedBy { it.timeMs }
         .toList()
     val lastTick = finiteTicks.lastOrNull()

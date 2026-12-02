@@ -1463,6 +1463,24 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelSelectionIgnoresNegativeProjectTimeTicks() {
+        val ticks = listOf(
+            TimelineRulerTick(-1L, 0f, true),
+            TimelineRulerTick(0L, 20f, true),
+            TimelineRulerTick(5_000L, 80f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 160f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun singleRulerLabelIsHiddenWhenItCannotFitTheViewport() {
         val onlyTick = listOf(TimelineRulerTick(0L, 0f, true))
 
