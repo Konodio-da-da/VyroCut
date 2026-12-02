@@ -101,6 +101,7 @@ internal object VyroCutSpacing {
     const val CompactGapDp = 6
     const val CompactPanelSectionGapDp = 7
     const val SmallDp = 8
+    const val MediumSmallDp = 10
     const val MediumDp = 12
     const val LargeDp = 16
     const val XLargeDp = 24
@@ -121,7 +122,7 @@ internal object VyroCutShapes {
 /** Shared horizontal inset used by editor chrome and tool panels. */
 internal object VyroCutInsets {
     const val CompactInsetDp = VyroCutSpacing.CompactGapDp
-    const val StandardHorizontalDp = 10
+    const val StandardHorizontalDp = VyroCutSpacing.MediumSmallDp
 }
 
 /** Panel-specific vertical padding and a semantic alias for the shared inset. */
@@ -316,7 +317,7 @@ internal object VyroCutClipActionMetrics {
     const val ButtonCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CompactButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StandardButtonHorizontalPaddingDp = 24
-    const val ButtonVerticalPaddingDp = 10
+    const val ButtonVerticalPaddingDp = VyroCutSpacing.MediumSmallDp
     const val CompactIconSizeDp = 16
     const val StandardIconSizeDp = 24
 }
@@ -340,7 +341,7 @@ internal object VyroCutHomeMetrics {
     const val HeroIconCornerDp = 14
     const val HeroIconPaddingDp = 13
     const val HeroIconSizeDp = 34
-    const val HeroTitleGapDp = 10
+    const val HeroTitleGapDp = VyroCutSpacing.MediumSmallDp
     const val SortIconSizeDp = 17
     const val SortLabelGapDp = 5
     const val EmptyStateVerticalPaddingDp = 30
@@ -380,7 +381,7 @@ internal object VyroCutEffectsPanelMetrics {
 internal object VyroCutVisualPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
-    const val SectionGapDp = 10
+    const val SectionGapDp = VyroCutSpacing.MediumSmallDp
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val ResetButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
