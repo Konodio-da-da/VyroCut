@@ -2200,7 +2200,7 @@ class TimelineMathTest {
                 timelineRulerIntervalsForZoom(invalidScale),
             )
         }
-        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(3f))
+        assertEquals(TimelineRulerIntervals(250L, 1_000L), timelineRulerIntervalsForZoom(3f))
     }
 
 }
