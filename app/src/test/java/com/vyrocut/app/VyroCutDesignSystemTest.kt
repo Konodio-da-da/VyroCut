@@ -551,6 +551,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun tenDpSpacingReusesCanonicalMediumSmallToken() {
+        assertEquals(10, VyroCutSpacing.MediumSmallDp)
+        assertEquals(VyroCutSpacing.MediumSmallDp, VyroCutInsets.StandardHorizontalDp)
+        assertEquals(VyroCutSpacing.MediumSmallDp, VyroCutClipActionMetrics.ButtonVerticalPaddingDp)
+        assertEquals(VyroCutSpacing.MediumSmallDp, VyroCutHomeMetrics.HeroTitleGapDp)
+        assertEquals(VyroCutSpacing.MediumSmallDp, VyroCutVisualPanelMetrics.SectionGapDp)
+    }
+
+    @Test
     fun exportPanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
             listOf(8, 2, 6, 8, 4, 10, 12),
