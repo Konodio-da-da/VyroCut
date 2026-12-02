@@ -339,6 +339,23 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun compactPanelVerticalPaddingUsesOneCanonicalToken() {
+        assertEquals(7, VyroCutPanelMetrics.CompactVerticalPaddingDp)
+        assertEquals(
+            VyroCutPanelMetrics.CompactVerticalPaddingDp,
+            VyroCutVisualPanelMetrics.VerticalPaddingDp,
+        )
+        assertEquals(
+            VyroCutPanelMetrics.CompactVerticalPaddingDp,
+            VyroCutCanvasPanelMetrics.VerticalPaddingDp,
+        )
+        assertEquals(
+            VyroCutPanelMetrics.CompactVerticalPaddingDp,
+            VyroCutAudioPanelMetrics.ClipVolumePanelVerticalPaddingDp,
+        )
+    }
+
+    @Test
     fun effectsPanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
             listOf(10, 9, 6, 6, 0),

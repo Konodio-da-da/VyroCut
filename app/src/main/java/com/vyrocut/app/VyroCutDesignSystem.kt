@@ -124,6 +124,7 @@ internal object VyroCutInsets {
 /** Panel-specific vertical padding and a semantic alias for the shared inset. */
 internal object VyroCutPanelMetrics {
     const val StandardHorizontalPaddingDp = VyroCutInsets.StandardHorizontalDp
+    const val CompactVerticalPaddingDp = 7
     const val ComfortableVerticalPaddingDp = 9
 }
 
@@ -367,7 +368,7 @@ internal object VyroCutEffectsPanelMetrics {
  */
 internal object VyroCutVisualPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val VerticalPaddingDp = 7
+    const val VerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
     const val SectionGapDp = 10
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
@@ -381,7 +382,7 @@ internal object VyroCutVisualPanelMetrics {
  */
 internal object VyroCutCanvasPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val VerticalPaddingDp = 7
+    const val VerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
     const val SectionGapDp = 8
 }
 
@@ -431,7 +432,7 @@ internal object VyroCutAudioPanelMetrics {
     const val ClipCardVerticalPaddingDp = 6
     const val DeleteButtonSizeDp = 32
     const val DeleteIconSizeDp = 17
-    const val ClipVolumePanelVerticalPaddingDp = 7
+    const val ClipVolumePanelVerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
     const val ClipVolumeSectionGapDp = 5
     const val MuteButtonHorizontalPaddingDp = 6
     const val ActionButtonHorizontalPaddingDp = 4
