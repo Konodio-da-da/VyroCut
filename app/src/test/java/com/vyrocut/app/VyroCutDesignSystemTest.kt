@@ -540,6 +540,17 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun eightDpLayoutGapsReuseCanonicalSmallSpacing() {
+        assertEquals(8, VyroCutSpacing.SmallDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutExportPanelMetrics.SettingsRowGapDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutExportPanelMetrics.ProgressCardSectionGapDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutExportPanelMetrics.ProgressPhaseGapDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutTimelineRulerMetrics.MinimumTickSpacingDp)
+        assertEquals(VyroCutSpacing.SmallDp.toFloat(), VyroCutTimelineRulerMetrics.LabelGapDp, 0f)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutTimelineVisualMetrics.TrackHeaderDetailGapDp)
+    }
+
+    @Test
     fun exportPanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
             listOf(8, 2, 6, 8, 4, 10, 12),
