@@ -311,16 +311,16 @@ internal fun timelineScrubberTimecodes(
     )
 }
 
-internal val TIMELINE_ZOOM_SCALE_STEPS = listOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+internal val TIMELINE_ZOOM_SCALE_STEPS = VyroCutTimelineZoomMetrics.ScaleSteps
 
 /** Moves to the nearest supported timeline zoom step without changing project time. */
 internal fun stepTimelineZoomScale(currentScale: Float, direction: Int): Float {
     val safeScale = if (currentScale.isFinite()) {
         currentScale.coerceIn(TIMELINE_ZOOM_SCALE_STEPS.first(), TIMELINE_ZOOM_SCALE_STEPS.last())
     } else {
-        1f
+        VyroCutTimelineZoomMetrics.DefaultScale
     }
-    val nearest = TIMELINE_ZOOM_SCALE_STEPS.minByOrNull { abs(it - safeScale) } ?: 1f
+    val nearest = TIMELINE_ZOOM_SCALE_STEPS.minByOrNull { abs(it - safeScale) } ?: VyroCutTimelineZoomMetrics.DefaultScale
     val currentIndex = TIMELINE_ZOOM_SCALE_STEPS.indexOf(nearest).coerceAtLeast(0)
     val nextIndex = when {
         direction > 0 -> (currentIndex + 1).coerceAtMost(TIMELINE_ZOOM_SCALE_STEPS.lastIndex)

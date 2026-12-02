@@ -612,7 +612,7 @@ private fun VyroCutApp() {
         )
     }
     var timelinePositionMs by remember { mutableFloatStateOf(0f) }
-    var timelineZoomScale by remember { mutableFloatStateOf(1f) }
+    var timelineZoomScale by remember { mutableFloatStateOf(VyroCutTimelineZoomMetrics.DefaultScale) }
     var isScrubbing by remember { mutableStateOf(false) }
     var previousClipEdits by remember { mutableStateOf(clips.toList()) }
     var previousProjectId by remember { mutableStateOf(activeProjectId) }
@@ -6547,10 +6547,13 @@ private fun TimelineEditorStrip(
     var viewportWidthPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val timelineMetrics = timelineReadabilityMetrics(density.fontScale)
-    val pixelsPerSecond = 24f * timelineZoomScale
-    val gap = 6f * timelineZoomScale
+    val pixelsPerSecond = VyroCutTimelineZoomMetrics.BasePixelsPerSecondDp * timelineZoomScale
+    val gap = VyroCutTimelineZoomMetrics.ClipGapDp.toFloat() * timelineZoomScale
     val clipWidths = clips.map {
-        (it.durationMs / 1000f * pixelsPerSecond).coerceIn(120f * timelineZoomScale, 320f * timelineZoomScale)
+        (it.durationMs / 1000f * pixelsPerSecond).coerceIn(
+            VyroCutTimelineZoomMetrics.MinimumClipWidthDp * timelineZoomScale,
+            VyroCutTimelineZoomMetrics.MaximumClipWidthDp * timelineZoomScale,
+        )
     }
     val totalWidthPx = (clipWidths.sum() + (clips.size - 1).coerceAtLeast(0) * gap).coerceAtLeast(1f)
     val totalWidth = totalWidthPx.dp

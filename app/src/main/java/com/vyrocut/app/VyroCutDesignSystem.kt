@@ -486,6 +486,23 @@ internal object VyroCutTimelinePanelMetrics {
 }
 
 /**
+ * Canonical timeline zoom scale and clip geometry.
+ * Values preserve the current editor's zoom behavior; keep scale policy and
+ * sizing limits here so the zoom controls and timeline renderer stay aligned.
+ */
+internal object VyroCutTimelineZoomMetrics {
+    const val BasePixelsPerSecondDp = 24f
+    const val ClipGapDp = VyroCutSpacing.CompactGapDp
+    const val MinimumClipWidthDp = 120f
+    const val MaximumClipWidthDp = 320f
+
+    const val MinimumScale = 0.75f
+    const val DefaultScale = 1f
+    const val MaximumScale = 2f
+    val ScaleSteps = listOf(MinimumScale, DefaultScale, 1.25f, 1.5f, 1.75f, MaximumScale)
+}
+
+/**
  * Shared waveform renderer metrics. The strip is used by audio lanes and the
  * Audio tool; the compact clip waveform keeps its own proportions. Values
  * intentionally preserve the existing renderers' visual output.

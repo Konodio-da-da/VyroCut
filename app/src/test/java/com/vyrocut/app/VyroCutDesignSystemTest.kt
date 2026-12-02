@@ -193,6 +193,24 @@ class VyroCutDesignSystemTest {
 
 
     @Test
+    fun timelineZoomScaleAndClipGeometryUseCanonicalDesignMetrics() {
+        assertEquals(24f, VyroCutTimelineZoomMetrics.BasePixelsPerSecondDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutTimelineZoomMetrics.ClipGapDp)
+        assertEquals(120f, VyroCutTimelineZoomMetrics.MinimumClipWidthDp)
+        assertEquals(320f, VyroCutTimelineZoomMetrics.MaximumClipWidthDp)
+        assertEquals(0.75f, VyroCutTimelineZoomMetrics.MinimumScale)
+        assertEquals(1f, VyroCutTimelineZoomMetrics.DefaultScale)
+        assertEquals(2f, VyroCutTimelineZoomMetrics.MaximumScale)
+        assertEquals(
+            listOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f),
+            VyroCutTimelineZoomMetrics.ScaleSteps,
+        )
+        assertTrue(VyroCutTimelineZoomMetrics.ScaleSteps.all {
+            it in VyroCutTimelineZoomMetrics.MinimumScale..VyroCutTimelineZoomMetrics.MaximumScale
+        })
+    }
+
+    @Test
     fun compactPanelInsetsReuseOneCanonicalInsetToken() {
         assertEquals(6, VyroCutInsets.CompactInsetDp)
         assertEquals(VyroCutSpacing.CompactGapDp, VyroCutInsets.CompactInsetDp)
