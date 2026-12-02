@@ -213,7 +213,7 @@ internal object VyroCutControlMetrics {
  */
 internal object VyroCutEditorChromeMetrics {
     const val HorizontalContentPaddingDp = VyroCutInsets.StandardHorizontalDp
-    const val ProjectNavigationButtonHorizontalPaddingDp = 4
+    const val ProjectNavigationButtonHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val TimelineZoomButtonHorizontalPaddingDp = ProjectNavigationButtonHorizontalPaddingDp
     const val BrandIconSizeDp = 28
     const val BrandTitleStartPaddingDp = 9

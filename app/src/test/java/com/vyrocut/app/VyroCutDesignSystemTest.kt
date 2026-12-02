@@ -1048,7 +1048,11 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
-    fun timelineZoomButtonsReuseTheCanonicalHorizontalPaddingToken() {
+    fun editorAndTimelineZoomButtonsReuseCanonicalExtraSmallSpacing() {
+        assertEquals(
+            VyroCutSpacing.XSmallDp,
+            VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp,
+        )
         assertEquals(
             VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp,
             VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp,
