@@ -5867,7 +5867,6 @@ private fun persistProjectState(
     projectId: String,
     projectName: String,
     clips: List<EditClip>,
-    timelineZoomScale: Float,
     audioTracks: List<AudioTrackClip>,
     previousSavedAtMsOverride: Long? = null,
 ): ProjectRecoveryJournalBundle {
