@@ -457,11 +457,11 @@ internal object VyroCutAudioPanelMetrics {
  * in the shared design system.
  */
 internal object VyroCutExportPanelMetrics {
-    const val SettingsRowGapDp = 8
+    const val SettingsRowGapDp = VyroCutSpacing.SmallDp
     const val SizeSummaryGapDp = 2
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
-    const val ProgressCardSectionGapDp = 8
-    const val ProgressPhaseGapDp = 8
+    const val ProgressCardSectionGapDp = VyroCutSpacing.SmallDp
+    const val ProgressPhaseGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseLabelGapDp = 3
     const val ProgressPhaseIndicatorHeightDp = 3
     const val CompletionCardSectionGapDp = 4
@@ -538,7 +538,7 @@ internal object VyroCutTimelineRulerMetrics {
     const val LabelVerticalOffsetDp = 11
     const val LabelCornerRadiusDp = 3
     const val LabelInterLabelGapDp = 2
-    const val MinimumTickSpacingDp = 8
+    const val MinimumTickSpacingDp = VyroCutSpacing.SmallDp
 
     // Increase ruler detail only as the timeline zooms in.
     const val LowZoomMaximumScale = 1f
@@ -553,7 +553,7 @@ internal object VyroCutTimelineRulerMetrics {
     const val UltraHighZoomMajorIntervalMs = 1_000L
 
     const val LabelGlyphWidthFactor = 0.62f
-    const val LabelGapDp = 8f
+    const val LabelGapDp = VyroCutSpacing.SmallDp.toFloat()
     const val MaximumLabelCharacters = 32
 }
 
@@ -591,7 +591,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val RulerTickCornerRadiusDp = VyroCutTimelineRulerMetrics.TickCornerRadiusDp
     const val TrackHeaderDotSizeDp = 5
     const val TrackHeaderDotGapDp = 4
-    const val TrackHeaderDetailGapDp = 8
+    const val TrackHeaderDetailGapDp = VyroCutSpacing.SmallDp
     const val TrackHeaderInlineMinimumWidthDp = 168
     const val TrackHeaderTrailingDetailMinWidthDp = 320
     const val LaneGutterMinimumWidthDp = 64
