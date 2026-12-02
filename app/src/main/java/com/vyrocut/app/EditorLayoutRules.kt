@@ -273,13 +273,21 @@ private fun workspaceViewportMaxHeightDp(
     minimumHeightDp: Int,
     maximumHeightDp: Int,
 ): Int {
+    // A viewport cannot be taller than the available window, even when the
+    // absolute minimum would normally be 48dp. Keep the lower bound feasible
+    // before calling coerceIn so extreme resized windows remain well-defined.
+    val availableHeightDp = windowHeightDp.coerceAtLeast(0)
+    val maximumAllowedHeightDp = minOf(
+        maximumHeightDp.coerceAtLeast(0),
+        availableHeightDp,
+    )
     val scaledMinimum = scaledWorkspaceViewportMinimumHeightDp(
         minimumHeightDp = minimumHeightDp,
-        windowHeightDp = windowHeightDp,
-    )
-    return (windowHeightDp * fraction)
+        windowHeightDp = availableHeightDp,
+    ).coerceAtMost(maximumAllowedHeightDp)
+    return (availableHeightDp * fraction)
         .roundToInt()
-        .coerceIn(scaledMinimum, maximumHeightDp)
+        .coerceIn(scaledMinimum, maximumAllowedHeightDp)
 }
 
 internal fun editorWorkspaceVerticalMetrics(

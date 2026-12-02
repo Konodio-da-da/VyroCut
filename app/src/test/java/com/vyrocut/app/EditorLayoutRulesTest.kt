@@ -564,6 +564,26 @@ class EditorLayoutRulesTest {
 
 
     @Test
+    fun workspaceViewportCapsNeverExceedExtremelyShortWindowHeight() {
+        listOf(1, 24, 32, 47, 63).forEach { windowHeightDp ->
+            listOf(false, true).forEach { hasExpandedToolPanel ->
+                val metrics = editorWorkspaceVerticalMetrics(
+                    windowHeightDp = windowHeightDp,
+                    hasExpandedToolPanel = hasExpandedToolPanel,
+                )
+                assertTrue(
+                    "Timeline viewport exceeded ${windowHeightDp}dp",
+                    metrics.timelineViewportMaxHeightDp in 0..windowHeightDp,
+                )
+                assertTrue(
+                    "Tool viewport exceeded ${windowHeightDp}dp",
+                    metrics.toolPanelMaxHeightDp in 0..windowHeightDp,
+                )
+            }
+        }
+    }
+
+    @Test
     fun expandedToolPreviewReductionIsNotCancelledByCompactHeightFloor() {
         val compactBasePreviewDp = editorLayoutMetrics(320).previewHeightDp
         val compactWorkspace = editorWorkspaceVerticalMetrics(
