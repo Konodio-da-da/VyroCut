@@ -4528,14 +4528,20 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     TextButton(
                         onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = -1) },
                         enabled = timelineZoomScale > TIMELINE_ZOOM_SCALE_STEPS.first(),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        contentPadding = PaddingValues(
+                            horizontal = VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp.dp,
+                            vertical = VyroCutSpacing.NoneDp.dp,
+                        ),
                         modifier = Modifier.semantics { contentDescription = "Zoom timeline out" },
                     ) { Text("−", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
                     Text("${(timelineZoomScale * 100f).roundToInt()}%", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
                     TextButton(
                         onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = 1) },
                         enabled = timelineZoomScale < TIMELINE_ZOOM_SCALE_STEPS.last(),
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        contentPadding = PaddingValues(
+                            horizontal = VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp.dp,
+                            vertical = VyroCutSpacing.NoneDp.dp,
+                        ),
                         modifier = Modifier.semantics { contentDescription = "Zoom timeline in" },
                     ) { Text("+", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
                     Spacer(Modifier.weight(1f))
