@@ -1463,6 +1463,28 @@ class TimelineMathTest {
     }
 
     @Test
+    fun singleRulerLabelIsHiddenWhenItCannotFitTheViewport() {
+        val onlyTick = listOf(TimelineRulerTick(0L, 0f, true))
+
+        assertEquals(
+            emptyList<TimelineRulerTick>(),
+            selectTimelineRulerLabelTicks(
+                ticks = onlyTick,
+                labelWidthDp = 38,
+                contentWidthDp = 24f,
+            ),
+        )
+        assertEquals(
+            onlyTick,
+            selectTimelineRulerLabelTicks(
+                ticks = onlyTick,
+                labelWidthDp = 38,
+                contentWidthDp = 38f,
+            ),
+        )
+    }
+
+    @Test
     fun invalidRulerLabelWidthKeepsOnlyTheFirstMajorLabel() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),

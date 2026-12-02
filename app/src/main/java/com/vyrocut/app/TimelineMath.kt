@@ -482,11 +482,25 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
         .toList()
     val lastTick = finiteTicks.lastOrNull()
     val candidates = finiteTicks.filter { it.isMajor || it.timeMs == lastTick?.timeMs }
-    if (candidates.size <= 1) return candidates
+    if (candidates.isEmpty()) return emptyList()
 
     val firstCandidate = candidates.first()
     val firstWidthDp = labelWidthForTick(firstCandidate)
     if (firstWidthDp <= 0) return listOf(firstCandidate)
+
+    // The single-candidate path must obey the same viewport fit rule as the
+    // multi-label path; otherwise a one-tick/very-short project can still draw
+    // an oversized timecode pill in a narrow timeline.
+    val safeSingleContentWidthDp = contentWidthDp
+        .takeIf { it.isFinite() && it > 0f }
+        ?: firstWidthDp.toFloat()
+    if (candidates.size == 1) {
+        return if (firstWidthDp.toFloat() <= safeSingleContentWidthDp) {
+            candidates
+        } else {
+            emptyList()
+        }
+    }
 
     // A missing/negative gap should use the shared visual token, not disable
     // collision filtering. Zero is valid for callers that want edge-to-edge pills.
