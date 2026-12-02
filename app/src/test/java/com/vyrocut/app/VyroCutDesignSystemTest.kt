@@ -4,6 +4,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -1094,6 +1095,13 @@ class VyroCutDesignSystemTest {
         ).forEach { value ->
             assertEquals(VyroCutInsets.CompactInsetDp, value)
         }
+    }
+
+    @Test
+    fun timelineRulerLabelTextStyleUsesCanonicalTypography() {
+        assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, VyroCutTimelineRulerMetrics.LabelTextStyle.fontSize)
+        assertEquals(FontFamily.Monospace, VyroCutTimelineRulerMetrics.LabelTextStyle.fontFamily)
+        assertEquals(VyroCutTypography.MediumWeight, VyroCutTimelineRulerMetrics.LabelTextStyle.fontWeight)
     }
 
 }

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 
 /**
@@ -521,6 +522,11 @@ internal object VyroCutTimelineRulerMetrics {
     const val HeightDp = 28
     const val TickCornerRadiusDp = 1
     const val LabelFontSp = VyroCutTypography.CaptionSp
+    val LabelTextStyle = TextStyle(
+        fontSize = LabelFontSp.sp,
+        fontFamily = FontFamily.Monospace,
+        fontWeight = VyroCutTypography.MediumWeight,
+    )
 
     const val MajorTickWidthDp = 2
     const val MinorTickWidthDp = 1
