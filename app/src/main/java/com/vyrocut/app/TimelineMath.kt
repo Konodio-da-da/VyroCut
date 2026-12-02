@@ -559,7 +559,7 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
     val finiteTicks = ticks.asSequence()
         // Project time cannot be negative; reject malformed ticks instead of
         // formatting them as a misleading zero-time label.
-        .filter { it.timeMs >= 0L && it.offsetPx.isFinite() }
+        .filter { it.timeMs >= 0L && it.offsetPx.isFinite() && it.offsetPx >= 0f }
         .sortedBy { it.timeMs }
         // Adjacent clip segments can contribute the same project-time tick.
         // Keep one canonical label per timestamp so the ruler never repeats it.
