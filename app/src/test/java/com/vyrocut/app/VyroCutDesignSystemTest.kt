@@ -1060,4 +1060,22 @@ class VyroCutDesignSystemTest {
         assertEquals(4, VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp)
     }
 
+    @Test
+    fun compactSixDpHorizontalPaddingMetricsReuseCanonicalInset() {
+        assertEquals(6, VyroCutInsets.CompactInsetDp)
+        listOf(
+            VyroCutClipActionMetrics.CompactButtonHorizontalPaddingDp,
+            VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp,
+            VyroCutVisualPanelMetrics.ResetButtonHorizontalPaddingDp,
+            VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp,
+            VyroCutAudioPanelMetrics.MuteButtonHorizontalPaddingDp,
+            VyroCutTimelinePanelMetrics.TextOverlaySegmentHorizontalPaddingDp,
+            VyroCutTimelinePanelMetrics.StickerAddLabelHorizontalPaddingDp,
+            VyroCutEditorChromeMetrics.RelinkButtonHorizontalPaddingDp,
+            VyroCutTimelineVisualMetrics.TrackHeaderBadgeHorizontalPaddingDp,
+        ).forEach { value ->
+            assertEquals(VyroCutInsets.CompactInsetDp, value)
+        }
+    }
+
 }
