@@ -1503,7 +1503,7 @@ class TimelineMathTest {
     }
 
     @Test
-    fun invalidRulerLabelWidthKeepsOnlyTheFirstMajorLabel() {
+    fun invalidRulerLabelWidthHidesUnmeasurableLabels() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
             TimelineRulerTick(5_000L, 60f, true),
@@ -1511,7 +1511,7 @@ class TimelineMathTest {
         )
 
         assertEquals(
-            listOf(0L),
+            emptyList<Long>(),
             selectTimelineRulerLabelTicks(
                 ticks = ticks,
                 labelWidthDp = 0,

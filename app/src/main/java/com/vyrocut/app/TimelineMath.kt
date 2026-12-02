@@ -488,7 +488,9 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
 
     val firstCandidate = candidates.first()
     val firstWidthDp = labelWidthForTick(firstCandidate)
-    if (firstWidthDp <= 0) return listOf(firstCandidate)
+    // An invalid measured width cannot be placed or collision-checked safely.
+    // Hide the label rather than treating an unmeasured pill as zero-width.
+    if (firstWidthDp <= 0) return emptyList()
 
     // The single-candidate path must obey the same viewport fit rule as the
     // multi-label path; otherwise a one-tick/very-short project can still draw
