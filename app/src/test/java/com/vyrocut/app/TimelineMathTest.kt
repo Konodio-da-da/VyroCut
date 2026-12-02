@@ -1534,6 +1534,24 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelSelectionIgnoresNegativeOffsets() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, -10f, true),
+            TimelineRulerTick(5_000L, 40f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+        )
+
+        assertEquals(
+            listOf(5_000L, 10_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 140f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun rulerLabelSelectionIgnoresNegativeProjectTimeTicks() {
         val ticks = listOf(
             TimelineRulerTick(-1L, 0f, true),
