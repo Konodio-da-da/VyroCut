@@ -361,7 +361,7 @@ internal fun editorWorkspacePreviewHeightDp(
         MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
     }
     val baseHeightDp = basePreviewHeightDp.coerceAtLeast(minimumHeightDp)
-    val reductionDp = if (hasExpandedToolPanel {
+    val reductionDp = if (hasExpandedToolPanel) {
         previewHeightReductionDp.coerceAtLeast(0)
     } else {
         0
