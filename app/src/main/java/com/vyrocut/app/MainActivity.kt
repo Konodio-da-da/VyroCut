@@ -612,6 +612,7 @@ private fun VyroCutApp() {
         )
     }
     var timelinePositionMs by remember { mutableFloatStateOf(0f) }
+    var timelineZoomScale by remember { mutableFloatStateOf(1f) }
     var isScrubbing by remember { mutableStateOf(false) }
     var previousClipEdits by remember { mutableStateOf(clips.toList()) }
     var previousProjectId by remember { mutableStateOf(activeProjectId) }
@@ -4609,6 +4610,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 ) {
                     TimelineEditorStrip(
                         clips = clips,
+                        timelineZoomScale = timelineZoomScale,
                     audioTracks = audioTrackClips,
                     audioWaveforms = audioWaveforms,
                     audioWaveformLoadStates = audioWaveformLoadStates,
@@ -5865,6 +5867,7 @@ private fun persistProjectState(
     projectId: String,
     projectName: String,
     clips: List<EditClip>,
+    timelineZoomScale: Float,
     audioTracks: List<AudioTrackClip>,
     previousSavedAtMsOverride: Long? = null,
 ): ProjectRecoveryJournalBundle {
@@ -6538,7 +6541,6 @@ private fun TimelineEditorStrip(
     var viewportWidthPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val timelineMetrics = timelineReadabilityMetrics(density.fontScale)
-    var timelineZoomScale by remember { mutableFloatStateOf(1f) }
     val pixelsPerSecond = 24f * timelineZoomScale
     val gap = 6f * timelineZoomScale
     val clipWidths = clips.map {
