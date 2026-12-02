@@ -4310,6 +4310,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     val workspaceVerticalMetrics = editorWorkspaceVerticalMetrics(
                         windowHeightDp = maxHeight.value.roundToInt(),
                         hasExpandedToolPanel = activeTool !in setOf("Edit", ""),
+                        fontScale = LocalDensity.current.fontScale,
                     )
                     val workspacePreviewHeightDp = (
                         editorMetrics.previewHeightDp - workspaceVerticalMetrics.previewHeightReductionDp

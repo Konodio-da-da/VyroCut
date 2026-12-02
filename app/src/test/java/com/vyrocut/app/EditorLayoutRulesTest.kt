@@ -490,6 +490,40 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun activeToolPanelViewportExpandsForLargeAccessibilityTextWithinWindowBounds() {
+        val standard = editorWorkspaceVerticalMetrics(800, hasExpandedToolPanel = true)
+        val mediumText = editorWorkspaceVerticalMetrics(
+            800,
+            hasExpandedToolPanel = true,
+            fontScale = 2f,
+        )
+        val largeText = editorWorkspaceVerticalMetrics(
+            800,
+            hasExpandedToolPanel = true,
+            fontScale = 4f,
+        )
+        val cappedWindow = editorWorkspaceVerticalMetrics(
+            1200,
+            hasExpandedToolPanel = true,
+            fontScale = 4f,
+        )
+
+        assertEquals(160, standard.toolPanelMaxHeightDp)
+        assertEquals(172, mediumText.toolPanelMaxHeightDp)
+        assertEquals(196, largeText.toolPanelMaxHeightDp)
+        assertEquals(208, cappedWindow.toolPanelMaxHeightDp)
+        assertEquals(largeText, editorWorkspaceVerticalMetrics(800, true, fontScale = 4.5f))
+        assertEquals(standard, editorWorkspaceVerticalMetrics(800, true, fontScale = Float.NaN))
+
+        // The accessibility allowance belongs to the active panel; it does not
+        // change the timeline cap, preview reduction, or primary scroll owner.
+        assertEquals(standard.timelineViewportMaxHeightDp, mediumText.timelineViewportMaxHeightDp)
+        assertEquals(standard.timelineViewportMaxHeightDp, largeText.timelineViewportMaxHeightDp)
+        assertEquals(standard.previewHeightReductionDp, largeText.previewHeightReductionDp)
+        assertEquals(standard.primaryScrollableRegion, largeText.primaryScrollableRegion)
+    }
+
+    @Test
     fun workspaceViewportMinimumsScaleDownBelowTheTightWindowBreakpoint() {
         val expandedAt320 = editorWorkspaceVerticalMetrics(320, hasExpandedToolPanel = true)
         val defaultAt320 = editorWorkspaceVerticalMetrics(320, hasExpandedToolPanel = false)

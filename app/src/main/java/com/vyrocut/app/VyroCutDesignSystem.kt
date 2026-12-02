@@ -292,8 +292,12 @@ internal object VyroCutEditorWorkspaceMetrics {
     // Give the active contextual panel a larger bounded viewport; the
     // existing preview reduction funds this space without shrinking controls.
     const val ToolPanelViewportFraction = 0.20f
+    // Larger accessibility text increases panel content height; grow its cap
+    // only when the window can provide the additional viewport.
+    const val ToolPanelViewportFontScaleFractionGrowth = 0.015f
     const val ToolPanelViewportMinHeightDp = 96
     const val ToolPanelViewportMaxHeightDp = 176
+    const val ToolPanelViewportMaxFontScaleGrowthDp = 32
     const val ExpandedToolPreviewReductionFraction = 0.04f
     const val ExpandedToolPreviewReductionMinDp = 12
 }
