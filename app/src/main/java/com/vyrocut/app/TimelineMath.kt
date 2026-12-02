@@ -314,6 +314,27 @@ internal fun timelineScrubberTimecodes(
 internal val TIMELINE_ZOOM_SCALE_STEPS = VyroCutTimelineZoomMetrics.ScaleSteps
 
 /** Moves to the nearest supported timeline zoom step without changing project time. */
+/**
+ * Keeps the same project-time anchor at the same viewport x-coordinate when
+ * timeline content is resized by zoom. Returns null for invalid scroll/anchor
+ * geometry so callers can leave the current scroll position untouched.
+ */
+internal fun calculateTimelineZoomAnchorScrollTargetPx(
+    currentScrollPx: Int,
+    previousAnchorContentPx: Float,
+    nextAnchorContentPx: Float,
+    maxScrollPx: Int,
+): Int? {
+    if (currentScrollPx < 0 || maxScrollPx < 0 ||
+        !previousAnchorContentPx.isFinite() || !nextAnchorContentPx.isFinite()
+    ) return null
+
+    val target = currentScrollPx.toDouble() +
+        nextAnchorContentPx.toDouble() - previousAnchorContentPx.toDouble()
+    if (!target.isFinite()) return null
+    return target.coerceIn(0.0, maxScrollPx.toDouble()).roundToInt()
+}
+
 internal fun stepTimelineZoomScale(currentScale: Float, direction: Int): Float {
     val safeScale = if (currentScale.isFinite()) {
         currentScale.coerceIn(TIMELINE_ZOOM_SCALE_STEPS.first(), TIMELINE_ZOOM_SCALE_STEPS.last())
