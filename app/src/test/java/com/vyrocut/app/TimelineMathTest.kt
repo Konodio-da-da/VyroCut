@@ -1114,6 +1114,45 @@ class TimelineMathTest {
     }
 
     @Test
+    fun timelineZoomKeepsTheProjectAnchorAtTheSameViewportPosition() {
+        assertEquals(
+            400,
+            calculateTimelineZoomAnchorScrollTargetPx(
+                currentScrollPx = 100,
+                previousAnchorContentPx = 300f,
+                nextAnchorContentPx = 600f,
+                maxScrollPx = 1_000,
+            ),
+        )
+        assertEquals(
+            0,
+            calculateTimelineZoomAnchorScrollTargetPx(
+                currentScrollPx = 100,
+                previousAnchorContentPx = 300f,
+                nextAnchorContentPx = 0f,
+                maxScrollPx = 1_000,
+            ),
+        )
+        assertEquals(
+            500,
+            calculateTimelineZoomAnchorScrollTargetPx(
+                currentScrollPx = 900,
+                previousAnchorContentPx = 300f,
+                nextAnchorContentPx = 600f,
+                maxScrollPx = 500,
+            ),
+        )
+    }
+
+    @Test
+    fun timelineZoomAnchorRejectsInvalidGeometry() {
+        assertNull(calculateTimelineZoomAnchorScrollTargetPx(-1, 0f, 1f, 100))
+        assertNull(calculateTimelineZoomAnchorScrollTargetPx(0, Float.NaN, 1f, 100))
+        assertNull(calculateTimelineZoomAnchorScrollTargetPx(0, 0f, Float.POSITIVE_INFINITY, 100))
+        assertNull(calculateTimelineZoomAnchorScrollTargetPx(0, 0f, 1f, -1))
+    }
+
+    @Test
     fun rulerTicksUseAbsoluteProjectTimeAcrossFractionalClipBoundaries() {
         val ticks = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(1_500L, 2_500L),
