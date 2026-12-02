@@ -6510,6 +6510,7 @@ private fun TimelineStickerSegment(
 @Composable
 private fun TimelineEditorStrip(
     clips: List<EditClip>,
+    timelineZoomScale: Float,
     audioTracks: List<AudioTrackClip>,
     audioWaveforms: Map<String, List<Float>>,
     audioWaveformLoadStates: Map<String, AudioWaveformLoadState>,
