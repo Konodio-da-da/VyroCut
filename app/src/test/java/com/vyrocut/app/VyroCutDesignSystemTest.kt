@@ -193,6 +193,15 @@ class VyroCutDesignSystemTest {
 
 
     @Test
+    fun compactPanelInsetsReuseOneCanonicalInsetToken() {
+        assertEquals(6, VyroCutInsets.CompactInsetDp)
+        assertEquals(VyroCutSpacing.CompactGapDp, VyroCutInsets.CompactInsetDp)
+        assertEquals(VyroCutInsets.CompactInsetDp, VyroCutStickerPanelMetrics.LayerVerticalPaddingDp)
+        assertEquals(VyroCutInsets.CompactInsetDp, VyroCutAudioPanelMetrics.ClipCardVerticalPaddingDp)
+        assertEquals(VyroCutInsets.CompactInsetDp, VyroCutTimelinePanelMetrics.StickerAddLabelVerticalPaddingDp)
+    }
+
+    @Test
     fun compactEditorGapsReuseOneCanonicalSpacingToken() {
         assertEquals(6, VyroCutSpacing.CompactGapDp)
         assertEquals(VyroCutSpacing.CompactGapDp, VyroCutEditorChromeMetrics.EmptyPreviewIconGapDp)

@@ -119,6 +119,7 @@ internal object VyroCutShapes {
 
 /** Shared horizontal inset used by editor chrome and tool panels. */
 internal object VyroCutInsets {
+    const val CompactInsetDp = VyroCutSpacing.CompactGapDp
     const val StandardHorizontalDp = 10
 }
 
@@ -416,7 +417,7 @@ internal object VyroCutStickerPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
     const val ChipGapDp = VyroCutSpacing.CompactGapDp
-    const val LayerVerticalPaddingDp = 6
+    const val LayerVerticalPaddingDp = VyroCutInsets.CompactInsetDp
     const val LayerItemGapDp = 3
     const val SymbolChipFontSizeSp = 19
     const val LayerSymbolFontSizeSp = 20
@@ -435,7 +436,7 @@ internal object VyroCutAudioPanelMetrics {
     const val LaneSectionGapDp = VyroCutSpacing.CompactPanelSectionGapDp
     const val LaneChipGapDp = VyroCutSpacing.CompactGapDp
     const val ClipCardCornerDp = 6
-    const val ClipCardVerticalPaddingDp = 6
+    const val ClipCardVerticalPaddingDp = VyroCutInsets.CompactInsetDp
     const val DeleteButtonSizeDp = 32
     const val DeleteIconSizeDp = 17
     const val ClipVolumePanelVerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
@@ -478,7 +479,7 @@ internal object VyroCutTimelinePanelMetrics {
     const val ClipMetaBadgeVerticalPaddingDp = 2
     const val TextOverlaySegmentHorizontalPaddingDp = 6
     const val StickerAddLabelHorizontalPaddingDp = 6
-    const val StickerAddLabelVerticalPaddingDp = 6
+    const val StickerAddLabelVerticalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StickerSegmentHorizontalPaddingDp = 4
     const val AudioSegmentHorizontalPaddingDp = 5
 }
