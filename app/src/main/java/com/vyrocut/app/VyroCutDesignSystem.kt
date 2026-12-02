@@ -548,6 +548,9 @@ internal object VyroCutTimelineRulerMetrics {
     const val MediumMajorIntervalMs = 3_000L
     const val HighZoomTickIntervalMs = 500L
     const val HighZoomMajorIntervalMs = 2_000L
+    const val UltraHighZoomMinimumScale = 1.75f
+    const val UltraHighZoomTickIntervalMs = 250L
+    const val UltraHighZoomMajorIntervalMs = 1_000L
 
     const val LabelGlyphWidthFactor = 0.62f
     const val LabelGapDp = 8f

@@ -2170,13 +2170,30 @@ class TimelineMathTest {
 
 
     @Test
+    fun ultraHighZoomRulerUsesQuarterSecondTicksAndSecondMajorMarks() {
+        val ticks = calculateTimelineRulerTicks(
+            clipDurationsMs = listOf(2_000L),
+            clipWidthsPx = listOf(96f),
+            gapPx = 0f,
+            tickIntervalMs = 250L,
+            majorIntervalMs = 1_000L,
+            minimumTickSpacingDp = 8f,
+        )
+
+        assertEquals((0L..2_000L step 250L).toList(), ticks.map { it.timeMs })
+        assertEquals(listOf(0L, 1_000L, 2_000L), ticks.filter { it.isMajor }.map { it.timeMs })
+        assertTrue(ticks.zipWithNext().all { (first, second) -> second.offsetPx - first.offsetPx >= 8f })
+    }
+
+    @Test
     fun timelineRulerIntervalsAdaptToZoomAndRejectInvalidScales() {
         assertEquals(TimelineRulerIntervals(1_000L, 5_000L), timelineRulerIntervalsForZoom(0.75f))
         assertEquals(TimelineRulerIntervals(1_000L, 5_000L), timelineRulerIntervalsForZoom(1f))
         assertEquals(TimelineRulerIntervals(1_000L, 3_000L), timelineRulerIntervalsForZoom(1.25f))
         assertEquals(TimelineRulerIntervals(1_000L, 3_000L), timelineRulerIntervalsForZoom(1.5f))
-        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(1.75f))
-        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(2f))
+        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(1.6f))
+        assertEquals(TimelineRulerIntervals(250L, 1_000L), timelineRulerIntervalsForZoom(1.75f))
+        assertEquals(TimelineRulerIntervals(250L, 1_000L), timelineRulerIntervalsForZoom(2f))
         listOf(Float.NaN, Float.POSITIVE_INFINITY, 0f, -1f).forEach { invalidScale ->
             assertEquals(
                 TimelineRulerIntervals(1_000L, 5_000L),

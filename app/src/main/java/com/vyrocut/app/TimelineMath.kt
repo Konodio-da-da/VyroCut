@@ -340,10 +340,15 @@ internal fun timelineRulerIntervalsForZoom(zoomScale: Float): TimelineRulerInter
                 VyroCutTimelineRulerMetrics.DefaultTickIntervalMs,
                 VyroCutTimelineRulerMetrics.MediumMajorIntervalMs,
             )
-        else ->
+        safeScale < VyroCutTimelineRulerMetrics.UltraHighZoomMinimumScale ->
             TimelineRulerIntervals(
                 VyroCutTimelineRulerMetrics.HighZoomTickIntervalMs,
                 VyroCutTimelineRulerMetrics.HighZoomMajorIntervalMs,
+            )
+        else ->
+            TimelineRulerIntervals(
+                VyroCutTimelineRulerMetrics.UltraHighZoomTickIntervalMs,
+                VyroCutTimelineRulerMetrics.UltraHighZoomMajorIntervalMs,
             )
     }
 }
