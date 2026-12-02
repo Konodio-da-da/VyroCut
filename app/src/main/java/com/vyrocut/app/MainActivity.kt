@@ -6543,6 +6543,7 @@ private fun TimelineEditorStrip(
     // same origin and offset. Multiple scroll containers sharing one state
     // can fight over viewport measurements on smaller devices.
     val timelineScroll = rememberScrollState()
+    var previousTimelineZoomScale by remember { mutableFloatStateOf(timelineZoomScale) }
     var autoFollowSuppressedByUser by remember { mutableStateOf(false) }
     LaunchedEffect(isPlaying) {
         if (isPlaying) autoFollowSuppressedByUser = false
@@ -6596,6 +6597,43 @@ private fun TimelineEditorStrip(
 
     // Auto-follow uses absolute scroll-content coordinates, so include the fixed gutter.
     val markerPositionPx = with(density) { laneGutterWidth.toPx() + markerX.dp.toPx() }
+
+    // When zoom changes while paused, keep the playhead at the same viewport
+    // position instead of letting it drift because the content width changed.
+    LaunchedEffect(timelineZoomScale) {
+        val previousScale = previousTimelineZoomScale
+        previousTimelineZoomScale = timelineZoomScale
+        if (previousScale == timelineZoomScale || isPlaying) return@LaunchedEffect
+
+        val previousClipWidths = timelineClipDurationsMs.map { durationMs ->
+            (durationMs / 1_000f * VyroCutTimelineZoomMetrics.BasePixelsPerSecondDp * previousScale)
+                .coerceIn(
+                    VyroCutTimelineZoomMetrics.MinimumClipWidthDp * previousScale,
+                    VyroCutTimelineZoomMetrics.MaximumClipWidthDp * previousScale,
+                )
+        }
+        val previousGap = VyroCutTimelineZoomMetrics.ClipGapDp.toFloat() * previousScale
+        val previousMarkerX = calculateTimelinePlayheadOffsetPx(
+            clipDurationsMs = timelineClipDurationsMs,
+            clipWidthsPx = previousClipWidths,
+            playheadPositionMs = playheadPositionMs,
+            gapPx = previousGap,
+        )
+        val previousMarkerPositionPx = with(density) {
+            laneGutterWidth.toPx() + previousMarkerX.dp.toPx()
+        }
+
+        // Let Compose measure the resized scroll content before reading maxValue.
+        withFrameNanos { }
+        val targetScrollPx = calculateTimelineZoomAnchorScrollTargetPx(
+            currentScrollPx = timelineScroll.value,
+            previousAnchorContentPx = previousMarkerPositionPx,
+            nextAnchorContentPx = markerPositionPx,
+            maxScrollPx = timelineScroll.maxValue,
+        )
+        if (targetScrollPx != null) timelineScroll.scrollTo(targetScrollPx)
+    }
+
     LaunchedEffect(
         isPlaying,
         markerPositionPx,
