@@ -481,6 +481,9 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
         // formatting them as a misleading zero-time label.
         .filter { it.timeMs >= 0L && it.offsetPx.isFinite() }
         .sortedBy { it.timeMs }
+        // Adjacent clip segments can contribute the same project-time tick.
+        // Keep one canonical label per timestamp so the ruler never repeats it.
+        .distinctBy { it.timeMs }
         .toList()
     val lastTick = finiteTicks.lastOrNull()
     val candidates = finiteTicks.filter { it.isMajor || it.timeMs == lastTick?.timeMs }

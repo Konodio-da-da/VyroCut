@@ -1284,6 +1284,27 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelSelectionDeduplicatesRepeatedProjectTimeTicks() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 50f, true),
+            TimelineRulerTick(5_000L, 50f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L, 10_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 160f,
+                minimumGapDp = 4f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun rulerLabelsKeepOnlyOneLabelWhenTheWholeProjectIsCompressed() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
