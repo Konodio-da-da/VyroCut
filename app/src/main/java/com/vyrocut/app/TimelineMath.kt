@@ -314,6 +314,40 @@ internal fun timelineScrubberTimecodes(
 
 internal val TIMELINE_ZOOM_SCALE_STEPS = VyroCutTimelineZoomMetrics.ScaleSteps
 
+internal data class TimelineRulerIntervals(
+    val tickIntervalMs: Long,
+    val majorIntervalMs: Long,
+)
+
+/** Chooses denser ruler ticks at high zoom; invalid scale falls back to 1x. */
+internal fun timelineRulerIntervalsForZoom(zoomScale: Float): TimelineRulerIntervals {
+    val safeScale = zoomScale
+        .takeIf { it.isFinite() && it > 0f }
+        ?.coerceIn(
+            VyroCutTimelineZoomMetrics.MinimumScale,
+            VyroCutTimelineZoomMetrics.MaximumScale,
+        )
+        ?: VyroCutTimelineZoomMetrics.DefaultScale
+
+    return when {
+        safeScale <= VyroCutTimelineRulerMetrics.LowZoomMaximumScale ->
+            TimelineRulerIntervals(
+                VyroCutTimelineRulerMetrics.DefaultTickIntervalMs,
+                VyroCutTimelineRulerMetrics.DefaultMajorIntervalMs,
+            )
+        safeScale <= VyroCutTimelineRulerMetrics.MediumZoomMaximumScale ->
+            TimelineRulerIntervals(
+                VyroCutTimelineRulerMetrics.DefaultTickIntervalMs,
+                VyroCutTimelineRulerMetrics.MediumMajorIntervalMs,
+            )
+        else ->
+            TimelineRulerIntervals(
+                VyroCutTimelineRulerMetrics.HighZoomTickIntervalMs,
+                VyroCutTimelineRulerMetrics.HighZoomMajorIntervalMs,
+            )
+    }
+}
+
 /** Moves to the nearest supported timeline zoom step without changing project time. */
 /**
  * Keeps the same project-time anchor at the same viewport x-coordinate when

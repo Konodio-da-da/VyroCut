@@ -2168,4 +2168,22 @@ class TimelineMathTest {
     }
 
 
+
+    @Test
+    fun timelineRulerIntervalsAdaptToZoomAndRejectInvalidScales() {
+        assertEquals(TimelineRulerIntervals(1_000L, 5_000L), timelineRulerIntervalsForZoom(0.75f))
+        assertEquals(TimelineRulerIntervals(1_000L, 5_000L), timelineRulerIntervalsForZoom(1f))
+        assertEquals(TimelineRulerIntervals(1_000L, 3_000L), timelineRulerIntervalsForZoom(1.25f))
+        assertEquals(TimelineRulerIntervals(1_000L, 3_000L), timelineRulerIntervalsForZoom(1.5f))
+        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(1.75f))
+        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(2f))
+        listOf(Float.NaN, Float.POSITIVE_INFINITY, 0f, -1f).forEach { invalidScale ->
+            assertEquals(
+                TimelineRulerIntervals(1_000L, 5_000L),
+                timelineRulerIntervalsForZoom(invalidScale),
+            )
+        }
+        assertEquals(TimelineRulerIntervals(500L, 2_000L), timelineRulerIntervalsForZoom(3f))
+    }
+
 }

@@ -6569,10 +6569,13 @@ private fun TimelineEditorStrip(
     val clipWidthsPx = with(density) { clipWidths.map { it.dp.toPx() } }
     val gapPx = with(density) { gap.dp.toPx() }
     val totalDuration = calculateTimelineDurationMs(timelineClipDurationsMs).coerceAtLeast(1L)
+    val rulerIntervals = timelineRulerIntervalsForZoom(timelineZoomScale)
     val timelineRulerTicks = calculateTimelineRulerTicks(
         clipDurationsMs = timelineClipDurationsMs,
         clipWidthsPx = clipWidths,
         gapPx = gap,
+        tickIntervalMs = rulerIntervals.tickIntervalMs,
+        majorIntervalMs = rulerIntervals.majorIntervalMs,
         minimumTickSpacingDp = timelineRulerMinimumTickSpacingDp(density.fontScale),
     )
     // Size each timecode pill from its own formatted label. Early labels in a

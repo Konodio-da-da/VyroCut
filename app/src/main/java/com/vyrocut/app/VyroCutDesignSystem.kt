@@ -540,6 +540,15 @@ internal object VyroCutTimelineRulerMetrics {
     const val LabelInterLabelGapDp = 2
     const val MinimumTickSpacingDp = 8
 
+    // Increase ruler detail only as the timeline zooms in.
+    const val LowZoomMaximumScale = 1f
+    const val MediumZoomMaximumScale = 1.5f
+    const val DefaultTickIntervalMs = 1_000L
+    const val DefaultMajorIntervalMs = 5_000L
+    const val MediumMajorIntervalMs = 3_000L
+    const val HighZoomTickIntervalMs = 500L
+    const val HighZoomMajorIntervalMs = 2_000L
+
     const val LabelGlyphWidthFactor = 0.62f
     const val LabelGapDp = 8f
     const val MaximumLabelCharacters = 32
