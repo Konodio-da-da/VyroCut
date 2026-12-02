@@ -562,4 +562,60 @@ class EditorLayoutRulesTest {
         assertEquals(112, invalid.toolPanelMaxHeightDp)
     }
 
+
+    @Test
+    fun expandedToolPreviewReductionIsNotCancelledByCompactHeightFloor() {
+        val compactBasePreviewDp = editorLayoutMetrics(320).previewHeightDp
+        val compactWorkspace = editorWorkspaceVerticalMetrics(
+            320,
+            hasExpandedToolPanel = true,
+        )
+        val compactExpandedPreviewDp = editorWorkspacePreviewHeightDp(
+            basePreviewHeightDp = compactBasePreviewDp,
+            previewHeightReductionDp = compactWorkspace.previewHeightReductionDp,
+            hasExpandedToolPanel = true,
+        )
+
+        assertEquals(MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP, compactBasePreviewDp)
+        assertEquals(13, compactWorkspace.previewHeightReductionDp)
+        assertEquals(75, compactExpandedPreviewDp)
+        assertTrue(compactExpandedPreviewDp < compactBasePreviewDp)
+        assertTrue(
+            compactExpandedPreviewDp >=
+                VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp,
+        )
+
+        // Normal-height windows retain the previously applied reduction.
+        val normalBasePreviewDp = editorLayoutMetrics(800).previewHeightDp
+        val normalWorkspace = editorWorkspaceVerticalMetrics(800, hasExpandedToolPanel = true)
+        assertEquals(
+            normalBasePreviewDp - normalWorkspace.previewHeightReductionDp,
+            editorWorkspacePreviewHeightDp(
+                normalBasePreviewDp,
+                normalWorkspace.previewHeightReductionDp,
+                hasExpandedToolPanel = true,
+            ),
+        )
+    }
+
+    @Test
+    fun previewReductionOnlyAppliesToExpandedToolPanelsAndHonorsSafeBounds() {
+        assertEquals(
+            88,
+            editorWorkspacePreviewHeightDp(88, previewHeightReductionDp = 40, hasExpandedToolPanel = false),
+        )
+        assertEquals(
+            64,
+            editorWorkspacePreviewHeightDp(100, previewHeightReductionDp = 500, hasExpandedToolPanel = true),
+        )
+        assertEquals(
+            100,
+            editorWorkspacePreviewHeightDp(100, previewHeightReductionDp = -10, hasExpandedToolPanel = true),
+        )
+        assertEquals(
+            64,
+            editorWorkspacePreviewHeightDp(20, previewHeightReductionDp = 20, hasExpandedToolPanel = true),
+        )
+    }
+
 }

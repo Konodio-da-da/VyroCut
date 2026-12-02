@@ -4308,14 +4308,17 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         fontScale = LocalDensity.current.fontScale,
                         hasPreviewRelinkAction = selectedClip?.uri?.let { it in missingMediaUris } == true,
                     )
+                    val hasExpandedToolPanel = activeTool !in setOf("Edit", "")
                     val workspaceVerticalMetrics = editorWorkspaceVerticalMetrics(
                         windowHeightDp = maxHeight.value.roundToInt(),
-                        hasExpandedToolPanel = activeTool !in setOf("Edit", ""),
+                        hasExpandedToolPanel = hasExpandedToolPanel,
                         fontScale = LocalDensity.current.fontScale,
                     )
-                    val workspacePreviewHeightDp = (
-                        editorMetrics.previewHeightDp - workspaceVerticalMetrics.previewHeightReductionDp
-                    ).coerceAtLeast(MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP)
+                    val workspacePreviewHeightDp = editorWorkspacePreviewHeightDp(
+                        basePreviewHeightDp = editorMetrics.previewHeightDp,
+                        previewHeightReductionDp = workspaceVerticalMetrics.previewHeightReductionDp,
+                        hasExpandedToolPanel = hasExpandedToolPanel,
+                    )
                     val compactClipActionLabels = editorMetrics.useCompactClipActionLabels
                     val clipActionIconOnly = editorMetrics.useClipActionIconOnlyButtons
                     var clipActionOverflowExpanded by remember(editorMetrics.useClipActionOverflowMenu) {

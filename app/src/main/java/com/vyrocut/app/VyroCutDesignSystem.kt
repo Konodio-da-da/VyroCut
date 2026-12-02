@@ -302,6 +302,8 @@ internal object VyroCutEditorWorkspaceMetrics {
     const val ToolPanelViewportMaxFontScaleGrowthDp = 32
     const val ExpandedToolPreviewReductionFraction = 0.04f
     const val ExpandedToolPreviewReductionMinDp = 12
+    // Allow the preview to yield space to an expanded tool panel on short windows.
+    const val ExpandedToolPreviewMinimumHeightDp = 64
 }
 
 /**

@@ -344,3 +344,27 @@ internal fun editorWorkspaceVerticalMetrics(
         },
     )
 }
+
+/**
+ * Applies the active-tool preview reduction without re-clamping to the normal
+ * compact preview floor. On short windows that floor previously cancelled the
+ * entire reduction, leaving no vertical space for the expanded tool panel.
+ */
+internal fun editorWorkspacePreviewHeightDp(
+    basePreviewHeightDp: Int,
+    previewHeightReductionDp: Int,
+    hasExpandedToolPanel: Boolean,
+): Int {
+    val minimumHeightDp = if (hasExpandedToolPanel) {
+        VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+    } else {
+        MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
+    }
+    val baseHeightDp = basePreviewHeightDp.coerceAtLeast(minimumHeightDp)
+    val reductionDp = if (hasExpandedToolPanel {
+        previewHeightReductionDp.coerceAtLeast(0)
+    } else {
+        0
+    }
+    return (baseHeightDp - reductionDp).coerceAtLeast(minimumHeightDp)
+}
