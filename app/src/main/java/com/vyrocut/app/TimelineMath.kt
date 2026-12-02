@@ -514,7 +514,10 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
         return PositionedLabel(tick, widthDp, placement.offsetDp)
     }
 
-    val firstLabel = positionLabel(firstCandidate) ?: return listOf(firstCandidate)
+    // Do not force a pill wider than the actual timeline viewport. Tick marks
+    // remain visible; hiding an unrenderable timecode avoids clipping and
+    // horizontal overflow in narrow split-screen layouts.
+    val firstLabel = positionLabel(firstCandidate) ?: return emptyList()
     val selected = mutableListOf(firstLabel)
 
     candidates.subList(1, candidates.lastIndex).forEach { candidate ->
