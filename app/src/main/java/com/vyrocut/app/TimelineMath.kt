@@ -4,6 +4,7 @@ import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToLong
+import kotlin.math.roundToInt
 
 /**
  * A position in the playback window of one clip in the ordered project timeline.
