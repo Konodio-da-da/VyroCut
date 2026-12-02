@@ -311,6 +311,25 @@ internal fun timelineScrubberTimecodes(
     )
 }
 
+internal val TIMELINE_ZOOM_SCALE_STEPS = listOf(0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f)
+
+/** Moves to the nearest supported timeline zoom step without changing project time. */
+internal fun stepTimelineZoomScale(currentScale: Float, direction: Int): Float {
+    val safeScale = if (currentScale.isFinite()) {
+        currentScale.coerceIn(TIMELINE_ZOOM_SCALE_STEPS.first(), TIMELINE_ZOOM_SCALE_STEPS.last())
+    } else {
+        1f
+    }
+    val nearest = TIMELINE_ZOOM_SCALE_STEPS.minByOrNull { abs(it - safeScale) } ?: 1f
+    val currentIndex = TIMELINE_ZOOM_SCALE_STEPS.indexOf(nearest).coerceAtLeast(0)
+    val nextIndex = when {
+        direction > 0 -> (currentIndex + 1).coerceAtMost(TIMELINE_ZOOM_SCALE_STEPS.lastIndex)
+        direction < 0 -> (currentIndex - 1).coerceAtLeast(0)
+        else -> currentIndex
+    }
+    return TIMELINE_ZOOM_SCALE_STEPS[nextIndex]
+}
+
 internal data class TimelineRulerTick(
     val timeMs: Long,
     val offsetPx: Float,

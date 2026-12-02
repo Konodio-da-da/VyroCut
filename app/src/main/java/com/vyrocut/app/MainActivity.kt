@@ -4524,6 +4524,19 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("TIMELINE", color = StudioMuted, fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp, letterSpacing = VyroCutTypography.TimelineSectionLetterSpacingSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                    TextButton(
+                        onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = -1) },
+                        enabled = timelineZoomScale > TIMELINE_ZOOM_SCALE_STEPS.first(),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        modifier = Modifier.semantics { contentDescription = "Zoom timeline out" },
+                    ) { Text("−", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
+                    Text("${(timelineZoomScale * 100f).roundToInt()}%", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
+                    TextButton(
+                        onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = 1) },
+                        enabled = timelineZoomScale < TIMELINE_ZOOM_SCALE_STEPS.last(),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 0.dp),
+                        modifier = Modifier.semantics { contentDescription = "Zoom timeline in" },
+                    ) { Text("+", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
                         Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
@@ -6525,9 +6538,12 @@ private fun TimelineEditorStrip(
     var viewportWidthPx by remember { mutableIntStateOf(0) }
     val density = LocalDensity.current
     val timelineMetrics = timelineReadabilityMetrics(density.fontScale)
-    val pixelsPerSecond = 24f
-    val gap = 6f
-    val clipWidths = clips.map { (it.durationMs / 1000f * pixelsPerSecond).coerceIn(120f, 320f) }
+    var timelineZoomScale by remember { mutableFloatStateOf(1f) }
+    val pixelsPerSecond = 24f * timelineZoomScale
+    val gap = 6f * timelineZoomScale
+    val clipWidths = clips.map {
+        (it.durationMs / 1000f * pixelsPerSecond).coerceIn(120f * timelineZoomScale, 320f * timelineZoomScale)
+    }
     val totalWidthPx = (clipWidths.sum() + (clips.size - 1).coerceAtLeast(0) * gap).coerceAtLeast(1f)
     val totalWidth = totalWidthPx.dp
     val viewportWidthDp = with(density) { viewportWidthPx.toDp().value }

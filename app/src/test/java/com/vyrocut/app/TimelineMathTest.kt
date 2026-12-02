@@ -1103,6 +1103,17 @@ class TimelineMathTest {
     }
 
     @Test
+    fun timelineZoomStepsAreDiscreteBoundedAndRecoverFromInvalidScale() {
+        assertEquals(1.25f, stepTimelineZoomScale(1f, direction = 1))
+        assertEquals(0.75f, stepTimelineZoomScale(1f, direction = -1))
+        assertEquals(1f, stepTimelineZoomScale(1f, direction = 0))
+        assertEquals(0.75f, stepTimelineZoomScale(0.75f, direction = -1))
+        assertEquals(2f, stepTimelineZoomScale(2f, direction = 1))
+        assertEquals(1.25f, stepTimelineZoomScale(Float.NaN, direction = 1))
+        assertEquals(0.75f, stepTimelineZoomScale(Float.POSITIVE_INFINITY, direction = -1))
+    }
+
+    @Test
     fun rulerTicksUseAbsoluteProjectTimeAcrossFractionalClipBoundaries() {
         val ticks = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(1_500L, 2_500L),
