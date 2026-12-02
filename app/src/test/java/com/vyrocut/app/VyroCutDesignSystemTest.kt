@@ -166,11 +166,12 @@ class VyroCutDesignSystemTest {
     @Test
     fun sharedLayoutTokensKeepTheExistingSpacingAndShapeScaleOrdered() {
         assertEquals(
-            listOf(2, 4, 6, 8, 12, 16, 24),
+            listOf(2, 4, 6, 7, 8, 12, 16, 24),
             listOf(
                 VyroCutSpacing.XXSmallDp,
                 VyroCutSpacing.XSmallDp,
                 VyroCutSpacing.CompactGapDp,
+                VyroCutSpacing.CompactPanelSectionGapDp,
                 VyroCutSpacing.SmallDp,
                 VyroCutSpacing.MediumDp,
                 VyroCutSpacing.LargeDp,
@@ -336,6 +337,33 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.CaptionSp, VyroCutTextPanelMetrics.HelperFontSizeSp)
         assertEquals(VyroCutTypography.ToolLabelSp, VyroCutTextPanelMetrics.CaptionFontSizeSp)
         assertEquals(VyroCutTypography.CaptionSp, VyroCutTextPanelMetrics.ChipLabelFontSizeSp)
+    }
+
+    @Test
+    fun panelSectionGapsAndStandardVerticalPaddingReuseSharedSpacingTokens() {
+        assertEquals(7, VyroCutSpacing.CompactPanelSectionGapDp)
+        assertEquals(
+            VyroCutSpacing.CompactPanelSectionGapDp,
+            VyroCutTextPanelMetrics.SectionGapDp,
+        )
+        assertEquals(
+            VyroCutSpacing.CompactPanelSectionGapDp,
+            VyroCutAudioPanelMetrics.LaneSectionGapDp,
+        )
+
+        assertEquals(8, VyroCutPanelMetrics.StandardVerticalPaddingDp)
+        assertEquals(
+            VyroCutSpacing.SmallDp,
+            VyroCutPanelMetrics.StandardVerticalPaddingDp,
+        )
+        assertEquals(
+            VyroCutPanelMetrics.StandardVerticalPaddingDp,
+            VyroCutTextPanelMetrics.VerticalPaddingDp,
+        )
+        assertEquals(
+            VyroCutSpacing.SmallDp,
+            VyroCutCanvasPanelMetrics.SectionGapDp,
+        )
     }
 
     @Test

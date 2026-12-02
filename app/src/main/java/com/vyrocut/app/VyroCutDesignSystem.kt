@@ -98,6 +98,7 @@ internal object VyroCutSpacing {
     const val XXSmallDp = 2
     const val XSmallDp = 4
     const val CompactGapDp = 6
+    const val CompactPanelSectionGapDp = 7
     const val SmallDp = 8
     const val MediumDp = 12
     const val LargeDp = 16
@@ -124,6 +125,7 @@ internal object VyroCutInsets {
 /** Panel-specific vertical padding and a semantic alias for the shared inset. */
 internal object VyroCutPanelMetrics {
     const val StandardHorizontalPaddingDp = VyroCutInsets.StandardHorizontalDp
+    const val StandardVerticalPaddingDp = VyroCutSpacing.SmallDp
     const val CompactVerticalPaddingDp = 7
     const val ComfortableVerticalPaddingDp = 9
 }
@@ -383,7 +385,7 @@ internal object VyroCutVisualPanelMetrics {
 internal object VyroCutCanvasPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
-    const val SectionGapDp = 8
+    const val SectionGapDp = VyroCutSpacing.SmallDp
 }
 
 /**
@@ -392,8 +394,8 @@ internal object VyroCutCanvasPanelMetrics {
  */
 internal object VyroCutTextPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val VerticalPaddingDp = 8
-    const val SectionGapDp = 7
+    const val VerticalPaddingDp = VyroCutPanelMetrics.StandardVerticalPaddingDp
+    const val SectionGapDp = VyroCutSpacing.CompactPanelSectionGapDp
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val HelperFontSizeSp = VyroCutTypography.CaptionSp
@@ -426,7 +428,7 @@ internal object VyroCutStickerPanelMetrics {
  */
 internal object VyroCutAudioPanelMetrics {
     const val PanelHorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
-    const val LaneSectionGapDp = 7
+    const val LaneSectionGapDp = VyroCutSpacing.CompactPanelSectionGapDp
     const val LaneChipGapDp = VyroCutSpacing.CompactGapDp
     const val ClipCardCornerDp = 6
     const val ClipCardVerticalPaddingDp = 6
