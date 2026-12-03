@@ -69,7 +69,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -4515,14 +4514,14 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             color = VyroCutPalette.AccentSoft,
                             fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
                             fontWeight = VyroCutTypography.StrongWeight,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = VyroCutTypography.MonospaceFamily,
                         )
                         Text(
                             text = scrubberTimecodes.duration,
                             color = StudioMuted,
                             fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
                             fontWeight = VyroCutTypography.MediumWeight,
-                            fontFamily = FontFamily.Monospace,
+                            fontFamily = VyroCutTypography.MonospaceFamily,
                         )
                     }
                 }
@@ -7353,7 +7352,7 @@ private fun TimelineEditorStrip(
                                             label,
                                             color = VyroCutPalette.AccentSoft,
                                             fontSize = VyroCutTypography.BadgeSp.sp,
-                                            fontFamily = FontFamily.Monospace,
+                                            fontFamily = VyroCutTypography.MonospaceFamily,
                                             maxLines = 1,
                                             softWrap = false,
                                             overflow = TextOverflow.Ellipsis,

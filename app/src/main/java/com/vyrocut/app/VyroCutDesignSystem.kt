@@ -165,6 +165,8 @@ internal object VyroCutTypography {
     val EmphasisWeight = FontWeight.SemiBold
     val StrongWeight = FontWeight.Bold
     val ExtraStrongWeight = FontWeight.ExtraBold
+    /** Shared monospace face for timeline timecodes and compact numeric labels. */
+    val MonospaceFamily = FontFamily.Monospace
     // Audio clip selection uses weight, not color alone, to keep the active clip easy to scan.
     val TimelineAudioClipLabelWeight = MediumWeight
     val TimelineSelectedAudioClipLabelWeight = EmphasisWeight

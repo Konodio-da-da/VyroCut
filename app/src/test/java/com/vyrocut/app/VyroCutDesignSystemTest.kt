@@ -27,6 +27,11 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun monospacedTimelineLabelsUseCanonicalFontFamily() {
+        assertEquals(FontFamily.Monospace, VyroCutTypography.MonospaceFamily)
+    }
+
+    @Test
     fun typographyWeightsUseSharedSemanticRoles() {
         assertEquals(FontWeight.Normal, VyroCutTypography.RegularWeight)
         assertEquals(FontWeight.Medium, VyroCutTypography.MediumWeight)
