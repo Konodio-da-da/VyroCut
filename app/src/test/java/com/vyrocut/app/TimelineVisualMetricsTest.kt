@@ -88,6 +88,30 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun timelineRulerTickSpacingUsesCanonicalAccessibilityFontScaleNormalization() {
+        val fontScales = listOf(
+            0.5f,
+            1f,
+            1.5f,
+            4f,
+            4.5f,
+            0f,
+            -1f,
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.NEGATIVE_INFINITY,
+        )
+
+        fontScales.forEach { fontScale ->
+            assertEquals(
+                8f * normalizedAccessibilityFontScale(fontScale),
+                timelineRulerMinimumTickSpacingDp(fontScale),
+                0f,
+            )
+        }
+    }
+
+    @Test
     fun rulerLabelSpacingAccountsForTimecodeWidthAndSystemFontScale() {
         assertEquals(39, timelineRulerLabelMinimumSpacingDp(5, 1f))
         assertEquals(55, timelineRulerLabelMinimumSpacingDp(5, 1.5f))
