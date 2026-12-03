@@ -4527,7 +4527,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     }
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("TIMELINE", color = StudioMuted, fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp, letterSpacing = VyroCutTypography.TimelineSectionLetterSpacingSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                    Text("TIMELINE", color = StudioMuted, style = VyroCutTimelineSectionHeaderMetrics.Style)
                     TextButton(
                         onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = -1) },
                         enabled = timelineZoomScale > TIMELINE_ZOOM_SCALE_STEPS.first(),
