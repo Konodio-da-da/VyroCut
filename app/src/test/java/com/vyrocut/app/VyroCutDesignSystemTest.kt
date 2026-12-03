@@ -373,6 +373,23 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun sevenDpSpacingAliasesReuseCanonicalCompactMediumToken() {
+        assertEquals(7, VyroCutSpacing.CompactMediumDp)
+        assertEquals(
+            VyroCutSpacing.CompactMediumDp,
+            VyroCutSpacing.CompactPanelSectionGapDp,
+        )
+        assertEquals(
+            VyroCutSpacing.CompactMediumDp,
+            VyroCutSpacing.CompactDockPaddingDp,
+        )
+        assertEquals(
+            VyroCutSpacing.CompactMediumDp,
+            VyroCutPanelMetrics.CompactVerticalPaddingDp,
+        )
+    }
+
+    @Test
     fun panelSectionGapsAndStandardVerticalPaddingReuseSharedSpacingTokens() {
         assertEquals(7, VyroCutSpacing.CompactPanelSectionGapDp)
         assertEquals(
