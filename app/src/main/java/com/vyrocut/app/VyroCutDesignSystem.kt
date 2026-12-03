@@ -559,7 +559,7 @@ internal object VyroCutTimelineRulerMetrics {
     const val LabelFontSp = VyroCutTypography.CaptionSp
     val LabelTextStyle = TextStyle(
         fontSize = LabelFontSp.sp,
-        fontFamily = FontFamily.Monospace,
+        fontFamily = VyroCutTypography.MonospaceFamily,
         fontWeight = VyroCutTypography.MediumWeight,
     )
 
