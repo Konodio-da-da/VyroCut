@@ -1169,4 +1169,23 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.MediumWeight, VyroCutTimelineRulerMetrics.LabelTextStyle.fontWeight)
     }
 
+    @Test
+    fun remainingEditorGapsReuseCanonicalSpacingTokens() {
+        assertEquals(2, VyroCutSpacing.XXSmallDp)
+        assertEquals(4, VyroCutSpacing.XSmallDp)
+        assertEquals(8, VyroCutSpacing.SmallDp)
+
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.CompactToolItemHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.XXSmallDp, VyroCutEditorChromeMetrics.ScrubberSectionGapDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.XXSmallDp, VyroCutHomeMetrics.ProjectBadgeVerticalPaddingDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.XXSmallDp, VyroCutExportPanelMetrics.SizeSummaryGapDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutExportPanelMetrics.CompletionCardSectionGapDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutTimelinePanelMetrics.ClipMetaBadgeHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.XXSmallDp, VyroCutTimelinePanelMetrics.ClipMetaBadgeVerticalPaddingDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutTimelinePanelMetrics.StickerSegmentHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp)
+    }
+
 }
