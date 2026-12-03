@@ -12,6 +12,15 @@ import org.junit.Test
 
 class VyroCutDesignSystemTest {
     @Test
+    fun timelineSectionHeadingStyleUsesCanonicalTypographyTokens() {
+        val style = VyroCutTimelineSectionHeaderMetrics.Style
+
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.TimelineSectionLetterSpacingSp.sp, style.letterSpacing)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
+    @Test
     fun waveformStripAmplitudeHeightFractionIsCanonicalAndFitsHalfCanvas() {
         assertEquals(0.46f, VyroCutWaveformMetrics.StripAmplitudeHeightFraction, 0f)
         assertTrue(VyroCutWaveformMetrics.StripAmplitudeHeightFraction in 0f..0.5f)
