@@ -1100,6 +1100,21 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun fiveDpSpacingMetricsReuseCanonicalCompactInset() {
+        assertEquals(5, VyroCutSpacing.CompactInsetMediumDp)
+        listOf(
+            VyroCutEditorChromeMetrics.PlaybackSpeedButtonHorizontalPaddingDp,
+            VyroCutHomeMetrics.SortLabelGapDp,
+            VyroCutHomeMetrics.ProjectBadgeHorizontalPaddingDp,
+            VyroCutAudioPanelMetrics.ClipVolumeSectionGapDp,
+            VyroCutTimelinePanelMetrics.AudioSegmentHorizontalPaddingDp,
+            VyroCutTimelineVisualMetrics.LaneLabelHorizontalPaddingDp,
+        ).forEach { value ->
+            assertEquals(VyroCutSpacing.CompactInsetMediumDp, value)
+        }
+    }
+
+    @Test
     fun compactSixDpHorizontalPaddingMetricsReuseCanonicalInset() {
         assertEquals(6, VyroCutInsets.CompactInsetDp)
         listOf(
