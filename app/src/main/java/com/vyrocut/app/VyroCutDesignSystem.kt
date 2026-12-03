@@ -99,6 +99,7 @@ internal object VyroCutSpacing {
     const val XXSmallDp = 2
     const val XSmallDp = 4
     const val CompactGapDp = 6
+    const val CompactInsetMediumDp = 5
     const val CompactPanelSectionGapDp = 7
     const val SmallDp = 8
     const val MediumSmallDp = 10
@@ -227,7 +228,7 @@ internal object VyroCutEditorChromeMetrics {
     const val TransportSeekButtonSizeDp = 48
     const val TransportSeekIconSizeDp = 24
     const val PlaybackButtonIconSizeDp = 24
-    const val PlaybackSpeedButtonHorizontalPaddingDp = 5
+    const val PlaybackSpeedButtonHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
     const val ScrubberSectionGapDp = 2
     const val TimelineActionButtonHorizontalPaddingDp = 8
     const val RelinkButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
@@ -343,7 +344,7 @@ internal object VyroCutHomeMetrics {
     const val HeroIconSizeDp = 34
     const val HeroTitleGapDp = VyroCutSpacing.MediumSmallDp
     const val SortIconSizeDp = 17
-    const val SortLabelGapDp = 5
+    const val SortLabelGapDp = VyroCutSpacing.CompactInsetMediumDp
     const val EmptyStateVerticalPaddingDp = 30
     const val EmptyStateIconSizeDp = 38
     const val ProjectCardCornerDp = 13
@@ -352,7 +353,7 @@ internal object VyroCutHomeMetrics {
     const val ProjectThumbnailHeightDp = 68
     const val ProjectThumbnailIconSizeDp = 27
     const val ProjectBadgeCornerDp = 3
-    const val ProjectBadgeHorizontalPaddingDp = 5
+    const val ProjectBadgeHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
     const val ProjectBadgeVerticalPaddingDp = 2
 }
 
@@ -445,7 +446,7 @@ internal object VyroCutAudioPanelMetrics {
     const val DeleteButtonSizeDp = 32
     const val DeleteIconSizeDp = 17
     const val ClipVolumePanelVerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
-    const val ClipVolumeSectionGapDp = 5
+    const val ClipVolumeSectionGapDp = VyroCutSpacing.CompactInsetMediumDp
     const val MuteButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
     const val ActionButtonHorizontalPaddingDp = 4
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
@@ -486,7 +487,7 @@ internal object VyroCutTimelinePanelMetrics {
     const val StickerAddLabelHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StickerAddLabelVerticalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StickerSegmentHorizontalPaddingDp = 4
-    const val AudioSegmentHorizontalPaddingDp = 5
+    const val AudioSegmentHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
 }
 
 /**
@@ -601,7 +602,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val LaneGutterViewportWidthFraction = 0.25f
     const val LaneLabelFontSp = 9
     const val LaneLabelGlyphWidthFactor = 0.62f
-    const val LaneLabelHorizontalPaddingDp = 5
+    const val LaneLabelHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
     const val LaneLabelDotSizeDp = 5
     const val LaneLabelDotGapDp = 4
     const val SelectedClipBorderWidthDp = 2
