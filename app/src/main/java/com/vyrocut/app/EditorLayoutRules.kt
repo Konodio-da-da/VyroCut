@@ -35,10 +35,7 @@ internal const val DEFAULT_EDITOR_SECTION_SPACING_DP = VyroCutEditorLayoutMetric
 
 /** Keeps editor width calculations aligned with the shared bounded accessibility policy. */
 private fun safeEditorFontScale(fontScale: Float): Float =
-    fontScale
-        .takeIf { it.isFinite() && it > 0f }
-        ?.coerceIn(1f, VyroCutAccessibilityMetrics.MaxSupportedFontScale)
-        ?: 1f
+    normalizedAccessibilityFontScale(fontScale)
 
 /**
  * Small, pure layout values shared by the editor screen.

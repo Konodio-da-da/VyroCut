@@ -205,6 +205,17 @@ internal object VyroCutAccessibilityMetrics {
     const val MaxSupportedFontScale = 4f
 }
 
+/**
+ * Normalizes Android's font scale before it drives responsive editor geometry.
+ * Sub-baseline, invalid, and non-finite values use the 1x layout baseline;
+ * larger values remain supported through the shared 4x accessibility ceiling.
+ */
+internal fun normalizedAccessibilityFontScale(fontScale: Float): Float =
+    fontScale
+        .takeIf { it.isFinite() && it > 0f }
+        ?.coerceIn(1f, VyroCutAccessibilityMetrics.MaxSupportedFontScale)
+        ?: 1f
+
 /** Control geometry tokens preserve the current dock's minimum hit dimensions. */
 internal object VyroCutControlMetrics {
     const val MinimumTouchTargetDp = 48

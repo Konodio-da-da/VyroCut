@@ -20,8 +20,7 @@ internal fun toolDockLayoutMetrics(
     fontScale: Float,
 ): ToolDockLayoutMetrics {
     val safeWidth = availableWidthDp.takeIf { it.isFinite() && it > 0f } ?: 0f
-    val safeFontScale = (fontScale.takeIf { it.isFinite() && it > 0f } ?: 1f)
-        .coerceAtMost(VyroCutControlMetrics.ToolDockMaxFontScale)
+    val safeFontScale = normalizedAccessibilityFontScale(fontScale)
 
     val compact = safeWidth < VyroCutControlMetrics.ToolDockCompactWidthThresholdDp &&
         safeFontScale < VyroCutControlMetrics.ToolDockLargeFontScaleThreshold

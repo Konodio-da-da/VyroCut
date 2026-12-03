@@ -1203,4 +1203,18 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutSpacing.XSmallDp, VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp)
     }
 
+    @Test
+    fun accessibilityFontScaleNormalizationIsSharedAndBounded() {
+        assertEquals(1f, normalizedAccessibilityFontScale(1f), 0f)
+        assertEquals(1f, normalizedAccessibilityFontScale(0.75f), 0f)
+        assertEquals(1f, normalizedAccessibilityFontScale(0f), 0f)
+        assertEquals(1f, normalizedAccessibilityFontScale(-1f), 0f)
+        assertEquals(1f, normalizedAccessibilityFontScale(Float.NaN), 0f)
+        assertEquals(1f, normalizedAccessibilityFontScale(Float.POSITIVE_INFINITY), 0f)
+        assertEquals(1.5f, normalizedAccessibilityFontScale(1.5f), 0f)
+        assertEquals(4f, normalizedAccessibilityFontScale(4f), 0f)
+        assertEquals(4f, normalizedAccessibilityFontScale(4.5f), 0f)
+        assertEquals(4f, normalizedAccessibilityFontScale(Float.MAX_VALUE), 0f)
+    }
+
 }
