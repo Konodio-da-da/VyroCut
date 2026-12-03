@@ -235,7 +235,8 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
-    fun toolDockControlsPreserveAccessibleMinimumDimensions() {
+    fun toolDockPaddingUsesCanonicalCompactDockSpacing() {
+        assertEquals(7, VyroCutSpacing.CompactDockPaddingDp)
         assertTrue(VyroCutControlMetrics.MinimumTouchTargetDp >= 48)
         assertTrue(VyroCutControlMetrics.ToolButtonWidthDp >= VyroCutControlMetrics.MinimumTouchTargetDp)
         assertTrue(VyroCutControlMetrics.ToolButtonHeightDp >= VyroCutControlMetrics.MinimumTouchTargetDp)
@@ -243,7 +244,12 @@ class VyroCutDesignSystemTest {
         assertTrue(VyroCutControlMetrics.ToolIndicatorWidthDp > 0)
         assertTrue(VyroCutControlMetrics.ToolIndicatorHeightDp > 0)
         assertEquals(
-            listOf(7, 7, 7, 2),
+            listOf(
+                VyroCutSpacing.CompactDockPaddingDp,
+                VyroCutSpacing.CompactDockPaddingDp,
+                VyroCutSpacing.CompactDockPaddingDp,
+                2,
+            ),
             listOf(
                 VyroCutControlMetrics.ToolDockHorizontalPaddingDp,
                 VyroCutControlMetrics.ToolDockVerticalPaddingDp,
@@ -252,7 +258,6 @@ class VyroCutDesignSystemTest {
             ),
         )
     }
-
     @Test
     fun editorChromeMetricsPreserveExistingLayoutDimensions() {
         assertEquals(

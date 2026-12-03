@@ -101,6 +101,7 @@ internal object VyroCutSpacing {
     const val CompactGapDp = 6
     const val CompactInsetMediumDp = 5
     const val CompactPanelSectionGapDp = 7
+    const val CompactDockPaddingDp = 7
     const val SmallDp = 8
     const val MediumSmallDp = 10
     const val MediumDp = 12
@@ -193,9 +194,9 @@ internal object VyroCutControlMetrics {
     const val ToolIconSizeDp = 20
     const val ToolIndicatorWidthDp = 18
     const val ToolIndicatorHeightDp = 2
-    const val ToolDockHorizontalPaddingDp = 7
-    const val ToolDockVerticalPaddingDp = 7
-    const val ToolItemHorizontalPaddingDp = 7
+    const val ToolDockHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
+    const val ToolDockVerticalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
+    const val ToolItemHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolIndicatorCornerDp = 2
     const val CompactToolButtonWidthDp = MinimumTouchTargetDp
     const val CompactToolButtonHeightDp = ToolButtonHeightDp
