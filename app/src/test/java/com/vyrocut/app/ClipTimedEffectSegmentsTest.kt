@@ -635,4 +635,45 @@ class ClipTimedEffectSegmentsTest {
         assertTrue(subpixelTrack.startOffsetPx + subpixelTrack.widthPx <= 0.25f)
     }
 
+
+    @Test
+    fun timelineBoundsStayFiniteAndInsideTrackAcrossWidthsAndClipDurations() {
+        val trackWidths = listOf(0.0001f, 0.25f, 0.5f, 1f, 2f, 17.3f, 100f, 1_024f)
+        val clipDurations = listOf(1L, 2L, 3L, 17L, 1_000L, 60_000L)
+        var caseIndex = 0
+
+        trackWidths.forEach { trackWidth ->
+            clipDurations.forEach { duration ->
+                val intervals = listOf(
+                    0L to (duration / 2L).coerceAtLeast(1L),
+                    (duration / 2L) to duration,
+                    (duration - 1L) to null,
+                ).filter { (start, end) -> end == null || end > start }
+
+                intervals.forEach { (start, end) ->
+                    val segment = ClipTimedEffectSegment(
+                        id = "bounds-${caseIndex++}",
+                        preset = ClipCreativeEffectPreset.VIGNETTE,
+                        intensity = 50,
+                        startMs = start,
+                        endMs = end,
+                    )
+                    val bounds = calculateClipTimedEffectSegmentTimelineBounds(
+                        trackWidthPx = trackWidth,
+                        clipDurationMs = duration,
+                        segment = segment,
+                    )
+
+                    assertTrue("Expected valid bounds for width=$trackWidth duration=$duration start=$start end=$end", bounds != null)
+                    bounds!!
+                    assertTrue(bounds.startOffsetPx.isFinite())
+                    assertTrue(bounds.widthPx.isFinite())
+                    assertTrue(bounds.startOffsetPx >= 0f)
+                    assertTrue(bounds.widthPx > 0f)
+                    assertTrue(bounds.startOffsetPx + bounds.widthPx <= trackWidth + 0.0001f)
+                }
+            }
+        }
+    }
+
 }
