@@ -47,11 +47,11 @@ class VyroCutDesignSystemTest {
             VyroCutPalette.TimelineRulerMajorTick,
         )
         assertEquals(
-            VyroCutPalette.TextMuted.copy(alpha = 0.45f),
+            VyroCutPalette.TextMuted.copy(alpha = 0.58f),
             VyroCutPalette.TimelineRulerMinorTick,
         )
         assertEquals(0.9f, VyroCutPalette.TimelineRulerMajorTick.alpha, 0.002f)
-        assertEquals(0.45f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0.002f)
+        assertEquals(0.58f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0.002f)
     }
 
     @Test
