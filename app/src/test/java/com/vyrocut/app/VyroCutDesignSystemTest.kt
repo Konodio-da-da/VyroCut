@@ -656,6 +656,17 @@ class VyroCutDesignSystemTest {
         )
     }
 
+    @Test
+    fun timelineRulerMinorTickKeepsNonTextContrastAfterAlphaCompositing() {
+        val minorTick = VyroCutPalette.TimelineRulerMinorTick.compositeOver(
+            VyroCutPalette.SurfaceTimeline,
+        )
+        assertTrue(
+            "Timeline minor tick must meet 3:1 non-text contrast against the track",
+            contrastRatio(minorTick, VyroCutPalette.SurfaceTimeline) >= 3.0,
+        )
+    }
+
     private fun contrastRatio(first: Color, second: Color): Double {
         val firstLuminance = relativeLuminance(first)
         val secondLuminance = relativeLuminance(second)
