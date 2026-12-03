@@ -487,7 +487,7 @@ internal fun audioWaveformBarHalfHeightPx(
 
     val maximumHalfHeight = canvasHeightPx / 2f
     val minimumHalfHeight = minimumHalfHeightPx.coerceAtMost(maximumHalfHeight)
-    return (displayAmplitude * canvasHeightPx * 0.46f)
+    return (displayAmplitude * canvasHeightPx * VyroCutWaveformMetrics.StripAmplitudeHeightFraction)
         .coerceAtLeast(minimumHalfHeight)
         .coerceAtMost(maximumHalfHeight)
 }

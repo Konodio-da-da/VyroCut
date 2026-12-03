@@ -670,6 +670,8 @@ internal object VyroCutWaveformMetrics {
     const val StripMinimumStrokeWidthDp = 1f
     const val StripMaximumStrokeWidthDp = 3f
     const val StripMinimumBarHalfHeightDp = 1f
+    // Maximum waveform half-height as a fraction of the canvas height.
+    const val StripAmplitudeHeightFraction = 0.46f
     const val StripAmplitudeExponent = 0.8f
 
     const val ClipBaselineAlpha = 0.45f

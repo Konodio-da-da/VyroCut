@@ -12,6 +12,12 @@ import org.junit.Test
 
 class VyroCutDesignSystemTest {
     @Test
+    fun waveformStripAmplitudeHeightFractionIsCanonicalAndFitsHalfCanvas() {
+        assertEquals(0.46f, VyroCutWaveformMetrics.StripAmplitudeHeightFraction, 0f)
+        assertTrue(VyroCutWaveformMetrics.StripAmplitudeHeightFraction in 0f..0.5f)
+    }
+
+    @Test
     fun typographyWeightsUseSharedSemanticRoles() {
         assertEquals(FontWeight.Normal, VyroCutTypography.RegularWeight)
         assertEquals(FontWeight.Medium, VyroCutTypography.MediumWeight)
