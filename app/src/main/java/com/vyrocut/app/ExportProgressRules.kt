@@ -99,8 +99,9 @@ internal fun exportProgressStatusColor(stage: ExportUiStage) = when (stage) {
  * from making the visible progress move backwards.
  */
 internal fun nextExportProgressPercent(current: Int?, reported: Int): Int? {
-    if (reported !in 0..100) return current
-    return maxOf(current ?: 0, reported)
+    val lastValid = current?.takeIf { it in 0..100 }
+    if (reported !in 0..100) return lastValid
+    return maxOf(lastValid ?: 0, reported)
 }
 
 /**
