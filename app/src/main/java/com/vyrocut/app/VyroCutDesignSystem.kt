@@ -133,7 +133,7 @@ internal object VyroCutInsets {
 internal object VyroCutPanelMetrics {
     const val StandardHorizontalPaddingDp = VyroCutInsets.StandardHorizontalDp
     const val StandardVerticalPaddingDp = VyroCutSpacing.SmallDp
-    const val CompactVerticalPaddingDp = 7
+    const val CompactVerticalPaddingDp = VyroCutSpacing.CompactMediumDp
     const val ComfortableVerticalPaddingDp = VyroCutSpacing.ComfortableDp
 }
 
