@@ -474,6 +474,50 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun exportPhaseStepperAccessibilityLabelsTrackEveryPhaseState() {
+        val expectedByStage = mapOf(
+            ExportUiStage.PREPARING to listOf(
+                "Prepare: in progress",
+                "Render: not started",
+                "Verify: not started",
+                "Save: not started",
+            ),
+            ExportUiStage.RENDERING to listOf(
+                "Prepare: complete",
+                "Render: in progress",
+                "Verify: not started",
+                "Save: not started",
+            ),
+            ExportUiStage.VERIFYING to listOf(
+                "Prepare: complete",
+                "Render: complete",
+                "Verify: in progress",
+                "Save: not started",
+            ),
+            ExportUiStage.PUBLISHING to listOf(
+                "Prepare: complete",
+                "Render: complete",
+                "Verify: complete",
+                "Save: in progress",
+            ),
+            ExportUiStage.COMPLETE to listOf(
+                "Prepare: complete",
+                "Render: complete",
+                "Verify: complete",
+                "Save: complete",
+            ),
+        )
+
+        expectedByStage.forEach { (stage, expectedLabels) ->
+            assertEquals(
+                stage.name,
+                expectedLabels,
+                exportProgressPhases(stage).map(::exportProgressPhaseAccessibilityLabel),
+            )
+        }
+    }
+
+    @Test
     fun terminalAndIdleExportStatesDoNotInventAnActivePhase() {
         listOf(
             ExportUiStage.IDLE,
