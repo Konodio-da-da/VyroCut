@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import androidx.compose.ui.graphics.Color
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -731,4 +732,41 @@ class TimelineVisualMetricsTest {
             timelineStickerOverlayAccessibilityLabel(" ", isSelected = false),
         )
     }
+    @Test
+    fun minorRulerTicksMeetNonTextContrastOnTimelineSurface() {
+        assertEquals(0.58f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0f)
+        assertTrue(
+            contrastRatio(
+                foreground = VyroCutPalette.TimelineRulerMinorTick,
+                background = VyroCutPalette.SurfaceTimeline,
+            ) >= 3f,
+        )
+    }
+
+    private fun contrastRatio(foreground: Color, background: Color): Float {
+        fun composite(foregroundChannel: Float, backgroundChannel: Float): Float =
+            foregroundChannel * foreground.alpha + backgroundChannel * (1f - foreground.alpha)
+
+        fun linearize(channel: Float): Float =
+            if (channel <= 0.04045f) {
+                channel / 12.92f
+            } else {
+                Math.pow(((channel + 0.055f) / 1.055f).toDouble(), 2.4).toFloat()
+            }
+
+        fun luminance(color: Color, compositeOver: Color? = null): Float {
+            val red = compositeOver?.let { composite(color.red, it.red) } ?: color.red
+            val green = compositeOver?.let { composite(color.green, it.green) } ?: color.green
+            val blue = compositeOver?.let { composite(color.blue, it.blue) } ?: color.blue
+            return 0.2126f * linearize(red) +
+                0.7152f * linearize(green) +
+                0.0722f * linearize(blue)
+        }
+
+        val foregroundLuminance = luminance(foreground, background)
+        val backgroundLuminance = luminance(background)
+        return (maxOf(foregroundLuminance, backgroundLuminance) + 0.05f) /
+            (minOf(foregroundLuminance, backgroundLuminance) + 0.05f)
+    }
+
 }
