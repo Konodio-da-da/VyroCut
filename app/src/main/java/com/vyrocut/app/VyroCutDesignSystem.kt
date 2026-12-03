@@ -100,8 +100,9 @@ internal object VyroCutSpacing {
     const val XSmallDp = 4
     const val CompactGapDp = 6
     const val CompactInsetMediumDp = 5
-    const val CompactPanelSectionGapDp = 7
-    const val CompactDockPaddingDp = 7
+    const val CompactMediumDp = 7
+    const val CompactPanelSectionGapDp = CompactMediumDp
+    const val CompactDockPaddingDp = CompactMediumDp
     const val SmallDp = 8
     const val MediumSmallDp = 10
     const val ComfortableDp = 9
