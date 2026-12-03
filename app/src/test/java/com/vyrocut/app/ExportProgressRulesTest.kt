@@ -36,6 +36,14 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun invalidStoredProgressCannotEscapeThePercentageRange() {
+        assertEquals(20, nextExportProgressPercent(150, 20))
+        assertEquals(20, nextExportProgressPercent(-5, 20))
+        assertNull(nextExportProgressPercent(150, 101))
+        assertNull(nextExportProgressPercent(-5, -1))
+    }
+
+    @Test
     fun exportProgressAccessibilityLabelsDescribeEachPhaseWithoutOverstatingCompletion() {
         assertEquals("Export is ready to start", exportProgressAccessibilityLabel(ExportUiStage.IDLE))
         assertEquals("Export preparation in progress", exportProgressAccessibilityLabel(ExportUiStage.PREPARING))
