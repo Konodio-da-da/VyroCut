@@ -99,11 +99,19 @@ internal fun calculateClipTimedEffectSegmentTimelineBounds(
         !isValidClipTimedEffectSegment(segment, clipDurationMs)
     ) return null
     val endMs = segment.endMs ?: clipDurationMs
-    val start = trackWidthPx * (segment.startMs.toDouble() / clipDurationMs.toDouble()).toFloat()
-    val end = trackWidthPx * (endMs.toDouble() / clipDurationMs.toDouble()).toFloat()
+    val rawStart = trackWidthPx * (segment.startMs.toDouble() / clipDurationMs.toDouble()).toFloat()
+    val rawEnd = trackWidthPx * (endMs.toDouble() / clipDurationMs.toDouble()).toFloat()
+    // Keep a one-pixel minimum for short intervals without letting a segment
+    // at the clip's right edge extend beyond the timeline track.
+    val minimumVisibleWidth = minOf(1f, trackWidthPx)
+    val maxStart = (trackWidthPx - minimumVisibleWidth).coerceAtLeast(0f)
+    val start = rawStart.coerceIn(0f, maxStart)
+    val remainingWidth = (trackWidthPx - start).coerceAtLeast(0f)
+    val width = (rawEnd - rawStart).coerceAtLeast(minimumVisibleWidth)
+        .coerceAtMost(remainingWidth)
     return ClipTimedEffectSegmentTimelineBounds(
-        startOffsetPx = start.coerceIn(0f, trackWidthPx),
-        widthPx = (end - start).coerceIn(0f, trackWidthPx - start).coerceAtLeast(1f),
+        startOffsetPx = start,
+        widthPx = width,
     )
 }
 

@@ -598,4 +598,41 @@ class ClipTimedEffectSegmentsTest {
         )
         assertNull(resetClipTimedEffectSegmentIntensity(listOf(selected), selected.id, 0L))
     }
+
+    @Test
+    fun timelineBoundsKeepShortEffectsVisibleWithoutOverflowingTrackEnd() {
+        val finalMillisecond = ClipTimedEffectSegment(
+            "fx-final",
+            ClipCreativeEffectPreset.VIGNETTE,
+            40,
+            999L,
+            null,
+        )
+        val nearEnd = calculateClipTimedEffectSegmentTimelineBounds(
+            trackWidthPx = 100f,
+            clipDurationMs = 1_000L,
+            segment = finalMillisecond,
+        )!!
+
+        assertEquals(99f, nearEnd.startOffsetPx, 0.001f)
+        assertEquals(1f, nearEnd.widthPx, 0.001f)
+        assertTrue(nearEnd.startOffsetPx + nearEnd.widthPx <= 100f)
+
+        val subpixelTrack = calculateClipTimedEffectSegmentTimelineBounds(
+            trackWidthPx = 0.25f,
+            clipDurationMs = 1_000L,
+            segment = ClipTimedEffectSegment(
+                "fx-tiny",
+                ClipCreativeEffectPreset.WARM,
+                50,
+                0L,
+                null,
+            ),
+        )!!
+
+        assertEquals(0f, subpixelTrack.startOffsetPx, 0f)
+        assertEquals(0.25f, subpixelTrack.widthPx, 0.001f)
+        assertTrue(subpixelTrack.startOffsetPx + subpixelTrack.widthPx <= 0.25f)
+    }
+
 }
