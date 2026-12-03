@@ -76,12 +76,6 @@ internal const val TIMELINE_RULER_MIN_TICK_SPACING_DP = VyroCutTimelineRulerMetr
 private const val TIMED_EFFECT_SELECTED_LABEL_GLYPH_WIDTH_FACTOR = VyroCutTimelineVisualMetrics.TimedEffectSelectedLabelGlyphWidthFactor
 
 /** Keeps timeline geometry in step with the shared accessibility text-scale policy. */
-private fun safeTimelineFontScale(fontScale: Float): Float =
-    fontScale
-        .takeIf { it.isFinite() && it > 0f }
-        ?.coerceIn(1f, VyroCutAccessibilityMetrics.MaxSupportedFontScale)
-        ?: 1f
-
 
 internal data class TimelineRulerTickVisualMetrics(
     val widthDp: Int,
@@ -99,7 +93,7 @@ internal fun timelineRulerTickVisualMetrics(isMajor: Boolean) = TimelineRulerTic
  * in project-time coordinates; this only thins rendered marks.
  */
 internal fun timelineRulerMinimumTickSpacingDp(fontScale: Float): Float =
-    VyroCutTimelineRulerMetrics.MinimumTickSpacingDp * safeTimelineFontScale(fontScale)
+    VyroCutTimelineRulerMetrics.MinimumTickSpacingDp * normalizedAccessibilityFontScale(fontScale)
 
 internal enum class TimelineRulerLabelAlignment {
     START,
@@ -274,7 +268,7 @@ internal fun timelineTimedEffectDisplayLabel(
     val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: return null
     if (cleanPresetLabel.isEmpty() || intensity !in 0..100) return null
 
-    val safeScale = safeTimelineFontScale(fontScale)
+    val safeScale = normalizedAccessibilityFontScale(fontScale)
     val handleInset = timelineTimedEffectLabelHorizontalInsetDp(isSelected, handleHitWidthDp)
     val safetyPadding = VyroCutTimelineVisualMetrics.TimedEffectLabelHorizontalPaddingDp.toFloat()
     val availableWidth = safeWidth - (handleInset * 2f) - (safetyPadding * 2f)
@@ -348,7 +342,7 @@ internal fun timelineRulerLabelMinimumSpacingDp(
     maxLabelCharacters: Int,
     fontScale: Float,
 ): Int {
-    val safeScale = safeTimelineFontScale(fontScale)
+    val safeScale = normalizedAccessibilityFontScale(fontScale)
     val safeCharacters = maxLabelCharacters.coerceIn(1, VyroCutTimelineRulerMetrics.MaximumLabelCharacters)
     return ceil(
         safeCharacters * VyroCutTimelineRulerMetrics.LabelFontSp *
@@ -427,7 +421,7 @@ internal fun timelineTrackHeaderStacksDetail(
     val safeWidth = availableWidthDp
         .takeIf { it.isFinite() && it > 0f }
         ?: 0f
-    val safeFontScale = safeTimelineFontScale(fontScale)
+    val safeFontScale = normalizedAccessibilityFontScale(fontScale)
     val requiredInlineWidth = ceil(
         TIMELINE_TRACK_HEADER_INLINE_MINIMUM_WIDTH_DP * safeFontScale,
     )
@@ -441,7 +435,7 @@ internal fun timelineTrackHeaderShowsTrailingDetail(
     val safeWidth = availableWidthDp
         .takeIf { it.isFinite() && it > 0f }
         ?: 0f
-    val safeFontScale = safeTimelineFontScale(fontScale)
+    val safeFontScale = normalizedAccessibilityFontScale(fontScale)
     val requiredWidth = ceil(
         TIMELINE_TRACK_HEADER_TRAILING_DETAIL_MIN_WIDTH_DP * safeFontScale,
     )
@@ -460,7 +454,7 @@ internal data class TimelineReadabilityMetrics(
 )
 
 internal fun timelineReadabilityMetrics(fontScale: Float): TimelineReadabilityMetrics {
-    val safeScale = safeTimelineFontScale(fontScale)
+    val safeScale = normalizedAccessibilityFontScale(fontScale)
 
     fun scaledHeight(baseHeightDp: Int, contentHeightDp: Float, extraPaddingDp: Int): Int =
         maxOf(baseHeightDp, ceil(contentHeightDp * safeScale).toInt() + extraPaddingDp)
@@ -557,7 +551,7 @@ internal fun timelineLaneGutterWidthDp(viewportWidthDp: Float, fontScale: Float)
     val safeViewportWidth = viewportWidthDp
         .takeIf { it.isFinite() && it > 0f }
         ?: 360f
-    val safeFontScale = safeTimelineFontScale(fontScale)
+    val safeFontScale = normalizedAccessibilityFontScale(fontScale)
     val scaledWidth = ceil(
         TIMELINE_LANE_GUTTER_BASE_WIDTH_DP * safeFontScale.coerceAtMost(1.25f),
     ).toInt()
@@ -586,7 +580,7 @@ internal fun timelineLaneDisplayLabel(
     // Estimate against the actual width so the visible abbreviation matches the
     // space Compose really has, rather than assuming the preferred width.
     val safeGutterWidth = gutterWidthDp.coerceAtLeast(1)
-    val safeFontScale = safeTimelineFontScale(fontScale)
+    val safeFontScale = normalizedAccessibilityFontScale(fontScale)
     val availableTextWidthDp = (
         safeGutterWidth -
             2 * TIMELINE_LANE_LABEL_HORIZONTAL_PADDING_DP -
@@ -636,7 +630,7 @@ internal fun shouldShowAudioSourceRangeLabel(
 ): Boolean {
     if (!isSelected || !clipWidthDp.isFinite() || clipWidthDp <= 0f) return false
     val minimumWidthDp = VyroCutTimelineVisualMetrics.AudioSourceRangeLabelMinimumWidthDp *
-        safeTimelineFontScale(fontScale)
+        normalizedAccessibilityFontScale(fontScale)
     return clipWidthDp >= minimumWidthDp
 }
 
