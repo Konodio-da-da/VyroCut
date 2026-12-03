@@ -184,6 +184,22 @@ internal object VyroCutTypography {
     const val PanelCategoryLetterSpacingSp = 0.8f
 }
 
+/**
+ * Canonical typography for the timeline section heading beside its zoom controls.
+ * Keep its compact size, tracking, and emphasis together so the heading cannot
+ * drift from the shared timeline type scale.
+ */
+internal object VyroCutTimelineSectionHeaderMetrics {
+    const val FontSizeSp = VyroCutTypography.CaptionSp
+    const val LetterSpacingSp = VyroCutTypography.TimelineSectionLetterSpacingSp
+    val Weight = VyroCutTypography.StrongWeight
+    val Style = TextStyle(
+        fontSize = FontSizeSp.sp,
+        letterSpacing = LetterSpacingSp.sp,
+        fontWeight = Weight,
+    )
+}
+
 /** One bounded accessibility font-scale policy shared by responsive editor surfaces. */
 internal object VyroCutAccessibilityMetrics {
     const val MaxSupportedFontScale = 4f
