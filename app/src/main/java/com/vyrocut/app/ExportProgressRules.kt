@@ -148,7 +148,7 @@ internal fun exportProgressPresentation(
         detailText = "The rendered MP4 passed verification. Saving the verified copy to Movies/VyroCut.",
     )
     ExportUiStage.RENDERING -> {
-        val visiblePercent = reportedPercent?.coerceIn(0, 99)
+        val visiblePercent = reportedPercent?.takeIf { it in 0..100 }?.coerceAtMost(99)
         ExportProgressPresentation(
             percent = visiblePercent,
             isIndeterminate = visiblePercent == null,
