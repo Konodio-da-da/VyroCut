@@ -129,6 +129,18 @@ class ExportProgressRulesTest {
     }
 
     @Test
+    fun renderingRejectsOutOfRangePercentInsteadOfClampingToFalseProgress() {
+        val indeterminate = exportProgressPresentation(ExportUiStage.RENDERING, null)
+
+        assertEquals(indeterminate, exportProgressPresentation(ExportUiStage.RENDERING, -1))
+        assertEquals(indeterminate, exportProgressPresentation(ExportUiStage.RENDERING, 101))
+
+        val completedRender = exportProgressPresentation(ExportUiStage.RENDERING, 100)
+        assertEquals(99, completedRender.percent)
+        assertFalse(completedRender.isIndeterminate)
+    }
+
+    @Test
     fun onlyCompletedStageMayDisplayOneHundredPercentAndVerifiedCopy() {
         assertEquals(
             ExportProgressPresentation(
