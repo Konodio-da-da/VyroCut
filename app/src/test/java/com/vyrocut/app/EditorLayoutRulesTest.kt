@@ -699,4 +699,64 @@ class EditorLayoutRulesTest {
         }
     }
 
+
+    @Test
+    fun editorToolbarAndTransportOverflowStayAtExactWidthThresholdsAcrossFontScales() {
+        val fontScales = listOf(1f, 1.15f, 1.5f, 2f, 3f, 4f)
+
+        for (fontScale in fontScales) {
+            for (windowWidthDp in 1..1_000) {
+                val hasRelinkAction = windowWidthDp % 2 == 0
+                val metrics = editorLayoutMetrics(
+                    windowHeightDp = 640,
+                    windowWidthDp = windowWidthDp,
+                    fontScale = fontScale,
+                    hasPreviewRelinkAction = hasRelinkAction,
+                )
+                val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
+                    if (hasRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
+                val clipActionMinimumWindowWidth =
+                    metrics.clipActionControlsMinimumContentWidthDp +
+                        2 * metrics.contentPaddingHorizontalDp
+
+                assertEquals(
+                    "Transport overflow mismatch at width=${windowWidthDp}, fontScale=${fontScale}",
+                    windowWidthDp < editorTransportControlsMinimumWindowWidthDp(fontScale),
+                    metrics.useTransportSeekOverflowMenu,
+                )
+                assertEquals(
+                    "Clip-action overflow mismatch at width=${windowWidthDp}, fontScale=${fontScale}",
+                    windowWidthDp < clipActionMinimumWindowWidth,
+                    metrics.useClipActionOverflowMenu,
+                )
+                assertEquals(
+                    "Icon-only mode must require overflow and large text at width=${windowWidthDp}, fontScale=${fontScale}",
+                    metrics.useClipActionOverflowMenu &&
+                        fontScale >= VyroCutEditorLayoutMetrics.ClipActionIconOnlyFontScaleThreshold,
+                    metrics.useClipActionIconOnlyButtons,
+                )
+                assertEquals(
+                    "Compact labels mismatch at width=${windowWidthDp}, fontScale=${fontScale}",
+                    windowWidthDp < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
+                        fontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
+                    metrics.useCompactClipActionLabels,
+                )
+                assertEquals(
+                    "Preview metadata stacking mismatch at width=${windowWidthDp}, fontScale=${fontScale}",
+                    windowWidthDp < inlineMetadataMinimumWidth ||
+                        fontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
+                    metrics.stackPreviewMetadataAboveTransportControls,
+                )
+                assertEquals(
+                    if (metrics.stackPreviewMetadataAboveTransportControls) {
+                        EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES
+                    } else {
+                        EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES
+                    },
+                    metrics.previewMetadataSubtitleMaxLines,
+                )
+            }
+        }
+    }
+
 }
