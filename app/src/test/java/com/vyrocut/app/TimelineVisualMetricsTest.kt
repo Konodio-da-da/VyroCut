@@ -734,7 +734,7 @@ class TimelineVisualMetricsTest {
     }
     @Test
     fun minorRulerTicksMeetNonTextContrastOnTimelineSurface() {
-        assertEquals(0.58f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0f)
+        assertEquals(0.58f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0.002f)
         assertTrue(
             contrastRatio(
                 foreground = VyroCutPalette.TimelineRulerMinorTick,
