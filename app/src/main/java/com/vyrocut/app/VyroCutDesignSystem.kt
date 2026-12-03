@@ -203,7 +203,7 @@ internal object VyroCutControlMetrics {
     const val CompactToolButtonWidthDp = MinimumTouchTargetDp
     const val CompactToolButtonHeightDp = ToolButtonHeightDp
     const val CompactToolIconSizeDp = 18
-    const val CompactToolItemHorizontalPaddingDp = 4
+    const val CompactToolItemHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val ToolDockCompactWidthThresholdDp = 480
     const val ToolDockLargeFontScaleThreshold = 1.3f
     const val ToolDockMaxFontScale = VyroCutAccessibilityMetrics.MaxSupportedFontScale
@@ -232,8 +232,8 @@ internal object VyroCutEditorChromeMetrics {
     const val TransportSeekIconSizeDp = 24
     const val PlaybackButtonIconSizeDp = 24
     const val PlaybackSpeedButtonHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
-    const val ScrubberSectionGapDp = 2
-    const val TimelineActionButtonHorizontalPaddingDp = 8
+    const val ScrubberSectionGapDp = VyroCutSpacing.XXSmallDp
+    const val TimelineActionButtonHorizontalPaddingDp = VyroCutSpacing.SmallDp
     const val RelinkButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
 }
 
@@ -357,7 +357,7 @@ internal object VyroCutHomeMetrics {
     const val ProjectThumbnailIconSizeDp = 27
     const val ProjectBadgeCornerDp = 3
     const val ProjectBadgeHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
-    const val ProjectBadgeVerticalPaddingDp = 2
+    const val ProjectBadgeVerticalPaddingDp = VyroCutSpacing.XXSmallDp
 }
 
 /**
@@ -451,7 +451,7 @@ internal object VyroCutAudioPanelMetrics {
     const val ClipVolumePanelVerticalPaddingDp = VyroCutPanelMetrics.CompactVerticalPaddingDp
     const val ClipVolumeSectionGapDp = VyroCutSpacing.CompactInsetMediumDp
     const val MuteButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
-    const val ActionButtonHorizontalPaddingDp = 4
+    const val ActionButtonHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
 }
@@ -463,13 +463,13 @@ internal object VyroCutAudioPanelMetrics {
  */
 internal object VyroCutExportPanelMetrics {
     const val SettingsRowGapDp = VyroCutSpacing.SmallDp
-    const val SizeSummaryGapDp = 2
+    const val SizeSummaryGapDp = VyroCutSpacing.XXSmallDp
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
     const val ProgressCardSectionGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseLabelGapDp = 3
     const val ProgressPhaseIndicatorHeightDp = 3
-    const val CompletionCardSectionGapDp = 4
+    const val CompletionCardSectionGapDp = VyroCutSpacing.XSmallDp
     const val CardCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CardPaddingDp = 12
 }
@@ -484,12 +484,12 @@ internal object VyroCutTimelinePanelMetrics {
     const val EmptyStateVerticalPaddingDp = 18
     const val TrackVerticalGapDp = VyroCutSpacing.CompactGapDp
     const val VideoClipContentPaddingDp = 3
-    const val ClipMetaBadgeHorizontalPaddingDp = 4
-    const val ClipMetaBadgeVerticalPaddingDp = 2
+    const val ClipMetaBadgeHorizontalPaddingDp = VyroCutSpacing.XSmallDp
+    const val ClipMetaBadgeVerticalPaddingDp = VyroCutSpacing.XXSmallDp
     const val TextOverlaySegmentHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StickerAddLabelHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
     const val StickerAddLabelVerticalPaddingDp = VyroCutInsets.CompactInsetDp
-    const val StickerSegmentHorizontalPaddingDp = 4
+    const val StickerSegmentHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val AudioSegmentHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
 }
 
@@ -610,7 +610,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val LaneLabelDotGapDp = 4
     const val SelectedClipBorderWidthDp = 2
     const val TimedEffectTrackHeightDp = 48
-    const val TimedEffectLabelHorizontalPaddingDp = 4
+    const val TimedEffectLabelHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val TimedEffectLabelGlyphWidthFactor = 0.58f
     const val TimedEffectSelectedLabelGlyphWidthFactor = 0.64f
     // Shared edge-handle geometry for sticker overlays and timed effects.
