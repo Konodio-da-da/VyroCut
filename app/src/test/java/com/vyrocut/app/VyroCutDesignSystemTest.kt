@@ -436,7 +436,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun effectsPanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
-            listOf(10, 9, 6, 6, 0),
+            listOf(10, 9, 6, 6, VyroCutSpacing.NoneDp),
             listOf(
                 VyroCutEffectsPanelMetrics.HorizontalPaddingDp,
                 VyroCutEffectsPanelMetrics.VerticalPaddingDp,
@@ -458,7 +458,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun filtersAndAdjustPanelMetricsPreserveExistingLayoutDimensions() {
         assertEquals(
-            listOf(10, 7, 10, 6, 0),
+            listOf(10, 7, 10, 6, VyroCutSpacing.NoneDp),
             listOf(
                 VyroCutVisualPanelMetrics.HorizontalPaddingDp,
                 VyroCutVisualPanelMetrics.VerticalPaddingDp,
