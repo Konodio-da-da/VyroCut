@@ -370,7 +370,7 @@ internal object VyroCutEffectsPanelMetrics {
     const val SectionGapDp = VyroCutSpacing.CompactGapDp
     const val AddActionIconSizeDp = 16
     const val ResetButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
-    const val ResetButtonVerticalPaddingDp = 0
+    const val ResetButtonVerticalPaddingDp = VyroCutSpacing.NoneDp
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val CategoryLetterSpacingSp = VyroCutTypography.PanelCategoryLetterSpacingSp
@@ -389,7 +389,7 @@ internal object VyroCutVisualPanelMetrics {
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.StandardFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
     const val ResetButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
-    const val ResetButtonVerticalPaddingDp = 0
+    const val ResetButtonVerticalPaddingDp = VyroCutSpacing.NoneDp
 }
 
 /**
