@@ -1105,6 +1105,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun nineDpComfortableSpacingMetricsReuseCanonicalToken() {
+        assertEquals(9, VyroCutSpacing.ComfortableDp)
+        assertEquals(VyroCutSpacing.ComfortableDp, VyroCutPanelMetrics.ComfortableVerticalPaddingDp)
+        assertEquals(VyroCutSpacing.ComfortableDp, VyroCutEditorChromeMetrics.BrandTitleStartPaddingDp)
+        assertEquals(VyroCutSpacing.ComfortableDp, VyroCutHomeMetrics.OfflineBannerVerticalPaddingDp)
+    }
+
+    @Test
     fun fiveDpSpacingMetricsReuseCanonicalCompactInset() {
         assertEquals(5, VyroCutSpacing.CompactInsetMediumDp)
         listOf(

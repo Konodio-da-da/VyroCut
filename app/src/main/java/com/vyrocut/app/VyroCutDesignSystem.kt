@@ -104,6 +104,7 @@ internal object VyroCutSpacing {
     const val CompactDockPaddingDp = 7
     const val SmallDp = 8
     const val MediumSmallDp = 10
+    const val ComfortableDp = 9
     const val MediumDp = 12
     const val LargeDp = 16
     const val XLargeDp = 24
@@ -132,7 +133,7 @@ internal object VyroCutPanelMetrics {
     const val StandardHorizontalPaddingDp = VyroCutInsets.StandardHorizontalDp
     const val StandardVerticalPaddingDp = VyroCutSpacing.SmallDp
     const val CompactVerticalPaddingDp = 7
-    const val ComfortableVerticalPaddingDp = 9
+    const val ComfortableVerticalPaddingDp = VyroCutSpacing.ComfortableDp
 }
 
 /** Canonical typography for uppercase section headings across editor tool panels. */
@@ -220,7 +221,7 @@ internal object VyroCutEditorChromeMetrics {
     const val ProjectNavigationButtonHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val TimelineZoomButtonHorizontalPaddingDp = ProjectNavigationButtonHorizontalPaddingDp
     const val BrandIconSizeDp = 28
-    const val BrandTitleStartPaddingDp = 9
+    const val BrandTitleStartPaddingDp = VyroCutSpacing.ComfortableDp
     const val PreviewCanvasCornerDp = 8
     const val EmptyPreviewIconSizeDp = 38
     const val EmptyPreviewIconGapDp = VyroCutSpacing.CompactGapDp
@@ -336,7 +337,7 @@ internal object VyroCutHomeMetrics {
     const val ImportButtonSizeDp = 42
     const val ImportIconSizeDp = 27
     const val OfflineBannerHorizontalPaddingDp = 13
-    const val OfflineBannerVerticalPaddingDp = 9
+    const val OfflineBannerVerticalPaddingDp = VyroCutSpacing.ComfortableDp
     const val OfflineIndicatorSizeDp = 7
     const val HeroCardHeightDp = 176
     const val HeroCardHorizontalPaddingDp = 18
