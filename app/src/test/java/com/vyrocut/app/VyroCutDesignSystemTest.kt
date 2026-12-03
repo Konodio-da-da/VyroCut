@@ -1185,7 +1185,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun timelineRulerLabelTextStyleUsesCanonicalTypography() {
         assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, VyroCutTimelineRulerMetrics.LabelTextStyle.fontSize)
-        assertEquals(FontFamily.Monospace, VyroCutTimelineRulerMetrics.LabelTextStyle.fontFamily)
+        assertEquals(VyroCutTypography.MonospaceFamily, VyroCutTimelineRulerMetrics.LabelTextStyle.fontFamily)
         assertEquals(VyroCutTypography.MediumWeight, VyroCutTimelineRulerMetrics.LabelTextStyle.fontWeight)
     }
 
