@@ -638,4 +638,65 @@ class EditorLayoutRulesTest {
         )
     }
 
+    @Test
+    fun workspaceMetricsStayWithinWindowBoundsAcrossHeightAndFontScale() {
+        val fontScales = listOf(
+            1f,
+            1.15f,
+            1.5f,
+            2f,
+            3f,
+            4f,
+            4.5f,
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.NEGATIVE_INFINITY,
+        )
+
+        for (windowHeightDp in 1..1_600) {
+            for (hasExpandedToolPanel in listOf(false, true)) {
+                for (fontScale in fontScales) {
+                    val workspace = editorWorkspaceVerticalMetrics(
+                        windowHeightDp = windowHeightDp,
+                        hasExpandedToolPanel = hasExpandedToolPanel,
+                        fontScale = fontScale,
+                    )
+                    assertTrue(
+                        "Timeline viewport exceeded ${windowHeightDp}dp at font scale ${fontScale}",
+                        workspace.timelineViewportMaxHeightDp in 0..windowHeightDp,
+                    )
+                    assertTrue(
+                        "Tool viewport exceeded ${windowHeightDp}dp at font scale ${fontScale}",
+                        workspace.toolPanelMaxHeightDp in 0..windowHeightDp,
+                    )
+
+                    val basePreview = editorLayoutMetrics(
+                        windowHeightDp = windowHeightDp,
+                        fontScale = fontScale,
+                    ).previewHeightDp
+                    val preview = editorWorkspacePreviewHeightDp(
+                        basePreviewHeightDp = basePreview,
+                        previewHeightReductionDp = workspace.previewHeightReductionDp,
+                        hasExpandedToolPanel = hasExpandedToolPanel,
+                    )
+                    assertTrue(
+                        "Preview fell below its minimum at ${windowHeightDp}dp",
+                        preview >= if (hasExpandedToolPanel) {
+                            VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+                        } else {
+                            MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
+                        },
+                    )
+                    assertTrue(
+                        "Preview exceeded its base height at ${windowHeightDp}dp",
+                        preview <= basePreview,
+                    )
+                    if (!hasExpandedToolPanel) {
+                        assertEquals(basePreview, preview)
+                    }
+                }
+            }
+        }
+    }
+
 }
