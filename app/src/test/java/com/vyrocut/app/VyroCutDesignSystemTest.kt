@@ -1226,6 +1226,19 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineLaneHeaderLabelStylesUseCanonicalTypographyTokens() {
+        val regular = VyroCutTimelineLaneHeaderMetrics.LabelStyle
+        val active = VyroCutTimelineLaneHeaderMetrics.ActiveLabelStyle
+
+        assertEquals(VyroCutPalette.TimelineLaneHeaderLabelText, regular.color)
+        assertEquals(VyroCutTimelineVisualMetrics.LaneLabelFontSp.sp, regular.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, regular.fontWeight)
+        assertEquals(regular.color, active.color)
+        assertEquals(regular.fontSize, active.fontSize)
+        assertEquals(VyroCutTypography.ExtraStrongWeight, active.fontWeight)
+    }
+
+    @Test
     fun timelineRulerLabelTextStyleUsesCanonicalTypography() {
         assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, VyroCutTimelineRulerMetrics.LabelTextStyle.fontSize)
         assertEquals(VyroCutTypography.MonospaceFamily, VyroCutTimelineRulerMetrics.LabelTextStyle.fontFamily)
