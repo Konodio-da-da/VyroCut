@@ -524,6 +524,12 @@ internal object VyroCutExportPanelMetrics {
         fontWeight = VyroCutTypography.RegularWeight,
     )
 
+    val SettingsSectionLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+
     const val SettingsRowGapDp = VyroCutSpacing.SmallDp
     const val SizeSummaryGapDp = VyroCutSpacing.XXSmallDp
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
