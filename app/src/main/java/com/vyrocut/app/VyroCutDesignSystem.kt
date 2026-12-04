@@ -620,6 +620,7 @@ internal object VyroCutTimelineRulerMetrics {
     const val TickCornerRadiusDp = 1
     const val LabelFontSp = VyroCutTypography.CaptionSp
     val LabelTextStyle = TextStyle(
+        color = VyroCutPalette.TimelineRulerLabelText,
         fontSize = LabelFontSp.sp,
         fontFamily = VyroCutTypography.MonospaceFamily,
         fontWeight = VyroCutTypography.MediumWeight,
