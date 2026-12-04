@@ -1341,7 +1341,7 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.Accent, navigation.color)
         assertEquals(VyroCutTypography.SmallBodySp.sp, navigation.fontSize)
         assertEquals(VyroCutPalette.Accent, projectName.color)
-        assertTrue(projectName.fontSize.isUnspecified)
+        assertEquals(androidx.compose.ui.unit.TextUnit.Unspecified, projectName.fontSize)
     }
 
 }
