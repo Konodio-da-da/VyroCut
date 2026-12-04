@@ -548,6 +548,10 @@ internal fun timelineTrackHeaderPinnedTranslationPx(scrollOffsetPx: Int): Float 
  * Invalid geometry falls back to the default 360 dp viewport.
  */
 internal fun timelineLaneGutterWidthDp(viewportWidthDp: Float, fontScale: Float): Int {
+    // A measured zero-width viewport is valid during collapse/resizing; it
+    // must not reserve the default 72 dp gutter outside the visible content.
+    if (viewportWidthDp == 0f) return 0
+
     val safeViewportWidth = viewportWidthDp
         .takeIf { it.isFinite() && it > 0f }
         ?: 360f
