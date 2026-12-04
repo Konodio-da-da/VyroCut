@@ -490,7 +490,7 @@ class EditorLayoutRulesTest {
     @Test
     fun editorHeaderBackLabelUsesSafeWidthAndFontScaleBounds() {
         val fallback = editorHeaderShowsProjectNavigationLabel(EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP)
-        assertEquals(fallback, editorHeaderShowsProjectNavigationLabel(0))
+        assertFalse(editorHeaderShowsProjectNavigationLabel(0))
         assertEquals(fallback, editorHeaderShowsProjectNavigationLabel(-1))
         assertEquals(editorHeaderShowsProjectNavigationLabel(360), editorHeaderShowsProjectNavigationLabel(360, Float.NaN))
         assertEquals(editorHeaderShowsProjectNavigationLabel(456, 4f), editorHeaderShowsProjectNavigationLabel(456, 4.5f))
@@ -512,9 +512,10 @@ class EditorLayoutRulesTest {
 
     @Test
     fun editorHeaderUsesSafeWidthAndFontScaleBounds() {
+        assertFalse(editorHeaderShowsBrandTitle(0))
         assertEquals(
             editorHeaderShowsBrandTitle(EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP),
-            editorHeaderShowsBrandTitle(0),
+            editorHeaderShowsBrandTitle(-1),
         )
         assertEquals(editorHeaderShowsBrandTitle(320), editorHeaderShowsBrandTitle(320, Float.NaN))
         assertEquals(editorHeaderShowsBrandTitle(608, 4f), editorHeaderShowsBrandTitle(608, 4.5f))

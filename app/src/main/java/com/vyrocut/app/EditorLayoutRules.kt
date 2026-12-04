@@ -210,7 +210,9 @@ internal fun editorHeaderShowsProjectNavigationLabel(
     availableWidthDp: Int,
     fontScale: Float = 1f,
 ): Boolean {
-    val safeWidth = availableWidthDp.takeIf { it > 0 }
+    // Zero is a valid remaining width for an extremely narrow resized window.
+    // Only negative values represent invalid input and use the safe fallback.
+    val safeWidth = availableWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val fontScaleGrowth = (
@@ -232,7 +234,9 @@ internal fun editorHeaderShowsBrandTitle(
     availableWidthDp: Int,
     fontScale: Float = 1f,
 ): Boolean {
-    val safeWidth = availableWidthDp.takeIf { it > 0 }
+    // Zero is a valid remaining width for an extremely narrow resized window.
+    // Only negative values represent invalid input and use the safe fallback.
+    val safeWidth = availableWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val fontScaleGrowth = (
