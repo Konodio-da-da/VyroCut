@@ -70,8 +70,15 @@ class EditorLayoutRulesTest {
                 .stackPreviewMetadataAboveTransportControls,
         )
         assertEquals(
-            false,
+            true,
             editorLayoutMetrics(640, EDITOR_COMPACT_WINDOW_WIDTH_DP)
+                .stackPreviewMetadataAboveTransportControls,
+        )
+        val inlineWindowWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
+            2 * VyroCutInsets.StandardHorizontalDp
+        assertEquals(
+            false,
+            editorLayoutMetrics(640, inlineWindowWidth)
                 .stackPreviewMetadataAboveTransportControls,
         )
         assertEquals(
@@ -83,7 +90,9 @@ class EditorLayoutRulesTest {
 
     @Test
     fun missingSourceRelinkActionReservesAdditionalInlineWidth() {
-        val relinkThreshold = EDITOR_COMPACT_WINDOW_WIDTH_DP + EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP
+        val relinkThreshold = EDITOR_COMPACT_WINDOW_WIDTH_DP +
+            EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP +
+            2 * VyroCutInsets.StandardHorizontalDp
 
         assertEquals(
             true,
@@ -104,7 +113,7 @@ class EditorLayoutRulesTest {
                 .stackPreviewMetadataAboveTransportControls,
         )
         assertEquals(
-            false,
+            true,
             editorLayoutMetrics(640, EDITOR_COMPACT_WINDOW_WIDTH_DP)
                 .stackPreviewMetadataAboveTransportControls,
         )
@@ -122,7 +131,8 @@ class EditorLayoutRulesTest {
 
         val relinkCompact = editorLayoutMetrics(
             640,
-            EDITOR_COMPACT_WINDOW_WIDTH_DP + EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP - 1,
+            EDITOR_COMPACT_WINDOW_WIDTH_DP + EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP +
+                2 * VyroCutInsets.StandardHorizontalDp - 1,
             hasPreviewRelinkAction = true,
         )
         assertEquals(true, relinkCompact.stackPreviewMetadataAboveTransportControls)
@@ -130,7 +140,8 @@ class EditorLayoutRulesTest {
 
         val relinkInline = editorLayoutMetrics(
             640,
-            EDITOR_COMPACT_WINDOW_WIDTH_DP + EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP,
+            EDITOR_COMPACT_WINDOW_WIDTH_DP + EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP +
+                2 * VyroCutInsets.StandardHorizontalDp,
             hasPreviewRelinkAction = true,
         )
         assertEquals(false, relinkInline.stackPreviewMetadataAboveTransportControls)
@@ -714,7 +725,8 @@ class EditorLayoutRulesTest {
                     hasPreviewRelinkAction = hasRelinkAction,
                 )
                 val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
-                    if (hasRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
+                    (if (hasRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0) +
+                    2 * metrics.contentPaddingHorizontalDp
                 val clipActionMinimumWindowWidth =
                     metrics.clipActionControlsMinimumContentWidthDp +
                         2 * metrics.contentPaddingHorizontalDp

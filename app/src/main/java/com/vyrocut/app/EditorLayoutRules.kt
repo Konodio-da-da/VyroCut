@@ -124,7 +124,11 @@ internal fun editorLayoutMetrics(
     val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
         if (hasPreviewRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
 
-    val stackPreviewMetadata = safeWidth < inlineMetadataMinimumWidth ||
+    // Compare the minimum against the width available inside the editor's
+    // horizontal insets, not the outer window width. Otherwise metadata can
+    // stay inline even though the padded preview row is already too narrow.
+    val previewContentWidth = (safeWidth - 2 * contentPaddingHorizontal).coerceAtLeast(0)
+    val stackPreviewMetadata = previewContentWidth < inlineMetadataMinimumWidth ||
         safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD
 
     val transportControlsMinimumWindowWidthDp =
