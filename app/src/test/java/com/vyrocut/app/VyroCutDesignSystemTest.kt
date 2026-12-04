@@ -1218,6 +1218,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineTrackHeaderBadgeUsesCanonicalTextStyle() {
+        val style = VyroCutTimelineTrackHeaderMetrics.BadgeTextStyle
+        assertEquals(VyroCutPalette.TimelineTrackHeaderBadgeText, style.color)
+        assertEquals(VyroCutTimelineVisualMetrics.TrackLabelFontSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
+    @Test
     fun timelineRulerLabelTextStyleUsesCanonicalTypography() {
         assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, VyroCutTimelineRulerMetrics.LabelTextStyle.fontSize)
         assertEquals(VyroCutTypography.MonospaceFamily, VyroCutTimelineRulerMetrics.LabelTextStyle.fontFamily)

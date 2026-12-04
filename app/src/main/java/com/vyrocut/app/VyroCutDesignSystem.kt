@@ -193,6 +193,14 @@ internal object VyroCutTypography {
  * Keep its compact size, tracking, and emphasis together so the heading cannot
  * drift from the shared timeline type scale.
  */
+internal object VyroCutTimelineTrackHeaderMetrics {
+    val BadgeTextStyle = TextStyle(
+        color = VyroCutPalette.TimelineTrackHeaderBadgeText,
+        fontSize = VyroCutTimelineVisualMetrics.TrackLabelFontSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+}
+
 internal object VyroCutTimelineSectionHeaderMetrics {
     const val FontSizeSp = VyroCutTypography.CaptionSp
     const val LetterSpacingSp = VyroCutTypography.TimelineSectionLetterSpacingSp
