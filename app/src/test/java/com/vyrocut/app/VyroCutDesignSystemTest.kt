@@ -1333,4 +1333,15 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.StrongWeight, selected.fontWeight)
     }
 
+    @Test
+    fun editorHeaderAccentTextUsesCanonicalStyles() {
+        val navigation = VyroCutEditorHeaderTypography.NavigationStyle
+        val projectName = VyroCutEditorHeaderTypography.ProjectNameStyle
+
+        assertEquals(VyroCutPalette.Accent, navigation.color)
+        assertEquals(VyroCutTypography.SmallBodySp.sp, navigation.fontSize)
+        assertEquals(VyroCutPalette.Accent, projectName.color)
+        assertTrue(projectName.fontSize.isUnspecified)
+    }
+
 }
