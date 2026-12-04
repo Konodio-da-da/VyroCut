@@ -91,4 +91,79 @@ class ToolDockLayoutRulesTest {
         assertEquals(expected, toolDockLayoutMetrics(360f, Float.NaN))
         assertEquals(expected, toolDockLayoutMetrics(360f, Float.POSITIVE_INFINITY))
     }
+    @Test
+    fun selectedToolDockItemScrollsIntoViewWithoutUnnecessaryMovement() {
+        assertEquals(
+            150,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 200,
+                viewportWidthPx = 300,
+                itemStartPx = 150,
+                itemWidthPx = 80,
+            ),
+        )
+        assertEquals(
+            200,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 100,
+                viewportWidthPx = 300,
+                itemStartPx = 420,
+                itemWidthPx = 80,
+            ),
+        )
+        assertEquals(
+            100,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 100,
+                viewportWidthPx = 300,
+                itemStartPx = 250,
+                itemWidthPx = 80,
+            ),
+        )
+    }
+
+    @Test
+    fun selectedToolDockItemKeepsItsLeadingEdgeWhenWiderThanViewport() {
+        assertEquals(
+            500,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 0,
+                viewportWidthPx = 300,
+                itemStartPx = 500,
+                itemWidthPx = 400,
+            ),
+        )
+    }
+
+    @Test
+    fun selectedToolDockScrollTargetHandlesInvalidGeometrySafely() {
+        assertEquals(
+            0,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = -10,
+                viewportWidthPx = 300,
+                itemStartPx = -5,
+                itemWidthPx = 80,
+            ),
+        )
+        assertEquals(
+            42,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 42,
+                viewportWidthPx = 0,
+                itemStartPx = 100,
+                itemWidthPx = 80,
+            ),
+        )
+        assertEquals(
+            Int.MAX_VALUE,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 0,
+                viewportWidthPx = 100,
+                itemStartPx = Int.MAX_VALUE,
+                itemWidthPx = Int.MAX_VALUE,
+            ),
+        )
+    }
+
 }

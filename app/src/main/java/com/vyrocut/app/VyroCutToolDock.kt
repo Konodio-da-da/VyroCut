@@ -28,6 +28,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +40,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
+import kotlinx.coroutines.flow.first
 
 private data class EditorTool(val title: String, val icon: ImageVector)
 
@@ -64,6 +68,41 @@ internal fun VyroCutToolDock(
             EditorTool("Adjust", Icons.Default.Tune),
             EditorTool("Export", Icons.Default.Save),
         )
+        val density = LocalDensity.current
+        LaunchedEffect(activeTool, metrics, maxWidth) {
+            val selectedIndex = tools.indexOfFirst { it.title == activeTool }
+            if (selectedIndex >= 0) {
+                val viewportWidthPx = with(density) { maxWidth.toPx().roundToInt() }
+                    .coerceAtLeast(0)
+                val itemWidthDp = metrics.buttonWidthDp +
+                    2 * metrics.itemHorizontalPaddingDp
+                val itemWidthPx = with(density) { itemWidthDp.dp.toPx().roundToInt() }
+                    .coerceAtLeast(0)
+                val itemGapPx = with(density) {
+                    VyroCutSpacing.XSmallDp.dp.toPx().roundToInt()
+                }.coerceAtLeast(0)
+                val leadingPaddingPx = with(density) {
+                    VyroCutControlMetrics.ToolDockHorizontalPaddingDp.dp.toPx().roundToInt()
+                }.coerceAtLeast(0)
+                val itemStartPx = (
+                    leadingPaddingPx.toLong() +
+                        selectedIndex.toLong() * (itemWidthPx.toLong() + itemGapPx)
+                    ).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                val targetScrollPx = toolDockSelectedItemScrollTargetPx(
+                    currentScrollPx = scrollState.value,
+                    viewportWidthPx = viewportWidthPx,
+                    itemStartPx = itemStartPx,
+                    itemWidthPx = itemWidthPx,
+                )
+                if (targetScrollPx > scrollState.value && scrollState.maxValue == 0) {
+                    val maxScrollPx = snapshotFlow { scrollState.maxValue }
+                        .first { it > 0 }
+                    scrollState.animateScrollTo(targetScrollPx.coerceAtMost(maxScrollPx))
+                } else if (targetScrollPx != scrollState.value) {
+                    scrollState.animateScrollTo(targetScrollPx)
+                }
+            }
+        }
         Row(
             Modifier.background(
                 VyroCutPalette.SurfaceToolbar,

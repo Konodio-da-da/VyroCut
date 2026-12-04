@@ -52,6 +52,37 @@ internal fun toolDockLayoutMetrics(
     )
 }
 
+
+/**
+ * Returns the scroll offset that reveals a selected tool-dock item.
+ * Coordinates are in pixels from the scroll content's leading edge.
+ */
+internal fun toolDockSelectedItemScrollTargetPx(
+    currentScrollPx: Int,
+    viewportWidthPx: Int,
+    itemStartPx: Int,
+    itemWidthPx: Int,
+): Int {
+    val current = currentScrollPx.coerceAtLeast(0)
+    val viewport = viewportWidthPx.coerceAtLeast(0)
+    val start = itemStartPx.coerceAtLeast(0)
+    val width = itemWidthPx.coerceAtLeast(0)
+    if (viewport == 0 || width == 0) return current
+
+    val itemEnd = start.toLong() + width
+    val visibleEnd = current.toLong() + viewport
+    return when {
+        start < current -> start
+        width >= viewport -> start
+        itemEnd > visibleEnd ->
+            (itemEnd - viewport)
+                .coerceAtLeast(0L)
+                .coerceAtMost(Int.MAX_VALUE.toLong())
+                .toInt()
+        else -> current
+    }
+}
+
 /** Tapping the open tool closes its contextual panel; tapping another tool switches panels. */
 internal fun nextEditorToolSelection(currentTool: String, tappedTool: String): String =
     if (currentTool == tappedTool) "" else tappedTool
