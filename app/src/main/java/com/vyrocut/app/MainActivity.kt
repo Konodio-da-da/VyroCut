@@ -3960,14 +3960,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     ) {
                         Text(
                             "EXPORT SIZE",
-                            color = StudioMuted,
-                            fontSize = VyroCutTypography.ToolLabelSp.sp,
-                            fontWeight = VyroCutTypography.StrongWeight,
+                            style = VyroCutExportPanelMetrics.SizeSummaryLabelStyle,
                         )
                         Text(
                             "${displayedExportSize.widthPx} × ${displayedExportSize.heightPx} • ${exportResolutionPreset.label}",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.CaptionSp.sp,
+                            style = VyroCutExportPanelMetrics.SizeSummaryValueStyle,
                         )
                     }
                     Row(

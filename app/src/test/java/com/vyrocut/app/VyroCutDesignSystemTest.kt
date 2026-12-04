@@ -53,6 +53,19 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportSizeSummaryUsesCanonicalLabelAndValueStyles() {
+        val labelStyle = VyroCutExportPanelMetrics.SizeSummaryLabelStyle
+        assertEquals(VyroCutPalette.TextMuted, labelStyle.color)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, labelStyle.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, labelStyle.fontWeight)
+
+        val valueStyle = VyroCutExportPanelMetrics.SizeSummaryValueStyle
+        assertEquals(VyroCutPalette.TextPrimary, valueStyle.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, valueStyle.fontSize)
+        assertEquals(VyroCutTypography.RegularWeight, valueStyle.fontWeight)
+    }
+
+    @Test
     fun timelineTrackHeaderBadgeTintUsesCanonicalOpacity() {
         assertEquals(0.14f, VyroCutTimelineTrackHeaderMetrics.BadgeTintAlpha, 0f)
     }

@@ -513,6 +513,17 @@ internal object VyroCutAudioPanelMetrics {
  * in the shared design system.
  */
 internal object VyroCutExportPanelMetrics {
+    val SizeSummaryLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+    val SizeSummaryValueStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+        fontWeight = VyroCutTypography.RegularWeight,
+    )
+
     const val SettingsRowGapDp = VyroCutSpacing.SmallDp
     const val SizeSummaryGapDp = VyroCutSpacing.XXSmallDp
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
