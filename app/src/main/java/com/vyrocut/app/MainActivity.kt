@@ -3951,13 +3951,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     automaticVideoBitrateBps = displayedAutomaticVideoBitrateBps,
                     automaticAudioBitrateBps = DEFAULT_AUTOMATIC_AUDIO_BITRATE_ESTIMATE_BPS,
                 )
-                Row(
+                Column(
                     Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                    verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp),
                 ) {
                     Column(
-                        Modifier.weight(1f),
                         verticalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SizeSummaryGapDp.dp),
                     ) {
                         Text(
@@ -3972,18 +3970,23 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             fontSize = VyroCutTypography.CaptionSp.sp,
                         )
                     }
-                    ExportResolutionPreset.values().forEach { preset ->
-                        FilterChip(
-                            selected = exportResolutionPreset == preset,
-                            onClick = {
-                                exportResolutionPreset = preset
-                                preferences.edit()
-                                    .putString("project_${activeProjectId}_export_resolution", preset.id)
-                                    .apply()
-                            },
-                            enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
-                        )
+                    Row(
+                        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                        horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.PresetChipGapDp.dp),
+                    ) {
+                        ExportResolutionPreset.values().forEach { preset ->
+                            FilterChip(
+                                selected = exportResolutionPreset == preset,
+                                onClick = {
+                                    exportResolutionPreset = preset
+                                    preferences.edit()
+                                        .putString("project_${activeProjectId}_export_resolution", preset.id)
+                                        .apply()
+                                },
+                                enabled = !isExporting && !isReadingMedia,
+                                label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                            )
+                        }
                     }
                 }
                 Text(
