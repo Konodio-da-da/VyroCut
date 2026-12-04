@@ -301,6 +301,16 @@ internal object VyroCutEditorChromeMetrics {
     const val RelinkButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
 }
 
+/** Accent text treatments used by editor project navigation and project selection. */
+internal object VyroCutEditorHeaderTypography {
+    val NavigationStyle = TextStyle(
+        color = VyroCutPalette.Accent,
+        fontSize = VyroCutTypography.SmallBodySp.sp,
+    )
+    // Keep the project-name button on its Material default size; only its semantic accent is shared.
+    val ProjectNameStyle = TextStyle(color = VyroCutPalette.Accent)
+}
+
 /**
  * Responsive editor layout thresholds and sizing rules. Keep these values in
  * the shared design system so compact-window and accessibility behaviour can
