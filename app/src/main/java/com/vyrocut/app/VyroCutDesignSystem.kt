@@ -524,16 +524,20 @@ internal object VyroCutExportPanelMetrics {
         fontWeight = VyroCutTypography.RegularWeight,
     )
 
+    // Section labels and helper copy share their muted color and compact type size.
+    val SettingsLabelColor = VyroCutPalette.TextMuted
+    const val SettingsLabelFontSizeSp = VyroCutTypography.ToolLabelSp
+
     val SettingsSectionLabelStyle = TextStyle(
-        color = VyroCutPalette.TextMuted,
-        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        color = SettingsLabelColor,
+        fontSize = SettingsLabelFontSizeSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
     )
 
     /** Muted explanatory copy beneath export controls. */
     val SettingsHelperTextStyle = TextStyle(
-        color = VyroCutPalette.TextMuted,
-        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        color = SettingsLabelColor,
+        fontSize = SettingsLabelFontSizeSp.sp,
         fontWeight = VyroCutTypography.RegularWeight,
     )
 
