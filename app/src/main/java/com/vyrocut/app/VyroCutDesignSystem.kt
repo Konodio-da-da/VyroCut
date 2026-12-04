@@ -263,6 +263,19 @@ internal object VyroCutControlMetrics {
 }
 
 
+/** Canonical tool-dock label styles; selection changes emphasis, not geometry. */
+internal object VyroCutToolDockTypography {
+    val LabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.MediumWeight,
+    )
+    val SelectedLabelStyle = LabelStyle.copy(
+        color = VyroCutPalette.AccentSoft,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+}
+
 /**
  * Editor header, preview, transport and timeline-control geometry.
  * Values intentionally preserve the current Compose layout while centralizing
