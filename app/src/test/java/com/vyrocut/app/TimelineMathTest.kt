@@ -1610,6 +1610,34 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelsStayHiddenWhenTheMeasuredViewportHasZeroWidth() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 60f, true),
+            TimelineRulerTick(10_000L, 120f, true),
+        )
+
+        assertEquals(
+            emptyList<TimelineRulerTick>(),
+            selectTimelineRulerLabelTicks(ticks, labelWidthDp = 38, contentWidthDp = 0f),
+        )
+        assertEquals(
+            emptyList<TimelineRulerTick>(),
+            selectTimelineRulerLabelTicks(
+                ticks = listOf(ticks.first()),
+                labelWidthDp = 38,
+                contentWidthDp = 0f,
+            ),
+        )
+        // Once measurement provides a positive viewport, the start label returns.
+        assertEquals(
+            listOf(0L),
+            selectTimelineRulerLabelTicks(ticks, labelWidthDp = 38, contentWidthDp = 38f)
+                .map { it.timeMs },
+        )
+    }
+
+    @Test
     fun invalidRulerContentWidthFallsBackToOneSafeLabel() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
