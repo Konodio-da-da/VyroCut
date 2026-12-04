@@ -1344,4 +1344,13 @@ class VyroCutDesignSystemTest {
         assertEquals(androidx.compose.ui.unit.TextUnit.Unspecified, projectName.fontSize)
     }
 
+    @Test
+    fun playbackSpeedLabelUsesCanonicalTransportTypography() {
+        val style = VyroCutEditorTransportTypography.PlaybackSpeedLabelStyle
+
+        assertEquals(VyroCutPalette.Accent, style.color)
+        assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
+    }
+
+
 }
