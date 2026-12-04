@@ -53,6 +53,11 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineTrackHeaderBadgeTintUsesCanonicalOpacity() {
+        assertEquals(0.14f, VyroCutTimelineVisualMetrics.TrackHeaderBadgeTintAlpha, 0f)
+    }
+
+    @Test
     fun timelineSemanticTokensReuseInitializedSourcePaletteValues() {
         assertEquals(VyroCutPalette.Accent, VyroCutPalette.TimelinePlayhead)
         assertEquals(VyroCutPalette.AccentSoft, VyroCutPalette.TimelineSelectionOutline)

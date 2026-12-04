@@ -7463,7 +7463,7 @@ private fun TimelineTrackHeader(
     label: String,
     detail: String,
     accentColor: Color,
-    badgeColor: Color = accentColor.copy(alpha = 0.14f),
+    badgeColor: Color = accentColor.copy(alpha = VyroCutTimelineVisualMetrics.TrackHeaderBadgeTintAlpha),
     trailingDetail: String? = null,
 ) {
     // Header metadata is not part of the time axis. Counter-scroll only its
