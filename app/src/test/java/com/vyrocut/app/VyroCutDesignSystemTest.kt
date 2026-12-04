@@ -54,7 +54,7 @@ class VyroCutDesignSystemTest {
 
     @Test
     fun timelineTrackHeaderBadgeTintUsesCanonicalOpacity() {
-        assertEquals(0.14f, VyroCutTimelineVisualMetrics.TrackHeaderBadgeTintAlpha, 0f)
+        assertEquals(0.14f, VyroCutTimelineTrackHeaderMetrics.BadgeTintAlpha, 0f)
     }
 
     @Test
@@ -67,7 +67,7 @@ class VyroCutDesignSystemTest {
 
         laneAccents.forEach { accent ->
             val badgeSurface = accent.copy(
-                alpha = VyroCutTimelineVisualMetrics.TrackHeaderBadgeTintAlpha,
+                alpha = VyroCutTimelineTrackHeaderMetrics.BadgeTintAlpha,
             ).compositeOver(VyroCutPalette.SurfaceTimeline)
             assertTrue(
                 "Timeline track badge text must meet 4.5:1 contrast for $accent",
