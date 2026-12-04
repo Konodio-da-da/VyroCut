@@ -179,11 +179,18 @@ class EditorLayoutRulesTest {
 
     @Test
     fun clipActionLabelsCompactBeforeTheSplitControlLosesReadableWidth() {
-        assertEquals(true, editorLayoutMetrics(640, EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP - 1).useCompactClipActionLabels)
-        assertEquals(false, editorLayoutMetrics(640, EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP).useCompactClipActionLabels)
-        assertEquals(true, editorLayoutMetrics(640, 900, fontScale = EDITOR_LARGE_FONT_SCALE_THRESHOLD).useCompactClipActionLabels)
-        assertEquals(false, editorLayoutMetrics(640, 900, fontScale = EDITOR_LARGE_FONT_SCALE_THRESHOLD - 0.001f).useCompactClipActionLabels)
-        assertEquals(true, editorLayoutMetrics(640, 0).useCompactClipActionLabels)
+        val standardHorizontalInsets = 2 * VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+        val minimumWindowWidth =
+            EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP + standardHorizontalInsets
+
+        assertTrue(editorLayoutMetrics(640, minimumWindowWidth - 1).useCompactClipActionLabels)
+        assertFalse(editorLayoutMetrics(640, minimumWindowWidth).useCompactClipActionLabels)
+        // The outer window can meet the 680dp threshold while its padded
+        // toolbar content is still too narrow for the standard labels.
+        assertTrue(editorLayoutMetrics(640, EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP).useCompactClipActionLabels)
+        assertTrue(editorLayoutMetrics(640, 900, fontScale = EDITOR_LARGE_FONT_SCALE_THRESHOLD).useCompactClipActionLabels)
+        assertFalse(editorLayoutMetrics(640, 900, fontScale = EDITOR_LARGE_FONT_SCALE_THRESHOLD - 0.001f).useCompactClipActionLabels)
+        assertTrue(editorLayoutMetrics(640, 0).useCompactClipActionLabels)
     }
 
     @Test
@@ -803,7 +810,8 @@ class EditorLayoutRulesTest {
                 )
                 assertEquals(
                     "Compact labels mismatch at width=${windowWidthDp}, fontScale=${fontScale}",
-                    windowWidthDp < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
+                    windowWidthDp - 2 * metrics.contentPaddingHorizontalDp <
+                        EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
                         fontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
                     metrics.useCompactClipActionLabels,
                 )

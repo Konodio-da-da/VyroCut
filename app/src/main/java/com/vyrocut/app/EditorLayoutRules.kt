@@ -124,6 +124,9 @@ internal fun editorLayoutMetrics(
     val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
         if (hasPreviewRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
 
+    val clipActionAvailableContentWidth =
+        (safeWidth - 2 * contentPaddingHorizontal).coerceAtLeast(0)
+
     // Compare the minimum against the width available inside the editor's
     // horizontal insets, not the outer window width. Otherwise metadata can
     // stay inline even though the padded preview row is already too narrow.
@@ -159,8 +162,9 @@ internal fun editorLayoutMetrics(
             stackPreviewMetadata -> EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES
             else -> EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES
         },
-        useCompactClipActionLabels = safeWidth < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
-            safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
+        useCompactClipActionLabels =
+            clipActionAvailableContentWidth < EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP ||
+                safeFontScale >= EDITOR_LARGE_FONT_SCALE_THRESHOLD,
         clipActionControlsMinimumContentWidthDp = clipActionMinimumContentWidthDp,
         useClipActionOverflowMenu = safeWidth < clipActionMinimumWindowWidthDp,
         useClipActionIconOnlyButtons = safeWidth < clipActionMinimumWindowWidthDp &&
