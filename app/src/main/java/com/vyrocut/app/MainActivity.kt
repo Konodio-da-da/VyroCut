@@ -3993,9 +3993,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 )
                 Text(
                     "TARGET FPS",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = VyroCutTypography.StrongWeight,
+                    style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -4022,9 +4020,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 )
                 Text(
                     "VIDEO BITRATE",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = VyroCutTypography.StrongWeight,
+                    style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -4051,9 +4047,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 )
                 Text(
                     "AUDIO BITRATE",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = VyroCutTypography.StrongWeight,
+                    style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle,
                 )
                 Row(
                     Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
