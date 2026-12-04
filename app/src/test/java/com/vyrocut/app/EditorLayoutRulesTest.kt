@@ -306,11 +306,25 @@ class EditorLayoutRulesTest {
     }
 
     @Test
-    fun invalidWindowWidthUsesSafeCompactFallback() {
+    fun zeroWidthWindowCompactsEditorControlsInsteadOfUsingNormalWidthFallback() {
+        val metrics = editorLayoutMetrics(640, 0)
+
+        assertEquals(
+            VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp,
+            metrics.contentPaddingHorizontalDp,
+        )
+        assertTrue(metrics.stackPreviewMetadataAboveTransportControls)
+        assertTrue(metrics.useCompactClipActionLabels)
+        assertTrue(metrics.useClipActionOverflowMenu)
+        assertTrue(metrics.useTransportSeekOverflowMenu)
+        assertFalse(metrics.useClipActionIconOnlyButtons)
+    }
+
+    @Test
+    fun negativeWindowWidthUsesSafeCompactFallback() {
         val expected = editorLayoutMetrics(640, EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP)
 
         assertEquals(true, expected.stackPreviewMetadataAboveTransportControls)
-        assertEquals(expected, editorLayoutMetrics(640, 0))
         assertEquals(expected, editorLayoutMetrics(640, -1))
     }
 
