@@ -311,6 +311,14 @@ internal object VyroCutEditorHeaderTypography {
     val ProjectNameStyle = TextStyle(color = VyroCutPalette.Accent)
 }
 
+/** Canonical label style for the transport playback-speed control. */
+internal object VyroCutEditorTransportTypography {
+    val PlaybackSpeedLabelStyle = TextStyle(
+        color = VyroCutPalette.Accent,
+        fontSize = VyroCutTypography.LabelSp.sp,
+    )
+}
+
 /**
  * Responsive editor layout thresholds and sizing rules. Keep these values in
  * the shared design system so compact-window and accessibility behaviour can
