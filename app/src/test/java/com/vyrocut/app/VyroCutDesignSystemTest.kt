@@ -1319,4 +1319,17 @@ class VyroCutDesignSystemTest {
         assertEquals(4f, normalizedAccessibilityFontScale(Float.MAX_VALUE), 0f)
     }
 
+    @Test
+    fun toolDockLabelsUseCanonicalRegularAndSelectedTypography() {
+        val regular = VyroCutToolDockTypography.LabelStyle
+        val selected = VyroCutToolDockTypography.SelectedLabelStyle
+
+        assertEquals(VyroCutPalette.TextMuted, regular.color)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, regular.fontSize)
+        assertEquals(VyroCutTypography.MediumWeight, regular.fontWeight)
+        assertEquals(VyroCutPalette.AccentSoft, selected.color)
+        assertEquals(regular.fontSize, selected.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, selected.fontWeight)
+    }
+
 }
