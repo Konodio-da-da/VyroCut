@@ -29,13 +29,13 @@ import androidx.compose.ui.semantics.semantics
 @Composable
 internal fun VyroCutEditorHeader(
     projectName: String,
-    windowWidthDp: Int,
+    availableWidthDp: Int,
     fontScale: Float,
     onNavigateToProjects: () -> Unit,
     onOpenProjects: () -> Unit,
     onSave: () -> Unit,
 ) {
-    val showProjectsLabel = editorHeaderShowsProjectNavigationLabel(windowWidthDp, fontScale)
+    val showProjectsLabel = editorHeaderShowsProjectNavigationLabel(availableWidthDp, fontScale)
     Row(verticalAlignment = Alignment.CenterVertically) {
         TextButton(
             modifier = Modifier.semantics { contentDescription = "Back to projects" },
@@ -57,7 +57,7 @@ internal fun VyroCutEditorHeader(
             tint = VyroCutPalette.Accent,
             modifier = Modifier.size(VyroCutEditorChromeMetrics.BrandIconSizeDp.dp),
         )
-        if (editorHeaderShowsBrandTitle(windowWidthDp, fontScale)) {
+        if (editorHeaderShowsBrandTitle(availableWidthDp, fontScale)) {
             Text(
                 "VyroCut",
                 color = VyroCutPalette.TextPrimary,

@@ -425,6 +425,59 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun editorHeaderBreakpointsUseWidthAfterHorizontalContentInsets() {
+        val standardInsetDp = VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+        val narrowInsetDp = VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
+
+        // The project-navigation label needs 360dp of actual row width.
+        assertEquals(
+            360,
+            editorHeaderAvailableWidthDp(
+                windowWidthDp = 360 + 2 * standardInsetDp,
+                horizontalContentPaddingDp = standardInsetDp,
+            ),
+        )
+        assertTrue(
+            editorHeaderShowsProjectNavigationLabel(
+                editorHeaderAvailableWidthDp(380, standardInsetDp),
+            ),
+        )
+        assertFalse(
+            editorHeaderShowsProjectNavigationLabel(
+                editorHeaderAvailableWidthDp(379, standardInsetDp),
+            ),
+        )
+
+        // At a 360dp outer width the 10dp parent insets leave only 340dp,
+        // so the long back label must collapse instead of crowding the title.
+        assertFalse(
+            editorHeaderShowsProjectNavigationLabel(
+                editorHeaderAvailableWidthDp(360, standardInsetDp),
+            ),
+        )
+
+        // The brand wordmark also yields at its actual content-width boundary.
+        assertTrue(
+            editorHeaderShowsBrandTitle(
+                editorHeaderAvailableWidthDp(340, standardInsetDp),
+            ),
+        )
+        assertFalse(
+            editorHeaderShowsBrandTitle(
+                editorHeaderAvailableWidthDp(339, standardInsetDp),
+            ),
+        )
+
+        // Narrow windows use the smaller inset; padding is never allowed to
+        // consume more than half the width on either side.
+        assertEquals(
+            308,
+            editorHeaderAvailableWidthDp(320, narrowInsetDp),
+        )
+        assertEquals(0, editorHeaderAvailableWidthDp(24, Int.MAX_VALUE))
+    }
+
+    @Test
     fun editorHeaderCompactsBackLabelBeforeProjectNameLosesRoom() {
         assertFalse(editorHeaderShowsProjectNavigationLabel(359))
         assertTrue(editorHeaderShowsProjectNavigationLabel(360))

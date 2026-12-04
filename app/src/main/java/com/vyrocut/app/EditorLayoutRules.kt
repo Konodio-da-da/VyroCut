@@ -184,16 +184,33 @@ internal fun editorTransportControlsMinimumWindowWidthDp(fontScale: Float): Int 
 }
 
 /**
+ * Returns the width available to the editor header after its parent applies
+ * symmetric horizontal content insets. Header breakpoints must use this inner
+ * width so the project name does not lose space before the back label/wordmark
+ * compact.
+ */
+internal fun editorHeaderAvailableWidthDp(
+    windowWidthDp: Int,
+    horizontalContentPaddingDp: Int,
+): Int {
+    val safeWidth = windowWidthDp.takeIf { it > 0 }
+        ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
+    val safePadding = horizontalContentPaddingDp.coerceAtLeast(0)
+        .coerceAtMost(safeWidth / 2)
+    return safeWidth - 2 * safePadding
+}
+
+/**
  * Keeps the project title readable in compact windows. The back button
  * collapses to its chevron before its text competes with the project action;
  * the Compose button retains a full semantic description. Font-scale growth
  * follows the shared 4x accessibility range.
  */
 internal fun editorHeaderShowsProjectNavigationLabel(
-    windowWidthDp: Int,
+    availableWidthDp: Int,
     fontScale: Float = 1f,
 ): Boolean {
-    val safeWidth = windowWidthDp.takeIf { it > 0 }
+    val safeWidth = availableWidthDp.takeIf { it > 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val fontScaleGrowth = (
@@ -212,10 +229,10 @@ internal fun editorHeaderShowsProjectNavigationLabel(
  * accessibility range.
  */
 internal fun editorHeaderShowsBrandTitle(
-    windowWidthDp: Int,
+    availableWidthDp: Int,
     fontScale: Float = 1f,
 ): Boolean {
-    val safeWidth = windowWidthDp.takeIf { it > 0 }
+    val safeWidth = availableWidthDp.takeIf { it > 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val fontScaleGrowth = (

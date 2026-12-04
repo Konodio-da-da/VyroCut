@@ -4340,7 +4340,10 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
             ) {
                 VyroCutEditorHeader(
                     projectName = projects.firstOrNull { it.id == activeProjectId }?.name ?: "Project",
-                    windowWidthDp = editorWindowWidthDp,
+                    availableWidthDp = editorHeaderAvailableWidthDp(
+                        windowWidthDp = editorWindowWidthDp,
+                        horizontalContentPaddingDp = editorMetrics.contentPaddingHorizontalDp,
+                    ),
                     fontScale = LocalDensity.current.fontScale,
                     onNavigateToProjects = {
                         saveProject(clips)
