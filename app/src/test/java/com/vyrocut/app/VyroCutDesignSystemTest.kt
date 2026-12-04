@@ -82,6 +82,17 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportSettingsLabelsAndHelperCopyShareCanonicalColorAndSize() {
+        val metrics = VyroCutExportPanelMetrics
+        assertEquals(VyroCutPalette.TextMuted, metrics.SettingsLabelColor)
+        assertEquals(VyroCutTypography.ToolLabelSp, metrics.SettingsLabelFontSizeSp)
+        assertEquals(metrics.SettingsLabelColor, metrics.SettingsSectionLabelStyle.color)
+        assertEquals(metrics.SettingsLabelColor, metrics.SettingsHelperTextStyle.color)
+        assertEquals(metrics.SettingsLabelFontSizeSp.sp, metrics.SettingsSectionLabelStyle.fontSize)
+        assertEquals(metrics.SettingsLabelFontSizeSp.sp, metrics.SettingsHelperTextStyle.fontSize)
+    }
+
+    @Test
     fun timelineTrackHeaderBadgeTintUsesCanonicalOpacity() {
         assertEquals(0.14f, VyroCutTimelineTrackHeaderMetrics.BadgeTintAlpha, 0f)
     }
