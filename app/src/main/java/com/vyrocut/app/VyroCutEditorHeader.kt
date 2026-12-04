@@ -47,8 +47,7 @@ internal fun VyroCutEditorHeader(
         ) {
             Text(
                 if (showProjectsLabel) "‹ Projects" else "‹",
-                color = VyroCutPalette.Accent,
-                fontSize = VyroCutTypography.SmallBodySp.sp,
+                style = VyroCutEditorHeaderTypography.NavigationStyle,
             )
         }
         Icon(
@@ -78,7 +77,7 @@ internal fun VyroCutEditorHeader(
         ) {
             Text(
                 projectName,
-                color = VyroCutPalette.Accent,
+                style = VyroCutEditorHeaderTypography.ProjectNameStyle,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
