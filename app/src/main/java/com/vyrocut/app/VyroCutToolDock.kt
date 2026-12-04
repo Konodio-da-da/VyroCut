@@ -153,9 +153,11 @@ internal fun VyroCutToolDock(
                             Spacer(Modifier.height(VyroCutSpacing.XSmallDp.dp))
                             Text(
                                 tool.title,
-                                color = if (isSelected) VyroCutPalette.AccentSoft else VyroCutPalette.TextMuted,
-                                fontSize = VyroCutTypography.ToolLabelSp.sp,
-                                fontWeight = if (isSelected) VyroCutTypography.StrongWeight else VyroCutTypography.MediumWeight,
+                                style = if (isSelected) {
+                                    VyroCutToolDockTypography.SelectedLabelStyle
+                                } else {
+                                    VyroCutToolDockTypography.LabelStyle
+                                },
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
