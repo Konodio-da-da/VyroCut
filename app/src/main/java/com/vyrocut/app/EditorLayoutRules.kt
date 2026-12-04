@@ -71,7 +71,10 @@ internal fun editorLayoutMetrics(
 ): EditorLayoutMetrics {
     val safeHeight = windowHeightDp.takeIf { it > 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
-    val safeWidth = windowWidthDp.takeIf { it > 0 }
+    // A zero-width window can occur briefly during collapse/resizing.
+    // Treat it as real geometry so controls compact or move into overflow;
+    // only negative widths use the normal fallback.
+    val safeWidth = windowWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val contentPaddingHorizontal = if (
