@@ -15,7 +15,9 @@ permissions:
 # milestone is verifiable before review. PR events continue to validate the
 # proposed changes against the target branch; newer runs supersede stale ones.
 concurrency:
-  group: android-build-${{ github.event.pull_request.head.ref || github.ref_name }}
+  # Push and PR events both validate the same feature branch. Keep their groups
+  # separate so the duplicate triggers cannot cancel each other before Gradle starts.
+  group: android-build-${{ github.event_name }}-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
