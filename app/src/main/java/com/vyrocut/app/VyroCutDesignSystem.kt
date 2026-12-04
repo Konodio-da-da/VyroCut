@@ -530,6 +530,13 @@ internal object VyroCutExportPanelMetrics {
         fontWeight = VyroCutTypography.StrongWeight,
     )
 
+    /** Muted explanatory copy beneath export controls. */
+    val SettingsHelperTextStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.RegularWeight,
+    )
+
     const val SettingsRowGapDp = VyroCutSpacing.SmallDp
     const val SizeSummaryGapDp = VyroCutSpacing.XXSmallDp
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp

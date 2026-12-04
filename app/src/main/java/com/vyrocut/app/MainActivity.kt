@@ -3988,8 +3988,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Text(
                     "Resolution changes the MP4 output size without changing your canvas ratio or preview.",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutExportPanelMetrics.SettingsHelperTextStyle,
                 )
                 Text(
                     "TARGET FPS",
@@ -4015,8 +4014,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Text(
                     "Media3 targets the selected average frame rate by dropping frames using source timestamps; lower-rate clips are not interpolated.",
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutExportPanelMetrics.SettingsHelperTextStyle,
                 )
                 Text(
                     "VIDEO BITRATE",
@@ -4042,8 +4040,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Text(
                     displayedVideoBitrateSummary,
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutExportPanelMetrics.SettingsHelperTextStyle,
                 )
                 Text(
                     "AUDIO BITRATE",
@@ -4069,8 +4066,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 }
                 Text(
                     exportAudioBitrateSummary(exportAudioBitratePreset),
-                    color = StudioMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutExportPanelMetrics.SettingsHelperTextStyle,
                 )
                 displayedExportSizeEstimate?.let { estimate ->
                     Text(
@@ -4086,8 +4082,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     Text(
                         (estimateAssumptions + "Approximate; content and device encoders change actual size.")
                             .joinToString(" • "),
-                        color = StudioMuted,
-                        fontSize = VyroCutTypography.ToolLabelSp.sp,
+                        style = VyroCutExportPanelMetrics.SettingsHelperTextStyle,
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(VyroCutExportPanelMetrics.SettingsRowGapDp.dp), modifier = Modifier.fillMaxWidth()) {
