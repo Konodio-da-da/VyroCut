@@ -1352,5 +1352,14 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
     }
 
+    @Test
+    fun disabledTransportIconsUseReadableMutedTint() {
+        assertEquals(VyroCutPalette.Accent, editorTransportIconTint(enabled = true))
+        assertEquals(VyroCutPalette.TextMuted, editorTransportIconTint(enabled = false))
+        assertTrue(
+            contrastRatio(VyroCutEditorTransportColors.DisabledIconTint, VyroCutPalette.Surface) >= 3.0,
+        )
+    }
+
 
 }

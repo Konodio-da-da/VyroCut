@@ -312,6 +312,16 @@ internal object VyroCutEditorHeaderTypography {
 }
 
 /** Canonical label style for the transport playback-speed control. */
+/** Enabled and disabled transport icon colors remain distinct and testable. */
+internal object VyroCutEditorTransportColors {
+    val EnabledIconTint = VyroCutPalette.Accent
+    val DisabledIconTint = VyroCutPalette.TextMuted
+}
+
+internal fun editorTransportIconTint(enabled: Boolean): Color =
+    if (enabled) VyroCutEditorTransportColors.EnabledIconTint
+    else VyroCutEditorTransportColors.DisabledIconTint
+
 internal object VyroCutEditorTransportTypography {
     val PlaybackSpeedLabelStyle = TextStyle(
         color = VyroCutPalette.Accent,

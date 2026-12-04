@@ -52,16 +52,17 @@ internal fun RowScope.VyroCutEditorTransportControls(
     onPlayPause: () -> Unit,
 ) {
         var seekOverflowExpanded by remember(useSeekOverflowMenu) { mutableStateOf(false) }
+        val frameStepEnabled = hasSelectedClip && !isResolvingFrameStep
 
         IconButton(
             onClick = onPreviousFrame,
-            enabled = hasSelectedClip && !isResolvingFrameStep,
+            enabled = frameStepEnabled,
             modifier = Modifier.size(VyroCutEditorChromeMetrics.CompactIconButtonSizeDp.dp),
         ) {
             Icon(
                 Icons.Default.SkipPrevious,
                 contentDescription = "Previous frame",
-                tint = VyroCutPalette.Accent,
+                tint = editorTransportIconTint(frameStepEnabled),
                 modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportIconSizeDp.dp),
             )
         }
@@ -75,7 +76,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
                     Icon(
                         Icons.Default.MoreHoriz,
                         contentDescription = "More playback controls",
-                        tint = VyroCutPalette.Accent,
+                        tint = editorTransportIconTint(hasClips),
                         modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
                     )
                 }
@@ -112,7 +113,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
                 Icon(
                     Icons.Default.ArrowBack,
                     contentDescription = "Back 5 seconds",
-                    tint = VyroCutPalette.Accent,
+                    tint = editorTransportIconTint(hasClips),
                     modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
                 )
             }
@@ -124,20 +125,20 @@ internal fun RowScope.VyroCutEditorTransportControls(
                 Icon(
                     Icons.Default.ArrowForward,
                     contentDescription = "Forward 5 seconds",
-                    tint = VyroCutPalette.Accent,
+                    tint = editorTransportIconTint(hasClips),
                     modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportSeekIconSizeDp.dp),
                 )
             }
         }
         IconButton(
             onClick = onNextFrame,
-            enabled = hasSelectedClip && !isResolvingFrameStep,
+            enabled = frameStepEnabled,
             modifier = Modifier.size(VyroCutEditorChromeMetrics.CompactIconButtonSizeDp.dp),
         ) {
             Icon(
                 Icons.Default.SkipNext,
                 contentDescription = "Next frame",
-                tint = VyroCutPalette.Accent,
+                tint = editorTransportIconTint(frameStepEnabled),
                 modifier = Modifier.size(VyroCutEditorChromeMetrics.TransportIconSizeDp.dp),
             )
         }
