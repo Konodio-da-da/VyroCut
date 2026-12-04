@@ -7442,9 +7442,11 @@ private fun TimelineLaneRow(
                 modifier = Modifier.semantics {
                     contentDescription = headerEmphasis.accessibilityLabel
                 },
-                color = VyroCutPalette.TimelineLaneHeaderLabelText,
-                fontSize = TIMELINE_LANE_LABEL_FONT_SP.sp,
-                fontWeight = if (isActive) VyroCutTypography.ExtraStrongWeight else VyroCutTypography.StrongWeight,
+                style = if (isActive) {
+                    VyroCutTimelineLaneHeaderMetrics.ActiveLabelStyle
+                } else {
+                    VyroCutTimelineLaneHeaderMetrics.LabelStyle
+                },
                 maxLines = 1,
                 softWrap = false,
                 overflow = TextOverflow.Ellipsis,
