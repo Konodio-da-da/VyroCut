@@ -654,7 +654,7 @@ internal object VyroCutTimelineVisualMetrics {
     const val LaneGutterBaseWidthDp = 72
     const val LaneGutterMaximumWidthDp = 88
     const val LaneGutterViewportWidthFraction = 0.25f
-    const val LaneLabelFontSp = 9
+    const val LaneLabelFontSp = VyroCutTypography.ToolLabelSp
     const val LaneLabelGlyphWidthFactor = 0.62f
     const val LaneLabelHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
     const val LaneLabelDotSizeDp = 5

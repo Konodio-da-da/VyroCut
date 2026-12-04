@@ -1227,6 +1227,7 @@ class VyroCutDesignSystemTest {
 
     @Test
     fun timelineLaneHeaderLabelStylesUseCanonicalTypographyTokens() {
+        assertEquals(VyroCutTypography.ToolLabelSp, VyroCutTimelineVisualMetrics.LaneLabelFontSp)
         val regular = VyroCutTimelineLaneHeaderMetrics.LabelStyle
         val active = VyroCutTimelineLaneHeaderMetrics.ActiveLabelStyle
 
