@@ -6735,7 +6735,6 @@ private fun TimelineEditorStrip(
                                 horizontal = TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP.dp,
                                 vertical = TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP.dp,
                             ),
-                        color = VyroCutPalette.TimelineRulerLabelText,
                         style = VyroCutTimelineRulerMetrics.LabelTextStyle,
                         maxLines = 1,
                         softWrap = false,
