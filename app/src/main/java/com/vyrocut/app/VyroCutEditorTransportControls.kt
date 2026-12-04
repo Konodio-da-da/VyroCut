@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 
 /**
  * Preview transport actions kept separate from the main editor composition.
@@ -152,8 +151,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
         ) {
             Text(
                 playbackSpeedLabel,
-                color = VyroCutPalette.Accent,
-                fontSize = VyroCutTypography.LabelSp.sp,
+                style = VyroCutEditorTransportTypography.PlaybackSpeedLabelStyle,
             )
         }
         FilledTonalButton(
