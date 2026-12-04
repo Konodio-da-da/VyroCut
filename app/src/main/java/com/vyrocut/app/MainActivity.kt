@@ -7563,7 +7563,7 @@ private fun TimelineTrackHeaderBadge(
         Spacer(Modifier.width(TIMELINE_TRACK_HEADER_DOT_GAP_DP.dp))
         Text(
             text = label,
-            color = accentColor,
+            color = VyroCutPalette.TimelineTrackHeaderBadgeText,
             fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp,
             fontWeight = VyroCutTypography.StrongWeight,
             maxLines = 1,

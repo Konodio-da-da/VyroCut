@@ -58,6 +58,25 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineTrackHeaderBadgeTextMeetsContrastAcrossLaneAccents() {
+        val laneAccents = listOf(
+            VyroCutPalette.MusicTrack,
+            VyroCutPalette.SfxTrack,
+            VyroCutPalette.VoiceoverTrack,
+        )
+
+        laneAccents.forEach { accent ->
+            val badgeSurface = accent.copy(
+                alpha = VyroCutTimelineVisualMetrics.TrackHeaderBadgeTintAlpha,
+            ).compositeOver(VyroCutPalette.SurfaceTimeline)
+            assertTrue(
+                "Timeline track badge text must meet 4.5:1 contrast for $accent",
+                contrastRatio(VyroCutPalette.TimelineTrackHeaderBadgeText, badgeSurface) >= 4.5,
+            )
+        }
+    }
+
+    @Test
     fun timelineSemanticTokensReuseInitializedSourcePaletteValues() {
         assertEquals(VyroCutPalette.Accent, VyroCutPalette.TimelinePlayhead)
         assertEquals(VyroCutPalette.AccentSoft, VyroCutPalette.TimelineSelectionOutline)
