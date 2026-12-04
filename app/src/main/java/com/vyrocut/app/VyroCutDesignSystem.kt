@@ -554,18 +554,7 @@ internal object VyroCutAudioPanelMetrics {
  * in the shared design system.
  */
 internal object VyroCutExportPanelMetrics {
-    val SizeSummaryLabelStyle = TextStyle(
-        color = VyroCutPalette.TextMuted,
-        fontSize = VyroCutTypography.ToolLabelSp.sp,
-        fontWeight = VyroCutTypography.StrongWeight,
-    )
-    val SizeSummaryValueStyle = TextStyle(
-        color = VyroCutPalette.TextPrimary,
-        fontSize = VyroCutTypography.CaptionSp.sp,
-        fontWeight = VyroCutTypography.RegularWeight,
-    )
-
-    // Section labels and helper copy share their muted color and compact type size.
+    // Section labels and the size-summary label share the same canonical style.
     val SettingsLabelColor = VyroCutPalette.TextMuted
     const val SettingsLabelFontSizeSp = VyroCutTypography.ToolLabelSp
 
@@ -573,6 +562,13 @@ internal object VyroCutExportPanelMetrics {
         color = SettingsLabelColor,
         fontSize = SettingsLabelFontSizeSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
+    )
+    val SizeSummaryLabelStyle = SettingsSectionLabelStyle
+
+    val SizeSummaryValueStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+        fontWeight = VyroCutTypography.RegularWeight,
     )
 
     /** Muted explanatory copy beneath export controls. */
