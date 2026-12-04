@@ -202,6 +202,16 @@ internal object VyroCutTimelineTrackHeaderMetrics {
     )
 }
 
+/** Canonical label typography for the timeline's audio-lane gutter. */
+internal object VyroCutTimelineLaneHeaderMetrics {
+    val LabelStyle = TextStyle(
+        color = VyroCutPalette.TimelineLaneHeaderLabelText,
+        fontSize = VyroCutTimelineVisualMetrics.LaneLabelFontSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+    val ActiveLabelStyle = LabelStyle.copy(fontWeight = VyroCutTypography.ExtraStrongWeight)
+}
+
 internal object VyroCutTimelineSectionHeaderMetrics {
     const val FontSizeSp = VyroCutTypography.CaptionSp
     const val LetterSpacingSp = VyroCutTypography.TimelineSectionLetterSpacingSp
