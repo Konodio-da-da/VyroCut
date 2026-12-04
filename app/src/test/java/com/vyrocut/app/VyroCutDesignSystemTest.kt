@@ -71,6 +71,7 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.TextMuted, style.color)
         assertEquals(VyroCutTypography.ToolLabelSp.sp, style.fontSize)
         assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+        assertEquals(style, VyroCutExportPanelMetrics.SizeSummaryLabelStyle)
     }
 
     @Test
