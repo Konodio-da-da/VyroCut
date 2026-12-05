@@ -528,6 +528,15 @@ internal object VyroCutStickerPanelMetrics {
     const val RemoveButtonHorizontalPaddingDp = CompactActionButtonHorizontalPaddingDp
 }
 
+/** Canonical muted, compact section labels used by the sticker layer panel. */
+internal object VyroCutStickerPanelTypography {
+    val MutedSectionLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+}
+
 /**
  * Audio tool panel metrics. Shared shape, spacing, and typography scales are
  * reused where possible; these values preserve the current Audio panel geometry.
