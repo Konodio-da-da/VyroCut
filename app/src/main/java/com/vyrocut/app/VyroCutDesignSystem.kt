@@ -510,6 +510,15 @@ internal object VyroCutTextPanelMetrics {
     const val ChipLabelFontSizeSp = VyroCutTypography.CaptionSp
 }
 
+/** Canonical strong labels for text-overlay size, position, and timing controls. */
+internal object VyroCutTextPanelTypography {
+    val ParameterLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+}
+
 /**
  * Sticker-overlay panel metrics. Generic spacing, shapes, and typography reuse
  * the shared scales; these tokens cover only the panel's existing unique values.
