@@ -597,6 +597,13 @@ internal object VyroCutAudioPanelMetrics {
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
 
+    /** Strong primary labels for Audio tool parameter rows. */
+    val ParameterLabelStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+
     /** Numeric and time values shown beside Audio tool controls. */
     val ValueTextStyle = TextStyle(
         color = VyroCutPalette.Accent,
