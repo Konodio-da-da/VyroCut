@@ -1411,4 +1411,14 @@ class VyroCutDesignSystemTest {
         assertEquals(null, style.fontWeight)
     }
 
+
+    @Test
+    fun audioParameterValuesUseCanonicalCaptionAccentStyle() {
+        val style = VyroCutAudioPanelMetrics.ValueTextStyle
+
+        assertEquals(VyroCutPalette.Accent, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
 }
