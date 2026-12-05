@@ -6807,9 +6807,11 @@ private fun TimelineEditorStrip(
                                     isSelected = index == selectedIndex,
                                 )
                             },
-                            color = if (index == selectedIndex) StudioAccent else StudioText,
-                            fontWeight = timelineVideoClipLabelWeight(index == selectedIndex),
-                            fontSize = TIMELINE_CLIP_LABEL_FONT_SP.sp,
+                            style = if (index == selectedIndex) {
+                                VyroCutTimelineClipTypography.SelectedVideoLabelStyle
+                            } else {
+                                VyroCutTimelineClipTypography.VideoLabelStyle
+                            },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
