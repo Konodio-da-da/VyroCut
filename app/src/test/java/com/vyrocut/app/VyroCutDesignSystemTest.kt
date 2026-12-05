@@ -1444,6 +1444,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun audioParameterLabelsUseCanonicalStrongPrimaryStyle() {
+        val style = VyroCutAudioPanelMetrics.ParameterLabelStyle
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
+    @Test
     fun textOverlayParameterLabelsUseCanonicalStrongMutedStyle() {
         val style = VyroCutTextPanelTypography.ParameterLabelStyle
 
