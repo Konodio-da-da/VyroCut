@@ -3447,7 +3447,7 @@ private fun VyroCutApp() {
                             valueRange = 0f..fadeRangeMaxMs,
                             colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                         )
-                        Text("Non-destructive • Smooth fades apply to preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                        Text("Non-destructive • Smooth fades apply to preview and MP4 export", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
                     }
                 }
 
@@ -3463,7 +3463,7 @@ private fun VyroCutApp() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("AUDIO LANES", color = StudioText, style = VyroCutPanelHeaderMetrics.CompactStyle)
                             Spacer(Modifier.weight(1f))
-                            Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                            Text("${audioTrackClips.size}/${MAX_AUDIO_TRACK_CLIPS} clips", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
                         }
                         Row(
                             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -3488,7 +3488,7 @@ private fun VyroCutApp() {
                         }
                         val laneClips = audioTrackClips.filter { it.type == selectedAudioTrackType }.sortedBy { it.startMs }
                         if (laneClips.isEmpty()) {
-                            Text("No ${selectedAudioTrackType.name.lowercase()} clips yet. Imported audio stays local to this project.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                            Text("No ${selectedAudioTrackType.name.lowercase()} clips yet. Imported audio stays local to this project.", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
                         } else {
                             laneClips.forEach { trackClip ->
                                 Row(
@@ -3694,8 +3694,8 @@ private fun VyroCutApp() {
                                     Text("Ripple delete", color = VyroCutPalette.Danger, fontSize = VyroCutTypography.CaptionSp.sp)
                                 }
                             }
-                            Text("Ripple delete closes a removed clip duration; ripple trim shifts later clips by the source-range duration change.", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
-                            Text("Non-destructive source trims and lane moves • independent lanes mix in preview and MP4 export", color = StudioMuted, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                            Text("Ripple delete closes a removed clip duration; ripple trim shifts later clips by the source-range duration change.", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
+                            Text("Non-destructive source trims and lane moves • independent lanes mix in preview and MP4 export", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
                         }
                     }
                 }

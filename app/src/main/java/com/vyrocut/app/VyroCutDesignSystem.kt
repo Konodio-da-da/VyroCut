@@ -545,6 +545,12 @@ internal object VyroCutEditorHelperTypography {
         fontSize = VyroCutTypography.CaptionSp.sp,
         fontWeight = VyroCutTypography.RegularWeight,
     )
+
+    /** Compact muted helper text; weight remains inherited as before. */
+    val MutedToolLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+    )
 }
 
 internal object VyroCutStickerPanelTypography {

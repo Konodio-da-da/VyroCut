@@ -1403,4 +1403,12 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.RegularWeight, style.fontWeight)
     }
 
+    @Test
+    fun mutedToolLabelStylePreservesColorAndSizeWithoutForcingWeight() {
+        val style = VyroCutEditorHelperTypography.MutedToolLabelStyle
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
 }
