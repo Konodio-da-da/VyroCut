@@ -79,4 +79,14 @@ class TimelineMediaDisplayLabelTest {
         assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, Float.NaN))
         assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, Float.MAX_VALUE))
     }
+    @Test
+    fun narrowOrCollapsedVideoClipsDoNotForceAnOverflowingLabel() {
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(0f, 1f))
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(6f, 1f))
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(10f, 1f))
+        assertEquals(1, timelineVideoClipLabelMaxCharacters(13f, 1f))
+        assertEquals("", timelineMediaDisplayLabel("clip.mp4", maxCharacters = 0))
+        assertEquals("", timelineMediaDisplayLabel("clip.mp4", maxCharacters = -4))
+    }
+
 }
