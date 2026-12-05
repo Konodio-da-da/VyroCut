@@ -73,6 +73,19 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun videoClipLabelBudgetUsesSharedAccessibilityFontScaleNormalization() {
+        val baseline = timelineVideoClipLabelMaxCharacters(120f, 1f)
+
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, 0.5f))
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, Float.NaN))
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, Float.POSITIVE_INFINITY))
+        assertEquals(
+            timelineVideoClipLabelMaxCharacters(120f, 4f),
+            timelineVideoClipLabelMaxCharacters(120f, 4.5f),
+        )
+    }
+
+    @Test
     fun videoClipLabelCharacterBudgetFailsSafelyForInvalidGeometryAndFontScale() {
         assertEquals(3, timelineVideoClipLabelMaxCharacters(Float.NaN, 1f))
         assertEquals(3, timelineVideoClipLabelMaxCharacters(-10f, 1f))
