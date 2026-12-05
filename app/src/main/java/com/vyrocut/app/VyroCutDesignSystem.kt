@@ -784,6 +784,22 @@ internal object VyroCutTimelineVisualMetrics {
     const val MaximumRulerLabelCharacters = VyroCutTimelineRulerMetrics.MaximumLabelCharacters
 }
 
+/**
+ * Canonical video-clip label styles for the timeline.
+ * Selection changes only the semantic accent and emphasis, not the type scale.
+ */
+internal object VyroCutTimelineClipTypography {
+    val VideoLabelStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTimelineVisualMetrics.ClipLabelFontSp.sp,
+        fontWeight = VyroCutTypography.RegularWeight,
+    )
+    val SelectedVideoLabelStyle = VideoLabelStyle.copy(
+        color = VyroCutPalette.Accent,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+}
+
 internal object VyroCutWaveformMetrics {
     const val StripDefaultHeightDp = 24f
     const val StripBaselineAlpha = 0.28f
