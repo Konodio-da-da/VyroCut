@@ -670,8 +670,9 @@ class TimelineVisualMetricsTest {
         assertEquals("", timelineLaneDisplayLabel("MUSIC", 19, 1f))
         assertEquals("", timelineLaneDisplayLabel("MUSIC", 25, 1f))
         assertEquals("", timelineLaneDisplayLabel("MUSIC", 25, 4f))
-        assertEquals("M", timelineLaneDisplayLabel("MUSIC", 26, 1f))
-        assertEquals("", timelineLaneDisplayLabel("MUSIC", 26, 4f))
+        assertEquals("", timelineLaneDisplayLabel("MUSIC", 26, 1f))
+        assertEquals("M", timelineLaneDisplayLabel("MUSIC", 27, 1f))
+        assertEquals("", timelineLaneDisplayLabel("MUSIC", 27, 4f))
     }
 
     @Test
