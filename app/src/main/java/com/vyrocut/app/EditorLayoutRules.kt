@@ -200,7 +200,10 @@ internal fun editorHeaderAvailableWidthDp(
     windowWidthDp: Int,
     horizontalContentPaddingDp: Int,
 ): Int {
-    val safeWidth = windowWidthDp.takeIf { it > 0 }
+    // A measured zero-width header is valid during window collapse/resizing.
+    // Keep it at zero so navigation and branding compact instead of using a
+    // normal-width fallback; only negative widths indicate invalid input.
+    val safeWidth = windowWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safePadding = horizontalContentPaddingDp.coerceAtLeast(0)
         .coerceAtMost(safeWidth / 2)

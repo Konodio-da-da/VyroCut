@@ -446,6 +446,24 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun zeroWidthEditorHeaderPreservesMeasuredWidthAndCompactsActions() {
+        assertEquals(0, editorHeaderAvailableWidthDp(0, 0))
+        assertEquals(0, editorHeaderAvailableWidthDp(0, 12))
+        assertFalse(editorHeaderShowsProjectNavigationLabel(editorHeaderAvailableWidthDp(0, 0)))
+        assertFalse(editorHeaderShowsBrandTitle(editorHeaderAvailableWidthDp(0, 0)))
+
+        val fallbackContentWidth = EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP -
+            2 * VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
+        assertEquals(
+            fallbackContentWidth,
+            editorHeaderAvailableWidthDp(
+                windowWidthDp = -1,
+                horizontalContentPaddingDp = VyroCutEditorChromeMetrics.HorizontalContentPaddingDp,
+            ),
+        )
+    }
+
+    @Test
     fun editorHeaderBreakpointsUseWidthAfterHorizontalContentInsets() {
         val standardInsetDp = VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
         val narrowInsetDp = VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
