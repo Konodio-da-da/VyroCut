@@ -583,7 +583,8 @@ internal fun timelineLaneDisplayLabel(
     // The viewport may force the gutter below its preferred 64 dp minimum.
     // Estimate against the actual width so the visible abbreviation matches the
     // space Compose really has, rather than assuming the preferred width.
-    val safeGutterWidth = gutterWidthDp.coerceAtLeast(1)
+    if (gutterWidthDp <= 0) return ""
+    val safeGutterWidth = gutterWidthDp
     val safeFontScale = normalizedAccessibilityFontScale(fontScale)
     val availableTextWidthDp = (
         safeGutterWidth -

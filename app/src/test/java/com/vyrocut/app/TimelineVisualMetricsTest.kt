@@ -658,6 +658,13 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun zeroWidthLaneGutterDoesNotProduceAVisibleAbbreviation() {
+        assertEquals("", timelineLaneDisplayLabel("MUSIC", 0, 1f))
+        assertEquals("", timelineLaneDisplayLabel("MUSIC", 0, 4f))
+        assertEquals("", timelineLaneDisplayLabel("MUSIC", -1, 1f))
+    }
+
+    @Test
     fun laneLabelsEstimateAgainstTheActualNarrowGutterWidth() {
         assertEquals("STKR", timelineLaneDisplayLabel("STICKER", 50, 1f))
         assertEquals("ST", timelineLaneDisplayLabel("STICKER", 50, 2f))
