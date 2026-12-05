@@ -66,17 +66,10 @@ private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): St
     val safeLimit = maxCharacters.coerceAtLeast(0)
     if (safeLimit == 0) return ""
 
-    val boundaries = mutableListOf<Int>()
-    val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
-    iterator.setText(value)
-    var boundary = iterator.first()
-    while (boundary != BreakIterator.DONE) {
-        boundaries += boundary
-        boundary = iterator.next()
-    }
+    val boundaries = timelineMediaGraphemeBoundaries(value)
 
-    // Character boundaries keep combining marks attached to their base glyph.
-    // Count display characters rather than UTF-16 units or Unicode code points.
+    // Count extended grapheme clusters rather than UTF-16 units or code points.
+    // This keeps multi-code-point emoji intact when the clip label is elided.
     val characterCount = boundaries.size - 1
     if (characterCount <= safeLimit) return value
 
@@ -88,6 +81,84 @@ private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): St
 
     return value.substring(0, prefixEnd) + "…" + value.substring(suffixStart)
 }
+
+/**
+ * Uses the platform character iterator as the base UAX #29 segmentation, then
+ * preserves emoji sequences that older JVM/Android ICU versions may split:
+ * ZWJ families, skin-tone modifiers, variation selectors, tag flags, and
+ * paired regional indicators. Returned offsets remain UTF-16 substring indices.
+ */
+private fun timelineMediaGraphemeBoundaries(value: String): List<Int> {
+    val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
+    iterator.setText(value)
+    val platformBoundaries = mutableListOf<Int>()
+    var boundary = iterator.first()
+    while (boundary != BreakIterator.DONE) {
+        platformBoundaries += boundary
+        boundary = iterator.next()
+    }
+
+    return platformBoundaries.filterIndexed { index, offset ->
+        index == 0 ||
+            index == platformBoundaries.lastIndex ||
+            !shouldMergeTimelineGraphemeAt(value, offset)
+    }
+}
+
+private fun shouldMergeTimelineGraphemeAt(value: String, offset: Int): Boolean {
+    if (offset <= 0 || offset >= value.length) return false
+    val before = value.codePointBefore(offset)
+    val after = value.codePointAt(offset)
+
+    if (Character.isHighSurrogate(value[offset - 1]) &&
+        Character.isLowSurrogate(value[offset])
+    ) {
+        return true
+    }
+
+    if (isTimelineGraphemeExtend(after) ||
+        after == TIMELINE_ZERO_WIDTH_JOINER ||
+        before == TIMELINE_ZERO_WIDTH_JOINER ||
+        (before == '\\r'.code && after == '\\n'.code)
+    ) {
+        return true
+    }
+
+    if (before in TIMELINE_REGIONAL_INDICATOR_RANGE &&
+        after in TIMELINE_REGIONAL_INDICATOR_RANGE
+    ) {
+        var cursor = offset
+        var precedingRegionalIndicators = 0
+        while (cursor > 0) {
+            val codePoint = value.codePointBefore(cursor)
+            if (codePoint !in TIMELINE_REGIONAL_INDICATOR_RANGE) break
+            precedingRegionalIndicators++
+            cursor -= Character.charCount(codePoint)
+        }
+        return precedingRegionalIndicators % 2 == 1
+    }
+
+    return false
+}
+
+private fun isTimelineGraphemeExtend(codePoint: Int): Boolean {
+    val category = Character.getType(codePoint)
+    return category == Character.NON_SPACING_MARK.toInt() ||
+        category == Character.COMBINING_SPACING_MARK.toInt() ||
+        category == Character.ENCLOSING_MARK.toInt() ||
+        codePoint in TIMELINE_VARIATION_SELECTOR_RANGE ||
+        codePoint in TIMELINE_EMOJI_MODIFIER_RANGE ||
+        codePoint in TIMELINE_EMOJI_TAG_RANGE ||
+        codePoint == TIMELINE_ZERO_WIDTH_NON_JOINER
+}
+
+private const val TIMELINE_ZERO_WIDTH_JOINER = 0x200D
+private const val TIMELINE_ZERO_WIDTH_NON_JOINER = 0x200C
+private val TIMELINE_REGIONAL_INDICATOR_RANGE = 0x1F1E6..0x1F1FF
+private val TIMELINE_VARIATION_SELECTOR_RANGE = 0xFE00..0xFE0F
+private val TIMELINE_EMOJI_MODIFIER_RANGE = 0x1F3FB..0x1F3FF
+private val TIMELINE_EMOJI_TAG_RANGE = 0xE0020..0xE007F
+
 
 private val TIMELINE_MEDIA_EXTENSIONS = setOf(
     "3gp",
