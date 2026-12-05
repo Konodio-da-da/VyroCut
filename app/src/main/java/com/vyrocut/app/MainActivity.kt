@@ -3534,7 +3534,7 @@ private fun VyroCutApp() {
                         }
                         if (selectedAudioTrack != null && selectedAudioTrack.type == selectedAudioTrackType) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("TRACK VOLUME", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text("${(audioTrackVolumeDraft * 100f).toInt()}%", style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
@@ -3550,7 +3550,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("FADE IN", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
@@ -3569,7 +3569,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("FADE OUT", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
@@ -3591,7 +3591,7 @@ private fun VyroCutApp() {
                             val projectDurationMs = calculateTimelineDurationMs(clips.map { it.durationMs })
                             val maximumTimelineStartMs = (projectDurationMs - selectedAudioTrack.durationMs).coerceAtLeast(0L)
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TRIM MODE", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("TRIM MODE", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 FilterChip(
                                     selected = !rippleAudioTrimEnabled,
@@ -3605,7 +3605,7 @@ private fun VyroCutApp() {
                                 )
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("SOURCE IN", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackSourceStartDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
@@ -3627,7 +3627,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("SOURCE OUT", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackSourceEndDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
@@ -3649,7 +3649,7 @@ private fun VyroCutApp() {
                                 colors = SliderDefaults.colors(thumbColor = StudioAccent, activeTrackColor = StudioAccent),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("TIMELINE START", style = VyroCutAudioPanelMetrics.ParameterLabelStyle)
                                 Spacer(Modifier.weight(1f))
                                 Text(formatTime(audioTrackStartDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
