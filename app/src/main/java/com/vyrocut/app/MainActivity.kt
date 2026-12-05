@@ -3537,7 +3537,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("TRACK VOLUME", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text("${(audioTrackVolumeDraft * 100f).toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text("${(audioTrackVolumeDraft * 100f).toInt()}%", style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             Slider(
                                 value = audioTrackVolumeDraft.coerceIn(0f, 1f),
@@ -3553,7 +3553,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("FADE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text(String.format("%.1fs", audioTrackFadeInDraft / 1_000f), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             Slider(
                                 value = audioTrackFadeInDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
@@ -3572,7 +3572,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("FADE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text(String.format("%.1fs", audioTrackFadeOutDraft / 1_000f), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             Slider(
                                 value = audioTrackFadeOutDraft.coerceIn(0f, selectedAudioTrack.durationMs.toFloat()),
@@ -3608,7 +3608,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("SOURCE IN", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackSourceStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text(formatTime(audioTrackSourceStartDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             Slider(
                                 value = audioTrackSourceStartDraft.coerceIn(
@@ -3630,7 +3630,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("SOURCE OUT", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackSourceEndDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text(formatTime(audioTrackSourceEndDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             val minimumSourceEndMs = (audioTrackSourceStartDraft.toLong() + MIN_AUDIO_TRACK_CLIP_DURATION_MS)
                                 .coerceAtMost(sourceDurationMs)
@@ -3652,7 +3652,7 @@ private fun VyroCutApp() {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text("TIMELINE START", color = StudioText, fontSize = VyroCutTypography.ToolLabelSp.sp, fontWeight = VyroCutTypography.StrongWeight)
                                 Spacer(Modifier.weight(1f))
-                                Text(formatTime(audioTrackStartDraft.toLong()), color = StudioAccent, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text(formatTime(audioTrackStartDraft.toLong()), style = VyroCutAudioPanelMetrics.ValueTextStyle)
                             }
                             Slider(
                                 value = audioTrackStartDraft.coerceIn(0f, maximumTimelineStartMs.toFloat()),
