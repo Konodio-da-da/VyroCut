@@ -55,15 +55,19 @@ internal fun timelineVideoClipLabelMaxCharacters(
             safeScale
     val estimatedCharacters = (availableWidthDp / estimatedGlyphWidthDp).toInt()
 
+    // Valid narrow geometry may have room for no glyph; do not force a
+    // minimum label length that can overflow the clip's measured width.
     return estimatedCharacters.coerceIn(
-        VyroCutTimelineVisualMetrics.VideoClipLabelMinimumCharacters,
+        0,
         VyroCutTimelineVisualMetrics.VideoClipLabelMaximumCharacters,
     )
 }
 
 /** Middle elision keeps both the start and the distinguishing end of long names visible. */
 private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): String {
-    val safeLimit = maxCharacters.coerceAtLeast(1)
+    val safeLimit = maxCharacters.coerceAtLeast(0)
+    if (safeLimit == 0) return ""
+
     val boundaries = mutableListOf<Int>()
     val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
     iterator.setText(value)
