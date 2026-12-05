@@ -538,6 +538,18 @@ internal object VyroCutPanelTypography {
     )
 }
 
+/** Shared parameter label/value typography for effects and visual adjustments. */
+internal object VyroCutPanelParameterTypography {
+    val MutedLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.LabelSp.sp,
+    )
+    val AccentValueStyle = TextStyle(
+        color = VyroCutPalette.Accent,
+        fontSize = VyroCutTypography.LabelSp.sp,
+    )
+}
+
 /** Muted caption style for explanatory copy across editor surfaces. */
 internal object VyroCutEditorHelperTypography {
     val MutedCaptionStyle = TextStyle(

@@ -3093,9 +3093,9 @@ private fun VyroCutApp() {
                             )
                             if (selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("Effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Text("Effect strength", style = VyroCutPanelParameterTypography.MutedLabelStyle)
                                     Spacer(Modifier.weight(1f))
-                                    Text("${clipCreativeEffectIntensityDraft.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Text("${clipCreativeEffectIntensityDraft.toInt()}%", style = VyroCutPanelParameterTypography.AccentValueStyle)
                                     TextButton(
                                         onClick = {
                                             clipCreativeEffectIntensityDraft = DEFAULT_CREATIVE_EFFECT_INTENSITY.toFloat()
@@ -3146,9 +3146,9 @@ private fun VyroCutApp() {
                                 }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("Hue shift", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                Text("Hue shift", style = VyroCutPanelParameterTypography.MutedLabelStyle)
                                 Spacer(Modifier.weight(1f))
-                                Text("${clipHueShiftDraft.toInt()}°", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                Text("${clipHueShiftDraft.toInt()}°", style = VyroCutPanelParameterTypography.AccentValueStyle)
                                 TextButton(
                                     onClick = {
                                         clipHueShiftDraft = 0f
@@ -3231,12 +3231,11 @@ private fun VyroCutApp() {
                                     fontSize = VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp,
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("New effect strength", color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Text("New effect strength", style = VyroCutPanelParameterTypography.MutedLabelStyle)
                                     Spacer(Modifier.weight(1f))
                                     Text(
                                         "${timedEffectIntensityDraft.toInt()}%",
-                                        color = StudioAccent,
-                                        fontSize = VyroCutTypography.LabelSp.sp,
+                                        style = VyroCutPanelParameterTypography.AccentValueStyle,
                                     )
                                 }
                                 Slider(
@@ -3339,9 +3338,9 @@ private fun VyroCutApp() {
                                     else -> clipBrightnessDraft
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(selectedAdjustment, color = StudioMuted, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Text(selectedAdjustment, style = VyroCutPanelParameterTypography.MutedLabelStyle)
                                     Spacer(Modifier.weight(1f))
-                                    Text("${adjustmentValue.toInt()}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                                    Text("${adjustmentValue.toInt()}%", style = VyroCutPanelParameterTypography.AccentValueStyle)
                                     TextButton(
                                         onClick = {
                                             clipBrightnessDraft = 0f

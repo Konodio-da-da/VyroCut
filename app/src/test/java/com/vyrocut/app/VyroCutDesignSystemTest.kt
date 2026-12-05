@@ -1413,6 +1413,19 @@ class VyroCutDesignSystemTest {
 
 
     @Test
+    fun effectsAndVisualAdjustmentParametersUseCanonicalLabelAndValueStyles() {
+        val label = VyroCutPanelParameterTypography.MutedLabelStyle
+        val value = VyroCutPanelParameterTypography.AccentValueStyle
+
+        assertEquals(VyroCutPalette.TextMuted, label.color)
+        assertEquals(VyroCutTypography.LabelSp.sp, label.fontSize)
+        assertEquals(VyroCutPalette.Accent, value.color)
+        assertEquals(VyroCutTypography.LabelSp.sp, value.fontSize)
+        assertEquals(null, label.fontWeight)
+        assertEquals(null, value.fontWeight)
+    }
+
+    @Test
     fun audioParameterValuesUseCanonicalCaptionAccentStyle() {
         val style = VyroCutAudioPanelMetrics.ValueTextStyle
 
