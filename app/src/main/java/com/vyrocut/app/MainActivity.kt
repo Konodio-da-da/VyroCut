@@ -3788,7 +3788,7 @@ private fun VyroCutApp() {
                                 },
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("SIZE", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("SIZE", style = VyroCutTextPanelTypography.ParameterLabelStyle)
                                 Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
                                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
                                     listOf("Small" to 0.8f, "Medium" to 1f, "Large" to 1.25f).forEach { (label, scale) ->
@@ -3801,7 +3801,7 @@ private fun VyroCutApp() {
                                 }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text("POSITION", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                Text("POSITION", style = VyroCutTextPanelTypography.ParameterLabelStyle)
                                 Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
                                 Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(VyroCutTextPanelMetrics.ChipGapDp.dp)) {
                                     ClipTextPosition.values().forEach { position ->
@@ -3822,12 +3822,10 @@ private fun VyroCutApp() {
                                 val safeEndMs = clipTextEndDraft.coerceIn(minimumEndMs, textDurationMs.toFloat())
                                 Text(
                                     "TIMING • ${formatTime(safeStartMs.toLong())} – ${formatTime(safeEndMs.toLong())}",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp,
-                                    fontWeight = VyroCutTypography.StrongWeight,
+                                    style = VyroCutTextPanelTypography.ParameterLabelStyle,
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("IN", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                    Text("IN", style = VyroCutTextPanelTypography.ParameterLabelStyle)
                                     Slider(
                                         value = safeStartMs,
                                         onValueChange = { value ->
@@ -3842,7 +3840,7 @@ private fun VyroCutApp() {
                                     )
                                 }
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("OUT", color = StudioMuted, fontSize = VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, fontWeight = VyroCutTypography.StrongWeight)
+                                    Text("OUT", style = VyroCutTextPanelTypography.ParameterLabelStyle)
                                     Slider(
                                         value = safeEndMs,
                                         onValueChange = { value ->
