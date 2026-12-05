@@ -91,6 +91,10 @@ class VyroCutDesignSystemTest {
         assertEquals(metrics.SettingsLabelColor, metrics.SettingsHelperTextStyle.color)
         assertEquals(metrics.SettingsLabelFontSizeSp.sp, metrics.SettingsSectionLabelStyle.fontSize)
         assertEquals(metrics.SettingsLabelFontSizeSp.sp, metrics.SettingsHelperTextStyle.fontSize)
+        assertEquals(
+            metrics.SettingsSectionLabelStyle.copy(fontWeight = VyroCutTypography.RegularWeight),
+            metrics.SettingsHelperTextStyle,
+        )
     }
 
     @Test

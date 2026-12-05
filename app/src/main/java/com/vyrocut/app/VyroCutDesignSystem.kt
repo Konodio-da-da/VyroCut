@@ -580,10 +580,8 @@ internal object VyroCutExportPanelMetrics {
         fontWeight = VyroCutTypography.RegularWeight,
     )
 
-    /** Muted explanatory copy beneath export controls. */
-    val SettingsHelperTextStyle = TextStyle(
-        color = SettingsLabelColor,
-        fontSize = SettingsLabelFontSizeSp.sp,
+    /** Muted explanatory copy inherits canonical label color and size, changing only weight. */
+    val SettingsHelperTextStyle = SettingsSectionLabelStyle.copy(
         fontWeight = VyroCutTypography.RegularWeight,
     )
 
