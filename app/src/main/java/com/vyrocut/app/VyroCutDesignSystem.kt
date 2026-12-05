@@ -575,6 +575,12 @@ internal object VyroCutAudioPanelMetrics {
     const val ActionButtonHorizontalPaddingDp = VyroCutSpacing.XSmallDp
     const val HeaderFontSizeSp = VyroCutPanelHeaderMetrics.CompactFontSizeSp
     const val HeaderLetterSpacingSp = VyroCutPanelHeaderMetrics.LetterSpacingSp
+
+    /** Numeric and time values shown beside Audio tool controls. */
+    val ValueTextStyle = TextStyle(
+        color = VyroCutPalette.Accent,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+    )
 }
 
 /**
