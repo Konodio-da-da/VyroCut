@@ -5002,9 +5002,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )
                             Text(
                                 summary.exportSettings.joinToString(" • "),
-                                color = StudioText,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = VyroCutTypography.EmphasisWeight,
+                                style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle,
                             )
                         }
                         Text(
