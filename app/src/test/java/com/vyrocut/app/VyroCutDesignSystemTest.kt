@@ -1395,4 +1395,12 @@ class VyroCutDesignSystemTest {
         )
     }
 
+    @Test
+    fun editorHelperCaptionStyleUsesCanonicalMutedCaptionTokens() {
+        val style = VyroCutEditorHelperTypography.MutedCaptionStyle
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.RegularWeight, style.fontWeight)
+    }
+
 }

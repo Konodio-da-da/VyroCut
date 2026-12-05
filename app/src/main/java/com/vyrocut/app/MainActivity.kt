@@ -3044,7 +3044,7 @@ private fun VyroCutApp() {
                             }
                         }
                         if (selectedClip == null) {
-                            Text("Select a video clip to apply an effect.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                            Text("Select a video clip to apply an effect.", style = VyroCutEditorHelperTypography.MutedCaptionStyle)
                         } else {
                             Row(
                                 Modifier.horizontalScroll(rememberScrollState()),
@@ -3179,8 +3179,7 @@ private fun VyroCutApp() {
                             )
                             Text(
                                 "Non-destructive • Applied to this clip in preview and MP4 export",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                             )
                             Column(
                                 Modifier.fillMaxWidth()
@@ -3207,8 +3206,7 @@ private fun VyroCutApp() {
                                 }
                                 Text(
                                     "Choose a look and add a non-destructive interval from the playhead to this clip's end.",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                    style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                                 )
                                 Row(
                                     modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -3333,7 +3331,7 @@ private fun VyroCutApp() {
                         }
                         if (activeTool == "Adjust") {
                             if (selectedClip == null) {
-                                Text("Select a video clip to adjust its colour.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text("Select a video clip to adjust its colour.", style = VyroCutEditorHelperTypography.MutedCaptionStyle)
                             } else {
                                 val adjustmentValue = when (selectedAdjustment) {
                                     "Contrast" -> clipContrastDraft
@@ -3382,12 +3380,11 @@ private fun VyroCutApp() {
                             }
                         } else {
                             if (selectedClip == null) {
-                                Text("Select a video clip to apply a tonal preset.", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp)
+                                Text("Select a video clip to apply a tonal preset.", style = VyroCutEditorHelperTypography.MutedCaptionStyle)
                             } else {
                                 Text(
                                     "Preset applied to this clip • Fine-tune it in Adjust",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                    style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                                 )
                             }
                         }
@@ -4942,8 +4939,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         if (exportStartedAtElapsedRealtimeMs > 0L) {
                             Text(
                                 "Elapsed ${formatExportElapsedTime(exportElapsedMs)}",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                             )
                         }
                         if (exportUiStage == ExportUiStage.RENDERING) {
@@ -4953,8 +4949,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )?.let { remainingMs ->
                                 Text(
                                     "Approx. render time left ${formatExportElapsedTime(remainingMs)}",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp,
+                                    style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                                 )
                             }
                         }
@@ -5021,8 +5016,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         }
                         Text(
                             "Saved to Movies/VyroCut. Open MP4 asks Android to open this copy in a compatible video app; Share MP4 opens the sharing chooser.",
-                            color = StudioMuted,
-                            fontSize = VyroCutTypography.CaptionSp.sp,
+                            style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                         )
                         exportedUri?.let { uri ->
                             OutlinedButton(
@@ -5060,14 +5054,13 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         if (exportStartedAtElapsedRealtimeMs > 0L) {
                             Text(
                                 "Elapsed ${formatExportElapsedTime(exportElapsedMs)}",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
                             )
                         }
                     }
                 }
                 exportMessage?.let { Text(it, color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp) }
-                Text("Offline editing • Project autosaves on this device", color = StudioMuted, fontSize = VyroCutTypography.CaptionSp.sp, modifier = Modifier.align(Alignment.CenterHorizontally))
+                Text("Offline editing • Project autosaves on this device", style = VyroCutEditorHelperTypography.MutedCaptionStyle, modifier = Modifier.align(Alignment.CenterHorizontally))
                 if (showProjects) {
                     AlertDialog(
                         onDismissRequest = { showProjects = false },
@@ -5113,8 +5106,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                 }
                                 Text(
                                     "Backups save your edit list, media references, canvas settings and preview speed. Keep the original video and audio files available; media files are not copied into the backup.",
-                                    color = StudioMuted,
-                                    fontSize = VyroCutTypography.CaptionSp.sp
+                                    style = VyroCutEditorHelperTypography.MutedCaptionStyle
                                 )
                                 OutlinedTextField(
                                     value = newProjectName,

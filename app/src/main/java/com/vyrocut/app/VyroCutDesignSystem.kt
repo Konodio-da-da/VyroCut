@@ -538,6 +538,15 @@ internal object VyroCutPanelTypography {
     )
 }
 
+/** Muted caption style for explanatory copy across editor surfaces. */
+internal object VyroCutEditorHelperTypography {
+    val MutedCaptionStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+        fontWeight = VyroCutTypography.RegularWeight,
+    )
+}
+
 internal object VyroCutStickerPanelTypography {
     val MutedSectionLabelStyle = VyroCutPanelTypography.MutedStrongLabelStyle
 }
