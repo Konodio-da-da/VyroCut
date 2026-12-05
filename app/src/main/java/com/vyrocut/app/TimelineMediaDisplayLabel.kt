@@ -1,5 +1,8 @@
 package com.vyrocut.app
 
+import java.text.BreakIterator
+import java.util.Locale
+
 /**
  * Removes common media-container extensions from timeline labels so the
  * limited clip width is spent on the clip name rather than redundant suffixes.
@@ -61,14 +64,25 @@ internal fun timelineVideoClipLabelMaxCharacters(
 /** Middle elision keeps both the start and the distinguishing end of long names visible. */
 private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): String {
     val safeLimit = maxCharacters.coerceAtLeast(1)
-    val characterCount = value.codePointCount(0, value.length)
+    val boundaries = mutableListOf<Int>()
+    val iterator = BreakIterator.getCharacterInstance(Locale.ROOT)
+    iterator.setText(value)
+    var boundary = iterator.first()
+    while (boundary != BreakIterator.DONE) {
+        boundaries += boundary
+        boundary = iterator.next()
+    }
+
+    // Character boundaries keep combining marks attached to their base glyph.
+    // Count display characters rather than UTF-16 units or Unicode code points.
+    val characterCount = boundaries.size - 1
     if (characterCount <= safeLimit) return value
 
     val visibleCharacterBudget = safeLimit - 1
     val prefixCount = (visibleCharacterBudget + 1) / 2
     val suffixCount = visibleCharacterBudget - prefixCount
-    val prefixEnd = value.offsetByCodePoints(0, prefixCount)
-    val suffixStart = value.offsetByCodePoints(0, characterCount - suffixCount)
+    val prefixEnd = boundaries[prefixCount]
+    val suffixStart = boundaries[characterCount - suffixCount]
 
     return value.substring(0, prefixEnd) + "…" + value.substring(suffixStart)
 }

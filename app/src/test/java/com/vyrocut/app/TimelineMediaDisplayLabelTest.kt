@@ -53,6 +53,18 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun middleElisionKeepsCombiningMarksAttachedToTheirBaseCharacter() {
+        assertEquals(
+            "a\u0301…f",
+            timelineMediaDisplayLabel("a\u0301bcdef.mp4", maxCharacters = 3),
+        )
+        assertEquals(
+            "a\u0301b…f",
+            timelineMediaDisplayLabel("a\u0301bcdef.mp4", maxCharacters = 4),
+        )
+    }
+
+    @Test
     fun videoClipLabelCharacterBudgetAdaptsToWidthAndAccessibilityScale() {
         assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, 1f))
         assertEquals(48, timelineVideoClipLabelMaxCharacters(320f, 1f))
