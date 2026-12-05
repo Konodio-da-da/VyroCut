@@ -1439,7 +1439,7 @@ class VyroCutDesignSystemTest {
         val style = VyroCutTextPanelTypography.ParameterLabelStyle
 
         assertEquals(VyroCutPalette.TextMuted, style.color)
-        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTextPanelMetrics.CaptionFontSizeSp.sp, style.fontSize)
         assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
     }
 
