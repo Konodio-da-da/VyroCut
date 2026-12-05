@@ -1,0 +1,105 @@
+package com.vyrocut.app
+
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class TimelineMediaDisplayLabelTest {
+    @Test
+    fun removesCommonVideoAudioAndImageExtensionsCaseInsensitively() {
+        assertEquals("launch cut", timelineMediaDisplayLabel("launch cut.MP4"))
+        assertEquals("voice-over", timelineMediaDisplayLabel("voice-over.wav"))
+        assertEquals("thumbnail", timelineMediaDisplayLabel("thumbnail.JpEg"))
+    }
+
+    @Test
+    fun preservesEarlierDotsAndUnknownExtensions() {
+        assertEquals("mix.final.take", timelineMediaDisplayLabel("mix.final.take.m4a"))
+        assertEquals("archive.movx", timelineMediaDisplayLabel("archive.movx"))
+        assertEquals("custom.project", timelineMediaDisplayLabel("custom.project"))
+    }
+
+    @Test
+    fun preservesDotfilesAndNamesWithTrailingDots() {
+        assertEquals(".mp4", timelineMediaDisplayLabel(".mp4"))
+        assertEquals("clip.", timelineMediaDisplayLabel("clip."))
+    }
+
+    @Test
+    fun trimsOuterWhitespaceAndKeepsTheOriginalWhenTheBaseWouldBeEmpty() {
+        assertEquals("my clip", timelineMediaDisplayLabel("  my clip.MOV  "))
+        assertEquals(".mp4", timelineMediaDisplayLabel("  .mp4  "))
+        assertEquals("", timelineMediaDisplayLabel("   "))
+    }
+
+    @Test
+    fun middleElisionKeepsTheBeginningAndDistinguishingEndOfLongNames() {
+        assertEquals(
+            "launch…final",
+            timelineMediaDisplayLabel("launch.version.final.MP4", maxCharacters = 12),
+        )
+        assertEquals(
+            "arc…ovx",
+            timelineMediaDisplayLabel("archive.movx", maxCharacters = 7),
+        )
+        assertEquals("…", timelineMediaDisplayLabel("clip.mp4", maxCharacters = 1))
+    }
+
+    @Test
+    fun middleElisionDoesNotSplitSupplementaryUnicodeCharacters() {
+        assertEquals(
+            "🎬sum…dit",
+            timelineMediaDisplayLabel("🎬summer-edit.mp4", maxCharacters = 8),
+        )
+    }
+
+    @Test
+    fun middleElisionKeepsCombiningMarksAttachedToTheirBaseCharacter() {
+        assertEquals(
+            "a\u0301…f",
+            timelineMediaDisplayLabel("a\u0301bcdef.mp4", maxCharacters = 3),
+        )
+        assertEquals(
+            "a\u0301b…f",
+            timelineMediaDisplayLabel("a\u0301bcdef.mp4", maxCharacters = 4),
+        )
+    }
+
+    @Test
+    fun videoClipLabelCharacterBudgetAdaptsToWidthAndAccessibilityScale() {
+        assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, 1f))
+        assertEquals(48, timelineVideoClipLabelMaxCharacters(320f, 1f))
+        assertEquals(8, timelineVideoClipLabelMaxCharacters(120f, 2f))
+        assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, 4f))
+    }
+
+    @Test
+    fun videoClipLabelBudgetUsesSharedAccessibilityFontScaleNormalization() {
+        val baseline = timelineVideoClipLabelMaxCharacters(120f, 1f)
+
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, 0.5f))
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, Float.NaN))
+        assertEquals(baseline, timelineVideoClipLabelMaxCharacters(120f, Float.POSITIVE_INFINITY))
+        assertEquals(
+            timelineVideoClipLabelMaxCharacters(120f, 4f),
+            timelineVideoClipLabelMaxCharacters(120f, 4.5f),
+        )
+    }
+
+    @Test
+    fun videoClipLabelCharacterBudgetFailsSafelyForInvalidGeometryAndFontScale() {
+        assertEquals(3, timelineVideoClipLabelMaxCharacters(Float.NaN, 1f))
+        assertEquals(3, timelineVideoClipLabelMaxCharacters(-10f, 1f))
+        assertEquals(17, timelineVideoClipLabelMaxCharacters(120f, Float.NaN))
+        assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, Float.MAX_VALUE))
+    }
+    @Test
+    fun narrowOrCollapsedVideoClipsDoNotForceAnOverflowingLabel() {
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(0f, 1f))
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(6f, 1f))
+        assertEquals(0, timelineVideoClipLabelMaxCharacters(10f, 1f))
+        assertEquals(1, timelineVideoClipLabelMaxCharacters(13f, 1f))
+        assertEquals("", timelineMediaDisplayLabel("clip.mp4", maxCharacters = 0))
+        assertEquals("", timelineMediaDisplayLabel("clip.mp4", maxCharacters = -4))
+    }
+
+}
