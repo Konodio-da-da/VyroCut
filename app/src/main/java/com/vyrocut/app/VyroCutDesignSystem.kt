@@ -529,12 +529,17 @@ internal object VyroCutStickerPanelMetrics {
 }
 
 /** Canonical muted, compact section labels used by the sticker layer panel. */
-internal object VyroCutStickerPanelTypography {
-    val MutedSectionLabelStyle = TextStyle(
+internal object VyroCutPanelTypography {
+    /** Shared muted, compact, strong label style used across editor panels. */
+    val MutedStrongLabelStyle = TextStyle(
         color = VyroCutPalette.TextMuted,
         fontSize = VyroCutTypography.ToolLabelSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
     )
+}
+
+internal object VyroCutStickerPanelTypography {
+    val MutedSectionLabelStyle = VyroCutPanelTypography.MutedStrongLabelStyle
 }
 
 /**
@@ -567,11 +572,7 @@ internal object VyroCutExportPanelMetrics {
     val SettingsLabelColor = VyroCutPalette.TextMuted
     const val SettingsLabelFontSizeSp = VyroCutTypography.ToolLabelSp
 
-    val SettingsSectionLabelStyle = TextStyle(
-        color = SettingsLabelColor,
-        fontSize = SettingsLabelFontSizeSp.sp,
-        fontWeight = VyroCutTypography.StrongWeight,
-    )
+    val SettingsSectionLabelStyle = VyroCutPanelTypography.MutedStrongLabelStyle
     val SizeSummaryLabelStyle = SettingsSectionLabelStyle
 
     val SizeSummaryValueStyle = TextStyle(
