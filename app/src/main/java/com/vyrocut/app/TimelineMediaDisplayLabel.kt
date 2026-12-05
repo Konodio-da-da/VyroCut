@@ -41,6 +41,7 @@ internal fun timelineVideoClipLabelMaxCharacters(
     clipWidthDp: Float,
     fontScale: Float,
 ): Int {
+    if (clipWidthDp == 0f) return 0
     val safeWidth = clipWidthDp.takeIf { it.isFinite() && it > 0f }
         ?: return VyroCutTimelineVisualMetrics.VideoClipLabelMinimumCharacters
     val safeScale = fontScale
