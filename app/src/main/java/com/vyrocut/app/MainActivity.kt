@@ -4065,9 +4065,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                 displayedExportSizeEstimate?.let { estimate ->
                     Text(
                         "Estimated MP4 size: ${formatExportSizeMiB(estimate.estimatedBytes)}",
-                        color = StudioText,
-                        fontSize = VyroCutTypography.CaptionSp.sp,
-                        fontWeight = VyroCutTypography.EmphasisWeight,
+                        style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle,
                     )
                     val estimateAssumptions = buildList {
                         if (estimate.usesAutomaticVideoBitrate) add("Auto video assumes Balanced")
@@ -4975,9 +4973,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )
                             Text(
                                 fileName,
-                                color = StudioText,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = VyroCutTypography.EmphasisWeight,
+                                style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle,
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
