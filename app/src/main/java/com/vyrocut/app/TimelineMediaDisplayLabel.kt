@@ -119,7 +119,7 @@ private fun shouldMergeTimelineGraphemeAt(value: String, offset: Int): Boolean {
     if (isTimelineGraphemeExtend(after) ||
         after == TIMELINE_ZERO_WIDTH_JOINER ||
         before == TIMELINE_ZERO_WIDTH_JOINER ||
-        (before == '\\r'.code && after == '\\n'.code)
+        (before == 0x0D && after == 0x0A)
     ) {
         return true
     }
