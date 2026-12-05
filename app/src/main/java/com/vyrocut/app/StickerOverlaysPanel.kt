@@ -147,9 +147,7 @@ private fun StickerAssetPicker(
     Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
         Text(
             "BUILT-IN VECTOR PACK · ${clipStickerAssetCountForCategory(ClipStickerCategory.ALL)}",
-            color = VyroCutPalette.TextMuted,
-            fontSize = VyroCutTypography.ToolLabelSp.sp,
-            fontWeight = VyroCutTypography.StrongWeight,
+            style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
         )
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -204,9 +202,7 @@ private fun StickerQuickEmojiPicker(
     Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
         Text(
             "QUICK EMOJI",
-            color = VyroCutPalette.TextMuted,
-            fontSize = VyroCutTypography.ToolLabelSp.sp,
-            fontWeight = VyroCutTypography.StrongWeight,
+            style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
         )
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -248,9 +244,7 @@ private fun StickerLayersEditor(
 ) {
     Text(
         "ADDED • ${clip.allStickerOverlays.size}/${MAX_CLIP_STICKER_OVERLAYS}",
-        color = VyroCutPalette.TextMuted,
-        fontSize = VyroCutTypography.ToolLabelSp.sp,
-        fontWeight = VyroCutTypography.StrongWeight,
+        style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
     )
     Text(
         "Stack order: first is behind • last is in front",
@@ -462,9 +456,7 @@ private fun StickerLayerEditor(
             ) {
                 Text(
                     "LAYER ORDER",
-                    color = VyroCutPalette.TextMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
-                    fontWeight = VyroCutTypography.StrongWeight,
+                    style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
                 )
                 Spacer(Modifier.weight(1f))
                 TextButton(
@@ -561,9 +553,7 @@ private fun StickerLayerEditor(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "FADE IN / OUT",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
-                fontWeight = VyroCutTypography.StrongWeight,
+                style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
             )
             Spacer(Modifier.weight(1f))
             if (selected && showFadeControls) {
