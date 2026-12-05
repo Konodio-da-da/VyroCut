@@ -865,4 +865,41 @@ class EditorLayoutRulesTest {
         }
     }
 
+
+    @Test
+    fun workspaceViewportsNeverExceedPositiveWindowHeight() {
+        val heights = listOf(1, 2, 24, 47, 48, 87, 88, 112, 519, 520, 600, 1_200, Int.MAX_VALUE)
+        val fontScales = listOf(1f, 1.5f, 4f, Float.NaN)
+
+        for (height in heights) {
+            for (fontScale in fontScales) {
+                val expandedTool = editorWorkspaceVerticalMetrics(
+                    windowHeightDp = height,
+                    hasExpandedToolPanel = true,
+                    fontScale = fontScale,
+                )
+                val defaultTimeline = editorWorkspaceVerticalMetrics(
+                    windowHeightDp = height,
+                    hasExpandedToolPanel = false,
+                    fontScale = fontScale,
+                )
+
+                assertTrue(expandedTool.timelineViewportMaxHeightDp in 0..height)
+                assertTrue(expandedTool.toolPanelMaxHeightDp in 0..height)
+                assertTrue(defaultTimeline.timelineViewportMaxHeightDp in 0..height)
+                assertTrue(defaultTimeline.toolPanelMaxHeightDp in 0..height)
+                assertEquals(
+                    EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL,
+                    expandedTool.primaryScrollableRegion,
+                )
+                assertEquals(
+                    EditorWorkspacePrimaryScrollableRegion.TIMELINE,
+                    defaultTimeline.primaryScrollableRegion,
+                )
+                assertTrue(expandedTool.previewHeightReductionDp >=
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
+                assertEquals(0, defaultTimeline.previewHeightReductionDp)
+            }
+        }
+    }
 }
