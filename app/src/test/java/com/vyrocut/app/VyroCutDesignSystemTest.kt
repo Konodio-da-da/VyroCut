@@ -1434,4 +1434,13 @@ class VyroCutDesignSystemTest {
         assertEquals(null, style.fontWeight)
     }
 
+    @Test
+    fun textOverlayParameterLabelsUseCanonicalStrongMutedStyle() {
+        val style = VyroCutTextPanelTypography.ParameterLabelStyle
+
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
 }
