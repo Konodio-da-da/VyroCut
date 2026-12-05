@@ -1367,12 +1367,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
-    fun stickerMutedSectionLabelsUseCanonicalDesignSystemStyle() {
-        val style = VyroCutStickerPanelTypography.MutedSectionLabelStyle
+    fun stickerAndExportMutedStrongLabelsShareOneCanonicalStyle() {
+        val shared = VyroCutPanelTypography.MutedStrongLabelStyle
 
-        assertEquals(VyroCutPalette.TextMuted, style.color)
-        assertEquals(VyroCutTypography.ToolLabelSp.sp, style.fontSize)
-        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+        assertEquals(shared, VyroCutStickerPanelTypography.MutedSectionLabelStyle)
+        assertEquals(shared, VyroCutExportPanelMetrics.SettingsSectionLabelStyle)
+        assertEquals(VyroCutPalette.TextMuted, shared.color)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, shared.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, shared.fontWeight)
     }
 
 
