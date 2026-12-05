@@ -617,6 +617,13 @@ internal object VyroCutExportPanelMetrics {
     val SettingsSectionLabelStyle = VyroCutPanelTypography.MutedStrongLabelStyle
     val SizeSummaryLabelStyle = SettingsSectionLabelStyle
 
+    /** Primary export summary text uses one compact, emphasized style. */
+    val PrimarySummaryTextStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+        fontWeight = VyroCutTypography.EmphasisWeight,
+    )
+
     val SizeSummaryValueStyle = TextStyle(
         color = VyroCutPalette.TextPrimary,
         fontSize = VyroCutTypography.CaptionSp.sp,
