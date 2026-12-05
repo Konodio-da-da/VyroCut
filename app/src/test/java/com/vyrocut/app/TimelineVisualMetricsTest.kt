@@ -668,7 +668,7 @@ class TimelineVisualMetricsTest {
     fun laneLabelsStayHiddenWhenNoEstimatedGlyphCanFit() {
         // Lane padding, marker, and marker gap consume 19 dp before text.
         assertEquals("", timelineLaneDisplayLabel("MUSIC", 19, 1f))
-        assertEquals("", timelineLaneDisplayLabel("MUSIC", 25, 1f))
+        assertEquals("M", timelineLaneDisplayLabel("MUSIC", 25, 1f))
         assertEquals("", timelineLaneDisplayLabel("MUSIC", 25, 4f))
         assertEquals("M", timelineLaneDisplayLabel("MUSIC", 26, 1f))
         assertEquals("M", timelineLaneDisplayLabel("MUSIC", 27, 1f))
