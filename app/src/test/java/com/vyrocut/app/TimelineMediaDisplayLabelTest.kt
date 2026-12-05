@@ -93,6 +93,34 @@ class TimelineMediaDisplayLabelTest {
         assertEquals(4, timelineVideoClipLabelMaxCharacters(120f, Float.MAX_VALUE))
     }
     @Test
+    fun middleElisionKeepsEmojiZwjFamiliesAsOneDisplayCharacter() {
+        assertEquals(
+            "👨‍👩‍👧‍👦…t",
+            timelineMediaDisplayLabel("👨‍👩‍👧‍👦draft.mp4", maxCharacters = 3),
+        )
+    }
+
+    @Test
+    fun middleElisionKeepsRegionalIndicatorFlagsPaired() {
+        assertEquals(
+            "🇳🇬…",
+            timelineMediaDisplayLabel("🇳🇬project.mp4", maxCharacters = 2),
+        )
+    }
+
+    @Test
+    fun middleElisionKeepsEmojiSkinToneAndVariationSelectorsAttached() {
+        assertEquals(
+            "👍🏽…",
+            timelineMediaDisplayLabel("👍🏽edit.mp4", maxCharacters = 2),
+        )
+        assertEquals(
+            "✈️…",
+            timelineMediaDisplayLabel("✈️edit.mp4", maxCharacters = 2),
+        )
+    }
+
+    @Test
     fun narrowOrCollapsedVideoClipsDoNotForceAnOverflowingLabel() {
         assertEquals(0, timelineVideoClipLabelMaxCharacters(0f, 1f))
         assertEquals(0, timelineVideoClipLabelMaxCharacters(6f, 1f))
