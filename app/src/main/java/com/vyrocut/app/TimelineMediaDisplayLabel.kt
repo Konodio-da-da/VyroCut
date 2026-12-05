@@ -44,10 +44,7 @@ internal fun timelineVideoClipLabelMaxCharacters(
     if (clipWidthDp == 0f) return 0
     val safeWidth = clipWidthDp.takeIf { it.isFinite() && it > 0f }
         ?: return VyroCutTimelineVisualMetrics.VideoClipLabelMinimumCharacters
-    val safeScale = fontScale
-        .takeIf { it.isFinite() && it > 0f }
-        ?.coerceIn(1f, VyroCutAccessibilityMetrics.MaxSupportedFontScale)
-        ?: 1f
+    val safeScale = normalizedAccessibilityFontScale(fontScale)
     val horizontalInsetDp = VyroCutTimelinePanelMetrics.VideoClipContentPaddingDp * 2f
     val availableWidthDp = (safeWidth - horizontalInsetDp).coerceAtLeast(0f)
     val estimatedGlyphWidthDp =
