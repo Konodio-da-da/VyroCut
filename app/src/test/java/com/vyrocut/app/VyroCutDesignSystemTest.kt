@@ -1378,4 +1378,21 @@ class VyroCutDesignSystemTest {
     }
 
 
+    @Test
+    fun timelineVideoClipLabelsUseCanonicalSelectedAndUnselectedStyles() {
+        val regular = VyroCutTimelineClipTypography.VideoLabelStyle
+        val selected = VyroCutTimelineClipTypography.SelectedVideoLabelStyle
+
+        assertEquals(VyroCutPalette.TextPrimary, regular.color)
+        assertEquals(VyroCutTimelineVisualMetrics.ClipLabelFontSp.sp, regular.fontSize)
+        assertEquals(VyroCutTypography.RegularWeight, regular.fontWeight)
+        assertEquals(
+            regular.copy(
+                color = VyroCutPalette.Accent,
+                fontWeight = VyroCutTypography.StrongWeight,
+            ),
+            selected,
+        )
+    }
+
 }
