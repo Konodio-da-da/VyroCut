@@ -66,6 +66,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportPrimarySummaryTextUsesCanonicalEmphasizedTypography() {
+        val style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.EmphasisWeight, style.fontWeight)
+    }
+
+    @Test
     fun exportSettingsSectionLabelsUseCanonicalTypography() {
         val style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)
