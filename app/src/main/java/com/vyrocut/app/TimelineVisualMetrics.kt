@@ -618,9 +618,8 @@ internal fun timelineLaneDisplayLabel(
     // can be one character; the lane's Compose contentDescription retains the
     // complete label for accessibility services.
     val estimatedGlyphWidthDp = estimatedTextWidthDp("M").coerceAtLeast(1.0)
-    val maximumCharacters = (availableTextWidthDp / estimatedGlyphWidthDp)
-        .toInt()
-        .coerceAtLeast(1)
+    val maximumCharacters = (availableTextWidthDp / estimatedGlyphWidthDp).toInt()
+    if (maximumCharacters <= 0) return ""
     return compactLabel.take(maximumCharacters.coerceAtMost(compactLabel.length))
 }
 
