@@ -4849,15 +4849,13 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             Text(
                                 exportUiStage.label,
                                 color = StudioText,
-                                fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = VyroCutTypography.EmphasisWeight,
+                                style = VyroCutExportPanelMetrics.ProgressStageLabelStyle,
                             )
                             Spacer(Modifier.weight(1f))
                             Text(
                                 progressPresentation.percent?.let { "$it%" } ?: progressPresentation.progressLabel,
                                 color = exportProgressStatusColor(exportUiStage),
-                                fontSize = VyroCutTypography.LabelSp.sp,
-                                fontWeight = VyroCutTypography.StrongWeight,
+                                style = VyroCutExportPanelMetrics.ProgressValueStyle,
                             )
                         }
                         val progressPhases = exportProgressPhases(exportUiStage)

@@ -83,6 +83,17 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportProgressLabelsUseCanonicalSizeAndDistinctEmphasis() {
+        val stage = VyroCutExportPanelMetrics.ProgressStageLabelStyle
+        val value = VyroCutExportPanelMetrics.ProgressValueStyle
+
+        assertEquals(VyroCutTypography.LabelSp.sp, stage.fontSize)
+        assertEquals(VyroCutTypography.LabelSp.sp, value.fontSize)
+        assertEquals(VyroCutTypography.EmphasisWeight, stage.fontWeight)
+        assertEquals(VyroCutTypography.StrongWeight, value.fontWeight)
+    }
+
+    @Test
     fun exportSettingsSectionLabelsUseCanonicalTypography() {
         val style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)
