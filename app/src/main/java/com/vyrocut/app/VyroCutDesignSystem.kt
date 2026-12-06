@@ -261,6 +261,7 @@ internal object VyroCutControlMetrics {
     const val ToolIndicatorWidthDp = 18
     const val ToolIndicatorHeightDp = 2
     const val ToolDockHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
+    const val ToolDockItemGapDp = VyroCutSpacing.XSmallDp
     const val ToolDockVerticalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolItemHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolIndicatorCornerDp = 2

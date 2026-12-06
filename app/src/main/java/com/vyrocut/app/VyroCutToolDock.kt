@@ -78,7 +78,7 @@ internal fun VyroCutToolDock(
                 val itemWidthPx = with(density) { itemWidthDp.dp.toPx().roundToInt() }
                     .coerceAtLeast(0)
                 val itemGapPx = with(density) {
-                    VyroCutSpacing.XSmallDp.dp.toPx().roundToInt()
+                    VyroCutControlMetrics.ToolDockItemGapDp.dp.toPx().roundToInt()
                 }.coerceAtLeast(0)
                 val leadingPaddingPx = with(density) {
                     VyroCutControlMetrics.ToolDockHorizontalPaddingDp.dp.toPx().roundToInt()
@@ -112,7 +112,7 @@ internal fun VyroCutToolDock(
                     horizontal = VyroCutControlMetrics.ToolDockHorizontalPaddingDp.dp,
                     vertical = VyroCutControlMetrics.ToolDockVerticalPaddingDp.dp,
                 ),
-            horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp),
+            horizontalArrangement = Arrangement.spacedBy(VyroCutControlMetrics.ToolDockItemGapDp.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             tools.forEach { tool ->

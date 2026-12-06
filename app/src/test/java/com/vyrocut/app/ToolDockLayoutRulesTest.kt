@@ -13,6 +13,12 @@ class ToolDockLayoutRulesTest {
     }
 
     @Test
+    fun toolDockItemGapUsesDedicatedDesignSystemMetric() {
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.ToolDockItemGapDp)
+        assertTrue(VyroCutControlMetrics.ToolDockItemGapDp > 0)
+    }
+
+    @Test
     fun compactWindowReducesDockFootprintWithoutShrinkingTouchTargets() {
         val metrics = toolDockLayoutMetrics(479f, 1f)
 
