@@ -563,15 +563,8 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
 
     val finiteTicks = ticks.asSequence()
         // Project time cannot be negative; reject malformed ticks instead of
-        // formatting them as a misleading zero-time label. With a measured
-        // viewport, also reject ticks beyond its content edge: clamping such a
-        // label to the edge would display the wrong time at that position.
-        .filter {
-            it.timeMs >= 0L &&
-                it.offsetPx.isFinite() &&
-                it.offsetPx >= 0f &&
-                (!contentWidthDp.isFinite() || contentWidthDp <= 0f || it.offsetPx <= contentWidthDp)
-        }
+        // formatting them as a misleading zero-time label.
+        .filter { it.timeMs >= 0L && it.offsetPx.isFinite() && it.offsetPx >= 0f }
         .sortedBy { it.timeMs }
         // Adjacent clip segments can contribute the same project-time tick.
         // Keep one canonical label per timestamp so the ruler never repeats it.
@@ -618,7 +611,14 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
 
     fun positionLabel(tick: TimelineRulerTick): PositionedLabel? {
         val widthDp = labelWidthForTick(tick)
-        if (widthDp <= 0 || widthDp.toFloat() > safeContentWidthDp) return null
+        // Keep the tick's timestamp tied to its actual location. A tick past
+        // the measured content edge must not be clamped onto the edge and
+        // presented as if it occurred there.
+        if (
+            widthDp <= 0 ||
+            widthDp.toFloat() > safeContentWidthDp ||
+            tick.offsetPx > safeContentWidthDp
+        ) return null
         val placement = timelineRulerLabelPlacement(
             tickOffsetDp = tick.offsetPx,
             labelWidthDp = widthDp,
