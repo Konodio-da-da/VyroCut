@@ -549,6 +549,7 @@ class TimelineVisualMetricsTest {
         assertEquals(2, TIMELINE_MEDIA_BADGE_CORNER_RADIUS_DP)
         assertEquals(3, TIMELINE_PLAYHEAD_CAP_OUTER_CORNER_RADIUS_DP)
         assertEquals(4, TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP)
+        assertEquals(4, VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp)
         assertEquals(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP, TIMELINE_TRACK_HEADER_CORNER_RADIUS_DP)
         assertEquals(5, TIMELINE_VIDEO_CLIP_CORNER_RADIUS_DP)
     }
