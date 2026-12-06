@@ -1348,6 +1348,22 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun toolDockSelectedAndInactiveColorsUseCanonicalSemanticTokens() {
+        assertEquals(VyroCutPalette.SurfaceSelected, VyroCutToolDockColors.SelectedItemBackground)
+        assertEquals(VyroCutPalette.AccentSoft, VyroCutToolDockColors.SelectedIconTint)
+        assertEquals(VyroCutPalette.TextMuted, VyroCutToolDockColors.InactiveIconTint)
+        assertEquals(VyroCutPalette.AccentSoft, VyroCutToolDockColors.SelectedIndicatorTint)
+        assertEquals(Color.Transparent, VyroCutToolDockColors.InactiveIndicatorTint)
+
+        assertEquals(VyroCutPalette.SurfaceSelected, toolDockItemBackground(isSelected = true))
+        assertEquals(Color.Transparent, toolDockItemBackground(isSelected = false))
+        assertEquals(VyroCutPalette.AccentSoft, toolDockIconTint(isSelected = true))
+        assertEquals(VyroCutPalette.TextMuted, toolDockIconTint(isSelected = false))
+        assertEquals(VyroCutPalette.AccentSoft, toolDockIndicatorTint(isSelected = true))
+        assertEquals(Color.Transparent, toolDockIndicatorTint(isSelected = false))
+    }
+
+    @Test
     fun editorHeaderAccentTextUsesCanonicalStyles() {
         val navigation = VyroCutEditorHeaderTypography.NavigationStyle
         val projectName = VyroCutEditorHeaderTypography.ProjectNameStyle
