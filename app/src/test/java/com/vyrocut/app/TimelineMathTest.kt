@@ -1355,6 +1355,28 @@ class TimelineMathTest {
     }
 
     @Test
+    fun duplicateProjectTimePrefersMajorTickOverMinorTick() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            // The minor duplicate arrives first, as can happen when adjacent
+            // track segments contribute ticks at the same project time.
+            TimelineRulerTick(5_000L, 50f, false),
+            TimelineRulerTick(5_000L, 50f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L, 10_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 160f,
+                minimumGapDp = 4f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun rulerLabelsKeepOnlyOneLabelWhenTheWholeProjectIsCompressed() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
