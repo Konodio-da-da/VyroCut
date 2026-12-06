@@ -32,7 +32,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.selected
@@ -121,7 +120,7 @@ internal fun VyroCutToolDock(
                 Column(
                     modifier = Modifier
                         .background(
-                            if (isSelected) VyroCutPalette.SurfaceSelected else Color.Transparent,
+                            toolDockItemBackground(isSelected),
                             RoundedCornerShape(VyroCutShapes.ToolItemCornerDp.dp),
                         )
                         .padding(
@@ -147,7 +146,7 @@ internal fun VyroCutToolDock(
                             Icon(
                                 tool.icon,
                                 contentDescription = null,
-                                tint = if (isSelected) VyroCutPalette.AccentSoft else VyroCutPalette.TextMuted,
+                                tint = toolDockIconTint(isSelected),
                                 modifier = Modifier.size(metrics.iconSizeDp.dp),
                             )
                             Spacer(Modifier.height(VyroCutSpacing.XSmallDp.dp))
@@ -171,7 +170,7 @@ internal fun VyroCutToolDock(
                             height = VyroCutControlMetrics.ToolIndicatorHeightDp.dp,
                         )
                             .background(
-                                if (isSelected) VyroCutPalette.AccentSoft else Color.Transparent,
+                                toolDockIndicatorTint(isSelected),
                                 RoundedCornerShape(VyroCutControlMetrics.ToolIndicatorCornerDp.dp),
                             ),
                     )
