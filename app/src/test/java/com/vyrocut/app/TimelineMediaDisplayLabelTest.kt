@@ -130,4 +130,21 @@ class TimelineMediaDisplayLabelTest {
         assertEquals("", timelineMediaDisplayLabel("clip.mp4", maxCharacters = -4))
     }
 
+    @Test
+    fun removesAdditionalCommonProductionMediaExtensions() {
+        val extensions = listOf(
+            "3g2", "amr", "ape", "arw", "asf", "caf", "cr2", "dng",
+            "dsf", "f4v", "m2v", "mka", "mid", "midi", "mxf", "nef",
+            "ogv", "orf", "raf", "raw", "srw", "vob", "wma",
+        )
+
+        extensions.forEach { extension ->
+            assertEquals(
+                "extension .$extension should be hidden from the clip label",
+                "project",
+                timelineMediaDisplayLabel("project.$extension"),
+            )
+        }
+    }
+
 }
