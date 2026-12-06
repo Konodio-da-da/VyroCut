@@ -94,6 +94,17 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportProgressPhaseLabelsUseCanonicalCompactTypography() {
+        val active = VyroCutExportPanelMetrics.ProgressPhaseActiveLabelStyle
+        val inactive = VyroCutExportPanelMetrics.ProgressPhaseInactiveLabelStyle
+
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, active.fontSize)
+        assertEquals(VyroCutTypography.ToolLabelSp.sp, inactive.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, active.fontWeight)
+        assertEquals(VyroCutTypography.MediumWeight, inactive.fontWeight)
+    }
+
+    @Test
     fun exportSettingsSectionLabelsUseCanonicalTypography() {
         val style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)
