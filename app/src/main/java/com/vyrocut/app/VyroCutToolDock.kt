@@ -128,7 +128,7 @@ internal fun VyroCutToolDock(
                         )
                         .padding(
                             horizontal = metrics.itemHorizontalPaddingDp.dp,
-                            vertical = VyroCutSpacing.XSmallDp.dp,
+                            vertical = VyroCutControlMetrics.ToolDockItemVerticalPaddingDp.dp,
                         ),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -152,7 +152,7 @@ internal fun VyroCutToolDock(
                                 tint = toolDockIconTint(isSelected),
                                 modifier = Modifier.size(metrics.iconSizeDp.dp),
                             )
-                            Spacer(Modifier.height(VyroCutSpacing.XSmallDp.dp))
+                            Spacer(Modifier.height(VyroCutControlMetrics.ToolDockIconLabelGapDp.dp))
                             Text(
                                 tool.title,
                                 style = if (isSelected) {
