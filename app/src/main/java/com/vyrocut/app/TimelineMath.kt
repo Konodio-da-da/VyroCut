@@ -561,17 +561,27 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
     // outside its bounds during initial measurement or extreme split-screen.
     if (contentWidthDp == 0f) return emptyList()
 
-    val finiteTicks = ticks.asSequence()
+    val validTicks = ticks.asSequence()
         // Project time cannot be negative; reject malformed ticks instead of
         // formatting them as a misleading zero-time label.
         .filter { it.timeMs >= 0L && it.offsetPx.isFinite() && it.offsetPx >= 0f }
         // Adjacent clip segments can contribute the same project-time tick.
-        // Sort major ticks first within each timestamp so deduplication never
-        // discards the stronger ruler mark in favor of a minor duplicate.
-        .sortedWith(compareBy<TimelineRulerTick> { it.timeMs }.thenByDescending { it.isMajor })
-        .distinctBy { it.timeMs }
+        // Keep the real project endpoint before filtering by viewport so an
+        // out-of-bounds endpoint cannot turn an earlier tick into the endpoint.
+        .sortedWith(
+            compareBy<TimelineRulerTick> { it.timeMs }
+                .thenByDescending { it.isMajor }
+                .thenBy { it.offsetPx },
+        )
         .toList()
-    val lastTick = finiteTicks.lastOrNull()
+    val lastTick = validTicks.lastOrNull()
+    // Filter by measured content before timestamp deduplication. Otherwise an
+    // out-of-bounds duplicate can win the timestamp and hide an in-bounds
+    // duplicate from another adjoining segment.
+    val measuredContentWidthDp = contentWidthDp.takeIf { it.isFinite() && it > 0f }
+    val finiteTicks = validTicks
+        .filter { measuredContentWidthDp == null || it.offsetPx <= measuredContentWidthDp }
+        .distinctBy { it.timeMs }
     val candidates = finiteTicks.filter { it.isMajor || it.timeMs == lastTick?.timeMs }
     if (candidates.isEmpty()) return emptyList()
 
