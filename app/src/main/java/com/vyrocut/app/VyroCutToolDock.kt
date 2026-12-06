@@ -92,6 +92,9 @@ internal fun VyroCutToolDock(
                     viewportWidthPx = viewportWidthPx,
                     itemStartPx = itemStartPx,
                     itemWidthPx = itemWidthPx,
+                    edgeInsetPx = with(density) {
+                        VyroCutControlMetrics.ToolDockSelectedItemEdgeInsetDp.dp.toPx().roundToInt()
+                    }.coerceAtLeast(0),
                 )
                 if (targetScrollPx > scrollState.value && scrollState.maxValue == 0) {
                     val maxScrollPx = snapshotFlow { scrollState.maxValue }
