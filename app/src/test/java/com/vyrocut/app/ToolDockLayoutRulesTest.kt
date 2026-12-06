@@ -206,4 +206,32 @@ class ToolDockLayoutRulesTest {
         )
     }
 
+
+    @Test
+    fun selectedToolDockScrollInsetIsBoundedByHalfTheViewport() {
+        assertEquals(
+            100,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 0,
+                viewportWidthPx = 100,
+                itemStartPx = 150,
+                itemWidthPx = 20,
+                edgeInsetPx = Int.MAX_VALUE,
+            ),
+        )
+    }
+
+    @Test
+    fun negativeSelectedToolDockScrollInsetFallsBackToZero() {
+        assertEquals(
+            70,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 0,
+                viewportWidthPx = 100,
+                itemStartPx = 150,
+                itemWidthPx = 20,
+                edgeInsetPx = -8,
+            ),
+        )
+    }
 }
