@@ -1485,6 +1485,6 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.TextPrimary, style.color)
         assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
         assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
-        assertEquals(0.sp, style.letterSpacing)
+        assertEquals(0f, style.letterSpacing.value)
     }
 }
