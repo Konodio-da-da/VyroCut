@@ -440,9 +440,41 @@ class EditorLayoutRulesTest {
     fun invalidWindowHeightUsesSafeFallback() {
         val expected = editorLayoutMetrics(EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP)
 
-        assertEquals(expected, editorLayoutMetrics(0))
         assertEquals(expected, editorLayoutMetrics(-1))
         assertEquals(expected.previewHeightDp, editorPreviewHeightDp(-1))
+        assertEquals(
+            editorWorkspaceVerticalMetrics(
+                EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP,
+                hasExpandedToolPanel = false,
+            ),
+            editorWorkspaceVerticalMetrics(-1, hasExpandedToolPanel = false),
+        )
+    }
+
+    @Test
+    fun zeroMeasuredWindowHeightProducesZeroPreviewAndWorkspaceViewports() {
+        assertEquals(0, editorLayoutMetrics(0).previewHeightDp)
+        assertEquals(0, editorPreviewHeightDp(0))
+
+        listOf(false, true).forEach { hasExpandedToolPanel ->
+            val metrics = editorWorkspaceVerticalMetrics(
+                windowHeightDp = 0,
+                hasExpandedToolPanel = hasExpandedToolPanel,
+                fontScale = 4f,
+            )
+            assertEquals(0, metrics.timelineViewportMaxHeightDp)
+            assertEquals(0, metrics.toolPanelMaxHeightDp)
+        }
+
+        val expanded = editorWorkspaceVerticalMetrics(0, hasExpandedToolPanel = true)
+        assertEquals(
+            0,
+            editorWorkspacePreviewHeightDp(
+                basePreviewHeightDp = 0,
+                previewHeightReductionDp = expanded.previewHeightReductionDp,
+                hasExpandedToolPanel = true,
+            ),
+        )
     }
 
     @Test
@@ -651,7 +683,7 @@ class EditorLayoutRulesTest {
     @Test
     fun fixedWorkspaceUsesSafeBoundsForShortAndInvalidWindows() {
         val short = editorWorkspaceVerticalMetrics(480, hasExpandedToolPanel = true)
-        val invalid = editorWorkspaceVerticalMetrics(0, hasExpandedToolPanel = false)
+        val invalid = editorWorkspaceVerticalMetrics(-1, hasExpandedToolPanel = false)
 
         assertEquals(81, short.timelineViewportMaxHeightDp)
         assertEquals(96, short.toolPanelMaxHeightDp)

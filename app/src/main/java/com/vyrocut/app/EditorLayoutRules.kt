@@ -69,7 +69,9 @@ internal fun editorLayoutMetrics(
     fontScale: Float = 1f,
     hasPreviewRelinkAction: Boolean = false,
 ): EditorLayoutMetrics {
-    val safeHeight = windowHeightDp.takeIf { it > 0 }
+    // Zero is valid measured geometry during collapse or IME-driven resizing.
+    // Only negative heights use the normal fallback.
+    val safeHeight = windowHeightDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
     // A zero-width window can occur briefly during collapse/resizing.
     // Treat it as real geometry so controls compact or move into overflow;
@@ -330,7 +332,9 @@ internal fun editorWorkspaceVerticalMetrics(
     hasExpandedToolPanel: Boolean,
     fontScale: Float = 1f,
 ): EditorWorkspaceVerticalMetrics {
-    val safeHeight = windowHeightDp.takeIf { it > 0 } ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
+    // A measured zero-height window is valid during collapse/resizing; keep
+    // both scroll viewport caps at zero until the window receives space.
+    val safeHeight = windowHeightDp.takeIf { it >= 0 } ?: EDITOR_LAYOUT_FALLBACK_WINDOW_HEIGHT_DP
     val safeFontScale = safeEditorFontScale(fontScale)
     val timelineFraction = if (hasExpandedToolPanel) {
         VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportFraction
