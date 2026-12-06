@@ -362,6 +362,22 @@ internal object VyroCutEditorTransportTypography {
     )
 }
 
+/** Canonical position/duration styles for the editor's project scrubber. */
+internal object VyroCutEditorScrubberTypography {
+    val PositionStyle = TextStyle(
+        color = VyroCutPalette.AccentSoft,
+        fontSize = VyroCutTimelineRulerMetrics.LabelFontSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+        fontFamily = VyroCutTypography.MonospaceFamily,
+    )
+    val DurationStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTimelineRulerMetrics.LabelFontSp.sp,
+        fontWeight = VyroCutTypography.MediumWeight,
+        fontFamily = VyroCutTypography.MonospaceFamily,
+    )
+}
+
 /**
  * Responsive editor layout thresholds and sizing rules. Keep these values in
  * the shared design system so compact-window and accessibility behaviour can

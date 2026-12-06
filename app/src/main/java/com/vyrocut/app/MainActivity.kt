@@ -4489,17 +4489,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(
                             text = scrubberTimecodes.position,
-                            color = VyroCutPalette.AccentSoft,
-                            fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
-                            fontWeight = VyroCutTypography.StrongWeight,
-                            fontFamily = VyroCutTypography.MonospaceFamily,
+                            style = VyroCutEditorScrubberTypography.PositionStyle,
                         )
                         Text(
                             text = scrubberTimecodes.duration,
-                            color = StudioMuted,
-                            fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp,
-                            fontWeight = VyroCutTypography.MediumWeight,
-                            fontFamily = VyroCutTypography.MonospaceFamily,
+                            style = VyroCutEditorScrubberTypography.DurationStyle,
                         )
                     }
                 }

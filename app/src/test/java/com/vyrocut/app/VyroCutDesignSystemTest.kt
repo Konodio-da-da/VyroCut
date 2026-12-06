@@ -32,6 +32,21 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun editorScrubberTimecodesUseCanonicalDistinctStyles() {
+        val position = VyroCutEditorScrubberTypography.PositionStyle
+        val duration = VyroCutEditorScrubberTypography.DurationStyle
+
+        assertEquals(VyroCutPalette.AccentSoft, position.color)
+        assertEquals(VyroCutPalette.TextMuted, duration.color)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, position.fontSize)
+        assertEquals(position.fontSize, duration.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, position.fontWeight)
+        assertEquals(VyroCutTypography.MediumWeight, duration.fontWeight)
+        assertEquals(FontFamily.Monospace, position.fontFamily)
+        assertEquals(position.fontFamily, duration.fontFamily)
+    }
+
+    @Test
     fun typographyWeightsUseSharedSemanticRoles() {
         assertEquals(FontWeight.Normal, VyroCutTypography.RegularWeight)
         assertEquals(FontWeight.Medium, VyroCutTypography.MediumWeight)
