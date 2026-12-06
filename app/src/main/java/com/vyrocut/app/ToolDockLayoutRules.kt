@@ -71,7 +71,6 @@ internal fun toolDockSelectedItemScrollTargetPx(
     if (viewport == 0 || width == 0) return current
 
     val inset = edgeInsetPx.coerceAtLeast(0).coerceAtMost(viewport / 2)
-    val usableWidth = viewport - 2 * inset
     val itemEnd = start.toLong() + width
     val visibleStart = current.toLong() + inset
     val visibleEnd = current.toLong() + viewport - inset
