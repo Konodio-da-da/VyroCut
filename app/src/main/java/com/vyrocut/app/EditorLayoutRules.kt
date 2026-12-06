@@ -112,6 +112,9 @@ internal fun editorLayoutMetrics(
     val previewHeight = (basePreviewHeight * (1f - fontScalePreviewReduction))
         .roundToInt()
         .coerceAtLeast(minimumPreviewHeight)
+        // A valid short/resized window may be shorter than the usual preview
+        // floor. Never let the preview's minimum exceed the measured window.
+        .coerceAtMost(safeHeight)
 
     val sectionSpacing = when {
         tight -> TIGHT_EDITOR_SECTION_SPACING_DP
@@ -395,11 +398,14 @@ internal fun editorWorkspacePreviewHeightDp(
     previewHeightReductionDp: Int,
     hasExpandedToolPanel: Boolean,
 ): Int {
-    val minimumHeightDp = if (hasExpandedToolPanel) {
+    val requestedMinimumHeightDp = if (hasExpandedToolPanel) {
         VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
     } else {
         MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
     }
+    // The base preview has already been bounded to the measured window.
+    // Scale the normal minimum down only when that window cannot provide it.
+    val minimumHeightDp = requestedMinimumHeightDp.coerceAtMost(basePreviewHeightDp.coerceAtLeast(0))
     val baseHeightDp = basePreviewHeightDp.coerceAtLeast(minimumHeightDp)
     val reductionDp = if (hasExpandedToolPanel) {
         previewHeightReductionDp.coerceAtLeast(0)
