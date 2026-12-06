@@ -1485,6 +1485,9 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.TextPrimary, style.color)
         assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
         assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
-        assertTrue(!style.letterSpacing.isSpecified || style.letterSpacing == 0.sp)
+        assertTrue(
+            style.letterSpacing == androidx.compose.ui.unit.TextUnit.Unspecified ||
+                style.letterSpacing == 0.sp,
+        )
     }
 }
