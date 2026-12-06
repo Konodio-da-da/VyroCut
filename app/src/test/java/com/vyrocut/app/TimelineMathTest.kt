@@ -1377,6 +1377,28 @@ class TimelineMathTest {
     }
 
     @Test
+    fun duplicateTimestampKeepsInBoundsMajorTickWhenEarlierMajorIsOutside() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            // A duplicate from an adjoining segment can carry an offset
+            // outside the viewport even when the same project time is valid.
+            TimelineRulerTick(5_000L, 120f, true),
+            TimelineRulerTick(5_000L, 50f, true),
+            TimelineRulerTick(10_000L, 100f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L, 10_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 100f,
+                minimumGapDp = 4f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun rulerLabelsKeepOnlyOneLabelWhenTheWholeProjectIsCompressed() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
