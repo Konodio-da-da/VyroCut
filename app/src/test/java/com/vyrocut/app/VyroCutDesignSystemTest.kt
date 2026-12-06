@@ -1429,6 +1429,26 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun selectedVideoClipLabelUsesSemanticSurfaceWithReadableContrast() {
+        val selectedSurface = VyroCutPalette.TimelineSelectedVideoClipSurface
+        val selectedLabel = VyroCutTimelineClipTypography.SelectedVideoLabelStyle
+
+        assertEquals(VyroCutPalette.SurfaceSelectedTimeline, selectedSurface)
+        assertEquals(VyroCutPalette.Accent, selectedLabel.color)
+        assertTrue(
+            "Selected video clip label must meet 4.5:1 contrast on its selected surface",
+            contrastRatio(selectedLabel.color!!, selectedSurface) >= 4.5,
+        )
+        assertTrue(
+            "Regular video clip label must meet 4.5:1 contrast on its track surface",
+            contrastRatio(
+                VyroCutTimelineClipTypography.VideoLabelStyle.color!!,
+                VyroCutPalette.SurfaceTimeline,
+            ) >= 4.5,
+        )
+    }
+
+    @Test
     fun editorHelperCaptionStyleUsesCanonicalMutedCaptionTokens() {
         val style = VyroCutEditorHelperTypography.MutedCaptionStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)

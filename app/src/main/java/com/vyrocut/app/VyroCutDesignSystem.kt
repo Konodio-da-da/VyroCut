@@ -23,6 +23,8 @@ internal object VyroCutPalette {
     val SurfaceToolbar = Color(0xFF1B201F)
     val SurfaceSelected = Color(0xFF16483D)
     val SurfaceSelectedTimeline = Color(0xFF1B4239)
+    // Semantic background for the selected video clip and its label.
+    val TimelineSelectedVideoClipSurface = SurfaceSelectedTimeline
     val SurfaceTimeline = Color(0xFF172C28)
     val SurfaceClip = Color(0xFF252A28)
     val SurfaceBadge = Color(0xFF29312E)

@@ -7202,7 +7202,7 @@ private fun TimelineEditorStrip(
                 clips.forEachIndexed { index, clip ->
                     Box(
                         Modifier.width(clipWidths[index].dp).fillMaxHeight()
-                            .background(if (index == selectedIndex) VyroCutPalette.SurfaceSelectedTimeline else VyroCutPalette.SurfaceTimeline, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+                            .background(if (index == selectedIndex) VyroCutPalette.TimelineSelectedVideoClipSurface else VyroCutPalette.SurfaceTimeline, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
                             .border(
                                 width = timelineClipSelectionBorderWidthDp(index == selectedIndex).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
