@@ -6377,7 +6377,7 @@ private fun TimelineStickerSegment(
         Modifier.offset(x = bounds.startOffsetPx.dp)
             .width(bounds.widthPx.dp)
             .fillMaxHeight()
-            .clip(RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+            .clip(RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp))
             .background(VyroCutPalette.SurfaceSelectedTimeline)
             .border(
                 width = timelineOverlaySelectionBorderWidthDp(
@@ -6387,7 +6387,7 @@ private fun TimelineStickerSegment(
                     selectedLayerIndex = if (isSelected) overlayIndex else -1,
                 ).dp,
                 color = VyroCutPalette.TimelineSelectionOutline,
-                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
             )
             .stickerOverlaySegmentDrag(
                 clipIndex = clipIndex,
@@ -6865,7 +6865,7 @@ private fun TimelineEditorStrip(
                             .border(
                                 width = timelineClipSelectionBorderWidthDp(index == selectedIndex).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             ),
                     ) {
                         repeat(textLayerCount) { layerIndex ->
@@ -6873,7 +6873,7 @@ private fun TimelineEditorStrip(
                             Box(
                                 Modifier.fillMaxWidth()
                                     .height(timelineMetrics.textRowHeightDp.dp)
-                                    .background(VyroCutPalette.HeroGradientStart, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+                                    .background(VyroCutPalette.HeroGradientStart, RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp))
                                     .border(
                                         width = if (overlay == null && layerIndex == clip.allTextOverlays.size) {
                                             timelineOverlaySelectionBorderWidthDp(
@@ -6884,7 +6884,7 @@ private fun TimelineEditorStrip(
                                             ).dp
                                         } else VyroCutSpacing.NoneDp.dp,
                                         color = VyroCutPalette.TimelineSelectionOutline,
-                                        shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                        shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                                     )
                                     .clickable {
                                         if (overlay != null || layerIndex == clip.allTextOverlays.size) {
@@ -6913,7 +6913,7 @@ private fun TimelineEditorStrip(
                                             Modifier.offset(x = segment.startOffsetPx.dp)
                                                 .width(segment.widthPx.dp)
                                                 .fillMaxHeight()
-                                                .background(VyroCutPalette.SurfaceSelected, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+                                                .background(VyroCutPalette.SurfaceSelected, RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp))
                                                 .border(
                                                     width = timelineOverlaySelectionBorderWidthDp(
                                                         clipIndex = index,
@@ -6922,7 +6922,7 @@ private fun TimelineEditorStrip(
                                                         selectedLayerIndex = selectedTextLayerIndex,
                                                     ).dp,
                                                     color = VyroCutPalette.TimelineSelectionOutline,
-                                                    shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                                    shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                                                 )
                                                 .padding(horizontal = VyroCutTimelinePanelMetrics.TextOverlaySegmentHorizontalPaddingDp.dp),
                                             contentAlignment = Alignment.CenterStart,
@@ -6977,7 +6977,7 @@ private fun TimelineEditorStrip(
                             .border(
                                 width = timelineClipSelectionBorderWidthDp(index == selectedIndex).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             ),
                     ) {
                         repeat(stickerLayerCount) { layerIndex ->
@@ -6985,7 +6985,7 @@ private fun TimelineEditorStrip(
                             Box(
                                 Modifier.fillMaxWidth()
                                     .height(timelineMetrics.stickerRowHeightDp.dp)
-                                    .background(VyroCutPalette.SurfaceTimeline, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp)),
+                                    .background(VyroCutPalette.SurfaceTimeline, RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp)),
                             ) {
                                 if (overlay == null) {
                                     if (
@@ -7057,12 +7057,12 @@ private fun TimelineEditorStrip(
                             .fillMaxHeight()
                             .background(
                                 VyroCutPalette.SurfaceTimeline,
-                                RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             )
                             .border(
                                 width = timelineClipSelectionBorderWidthDp(index == selectedIndex).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             ),
                     ) {
                         clip.timedEffectSegments
@@ -7104,12 +7104,12 @@ private fun TimelineEditorStrip(
                                                 } else {
                                                     VyroCutPalette.TimelineTimedEffectDisabledFill
                                                 },
-                                                RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                                RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                                             )
                                             .border(
                                                 width = timelineTimedEffectSelectionBorderWidthDp(isSelected).dp,
                                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                                             )
                                             .timedEffectSegmentDrag(
                                                 clipIndex = index,
@@ -7202,11 +7202,11 @@ private fun TimelineEditorStrip(
                 clips.forEachIndexed { index, clip ->
                     Box(
                         Modifier.width(clipWidths[index].dp).fillMaxHeight()
-                            .background(if (index == selectedIndex) VyroCutPalette.TimelineSelectedVideoClipSurface else VyroCutPalette.SurfaceTimeline, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+                            .background(if (index == selectedIndex) VyroCutPalette.TimelineSelectedVideoClipSurface else VyroCutPalette.SurfaceTimeline, RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp))
                             .border(
                                 width = timelineClipSelectionBorderWidthDp(index == selectedIndex).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             )
                             .padding(horizontal = VyroCutTimelinePanelMetrics.AudioSegmentHorizontalPaddingDp.dp),
                         contentAlignment = Alignment.Center
@@ -7264,14 +7264,14 @@ private fun TimelineEditorStrip(
                         Modifier.offset(x = startPx.dp)
                             .width(clipWidthDp.dp)
                             .fillMaxHeight()
-                            .background(laneColor, RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp))
+                            .background(laneColor, RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp))
                             .border(
                                 width = timelineAudioClipSelectionBorderWidthDp(
                                     clipId = trackClip.id,
                                     selectedAudioTrackId = selectedAudioTrackId,
                                 ).dp,
                                 color = VyroCutPalette.TimelineSelectionOutline,
-                                shape = RoundedCornerShape(TIMELINE_TRACK_SEGMENT_CORNER_RADIUS_DP.dp),
+                                shape = RoundedCornerShape(VyroCutTimelineVisualMetrics.TrackSegmentCornerRadiusDp.dp),
                             )
                             .clickable { onSelectAudioTrack(trackClip) }
                             .padding(horizontal = VyroCutTimelinePanelMetrics.AudioSegmentHorizontalPaddingDp.dp),
