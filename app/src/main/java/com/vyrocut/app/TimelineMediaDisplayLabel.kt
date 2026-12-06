@@ -40,6 +40,7 @@ internal fun timelineMediaDisplayLabel(
 internal fun timelineVideoClipLabelMaxCharacters(
     clipWidthDp: Float,
     fontScale: Float,
+    isSelected: Boolean = false,
 ): Int {
     if (clipWidthDp == 0f) return 0
     val safeWidth = clipWidthDp.takeIf { it.isFinite() && it > 0f }
@@ -47,9 +48,14 @@ internal fun timelineVideoClipLabelMaxCharacters(
     val safeScale = normalizedAccessibilityFontScale(fontScale)
     val horizontalInsetDp = VyroCutTimelinePanelMetrics.VideoClipContentPaddingDp * 2f
     val availableWidthDp = (safeWidth - horizontalInsetDp).coerceAtLeast(0f)
+    val glyphWidthFactor = if (isSelected) {
+        VyroCutTimelineVisualMetrics.SelectedVideoClipLabelGlyphWidthFactor
+    } else {
+        VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor
+    }
     val estimatedGlyphWidthDp =
         VyroCutTimelineVisualMetrics.ClipLabelFontSp *
-            VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor *
+            glyphWidthFactor *
             safeScale
     val estimatedCharacters = (availableWidthDp / estimatedGlyphWidthDp).toInt()
 

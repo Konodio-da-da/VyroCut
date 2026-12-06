@@ -1,6 +1,7 @@
 package com.vyrocut.app
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TimelineMediaDisplayLabelTest {
@@ -62,6 +63,21 @@ class TimelineMediaDisplayLabelTest {
             "a\u0301b…f",
             timelineMediaDisplayLabel("a\u0301bcdef.mp4", maxCharacters = 4),
         )
+    }
+
+    @Test
+    fun selectedClipLabelUsesConservativeBudgetForBoldTypography() {
+        val normalAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f)
+        val selectedAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f, isSelected = true)
+        val normalAt320 = timelineVideoClipLabelMaxCharacters(320f, 1f)
+        val selectedAt320 = timelineVideoClipLabelMaxCharacters(320f, 1f, isSelected = true)
+
+        assertEquals(17, normalAt120)
+        assertEquals(16, selectedAt120)
+        assertTrue(selectedAt120 < normalAt120)
+        assertEquals(48, normalAt320)
+        assertEquals(44, selectedAt320)
+        assertTrue(selectedAt320 < normalAt320)
     }
 
     @Test

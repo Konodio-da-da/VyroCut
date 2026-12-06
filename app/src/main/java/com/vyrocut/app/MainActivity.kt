@@ -6776,6 +6776,7 @@ private fun TimelineEditorStrip(
                                 maxCharacters = timelineVideoClipLabelMaxCharacters(
                                     clipWidthDp = clipWidths[index],
                                     fontScale = density.fontScale,
+                                    isSelected = index == selectedIndex,
                                 ),
                             ),
                             modifier = Modifier.semantics {
