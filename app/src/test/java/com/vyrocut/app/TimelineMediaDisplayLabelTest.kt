@@ -167,8 +167,8 @@ class TimelineMediaDisplayLabelTest {
     @Test
     fun regionalIndicatorsArePairedWithoutMergingAdjacentFlags() {
         assertEquals(
-            "🇳🇬…x",
-            timelineMediaDisplayLabel("🇳🇬🇬🇭x.mp4", maxCharacters = 3),
+            "🇳🇬…t",
+            timelineMediaDisplayLabel("🇳🇬🇬🇭project.mp4", maxCharacters = 3),
         )
     }
 
