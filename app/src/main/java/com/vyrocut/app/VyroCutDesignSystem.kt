@@ -262,6 +262,9 @@ internal object VyroCutControlMetrics {
     const val ToolIndicatorHeightDp = 2
     const val ToolDockHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolDockItemGapDp = VyroCutSpacing.XSmallDp
+    // Semantic vertical rhythm inside each tool item.
+    const val ToolDockItemVerticalPaddingDp = VyroCutSpacing.XSmallDp
+    const val ToolDockIconLabelGapDp = VyroCutSpacing.XSmallDp
     // Keep the selected tool away from the horizontal scroll viewport edge.
     const val ToolDockSelectedItemEdgeInsetDp = VyroCutSpacing.SmallDp
     const val ToolDockVerticalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
