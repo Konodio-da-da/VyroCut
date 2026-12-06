@@ -2249,4 +2249,26 @@ class TimelineMathTest {
         assertEquals(TimelineRulerIntervals(250L, 1_000L), timelineRulerIntervalsForZoom(3f))
     }
 
+    @Test
+    fun rulerLabelSelectionIgnoresTicksBeyondMeasuredContentEdge() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 50f, true),
+            // This tick is outside the measured content and must not be
+            // clamped to the right edge where it would show a false time.
+            TimelineRulerTick(10_000L, 110f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 100f,
+                minimumGapDp = 4f,
+            ).map { it.timeMs },
+        )
+    }
+
+
 }
