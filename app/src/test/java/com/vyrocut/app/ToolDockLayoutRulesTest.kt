@@ -234,4 +234,11 @@ class ToolDockLayoutRulesTest {
             ),
         )
     }
+
+
+    @Test
+    fun toolDockItemVerticalRhythmUsesSemanticTokens() {
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.ToolDockItemVerticalPaddingDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.ToolDockIconLabelGapDp)
+    }
 }
