@@ -689,6 +689,15 @@ internal object VyroCutExportPanelMetrics {
         fontSize = VyroCutTypography.LabelSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
     )
+    /** Phase labels retain distinct emphasis while sharing the canonical compact type scale. */
+    val ProgressPhaseActiveLabelStyle = TextStyle(
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
+    val ProgressPhaseInactiveLabelStyle = TextStyle(
+        fontSize = VyroCutTypography.ToolLabelSp.sp,
+        fontWeight = VyroCutTypography.MediumWeight,
+    )
     const val ProgressCardSectionGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseLabelGapDp = 3
