@@ -129,6 +129,40 @@ class ToolDockLayoutRulesTest {
     }
 
     @Test
+    fun selectedToolDockItemKeepsBreathingRoomFromViewportEdges() {
+        assertEquals(
+            142,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 200,
+                viewportWidthPx = 300,
+                itemStartPx = 150,
+                itemWidthPx = 80,
+                edgeInsetPx = 8,
+            ),
+        )
+        assertEquals(
+            208,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 100,
+                viewportWidthPx = 300,
+                itemStartPx = 420,
+                itemWidthPx = 80,
+                edgeInsetPx = 8,
+            ),
+        )
+        assertEquals(
+            100,
+            toolDockSelectedItemScrollTargetPx(
+                currentScrollPx = 100,
+                viewportWidthPx = 300,
+                itemStartPx = 250,
+                itemWidthPx = 80,
+                edgeInsetPx = 8,
+            ),
+        )
+    }
+
+    @Test
     fun selectedToolDockItemKeepsItsLeadingEdgeWhenWiderThanViewport() {
         assertEquals(
             500,
