@@ -147,4 +147,29 @@ class TimelineMediaDisplayLabelTest {
         }
     }
 
+    @Test
+    fun middleElisionKeepsKeycapEmojiSequencesIntact() {
+        assertEquals(
+            "1️⃣…t",
+            timelineMediaDisplayLabel("1️⃣draft.mp4", maxCharacters = 3),
+        )
+    }
+
+    @Test
+    fun middleElisionKeepsEmojiTagFlagsIntact() {
+        val englandFlag = "\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC65\uDB40\uDC6E\uDB40\uDC67\uDB40\uDC7F"
+        assertEquals(
+            "${englandFlag}…t",
+            timelineMediaDisplayLabel("${englandFlag}draft.mp4", maxCharacters = 3),
+        )
+    }
+
+    @Test
+    fun regionalIndicatorsArePairedWithoutMergingAdjacentFlags() {
+        assertEquals(
+            "🇳🇬…x",
+            timelineMediaDisplayLabel("🇳🇬🇬🇭x.mp4", maxCharacters = 3),
+        )
+    }
+
 }
