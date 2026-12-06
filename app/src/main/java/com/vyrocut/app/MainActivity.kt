@@ -4881,11 +4881,10 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                         Text(
                                             phase.label,
                                             color = phaseColor,
-                                            fontSize = VyroCutTypography.ToolLabelSp.sp,
-                                            fontWeight = if (phase.state == ExportProgressPhaseState.ACTIVE) {
-                                                VyroCutTypography.StrongWeight
+                                            style = if (phase.state == ExportProgressPhaseState.ACTIVE) {
+                                                VyroCutExportPanelMetrics.ProgressPhaseActiveLabelStyle
                                             } else {
-                                                VyroCutTypography.MediumWeight
+                                                VyroCutExportPanelMetrics.ProgressPhaseInactiveLabelStyle
                                             },
                                             maxLines = 1,
                                             overflow = TextOverflow.Ellipsis,
