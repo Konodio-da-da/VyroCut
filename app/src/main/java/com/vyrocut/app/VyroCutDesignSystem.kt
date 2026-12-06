@@ -276,6 +276,26 @@ internal object VyroCutToolDockTypography {
     )
 }
 
+/** Semantic tool-dock colors; selected and inactive states keep their existing appearance. */
+internal object VyroCutToolDockColors {
+    val SelectedItemBackground = VyroCutPalette.SurfaceSelected
+    val SelectedIconTint = VyroCutPalette.AccentSoft
+    val InactiveIconTint = VyroCutPalette.TextMuted
+    val SelectedIndicatorTint = VyroCutPalette.AccentSoft
+    val InactiveIndicatorTint = Color.Transparent
+}
+
+internal fun toolDockItemBackground(isSelected: Boolean): Color =
+    if (isSelected) VyroCutToolDockColors.SelectedItemBackground else Color.Transparent
+
+internal fun toolDockIconTint(isSelected: Boolean): Color =
+    if (isSelected) VyroCutToolDockColors.SelectedIconTint
+    else VyroCutToolDockColors.InactiveIconTint
+
+internal fun toolDockIndicatorTint(isSelected: Boolean): Color =
+    if (isSelected) VyroCutToolDockColors.SelectedIndicatorTint
+    else VyroCutToolDockColors.InactiveIndicatorTint
+
 /**
  * Editor header, preview, transport and timeline-control geometry.
  * Values intentionally preserve the current Compose layout while centralizing
