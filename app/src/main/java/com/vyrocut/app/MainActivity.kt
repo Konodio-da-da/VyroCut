@@ -2971,9 +2971,7 @@ private fun VyroCutApp() {
                     ) {
                         Text(
                             if (activeTool == "Ratio") "ASPECT RATIO" else "CANVAS BACKGROUND",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = VyroCutTypography.StrongWeight,
+                            style = VyroCutEditorSectionHeaderTypography.Style,
                         )
                         Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                             if (activeTool == "Ratio") {
@@ -3193,9 +3191,7 @@ private fun VyroCutApp() {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text(
                                         "TIMED EFFECTS",
-                                        color = StudioText,
-                                        fontSize = VyroCutTypography.LabelSp.sp,
-                                        fontWeight = VyroCutTypography.StrongWeight,
+                                        style = VyroCutEditorSectionHeaderTypography.Style,
                                     )
                                     Spacer(Modifier.weight(1f))
                                     Text(
@@ -3914,9 +3910,7 @@ private fun VyroCutApp() {
                     ) {
                         Text(
                             "EXPORT SETTINGS",
-                            color = StudioText,
-                            fontSize = VyroCutTypography.LabelSp.sp,
-                            fontWeight = VyroCutTypography.StrongWeight,
+                            style = VyroCutEditorSectionHeaderTypography.Style,
                         )
 val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canvasBackground)
                 val displayedExportSize = exportCanvasSizeForPreset(

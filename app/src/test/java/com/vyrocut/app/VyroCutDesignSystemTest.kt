@@ -1477,4 +1477,14 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
     }
 
+
+    @Test
+    fun editorSectionHeadingsUseCanonicalAppearanceWithoutExtraTracking() {
+        val style = VyroCutEditorSectionHeaderTypography.Style
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+        assertEquals(0.sp, style.letterSpacing)
+    }
 }

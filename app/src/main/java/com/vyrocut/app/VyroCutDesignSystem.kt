@@ -223,6 +223,17 @@ internal object VyroCutTimelineSectionHeaderMetrics {
     )
 }
 
+/** Exact, untracked editor panel section-heading style shared by compact tool panels. */
+internal object VyroCutEditorSectionHeaderTypography {
+    const val FontSizeSp = VyroCutTypography.LabelSp
+    val Weight = VyroCutTypography.StrongWeight
+    val Style = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = FontSizeSp.sp,
+        fontWeight = Weight,
+    )
+}
+
 /** One bounded accessibility font-scale policy shared by responsive editor surfaces. */
 internal object VyroCutAccessibilityMetrics {
     const val MaxSupportedFontScale = 4f
