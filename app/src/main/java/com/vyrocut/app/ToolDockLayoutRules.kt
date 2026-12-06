@@ -62,6 +62,7 @@ internal fun toolDockSelectedItemScrollTargetPx(
     viewportWidthPx: Int,
     itemStartPx: Int,
     itemWidthPx: Int,
+    edgeInsetPx: Int = 0,
 ): Int {
     val current = currentScrollPx.coerceAtLeast(0)
     val viewport = viewportWidthPx.coerceAtLeast(0)
@@ -69,18 +70,18 @@ internal fun toolDockSelectedItemScrollTargetPx(
     val width = itemWidthPx.coerceAtLeast(0)
     if (viewport == 0 || width == 0) return current
 
+    val inset = edgeInsetPx.coerceAtLeast(0).coerceAtMost(viewport / 2)
+    val usableWidth = viewport - 2 * inset
     val itemEnd = start.toLong() + width
-    val visibleEnd = current.toLong() + viewport
-    return when {
-        start < current -> start
-        width >= viewport -> start
-        itemEnd > visibleEnd ->
-            (itemEnd - viewport)
-                .coerceAtLeast(0L)
-                .coerceAtMost(Int.MAX_VALUE.toLong())
-                .toInt()
-        else -> current
+    val visibleStart = current.toLong() + inset
+    val visibleEnd = current.toLong() + viewport - inset
+    val target = when {
+        width.toLong() + 2L * inset >= viewport -> start.toLong() - inset
+        start.toLong() < visibleStart -> start.toLong() - inset
+        itemEnd > visibleEnd -> itemEnd - (viewport - inset)
+        else -> current.toLong()
     }
+    return target.coerceAtLeast(0L).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 }
 
 /** Tapping the open tool closes its contextual panel; tapping another tool switches panels. */
