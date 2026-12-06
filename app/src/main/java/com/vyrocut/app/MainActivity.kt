@@ -3969,7 +3969,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                         .apply()
                                 },
                                 enabled = !isExporting && !isReadingMedia,
-                                label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                                label = { Text(preset.label, style = VyroCutExportPanelMetrics.PresetChipLabelStyle) },
                             )
                         }
                     }
@@ -3996,7 +3996,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                     .apply()
                             },
                             enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                            label = { Text(preset.label, style = VyroCutExportPanelMetrics.PresetChipLabelStyle) },
                         )
                     }
                 }
@@ -4022,7 +4022,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                     .apply()
                             },
                             enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                            label = { Text(preset.label, style = VyroCutExportPanelMetrics.PresetChipLabelStyle) },
                         )
                     }
                 }
@@ -4048,7 +4048,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                                     .apply()
                             },
                             enabled = !isExporting && !isReadingMedia,
-                            label = { Text(preset.label, fontSize = VyroCutTypography.CaptionSp.sp) },
+                            label = { Text(preset.label, style = VyroCutExportPanelMetrics.PresetChipLabelStyle) },
                         )
                     }
                 }

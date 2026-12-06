@@ -676,6 +676,8 @@ internal object VyroCutExportPanelMetrics {
     const val SettingsRowGapDp = VyroCutSpacing.SmallDp
     const val SizeSummaryGapDp = VyroCutSpacing.XXSmallDp
     const val PresetChipGapDp = VyroCutSpacing.CompactGapDp
+    /** Preset labels inherit Material colors/weight while sharing the compact caption size. */
+    val PresetChipLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
     const val ProgressCardSectionGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseGapDp = VyroCutSpacing.SmallDp
     const val ProgressPhaseLabelGapDp = 3

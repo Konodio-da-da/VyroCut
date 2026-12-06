@@ -75,6 +75,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportPresetChipLabelsUseCanonicalCaptionStyle() {
+        assertEquals(
+            VyroCutTypography.CaptionSp.sp,
+            VyroCutExportPanelMetrics.PresetChipLabelStyle.fontSize,
+        )
+    }
+
+    @Test
     fun exportSettingsSectionLabelsUseCanonicalTypography() {
         val style = VyroCutExportPanelMetrics.SettingsSectionLabelStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)
