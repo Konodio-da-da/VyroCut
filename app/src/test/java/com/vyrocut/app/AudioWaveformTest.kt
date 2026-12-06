@@ -332,6 +332,23 @@ class AudioWaveformTest {
     }
 
     @Test
+    fun waveformStrokeNeverExceedsItsBucketAtNarrowWidths() {
+        assertEquals(0.5f, audioWaveformBarStrokeWidthPx(0.5f, 0.58f, 3f, 9f)!!, 0f)
+        assertEquals(2f, audioWaveformBarStrokeWidthPx(2f, 0.58f, 3f, 9f)!!, 0f)
+        assertEquals(5.8f, audioWaveformBarStrokeWidthPx(10f, 0.58f, 3f, 9f)!!, 0.0001f)
+        assertEquals(9f, audioWaveformBarStrokeWidthPx(100f, 0.58f, 3f, 9f)!!, 0f)
+    }
+
+    @Test
+    fun waveformStrokeWidthRejectsInvalidGeometryAndStyleValues() {
+        assertNull(audioWaveformBarStrokeWidthPx(0f, 0.58f, 1f, 3f))
+        assertNull(audioWaveformBarStrokeWidthPx(Float.NaN, 0.58f, 1f, 3f))
+        assertNull(audioWaveformBarStrokeWidthPx(10f, Float.NaN, 1f, 3f))
+        assertNull(audioWaveformBarStrokeWidthPx(10f, 0.58f, 0f, 3f))
+        assertNull(audioWaveformBarStrokeWidthPx(10f, 0.58f, 4f, 3f))
+    }
+
+    @Test
     fun waveformBarsScalePositivePeaksAndRespectCanvasBounds() {
         assertEquals(26.42006f, audioWaveformBarHalfHeightPx(0.5f, 100f, 1f)!!, 0.0001f)
         assertEquals(46f, audioWaveformBarHalfHeightPx(2f, 100f, 1f)!!, 0.0001f)

@@ -508,6 +508,29 @@ internal fun audioWaveformDisplayBarLimit(
 }
 
 /**
+ * Keeps rounded waveform strokes inside their display bucket.
+ * The minimum stroke is a readability target, not permission to bleed into
+ * adjacent clip pixels when a very narrow viewport or high density makes a
+ * bucket smaller than that minimum.
+ */
+internal fun audioWaveformBarStrokeWidthPx(
+    bucketWidthPx: Float,
+    strokeWidthRatio: Float,
+    minimumStrokeWidthPx: Float,
+    maximumStrokeWidthPx: Float,
+): Float? {
+    if (!bucketWidthPx.isFinite() || bucketWidthPx <= 0f ||
+        !strokeWidthRatio.isFinite() || strokeWidthRatio <= 0f ||
+        !minimumStrokeWidthPx.isFinite() || minimumStrokeWidthPx <= 0f ||
+        !maximumStrokeWidthPx.isFinite() || maximumStrokeWidthPx < minimumStrokeWidthPx
+    ) return null
+
+    return (bucketWidthPx * strokeWidthRatio)
+        .coerceIn(minimumStrokeWidthPx, maximumStrokeWidthPx)
+        .coerceAtMost(bucketWidthPx)
+}
+
+/**
  * Reduces waveform density for narrow clips by merging adjacent source buckets.
  * Each display bucket keeps its strongest source peak, so short transients remain visible.
  * Cached source amplitudes and the audio signal are never modified.
@@ -557,10 +580,12 @@ internal fun AudioWaveformStrip(
         if (displayAmplitudes.isEmpty()) return@Canvas
 
         val bucketWidth = size.width / displayAmplitudes.size.toFloat()
-        val strokeWidth = (bucketWidth * VyroCutWaveformMetrics.StripStrokeWidthRatio).coerceIn(
-            VyroCutWaveformMetrics.StripMinimumStrokeWidthDp.dp.toPx(),
-            VyroCutWaveformMetrics.StripMaximumStrokeWidthDp.dp.toPx(),
-        )
+        val strokeWidth = audioWaveformBarStrokeWidthPx(
+            bucketWidthPx = bucketWidth,
+            strokeWidthRatio = VyroCutWaveformMetrics.StripStrokeWidthRatio,
+            minimumStrokeWidthPx = VyroCutWaveformMetrics.StripMinimumStrokeWidthDp.dp.toPx(),
+            maximumStrokeWidthPx = VyroCutWaveformMetrics.StripMaximumStrokeWidthDp.dp.toPx(),
+        ) ?: return@Canvas
         displayAmplitudes.forEachIndexed { index, amplitude ->
             val halfHeight = audioWaveformBarHalfHeightPx(
                 amplitude = amplitude,
