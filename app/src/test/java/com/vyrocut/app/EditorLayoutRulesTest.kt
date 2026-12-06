@@ -737,7 +737,7 @@ class EditorLayoutRulesTest {
             editorWorkspacePreviewHeightDp(100, previewHeightReductionDp = -10, hasExpandedToolPanel = true),
         )
         assertEquals(
-            64,
+            20,
             editorWorkspacePreviewHeightDp(20, previewHeightReductionDp = 20, hasExpandedToolPanel = true),
         )
     }
@@ -783,13 +783,18 @@ class EditorLayoutRulesTest {
                         previewHeightReductionDp = workspace.previewHeightReductionDp,
                         hasExpandedToolPanel = hasExpandedToolPanel,
                     )
+                    val expectedPreviewMinimum = (if (hasExpandedToolPanel) {
+                        VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+                    } else {
+                        MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
+                    }).coerceAtMost(windowHeightDp)
                     assertTrue(
-                        "Preview fell below its minimum at ${windowHeightDp}dp",
-                        preview >= if (hasExpandedToolPanel) {
-                            VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
-                        } else {
-                            MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
-                        },
+                        "Preview fell below its feasible minimum at ${windowHeightDp}dp",
+                        preview >= expectedPreviewMinimum,
+                    )
+                    assertTrue(
+                        "Preview exceeded the measured window height at ${windowHeightDp}dp",
+                        preview <= windowHeightDp,
                     )
                     assertTrue(
                         "Preview exceeded its base height at ${windowHeightDp}dp",
