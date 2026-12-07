@@ -340,6 +340,12 @@ internal object VyroCutEditorChromeMetrics {
     const val RelinkButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
 }
 
+/** Semantic icon tints for the editor header's brand and save actions. */
+internal object VyroCutEditorHeaderIconColors {
+    val BrandIconTint = VyroCutPalette.Accent
+    val SaveActionIconTint = VyroCutPalette.Accent
+}
+
 /** Accent text treatments used by editor project navigation and project selection. */
 internal object VyroCutEditorHeaderTypography {
     val NavigationStyle = TextStyle(
