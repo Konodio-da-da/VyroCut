@@ -377,7 +377,8 @@ internal fun editorWorkspaceVerticalMetrics(
             minimumHeightDp = VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
             maximumHeightDp = toolPanelViewportMaxHeightDp,
         ),
-        previewHeightReductionDp = if (hasExpandedToolPanel) {
+        // A collapsed zero-height window cannot yield preview space.
+        previewHeightReductionDp = if (hasExpandedToolPanel && safeHeight > 0) {
             (safeHeight * VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction)
                 .roundToInt()
                 .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)

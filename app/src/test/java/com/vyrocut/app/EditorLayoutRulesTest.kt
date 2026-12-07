@@ -467,6 +467,7 @@ class EditorLayoutRulesTest {
         }
 
         val expanded = editorWorkspaceVerticalMetrics(0, hasExpandedToolPanel = true)
+        assertEquals(0, expanded.previewHeightReductionDp)
         assertEquals(
             0,
             editorWorkspacePreviewHeightDp(
