@@ -53,7 +53,7 @@ internal fun VyroCutEditorHeader(
         Icon(
             Icons.Default.Movie,
             contentDescription = null,
-            tint = VyroCutPalette.Accent,
+            tint = VyroCutEditorHeaderIconColors.BrandIconTint,
             modifier = Modifier.size(VyroCutEditorChromeMetrics.BrandIconSizeDp.dp),
         )
         if (editorHeaderShowsBrandTitle(availableWidthDp, fontScale)) {
@@ -86,7 +86,7 @@ internal fun VyroCutEditorHeader(
             Icon(
                 Icons.Default.Save,
                 contentDescription = "Save project",
-                tint = VyroCutPalette.Accent,
+                tint = VyroCutEditorHeaderIconColors.SaveActionIconTint,
             )
         }
     }
