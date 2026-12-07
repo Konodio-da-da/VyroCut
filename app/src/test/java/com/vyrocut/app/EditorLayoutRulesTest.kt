@@ -940,4 +940,66 @@ class EditorLayoutRulesTest {
             }
         }
     }
+
+    @Test
+    fun workspaceViewportAndPreviewBudgetsStayWithinMeasuredWindowAcrossResizes() {
+        val windowHeights = listOf(0, 1, 24, 120, 320, 480, 640, 900, 1_080, 2_000)
+        val windowWidths = listOf(0, 160, 320, 600, 1_200)
+        val fontScales = listOf(
+            0.5f,
+            1f,
+            1.5f,
+            2f,
+            4f,
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.MAX_VALUE,
+        )
+
+        for (height in windowHeights) {
+            for (width in windowWidths) {
+                for (fontScale in fontScales) {
+                    for (expandedToolPanel in listOf(false, true)) {
+                        val layout = editorLayoutMetrics(
+                            windowHeightDp = height,
+                            windowWidthDp = width,
+                            fontScale = fontScale,
+                        )
+                        val workspace = editorWorkspaceVerticalMetrics(
+                            windowHeightDp = height,
+                            hasExpandedToolPanel = expandedToolPanel,
+                            fontScale = fontScale,
+                        )
+                        val previewAfterToolPanel = editorWorkspacePreviewHeightDp(
+                            basePreviewHeightDp = layout.previewHeightDp,
+                            previewHeightReductionDp = workspace.previewHeightReductionDp,
+                            hasExpandedToolPanel = expandedToolPanel,
+                        )
+
+                        assertTrue("Preview exceeds measured height=$height", layout.previewHeightDp in 0..height)
+                        assertTrue(
+                            "Timeline viewport exceeds measured height=$height",
+                            workspace.timelineViewportMaxHeightDp in 0..height,
+                        )
+                        assertTrue(
+                            "Tool viewport exceeds measured height=$height",
+                            workspace.toolPanelMaxHeightDp in 0..height,
+                        )
+                        assertTrue(
+                            "Reduced preview exceeds its base height=$height",
+                            previewAfterToolPanel in 0..layout.previewHeightDp,
+                        )
+                        assertEquals(
+                            if (expandedToolPanel) {
+                                EditorWorkspacePrimaryScrollableRegion.TOOL_PANEL
+                            } else {
+                                EditorWorkspacePrimaryScrollableRegion.TIMELINE
+                            },
+                            workspace.primaryScrollableRegion,
+                        )
+                    }
+                }
+            }
+        }
+    }
 }
