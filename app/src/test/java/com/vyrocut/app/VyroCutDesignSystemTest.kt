@@ -6,8 +6,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.Density
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -1431,10 +1431,10 @@ class VyroCutDesignSystemTest {
     fun editorProjectNavigationButtonsUseOneCanonicalPaddingValue() {
         val padding = VyroCutEditorChromeMetrics.ProjectNavigationButtonContentPadding
 
-        assertEquals(4.dp, padding.calculateLeft(Density(1f)))
-        assertEquals(4.dp, padding.calculateRight(Density(1f)))
-        assertEquals(0.dp, padding.calculateTop(Density(1f)))
-        assertEquals(0.dp, padding.calculateBottom(Density(1f)))
+        assertEquals(4.dp, padding.calculateLeftPadding(LayoutDirection.Ltr))
+        assertEquals(4.dp, padding.calculateRightPadding(LayoutDirection.Ltr))
+        assertEquals(0.dp, padding.calculateTopPadding())
+        assertEquals(0.dp, padding.calculateBottomPadding())
         assertEquals(
             VyroCutSpacing.XSmallDp,
             VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp,
