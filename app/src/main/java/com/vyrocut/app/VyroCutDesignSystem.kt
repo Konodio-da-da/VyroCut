@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -323,6 +324,11 @@ internal fun toolDockIndicatorTint(isSelected: Boolean): Color =
 internal object VyroCutEditorChromeMetrics {
     const val HorizontalContentPaddingDp = VyroCutInsets.StandardHorizontalDp
     const val ProjectNavigationButtonHorizontalPaddingDp = VyroCutSpacing.XSmallDp
+    const val ProjectNavigationButtonVerticalPaddingDp = VyroCutSpacing.NoneDp
+    val ProjectNavigationButtonContentPadding = PaddingValues(
+        horizontal = ProjectNavigationButtonHorizontalPaddingDp.dp,
+        vertical = ProjectNavigationButtonVerticalPaddingDp.dp,
+    )
     const val TimelineZoomButtonHorizontalPaddingDp = ProjectNavigationButtonHorizontalPaddingDp
     const val BrandIconSizeDp = 28
     const val SaveActionIconSizeDp = 24
