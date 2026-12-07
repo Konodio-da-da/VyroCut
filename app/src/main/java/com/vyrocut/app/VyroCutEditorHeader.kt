@@ -59,9 +59,7 @@ internal fun VyroCutEditorHeader(
         if (editorHeaderShowsBrandTitle(availableWidthDp, fontScale)) {
             Text(
                 "VyroCut",
-                color = VyroCutPalette.TextPrimary,
-                fontSize = VyroCutTypography.BrandSp.sp,
-                fontWeight = VyroCutTypography.StrongWeight,
+                style = VyroCutEditorHeaderTypography.BrandTitleStyle,
                 modifier = Modifier.padding(
                     start = VyroCutEditorChromeMetrics.BrandTitleStartPaddingDp.dp,
                 ),
