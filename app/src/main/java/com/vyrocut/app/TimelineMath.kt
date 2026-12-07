@@ -295,6 +295,16 @@ internal fun timelineRulerAccessibilityLabel(milliseconds: Long): String {
 }
 
 /**
+ * Gives the single visible timeline playhead a useful, current project-time
+ * description. Reuses the ruler's spoken units so both affordances agree.
+ */
+internal fun timelinePlayheadAccessibilityLabel(milliseconds: Long): String {
+    val spokenTime = timelineRulerAccessibilityLabel(milliseconds)
+        .removePrefix("Timeline time, ")
+    return "Timeline playhead, $spokenTime"
+}
+
+/**
  * Formats ruler labels as mm:ss for short projects and h:mm:ss once the
  * project reaches an hour. Clip badges keep their existing compact mm:ss
  * format; only the shared project-time ruler uses the hour-aware form.
