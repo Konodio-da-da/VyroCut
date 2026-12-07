@@ -1633,4 +1633,33 @@ class VyroCutDesignSystemTest {
                 style.letterSpacing == 0.sp,
         )
     }
+
+    @Test
+    fun toolDockStateSelectorsResolveCanonicalSemanticTokens() {
+        assertEquals(
+            VyroCutToolDockColors.SelectedItemBackground,
+            toolDockItemBackground(isSelected = true),
+        )
+        assertEquals(
+            Color.Transparent,
+            toolDockItemBackground(isSelected = false),
+        )
+        assertEquals(
+            VyroCutToolDockColors.SelectedIconTint,
+            toolDockIconTint(isSelected = true),
+        )
+        assertEquals(
+            VyroCutToolDockColors.InactiveIconTint,
+            toolDockIconTint(isSelected = false),
+        )
+        assertEquals(
+            VyroCutToolDockColors.SelectedIndicatorTint,
+            toolDockIndicatorTint(isSelected = true),
+        )
+        assertEquals(
+            VyroCutToolDockColors.InactiveIndicatorTint,
+            toolDockIndicatorTint(isSelected = false),
+        )
+    }
+
 }
