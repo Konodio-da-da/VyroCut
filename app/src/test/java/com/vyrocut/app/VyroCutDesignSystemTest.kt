@@ -1420,6 +1420,23 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun toolDockLabelsMeetNormalTextContrastInBothSelectionStates() {
+        val inactiveLabel = VyroCutToolDockTypography.LabelStyle
+        val selectedLabel = VyroCutToolDockTypography.SelectedLabelStyle
+
+        assertEquals(VyroCutPalette.TextMuted, inactiveLabel.color)
+        assertEquals(VyroCutPalette.AccentSoft, selectedLabel.color)
+        assertTrue(
+            "Inactive tool label must meet 4.5:1 contrast on the toolbar",
+            contrastRatio(inactiveLabel.color!!, VyroCutPalette.SurfaceToolbar) >= 4.5,
+        )
+        assertTrue(
+            "Selected tool label must meet 4.5:1 contrast on its selected surface",
+            contrastRatio(selectedLabel.color!!, VyroCutToolDockColors.SelectedItemBackground) >= 4.5,
+        )
+    }
+
+    @Test
     fun editorHeaderBrandAndSaveIconsUseSemanticAccentTokens() {
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.BrandIconTint)
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
