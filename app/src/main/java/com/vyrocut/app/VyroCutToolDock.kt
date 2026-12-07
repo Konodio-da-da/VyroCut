@@ -120,10 +120,11 @@ internal fun VyroCutToolDock(
         ) {
             tools.forEach { tool ->
                 val isSelected = activeTool == tool.title
+                val visualStyle = toolDockItemVisualStyle(isSelected)
                 Column(
                     modifier = Modifier
                         .background(
-                            toolDockItemBackground(isSelected),
+                            visualStyle.background,
                             RoundedCornerShape(VyroCutShapes.ToolItemCornerDp.dp),
                         )
                         .padding(
@@ -149,17 +150,13 @@ internal fun VyroCutToolDock(
                             Icon(
                                 tool.icon,
                                 contentDescription = null,
-                                tint = toolDockIconTint(isSelected),
+                                tint = visualStyle.iconTint,
                                 modifier = Modifier.size(metrics.iconSizeDp.dp),
                             )
                             Spacer(Modifier.height(VyroCutControlMetrics.ToolDockIconLabelGapDp.dp))
                             Text(
                                 tool.title,
-                                style = if (isSelected) {
-                                    VyroCutToolDockTypography.SelectedLabelStyle
-                                } else {
-                                    VyroCutToolDockTypography.LabelStyle
-                                },
+                                style = visualStyle.labelStyle,
                                 maxLines = 1,
                                 softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
@@ -173,7 +170,7 @@ internal fun VyroCutToolDock(
                             height = VyroCutControlMetrics.ToolIndicatorHeightDp.dp,
                         )
                             .background(
-                                toolDockIndicatorTint(isSelected),
+                                visualStyle.indicatorTint,
                                 RoundedCornerShape(VyroCutControlMetrics.ToolIndicatorCornerDp.dp),
                             ),
                     )

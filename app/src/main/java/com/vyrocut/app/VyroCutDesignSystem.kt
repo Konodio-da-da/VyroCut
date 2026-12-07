@@ -306,16 +306,33 @@ internal object VyroCutToolDockColors {
     val InactiveIndicatorTint = Color.Transparent
 }
 
-internal fun toolDockItemBackground(isSelected: Boolean): Color =
-    if (isSelected) VyroCutToolDockColors.SelectedItemBackground else Color.Transparent
+/**
+ * Resolve the dock's complete visual state together so background, icon,
+ * label and indicator cannot drift across separate selected-state helpers.
+ */
+internal data class ToolDockItemVisualStyle(
+    val background: Color,
+    val iconTint: Color,
+    val labelStyle: TextStyle,
+    val indicatorTint: Color,
+)
 
-internal fun toolDockIconTint(isSelected: Boolean): Color =
-    if (isSelected) VyroCutToolDockColors.SelectedIconTint
-    else VyroCutToolDockColors.InactiveIconTint
-
-internal fun toolDockIndicatorTint(isSelected: Boolean): Color =
-    if (isSelected) VyroCutToolDockColors.SelectedIndicatorTint
-    else VyroCutToolDockColors.InactiveIndicatorTint
+internal fun toolDockItemVisualStyle(isSelected: Boolean): ToolDockItemVisualStyle =
+    if (isSelected) {
+        ToolDockItemVisualStyle(
+            background = VyroCutToolDockColors.SelectedItemBackground,
+            iconTint = VyroCutToolDockColors.SelectedIconTint,
+            labelStyle = VyroCutToolDockTypography.SelectedLabelStyle,
+            indicatorTint = VyroCutToolDockColors.SelectedIndicatorTint,
+        )
+    } else {
+        ToolDockItemVisualStyle(
+            background = Color.Transparent,
+            iconTint = VyroCutToolDockColors.InactiveIconTint,
+            labelStyle = VyroCutToolDockTypography.LabelStyle,
+            indicatorTint = VyroCutToolDockColors.InactiveIndicatorTint,
+        )
+    }
 
 /**
  * Editor header, preview, transport and timeline-control geometry.

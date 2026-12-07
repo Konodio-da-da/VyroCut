@@ -1418,18 +1418,23 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.AccentSoft, VyroCutToolDockColors.SelectedIndicatorTint)
         assertEquals(Color.Transparent, VyroCutToolDockColors.InactiveIndicatorTint)
 
-        assertEquals(VyroCutPalette.SurfaceSelected, toolDockItemBackground(isSelected = true))
-        assertEquals(Color.Transparent, toolDockItemBackground(isSelected = false))
-        assertEquals(VyroCutPalette.AccentSoft, toolDockIconTint(isSelected = true))
-        assertEquals(VyroCutPalette.TextMuted, toolDockIconTint(isSelected = false))
-        assertEquals(VyroCutPalette.AccentSoft, toolDockIndicatorTint(isSelected = true))
-        assertEquals(Color.Transparent, toolDockIndicatorTint(isSelected = false))
+        val selected = toolDockItemVisualStyle(isSelected = true)
+        val inactive = toolDockItemVisualStyle(isSelected = false)
+        assertEquals(VyroCutPalette.SurfaceSelected, selected.background)
+        assertEquals(Color.Transparent, inactive.background)
+        assertEquals(VyroCutPalette.AccentSoft, selected.iconTint)
+        assertEquals(VyroCutPalette.TextMuted, inactive.iconTint)
+        assertEquals(VyroCutPalette.AccentSoft, selected.indicatorTint)
+        assertEquals(Color.Transparent, inactive.indicatorTint)
+        assertEquals(VyroCutToolDockTypography.SelectedLabelStyle, selected.labelStyle)
+        assertEquals(VyroCutToolDockTypography.LabelStyle, inactive.labelStyle)
     }
 
     @Test
     fun toolDockLabelsMeetNormalTextContrastInBothSelectionStates() {
-        val inactiveLabel = VyroCutToolDockTypography.LabelStyle
-        val selectedLabel = VyroCutToolDockTypography.SelectedLabelStyle
+        val inactiveLabel = toolDockItemVisualStyle(isSelected = false).labelStyle
+        val selectedStyle = toolDockItemVisualStyle(isSelected = true)
+        val selectedLabel = selectedStyle.labelStyle
 
         assertEquals(VyroCutPalette.TextMuted, inactiveLabel.color)
         assertEquals(VyroCutPalette.AccentSoft, selectedLabel.color)
@@ -1439,24 +1444,22 @@ class VyroCutDesignSystemTest {
         )
         assertTrue(
             "Selected tool label must meet 4.5:1 contrast on its selected surface",
-            contrastRatio(selectedLabel.color!!, VyroCutToolDockColors.SelectedItemBackground) >= 4.5,
+            contrastRatio(selectedLabel.color!!, selectedStyle.background) >= 4.5,
         )
     }
 
     @Test
     fun toolDockIconTintsMeetContrastOnTheirActualItemSurfaces() {
-        val selectedBackground = VyroCutToolDockColors.SelectedItemBackground
-        val inactiveBackground = VyroCutPalette.SurfaceToolbar
-        val selectedIcon = VyroCutToolDockColors.SelectedIconTint
-        val inactiveIcon = VyroCutToolDockColors.InactiveIconTint
+        val selected = toolDockItemVisualStyle(isSelected = true)
+        val inactive = toolDockItemVisualStyle(isSelected = false)
 
         assertTrue(
             "Selected tool icon must meet 3:1 contrast on the selected item surface",
-            contrastRatio(selectedIcon, selectedBackground) >= 3.0,
+            contrastRatio(selected.iconTint, selected.background) >= 3.0,
         )
         assertTrue(
             "Inactive tool icon must meet 3:1 contrast on the toolbar surface",
-            contrastRatio(inactiveIcon, inactiveBackground) >= 3.0,
+            contrastRatio(inactive.iconTint, VyroCutPalette.SurfaceToolbar) >= 3.0,
         )
     }
 
@@ -1635,31 +1638,19 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
-    fun toolDockStateSelectorsResolveCanonicalSemanticTokens() {
-        assertEquals(
-            VyroCutToolDockColors.SelectedItemBackground,
-            toolDockItemBackground(isSelected = true),
-        )
-        assertEquals(
-            Color.Transparent,
-            toolDockItemBackground(isSelected = false),
-        )
-        assertEquals(
-            VyroCutToolDockColors.SelectedIconTint,
-            toolDockIconTint(isSelected = true),
-        )
-        assertEquals(
-            VyroCutToolDockColors.InactiveIconTint,
-            toolDockIconTint(isSelected = false),
-        )
-        assertEquals(
-            VyroCutToolDockColors.SelectedIndicatorTint,
-            toolDockIndicatorTint(isSelected = true),
-        )
-        assertEquals(
-            VyroCutToolDockColors.InactiveIndicatorTint,
-            toolDockIndicatorTint(isSelected = false),
-        )
+    fun toolDockVisualStateResolvesAllSelectedAndInactiveTokensTogether() {
+        val selected = toolDockItemVisualStyle(isSelected = true)
+        val inactive = toolDockItemVisualStyle(isSelected = false)
+
+        assertEquals(VyroCutToolDockColors.SelectedItemBackground, selected.background)
+        assertEquals(VyroCutToolDockColors.SelectedIconTint, selected.iconTint)
+        assertEquals(VyroCutToolDockTypography.SelectedLabelStyle, selected.labelStyle)
+        assertEquals(VyroCutToolDockColors.SelectedIndicatorTint, selected.indicatorTint)
+
+        assertEquals(Color.Transparent, inactive.background)
+        assertEquals(VyroCutToolDockColors.InactiveIconTint, inactive.iconTint)
+        assertEquals(VyroCutToolDockTypography.LabelStyle, inactive.labelStyle)
+        assertEquals(VyroCutToolDockColors.InactiveIndicatorTint, inactive.indicatorTint)
     }
 
 }
