@@ -82,7 +82,10 @@ internal fun VyroCutEditorHeader(
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        IconButton(onClick = onSave) {
+        IconButton(
+            modifier = Modifier.size(VyroCutControlMetrics.MinimumTouchTargetDp.dp),
+            onClick = onSave,
+        ) {
             Icon(
                 Icons.Default.Save,
                 contentDescription = "Save project",
