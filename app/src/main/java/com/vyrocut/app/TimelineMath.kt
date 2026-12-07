@@ -556,10 +556,10 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
     contentWidthDp: Float,
     minimumGapDp: Float = TIMELINE_RULER_LABEL_INTER_LABEL_GAP_DP.toFloat(),
 ): List<TimelineRulerTick> {
-    // A measured zero-width viewport is real geometry, not an unavailable width.
-    // Hide labels until the timeline receives space instead of placing a pill
-    // outside its bounds during initial measurement or extreme split-screen.
-    if (contentWidthDp == 0f) return emptyList()
+    // Labels need a trustworthy measured viewport. Treat zero, negative,
+    // non-finite and not-yet-measured widths alike: hide timecodes until the
+    // layout reports usable geometry rather than inventing a fallback width.
+    if (!contentWidthDp.isFinite() || contentWidthDp <= 0f) return emptyList()
 
     val validTicks = ticks.asSequence()
         // Project time cannot be negative; reject malformed ticks instead of

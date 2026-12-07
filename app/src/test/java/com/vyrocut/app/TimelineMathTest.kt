@@ -1654,6 +1654,38 @@ class TimelineMathTest {
     }
 
     @Test
+    fun rulerLabelsStayHiddenUntilMeasuredViewportWidthIsFiniteAndPositive() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 60f, true),
+            TimelineRulerTick(10_000L, 120f, true),
+        )
+        val invalidWidths = listOf(
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.NEGATIVE_INFINITY,
+            -1f,
+        )
+
+        invalidWidths.forEach { width ->
+            assertEquals(
+                "invalid viewport width $width",
+                emptyList<TimelineRulerTick>(),
+                selectTimelineRulerLabelTicks(ticks, labelWidthDp = 38, contentWidthDp = width),
+            )
+            assertEquals(
+                "single tick with invalid viewport width $width",
+                emptyList<TimelineRulerTick>(),
+                selectTimelineRulerLabelTicks(
+                    ticks = listOf(ticks.first()),
+                    labelWidthDp = 38,
+                    contentWidthDp = width,
+                ),
+            )
+        }
+    }
+
+    @Test
     fun rulerLabelsStayHiddenWhenTheMeasuredViewportHasZeroWidth() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
