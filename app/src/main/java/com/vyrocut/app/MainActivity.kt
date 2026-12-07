@@ -6065,6 +6065,7 @@ private fun TimelinePlayheadMarker(
     offsetDp: Float,
     height: Dp,
     showCap: Boolean = false,
+    positionMs: Long = 0L,
 ) {
     val metrics = timelinePlayheadVisualMetrics()
     val geometry = timelinePlayheadGeometry(offsetDp)
@@ -6089,7 +6090,7 @@ private fun TimelinePlayheadMarker(
                 // The capped video-row marker is the single accessible anchor;
                 // the repeated per-lane needles remain decorative.
                 .semantics {
-                    contentDescription = VyroCutTimelineVisualMetrics.PlayheadContentDescription
+                    contentDescription = timelinePlayheadAccessibilityLabel(positionMs)
                 },
         )
         Box(
@@ -6789,7 +6790,12 @@ private fun TimelineEditorStrip(
                     }
                 }
             }
-            TimelinePlayheadMarker(markerX, timelineMetrics.videoTrackHeightDp.dp, showCap = true)
+            TimelinePlayheadMarker(
+                markerX,
+                timelineMetrics.videoTrackHeightDp.dp,
+                showCap = true,
+                positionMs = playheadPositionMs,
+            )
             // The overlay is a child inside horizontalScroll, so pointer positions
             // are already expressed in scrolled content coordinates. Adding
             // timelineScroll.value here would apply the scroll displacement twice.
