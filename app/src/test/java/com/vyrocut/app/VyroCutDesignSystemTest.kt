@@ -27,6 +27,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun editorBrandTitleUsesCanonicalHeaderTypography() {
+        val style = VyroCutEditorHeaderTypography.BrandTitleStyle
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.BrandSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
+    @Test
     fun monospacedTimelineLabelsUseCanonicalFontFamily() {
         assertEquals(FontFamily.Monospace, VyroCutTypography.MonospaceFamily)
     }
