@@ -1409,6 +1409,12 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun editorHeaderBrandAndSaveIconsUseSemanticAccentTokens() {
+        assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.BrandIconTint)
+        assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
+    }
+
+    @Test
     fun editorHeaderAccentTextUsesCanonicalStyles() {
         val navigation = VyroCutEditorHeaderTypography.NavigationStyle
         val projectName = VyroCutEditorHeaderTypography.ProjectNameStyle
