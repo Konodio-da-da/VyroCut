@@ -232,11 +232,13 @@ internal fun timelineTimedEffectSelectionBorderWidthDp(isSelected: Boolean): Int
  * 96 dp wide; narrower segments divide their available width evenly.
  */
 internal fun timelineTrimHandleHitWidthDp(segmentWidthDp: Float): Float {
-    val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: 0f
+    val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: return 0f
+    // Keep both edge targets inside the segment even below the 2dp range
+    // where a 1dp minimum would force them to overlap or overflow.
     return minOf(
         VyroCutTimelineVisualMetrics.TrimHandleHitWidthDp.toFloat(),
         safeWidth / 2f,
-    ).coerceAtLeast(1f)
+    )
 }
 
 /**
