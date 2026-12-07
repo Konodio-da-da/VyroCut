@@ -349,6 +349,11 @@ internal object VyroCutEditorHeaderIconColors {
 
 /** Accent text treatments used by editor project navigation and project selection. */
 internal object VyroCutEditorHeaderTypography {
+    val BrandTitleStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.BrandSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
     val NavigationStyle = TextStyle(
         color = VyroCutPalette.Accent,
         fontSize = VyroCutTypography.SmallBodySp.sp,
