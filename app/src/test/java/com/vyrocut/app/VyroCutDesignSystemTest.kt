@@ -1444,6 +1444,23 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun toolDockIconTintsMeetContrastOnTheirActualItemSurfaces() {
+        val selectedBackground = VyroCutToolDockColors.SelectedItemBackground
+        val inactiveBackground = VyroCutPalette.SurfaceToolbar
+        val selectedIcon = VyroCutToolDockColors.SelectedIconTint
+        val inactiveIcon = VyroCutToolDockColors.InactiveIconTint
+
+        assertTrue(
+            "Selected tool icon must meet 3:1 contrast on the selected item surface",
+            contrastRatio(selectedIcon, selectedBackground) >= 3.0,
+        )
+        assertTrue(
+            "Inactive tool icon must meet 3:1 contrast on the toolbar surface",
+            contrastRatio(inactiveIcon, inactiveBackground) >= 3.0,
+        )
+    }
+
+    @Test
     fun editorHeaderBrandAndSaveIconsUseSemanticAccentTokens() {
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.BrandIconTint)
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
