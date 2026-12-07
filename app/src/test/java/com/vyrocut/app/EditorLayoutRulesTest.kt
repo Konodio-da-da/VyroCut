@@ -1002,4 +1002,24 @@ class EditorLayoutRulesTest {
             }
         }
     }
+
+    @Test
+    fun editorHorizontalInsetsNeverConsumeMoreThanMeasuredWindowWidth() {
+        for (width in 0..24) {
+            val metrics = editorLayoutMetrics(windowHeightDp = 640, windowWidthDp = width)
+            assertTrue(
+                "Horizontal insets exceed measured width=$width",
+                2 * metrics.contentPaddingHorizontalDp <= width,
+            )
+        }
+
+        assertEquals(
+            VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp,
+            editorLayoutMetrics(640, 359).contentPaddingHorizontalDp,
+        )
+        assertEquals(
+            VyroCutEditorChromeMetrics.HorizontalContentPaddingDp,
+            editorLayoutMetrics(640, 360).contentPaddingHorizontalDp,
+        )
+    }
 }
