@@ -271,11 +271,6 @@ internal fun calculateTimelinePlayheadOffsetPx(
 }
 
 /**
- * Formats ruler labels as mm:ss for short projects and h:mm:ss once the
- * project reaches an hour. Clip badges keep their existing compact mm:ss
- * format; only the shared project-time ruler uses the hour-aware form.
- */
-/**
  * Gives screen readers a spoken, unit-based timeline position instead of
  * relying on punctuation in the compact visual timecode (for example, 01:02).
  * The visible ruler remains unchanged; this is only its accessibility label.
@@ -297,6 +292,11 @@ internal fun timelineRulerAccessibilityLabel(milliseconds: Long): String {
     return "Timeline time, " + parts.joinToString(", ")
 }
 
+/**
+ * Formats ruler labels as mm:ss for short projects and h:mm:ss once the
+ * project reaches an hour. Clip badges keep their existing compact mm:ss
+ * format; only the shared project-time ruler uses the hour-aware form.
+ */
 internal fun formatTimelineRulerTimecode(milliseconds: Long): String {
     val totalSeconds = milliseconds.coerceAtLeast(0L) / 1_000L
     val totalMinutes = totalSeconds / 60L
