@@ -561,7 +561,11 @@ internal fun timelineLaneGutterWidthDp(viewportWidthDp: Float, fontScale: Float)
     ).toInt()
     val viewportMaximum = (safeViewportWidth * TIMELINE_LANE_GUTTER_VIEWPORT_FRACTION)
         .toInt()
-        .coerceAtLeast(1)
+        .coerceAtLeast(0)
+    // Below 4 dp, even a 1 dp gutter would exceed the 25% viewport budget.
+    // Yield the gutter entirely until a pixel-equivalent dp budget is available.
+    if (viewportMaximum == 0) return 0
+
     val minimumWidth = minOf(TIMELINE_LANE_GUTTER_MIN_WIDTH_DP, viewportMaximum)
     val maximumWidth = minOf(TIMELINE_LANE_GUTTER_MAX_WIDTH_DP, viewportMaximum)
         .coerceAtLeast(minimumWidth)
