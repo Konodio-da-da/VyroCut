@@ -1714,21 +1714,29 @@ class TimelineMathTest {
     }
 
     @Test
-    fun invalidRulerContentWidthFallsBackToOneSafeLabel() {
+    fun invalidRulerContentWidthHidesLabelsUntilMeasured() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
             TimelineRulerTick(5_000L, 60f, true),
             TimelineRulerTick(10_000L, 120f, true),
         )
 
-        assertEquals(
-            listOf(0L),
-            selectTimelineRulerLabelTicks(
-                ticks = ticks,
-                labelWidthDp = 38,
-                contentWidthDp = Float.NaN,
-            ).map { it.timeMs },
-        )
+        listOf(
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.NEGATIVE_INFINITY,
+            -1f,
+            0f,
+        ).forEach { invalidWidth ->
+            assertEquals(
+                emptyList<TimelineRulerTick>(),
+                selectTimelineRulerLabelTicks(
+                    ticks = ticks,
+                    labelWidthDp = 38,
+                    contentWidthDp = invalidWidth,
+                ),
+            )
+        }
     }
 
     @Test
