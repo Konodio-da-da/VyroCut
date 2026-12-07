@@ -645,6 +645,25 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun subFourDpTimelineViewportDoesNotLoseItsEntireTimeAxisToTheLaneGutter() {
+        listOf(0.25f, 1f, 2.9f, 3.99f).forEach { viewportWidthDp ->
+            assertEquals(0, timelineLaneGutterWidthDp(viewportWidthDp, 4f))
+        }
+        assertEquals(1, timelineLaneGutterWidthDp(4f, 4f))
+        assertEquals(1, timelineLaneGutterWidthDp(7.9f, 4f))
+        assertEquals(2, timelineLaneGutterWidthDp(8f, 4f))
+
+        listOf(0.25f, 1f, 2.9f, 3.99f, 4f, 7.9f, 8f, 160f).forEach { viewportWidthDp ->
+            val gutterWidthDp = timelineLaneGutterWidthDp(viewportWidthDp, 4f)
+            val budgetDp = (viewportWidthDp * TIMELINE_LANE_GUTTER_VIEWPORT_FRACTION).toInt()
+            assertTrue(
+                "Gutter $gutterWidthDp dp must not exceed $budgetDp dp at viewport $viewportWidthDp dp",
+                gutterWidthDp <= budgetDp,
+            )
+        }
+    }
+
+    @Test
     fun narrowSplitScreenGutterNeverConsumesMoreThanOneQuarterOfTheViewport() {
         listOf(160f, 180f, 200f, 240f, 255f, 256f).forEach { viewportWidthDp ->
             val gutterWidthDp = timelineLaneGutterWidthDp(viewportWidthDp, fontScale = 4f)
