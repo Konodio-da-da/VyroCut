@@ -6,6 +6,8 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Density
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -1423,6 +1425,24 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
         assertEquals(24, VyroCutEditorChromeMetrics.SaveActionIconSizeDp)
         assertEquals(48, VyroCutControlMetrics.MinimumTouchTargetDp)
+    }
+
+    @Test
+    fun editorProjectNavigationButtonsUseOneCanonicalPaddingValue() {
+        val padding = VyroCutEditorChromeMetrics.ProjectNavigationButtonContentPadding
+
+        assertEquals(4.dp, padding.calculateLeft(Density(1f)))
+        assertEquals(4.dp, padding.calculateRight(Density(1f)))
+        assertEquals(0.dp, padding.calculateTop(Density(1f)))
+        assertEquals(0.dp, padding.calculateBottom(Density(1f)))
+        assertEquals(
+            VyroCutSpacing.XSmallDp,
+            VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp,
+        )
+        assertEquals(
+            VyroCutSpacing.NoneDp,
+            VyroCutEditorChromeMetrics.ProjectNavigationButtonVerticalPaddingDp,
+        )
     }
 
     @Test
