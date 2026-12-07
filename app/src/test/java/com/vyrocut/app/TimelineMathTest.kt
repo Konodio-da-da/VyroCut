@@ -1074,6 +1074,23 @@ class TimelineMathTest {
 
 
     @Test
+    fun rulerAccessibilityLabelsSpeakTimeUnitsAndHandleBoundaries() {
+        assertEquals("Timeline time, 0 seconds", timelineRulerAccessibilityLabel(-1L))
+        assertEquals("Timeline time, 1 second", timelineRulerAccessibilityLabel(1_000L))
+        assertEquals("Timeline time, 59 seconds", timelineRulerAccessibilityLabel(59_999L))
+        assertEquals("Timeline time, 1 minute, 1 second", timelineRulerAccessibilityLabel(61_000L))
+        assertEquals(
+            "Timeline time, 1 hour, 0 minutes, 0 seconds",
+            timelineRulerAccessibilityLabel(3_600_000L),
+        )
+        assertEquals(
+            "Timeline time, 1 hour, 1 minute, 1 second",
+            timelineRulerAccessibilityLabel(3_661_000L),
+        )
+        assertTrue(timelineRulerAccessibilityLabel(Long.MAX_VALUE).startsWith("Timeline time, "))
+    }
+
+    @Test
     fun rulerTimecodesSwitchToHourFormatAtOneHourAndRemainStableForLongProjects() {
         assertEquals("00:00", formatTimelineRulerTimecode(-1L))
         assertEquals("00:00", formatTimelineRulerTimecode(999L))
