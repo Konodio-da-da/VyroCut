@@ -1413,6 +1413,7 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.BrandIconTint)
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
         assertEquals(24, VyroCutEditorChromeMetrics.SaveActionIconSizeDp)
+        assertEquals(48, VyroCutControlMetrics.MinimumTouchTargetDp)
     }
 
     @Test
