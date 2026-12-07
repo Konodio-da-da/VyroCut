@@ -113,7 +113,24 @@ internal fun audioWaveformCacheKey(
 ): String {
     require(bucketCount in 1..MAX_AUDIO_WAVEFORM_BUCKETS)
     val revision = sourceRevision?.takeIf { it.isNotBlank() } ?: "unversioned"
-    val input = "waveform-v3|$uri|$sourceStartMs|$sourceEndMs|$bucketCount|$revision"
+    // Length-prefix each component so delimiters inside a URI or revision
+    // cannot make distinct cache inputs serialize to the same string.
+    val components = listOf(
+        uri,
+        sourceStartMs.toString(),
+        sourceEndMs.toString(),
+        bucketCount.toString(),
+        revision,
+    )
+    val input = buildString {
+        append("waveform-v4|")
+        components.forEach { component ->
+            append(component.length)
+            append(':')
+            append(component)
+            append('|')
+        }
+    }
     return MessageDigest.getInstance("SHA-256")
         .digest(input.toByteArray(Charsets.UTF_8))
         .joinToString("") { byte -> "%02x".format(byte) }

@@ -407,6 +407,27 @@ class AudioWaveformTest {
     }
 
     @Test
+    fun cacheKeyUsesUnambiguousComponentBoundaries() {
+        // These inputs serialize identically with the old delimiter-only key:
+        // waveform-v3|content://media/track|1|2|3|96|unversioned
+        val uriContainingDelimiter = audioWaveformCacheKey(
+            uri = "content://media/track|1",
+            sourceStartMs = 2L,
+            sourceEndMs = 3L,
+            bucketCount = 96,
+        )
+        val delimiterInRevision = audioWaveformCacheKey(
+            uri = "content://media/track",
+            sourceStartMs = 1L,
+            sourceEndMs = 2L,
+            bucketCount = 3,
+            sourceRevision = "96|unversioned",
+        )
+
+        assertNotEquals(uriContainingDelimiter, delimiterInRevision)
+    }
+
+    @Test
     fun cachePayloadRoundTripsNormalizedPeaks() {
         val expected = listOf(0f, 0.125f, 0.5f, 1f)
         val encoded = encodeAudioWaveformCache(expected)
