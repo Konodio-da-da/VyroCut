@@ -286,8 +286,10 @@ internal fun timelineRulerAccessibilityLabel(milliseconds: Long): String {
 
     val parts = buildList {
         if (hours > 0L) add(quantity(hours, "hour"))
-        if (hours > 0L || minutes > 0L) add(quantity(minutes, "minute"))
-        add(quantity(seconds, "second"))
+        if (minutes > 0L) add(quantity(minutes, "minute"))
+        // Omit zero-valued trailing units for a more natural spoken label.
+        // Keep a zero-second label for the timeline origin.
+        if (seconds > 0L || isEmpty()) add(quantity(seconds, "second"))
     }
     return "Timeline time, " + parts.joinToString(", ")
 }

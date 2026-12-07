@@ -1080,8 +1080,16 @@ class TimelineMathTest {
         assertEquals("Timeline time, 59 seconds", timelineRulerAccessibilityLabel(59_999L))
         assertEquals("Timeline time, 1 minute, 1 second", timelineRulerAccessibilityLabel(61_000L))
         assertEquals(
-            "Timeline time, 1 hour, 0 minutes, 0 seconds",
+            "Timeline time, 1 hour",
             timelineRulerAccessibilityLabel(3_600_000L),
+        )
+        assertEquals(
+            "Timeline time, 1 hour, 1 second",
+            timelineRulerAccessibilityLabel(3_601_000L),
+        )
+        assertEquals(
+            "Timeline time, 1 minute",
+            timelineRulerAccessibilityLabel(60_000L),
         )
         assertEquals(
             "Timeline time, 1 hour, 1 minute, 1 second",
