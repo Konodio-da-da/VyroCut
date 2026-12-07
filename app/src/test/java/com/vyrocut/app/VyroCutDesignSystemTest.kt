@@ -1412,6 +1412,7 @@ class VyroCutDesignSystemTest {
     fun editorHeaderBrandAndSaveIconsUseSemanticAccentTokens() {
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.BrandIconTint)
         assertEquals(VyroCutPalette.Accent, VyroCutEditorHeaderIconColors.SaveActionIconTint)
+        assertEquals(24, VyroCutEditorChromeMetrics.SaveActionIconSizeDp)
     }
 
     @Test

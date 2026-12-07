@@ -87,6 +87,7 @@ internal fun VyroCutEditorHeader(
                 Icons.Default.Save,
                 contentDescription = "Save project",
                 tint = VyroCutEditorHeaderIconColors.SaveActionIconTint,
+                modifier = Modifier.size(VyroCutEditorChromeMetrics.SaveActionIconSizeDp.dp),
             )
         }
     }
