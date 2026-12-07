@@ -39,10 +39,7 @@ internal fun VyroCutEditorHeader(
         TextButton(
             modifier = Modifier.semantics { contentDescription = "Back to projects" },
             onClick = onNavigateToProjects,
-            contentPadding = PaddingValues(
-                horizontal = VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp.dp,
-                vertical = VyroCutSpacing.NoneDp.dp,
-            ),
+            contentPadding = VyroCutEditorChromeMetrics.ProjectNavigationButtonContentPadding,
         ) {
             Text(
                 if (showProjectsLabel) "‹ Projects" else "‹",
@@ -67,10 +64,7 @@ internal fun VyroCutEditorHeader(
         TextButton(
             modifier = Modifier.weight(1f),
             onClick = onOpenProjects,
-            contentPadding = PaddingValues(
-                horizontal = VyroCutEditorChromeMetrics.ProjectNavigationButtonHorizontalPaddingDp.dp,
-                vertical = VyroCutSpacing.NoneDp.dp,
-            ),
+            contentPadding = VyroCutEditorChromeMetrics.ProjectNavigationButtonContentPadding,
         ) {
             Text(
                 projectName,
