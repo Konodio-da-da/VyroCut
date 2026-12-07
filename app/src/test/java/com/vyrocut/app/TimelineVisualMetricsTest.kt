@@ -418,11 +418,15 @@ class TimelineVisualMetricsTest {
         assertEquals(48f, timelineTrimHandleHitWidthDp(160f), 0f)
         assertEquals(48f, timelineTrimHandleHitWidthDp(96f), 0f)
         assertEquals(24f, timelineTrimHandleHitWidthDp(48f), 0f)
-        assertEquals(1f, timelineTrimHandleHitWidthDp(Float.NaN), 0f)
-        assertEquals(1f, timelineTrimHandleHitWidthDp(-10f), 0f)
+        assertEquals(1f, timelineTrimHandleHitWidthDp(2f), 0f)
+        assertEquals(0.125f, timelineTrimHandleHitWidthDp(0.25f), 0f)
+        assertEquals(0f, timelineTrimHandleHitWidthDp(0f), 0f)
+        assertEquals(0f, timelineTrimHandleHitWidthDp(Float.NaN), 0f)
+        assertEquals(0f, timelineTrimHandleHitWidthDp(-10f), 0f)
 
-        listOf(2f, 24f, 48f, 95f, 96f, 160f).forEach { segmentWidth ->
+        listOf(0.25f, 0.5f, 1f, 1.5f, 2f, 24f, 48f, 95f, 96f, 160f).forEach { segmentWidth ->
             val edgeHitWidth = timelineTrimHandleHitWidthDp(segmentWidth)
+            assertTrue(edgeHitWidth >= 0f)
             assertTrue(edgeHitWidth * 2f <= segmentWidth + 0.001f)
         }
     }
