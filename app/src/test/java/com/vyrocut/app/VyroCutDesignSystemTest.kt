@@ -212,6 +212,13 @@ class VyroCutDesignSystemTest {
     fun timelineRulerLabelColorsUseSemanticTokensWithoutChangingAppearance() {
         assertEquals(VyroCutPalette.SurfaceBadge, VyroCutPalette.TimelineRulerLabelBackground)
         assertEquals(VyroCutPalette.TextPrimary, VyroCutPalette.TimelineRulerLabelText)
+        assertTrue(
+            "Timeline ruler label text must meet 4.5:1 contrast on its semantic pill surface",
+            contrastRatio(
+                VyroCutPalette.TimelineRulerLabelText,
+                VyroCutPalette.TimelineRulerLabelBackground,
+            ) >= 4.5,
+        )
     }
 
     @Test
