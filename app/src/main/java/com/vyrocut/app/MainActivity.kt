@@ -6690,7 +6690,9 @@ private fun TimelineEditorStrip(
                     )
                     Text(
                         text = formatTimelineRulerTimecode(tick.timeMs),
-                        modifier = Modifier.offset(
+                        modifier = Modifier.semantics {
+                            contentDescription = timelineRulerAccessibilityLabel(tick.timeMs)
+                        }.offset(
                             x = labelPlacement.offsetDp.dp,
                             y = TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP.dp,
                         )
