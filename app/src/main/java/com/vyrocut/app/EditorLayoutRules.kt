@@ -79,13 +79,18 @@ internal fun editorLayoutMetrics(
     val safeWidth = windowWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
     val safeFontScale = safeEditorFontScale(fontScale)
-    val contentPaddingHorizontal = if (
+    val preferredContentPaddingHorizontal = if (
         safeWidth < VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingThresholdDp
     ) {
         VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp
     } else {
         VyroCutEditorChromeMetrics.HorizontalContentPaddingDp
     }
+    // During window collapse, even the compact inset must not consume more
+    // than half the measured width; otherwise the padded content area goes
+    // negative and can overflow the editor's viewport.
+    val contentPaddingHorizontal = preferredContentPaddingHorizontal
+        .coerceAtMost(safeWidth / 2)
     val tight = safeHeight < EDITOR_TIGHT_WINDOW_HEIGHT_DP
     val compact = safeHeight < EDITOR_COMPACT_WINDOW_HEIGHT_DP
 
