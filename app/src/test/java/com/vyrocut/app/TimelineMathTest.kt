@@ -1096,6 +1096,10 @@ class TimelineMathTest {
             timelineRulerAccessibilityLabel(3_661_000L),
         )
         assertTrue(timelineRulerAccessibilityLabel(Long.MAX_VALUE).startsWith("Timeline time, "))
+        assertEquals("Timeline playhead, 0 seconds", timelinePlayheadAccessibilityLabel(-1L))
+        assertEquals("Timeline playhead, 1 minute", timelinePlayheadAccessibilityLabel(60_000L))
+        assertEquals("Timeline playhead, 1 hour, 1 second", timelinePlayheadAccessibilityLabel(3_601_000L))
+        assertTrue(timelinePlayheadAccessibilityLabel(Long.MAX_VALUE).startsWith("Timeline playhead, "))
     }
 
     @Test
