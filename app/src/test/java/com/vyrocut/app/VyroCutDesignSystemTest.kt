@@ -22,6 +22,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun stickerLayerNamesAndActionsUseCanonicalPrimaryCaptionStyle() {
+        val style = VyroCutStickerPanelTypography.LayerLabelStyle
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun timelineSectionHeadingStyleUsesCanonicalTypographyTokens() {
         val style = VyroCutTimelineSectionHeaderMetrics.Style
 
