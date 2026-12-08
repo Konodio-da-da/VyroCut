@@ -374,8 +374,7 @@ private fun StickerLayerEditor(
                 )
                 Text(
                     stickerAsset.label,
-                    color = VyroCutPalette.TextPrimary,
-                    fontSize = VyroCutTypography.CaptionSp.sp,
+                    style = VyroCutStickerPanelTypography.LayerLabelStyle,
                 )
             } else {
                 Text(
@@ -399,8 +398,7 @@ private fun StickerLayerEditor(
             ) {
                 Text(
                     "Duplicate",
-                    color = VyroCutPalette.TextPrimary,
-                    fontSize = VyroCutTypography.CaptionSp.sp,
+                    style = VyroCutStickerPanelTypography.LayerLabelStyle,
                 )
             }
             if (selected) {
@@ -422,8 +420,7 @@ private fun StickerLayerEditor(
                 ) {
                     Text(
                         "Reset",
-                        color = VyroCutPalette.TextPrimary,
-                        fontSize = VyroCutTypography.CaptionSp.sp,
+                        style = VyroCutStickerPanelTypography.LayerLabelStyle,
                     )
                 }
             }
@@ -560,8 +557,7 @@ private fun StickerLayerEditor(
                 ) {
                     Text(
                         "Reset",
-                        color = VyroCutPalette.TextPrimary,
-                        fontSize = VyroCutTypography.CaptionSp.sp,
+                        style = VyroCutStickerPanelTypography.LayerLabelStyle,
                     )
                 }
             }
@@ -574,8 +570,7 @@ private fun StickerLayerEditor(
             ) {
                 Text(
                     if (showFadeControls) "Hide" else "Adjust",
-                    color = VyroCutPalette.TextPrimary,
-                    fontSize = VyroCutTypography.CaptionSp.sp,
+                    style = VyroCutStickerPanelTypography.LayerLabelStyle,
                 )
             }
         }
