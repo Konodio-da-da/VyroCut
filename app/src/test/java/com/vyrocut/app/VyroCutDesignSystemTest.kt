@@ -31,6 +31,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun stickerDestructiveActionUsesCanonicalDangerCaptionStyle() {
+        val style = VyroCutStickerPanelTypography.DangerActionLabelStyle
+
+        assertEquals(VyroCutPalette.Danger, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun timelineSectionHeadingStyleUsesCanonicalTypographyTokens() {
         val style = VyroCutTimelineSectionHeaderMetrics.Style
 
