@@ -14,6 +14,14 @@ import org.junit.Test
 
 class VyroCutDesignSystemTest {
     @Test
+    fun stickerAssetAndCategoryChipsUseCanonicalCompactLabelTypography() {
+        assertEquals(
+            VyroCutTypography.ToolLabelSp.sp,
+            VyroCutStickerPanelTypography.AssetChipLabelStyle.fontSize,
+        )
+    }
+
+    @Test
     fun timelineSectionHeadingStyleUsesCanonicalTypographyTokens() {
         val style = VyroCutTimelineSectionHeaderMetrics.Style
 
