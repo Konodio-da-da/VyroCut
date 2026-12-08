@@ -676,6 +676,12 @@ internal object VyroCutStickerPanelTypography {
         color = VyroCutPalette.TextPrimary,
         fontSize = VyroCutTypography.CaptionSp.sp,
     )
+
+    /** Destructive sticker-layer action keeps danger color and compact caption size together. */
+    val DangerActionLabelStyle = TextStyle(
+        color = VyroCutPalette.Danger,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+    )
 }
 
 /**
