@@ -851,6 +851,22 @@ class TimelineVisualMetricsTest {
         )
     }
     @Test
+    fun timelineAccessibilityNormalizationHandlesUnicodeWhiteSpace() {
+        assertEquals(
+            "First Second Third",
+            normalizeTimelineAccessibilityText("  First\u2003\u0085Second\u202F\u3000Third  ", "fallback"),
+        )
+        assertEquals(
+            "Family 👨‍👩‍👧‍👦 name",
+            normalizeTimelineAccessibilityText("Family 👨‍👩‍👧‍👦\u2009name", "fallback"),
+        )
+        assertEquals(
+            "fallback",
+            normalizeTimelineAccessibilityText("\u2003\u0085\u3000", "fallback"),
+        )
+    }
+
+    @Test
     fun minorRulerTicksMeetNonTextContrastOnTimelineSurface() {
         assertEquals(0.58f, VyroCutPalette.TimelineRulerMinorTick.alpha, 0.002f)
         assertTrue(
