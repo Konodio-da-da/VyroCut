@@ -7648,10 +7648,10 @@ private fun SelectedTimedEffectControls(
                 vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
             ),
         ) {
-            Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp)
+            Text("Reset", style = VyroCutEffectsPanelMetrics.SelectedEffectActionLabelStyle)
         }
         TextButton(onClick = onRemove) {
-            Text("Remove", fontSize = VyroCutTypography.CaptionSp.sp)
+            Text("Remove", style = VyroCutEffectsPanelMetrics.SelectedEffectActionLabelStyle)
         }
     }
 }
