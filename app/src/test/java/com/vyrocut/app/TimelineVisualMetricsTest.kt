@@ -329,6 +329,16 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun timedEffectLabelWidthCountsJoinedEmojiAsOneGrapheme() {
+        val familyEmoji = "👨‍👩‍👧‍👦"
+
+        assertEquals(
+            "$familyEmoji 40%",
+            timelineTimedEffectDisplayLabel(familyEmoji, 40, 60f, false, 0f, 1f),
+        )
+    }
+
+    @Test
     fun timedEffectTimelineLabelsReserveSelectedHandlesAndScaleForAccessibility() {
         assertEquals(
             "40%",
