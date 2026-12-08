@@ -54,6 +54,22 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun audioLaneHeaderAccessibilityLabelCollapsesUnicodeWhitespace() {
+        assertEquals(
+            "MUSIC TRACK, selected audio lane",
+            timelineLaneHeaderEmphasis(" MUSIC\\u2003TRACK\\u0085 ", isActive = true).accessibilityLabel,
+        )
+        assertEquals(
+            "VOICE LANE",
+            timelineLaneHeaderEmphasis("VOICE\\u3000LANE", isActive = false).accessibilityLabel,
+        )
+        assertEquals(
+            "",
+            timelineLaneHeaderEmphasis("\\u2003\\u0085", isActive = true).accessibilityLabel,
+        )
+    }
+
+    @Test
     fun defaultTimelineMetricsUseClearerTypographyAndBaselineHeights() {
         val metrics = timelineReadabilityMetrics(1f)
 
