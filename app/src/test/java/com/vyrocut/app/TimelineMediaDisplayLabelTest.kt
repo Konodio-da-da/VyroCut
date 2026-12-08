@@ -66,6 +66,21 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun graphemePrefixAndCountKeepJoinedEmojiAndCombiningSequencesWhole() {
+        val family = "👨‍👩‍👧‍👦"
+        val flag = "🇳🇬"
+        val combining = "a\u0301"
+
+        assertEquals(1, timelineMediaGraphemeCount(family))
+        assertEquals(1, timelineMediaGraphemeCount(flag))
+        assertEquals(1, timelineMediaGraphemeCount(combining))
+        assertEquals(family, timelineMediaGraphemePrefix(family + "draft", 1))
+        assertEquals(flag, timelineMediaGraphemePrefix(flag + "draft", 1))
+        assertEquals(combining, timelineMediaGraphemePrefix(combining + "draft", 1))
+        assertEquals("", timelineMediaGraphemePrefix(family, -1))
+    }
+
+    @Test
     fun selectedClipLabelUsesConservativeBudgetForBoldTypography() {
         val normalAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f)
         val selectedAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f, isSelected = true)
