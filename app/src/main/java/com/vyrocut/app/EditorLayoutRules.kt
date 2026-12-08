@@ -33,6 +33,19 @@ internal const val TIGHT_EDITOR_CONTENT_PADDING_VERTICAL_DP = VyroCutEditorLayou
 internal const val COMPACT_EDITOR_SECTION_SPACING_DP = VyroCutEditorLayoutMetrics.CompactSectionSpacingDp
 internal const val DEFAULT_EDITOR_SECTION_SPACING_DP = VyroCutEditorLayoutMetrics.DefaultSectionSpacingDp
 
+/**
+ * Returns a non-negative symmetric inset that cannot consume more than half
+ * of the measured dimension. Shared by editor horizontal/vertical padding
+ * and header width calculations during transient window collapse.
+ */
+internal fun boundedSymmetricInsetDp(
+    availableDimensionDp: Int,
+    preferredInsetDp: Int,
+): Int {
+    val safeDimension = availableDimensionDp.coerceAtLeast(0)
+    return preferredInsetDp.coerceAtLeast(0).coerceAtMost(safeDimension / 2)
+}
+
 /** Keeps editor width calculations aligned with the shared bounded accessibility policy. */
 private fun safeEditorFontScale(fontScale: Float): Float =
     normalizedAccessibilityFontScale(fontScale)
@@ -89,8 +102,10 @@ internal fun editorLayoutMetrics(
     // During window collapse, even the compact inset must not consume more
     // than half the measured width; otherwise the padded content area goes
     // negative and can overflow the editor's viewport.
-    val contentPaddingHorizontal = preferredContentPaddingHorizontal
-        .coerceAtMost(safeWidth / 2)
+    val contentPaddingHorizontal = boundedSymmetricInsetDp(
+        availableDimensionDp = safeWidth,
+        preferredInsetDp = preferredContentPaddingHorizontal,
+    )
     val tight = safeHeight < EDITOR_TIGHT_WINDOW_HEIGHT_DP
     val compact = safeHeight < EDITOR_COMPACT_WINDOW_HEIGHT_DP
 
@@ -135,8 +150,10 @@ internal fun editorLayoutMetrics(
     }
     // During vertical collapse, symmetric content padding must not consume
     // more than half the measured height on either side of the editor.
-    val contentPadding = preferredContentPaddingVertical
-        .coerceAtMost(safeHeight / 2)
+    val contentPadding = boundedSymmetricInsetDp(
+        availableDimensionDp = safeHeight,
+        preferredInsetDp = preferredContentPaddingVertical,
+    )
 
     val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
         if (hasPreviewRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
@@ -219,8 +236,10 @@ internal fun editorHeaderAvailableWidthDp(
     // normal-width fallback; only negative widths indicate invalid input.
     val safeWidth = windowWidthDp.takeIf { it >= 0 }
         ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
-    val safePadding = horizontalContentPaddingDp.coerceAtLeast(0)
-        .coerceAtMost(safeWidth / 2)
+    val safePadding = boundedSymmetricInsetDp(
+        availableDimensionDp = safeWidth,
+        preferredInsetDp = horizontalContentPaddingDp,
+    )
     return safeWidth - 2 * safePadding
 }
 
