@@ -600,7 +600,7 @@ internal fun timelineLaneDisplayLabel(
         ).coerceAtLeast(0)
 
     fun estimatedTextWidthDp(value: String): Double =
-        value.length.toDouble() *
+        timelineMediaGraphemeCount(value).toDouble() *
             TIMELINE_LANE_LABEL_FONT_SP *
             VyroCutTimelineVisualMetrics.LaneLabelGlyphWidthFactor *
             safeFontScale.toDouble()
@@ -616,7 +616,7 @@ internal fun timelineLaneDisplayLabel(
         "MUSIC" -> "MUS"
         "TEXT" -> "TXT"
         "SFX" -> "SFX"
-        else -> safeLabel.take(3)
+        else -> timelineMediaGraphemePrefix(safeLabel, 3)
     }
     if (estimatedTextWidthDp(compactLabel) <= availableTextWidthDp) return compactLabel
 
@@ -626,7 +626,7 @@ internal fun timelineLaneDisplayLabel(
     val estimatedGlyphWidthDp = estimatedTextWidthDp("M").coerceAtLeast(1.0)
     val maximumCharacters = (availableTextWidthDp / estimatedGlyphWidthDp).toInt()
     if (maximumCharacters <= 0) return ""
-    return compactLabel.take(maximumCharacters.coerceAtMost(compactLabel.length))
+    return timelineMediaGraphemePrefix(compactLabel, maximumCharacters)
 }
 
 /**
