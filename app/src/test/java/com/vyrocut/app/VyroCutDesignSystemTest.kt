@@ -1631,6 +1631,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun selectedTimedEffectActionsUseCanonicalCaptionTypography() {
+        val style = VyroCutEffectsPanelMetrics.SelectedEffectActionLabelStyle
+
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(androidx.compose.ui.graphics.Color.Unspecified, style.color)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun audioParameterValuesUseCanonicalCaptionAccentStyle() {
         val style = VyroCutAudioPanelMetrics.ValueTextStyle
 
