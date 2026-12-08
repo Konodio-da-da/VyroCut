@@ -3086,8 +3086,7 @@ private fun VyroCutApp() {
                             }
                             Text(
                                 selectedClip.visualAdjustments.creativeEffectPreset.description,
-                                color = StudioMuted,
-                                fontSize = VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp,
+                                style = VyroCutEffectsPanelTypography.PresetDescriptionStyle,
                             )
                             if (selectedClip.visualAdjustments.creativeEffectPreset != ClipCreativeEffectPreset.ORIGINAL) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -3223,8 +3222,7 @@ private fun VyroCutApp() {
                                 }
                                 Text(
                                     timedEffectPresetDraft.description,
-                                    color = StudioMuted,
-                                    fontSize = VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp,
+                                    style = VyroCutEffectsPanelTypography.PresetDescriptionStyle,
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("New effect strength", style = VyroCutPanelParameterTypography.MutedLabelStyle)

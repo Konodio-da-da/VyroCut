@@ -1640,6 +1640,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun effectsPresetDescriptionsUseCanonicalMutedCaptionStyle() {
+        val style = VyroCutEffectsPanelTypography.PresetDescriptionStyle
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun audioActionLabelsUseCanonicalCaptionAndDangerStyles() {
         val actionStyle = VyroCutAudioPanelMetrics.ActionLabelStyle
         assertEquals(VyroCutTypography.CaptionSp.sp, actionStyle.fontSize)
