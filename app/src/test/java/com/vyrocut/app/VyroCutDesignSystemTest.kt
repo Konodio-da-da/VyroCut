@@ -1640,6 +1640,19 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun audioActionLabelsUseCanonicalCaptionAndDangerStyles() {
+        val actionStyle = VyroCutAudioPanelMetrics.ActionLabelStyle
+        assertEquals(VyroCutTypography.CaptionSp.sp, actionStyle.fontSize)
+        assertEquals(Color.Unspecified, actionStyle.color)
+        assertEquals(null, actionStyle.fontWeight)
+
+        val dangerStyle = VyroCutAudioPanelMetrics.DangerActionLabelStyle
+        assertEquals(VyroCutPalette.Danger, dangerStyle.color)
+        assertEquals(actionStyle.fontSize, dangerStyle.fontSize)
+        assertEquals(null, dangerStyle.fontWeight)
+    }
+
+    @Test
     fun audioParameterValuesUseCanonicalCaptionAccentStyle() {
         val style = VyroCutAudioPanelMetrics.ValueTextStyle
 
