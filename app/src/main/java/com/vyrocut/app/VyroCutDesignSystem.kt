@@ -667,6 +667,9 @@ internal object VyroCutEditorHelperTypography {
 
 internal object VyroCutStickerPanelTypography {
     val MutedSectionLabelStyle = VyroCutPanelTypography.MutedStrongLabelStyle
+
+    /** Compact label style shared by sticker category and asset chips. */
+    val AssetChipLabelStyle = TextStyle(fontSize = VyroCutTypography.ToolLabelSp.sp)
 }
 
 /**
