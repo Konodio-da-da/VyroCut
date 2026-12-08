@@ -290,7 +290,7 @@ internal fun timelineTimedEffectDisplayLabel(
     handleHitWidthDp: Float,
     fontScale: Float,
 ): String? {
-    val cleanPresetLabel = presetLabel.trim()
+    val cleanPresetLabel = normalizeTimelineAccessibilityText(presetLabel, "")
     val safeWidth = segmentWidthDp.takeIf { it.isFinite() && it > 0f } ?: return null
     if (cleanPresetLabel.isEmpty() || intensity !in 0..100) return null
 
@@ -342,7 +342,7 @@ internal fun timelineTimedEffectAccessibilityLabel(
     intensity: Int,
     isSelected: Boolean,
 ): String {
-    val cleanPresetLabel = presetLabel.trim()
+    val cleanPresetLabel = normalizeTimelineAccessibilityText(presetLabel, "")
     val effectName = when {
         cleanPresetLabel.isNotEmpty() -> "$cleanPresetLabel effect"
         isSelected -> "timed effect"
