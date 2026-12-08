@@ -1638,6 +1638,19 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun stickerPanelHeaderUsesCanonicalEditorSectionHeaderTypography() {
+        val style = VyroCutEditorSectionHeaderTypography.Style
+
+        assertEquals(VyroCutPalette.TextPrimary, style.color)
+        assertEquals(VyroCutTypography.LabelSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+        assertTrue(
+            style.letterSpacing == androidx.compose.ui.unit.TextUnit.Unspecified ||
+                style.letterSpacing == 0.sp,
+        )
+    }
+
+    @Test
     fun toolDockVisualStateResolvesAllSelectedAndInactiveTokensTogether() {
         val selected = toolDockItemVisualStyle(isSelected = true)
         val inactive = toolDockItemVisualStyle(isSelected = false)
