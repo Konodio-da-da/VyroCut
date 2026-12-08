@@ -1039,4 +1039,15 @@ class EditorLayoutRulesTest {
             editorLayoutMetrics(640, 360).contentPaddingHorizontalDp,
         )
     }
+    @Test
+    fun boundedSymmetricInsetHandlesInvalidAndCollapsedDimensions() {
+        assertEquals(0, boundedSymmetricInsetDp(0, 6))
+        assertEquals(0, boundedSymmetricInsetDp(-10, 6))
+        assertEquals(0, boundedSymmetricInsetDp(24, -4))
+        assertEquals(2, boundedSymmetricInsetDp(5, 6))
+        assertEquals(3, boundedSymmetricInsetDp(6, 6))
+        assertEquals(6, boundedSymmetricInsetDp(24, 6))
+        assertEquals(8, boundedSymmetricInsetDp(360, 8))
+    }
+
 }
