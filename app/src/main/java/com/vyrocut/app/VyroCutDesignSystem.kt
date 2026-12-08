@@ -670,6 +670,12 @@ internal object VyroCutStickerPanelTypography {
 
     /** Compact label style shared by sticker category and asset chips. */
     val FilterChipLabelStyle = TextStyle(fontSize = VyroCutTypography.ToolLabelSp.sp)
+
+    /** Primary caption style shared by sticker layer names and action labels. */
+    val LayerLabelStyle = TextStyle(
+        color = VyroCutPalette.TextPrimary,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+    )
 }
 
 /**
