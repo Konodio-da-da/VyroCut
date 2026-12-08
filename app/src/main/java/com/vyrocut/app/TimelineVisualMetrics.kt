@@ -693,7 +693,7 @@ internal fun timelineLaneHeaderEmphasis(
     label: String,
     isActive: Boolean,
 ): TimelineLaneHeaderEmphasis {
-    val safeLabel = label.trim()
+    val safeLabel = normalizeTimelineAccessibilityText(label, "")
     return TimelineLaneHeaderEmphasis(
         tintAlpha = if (isActive) {
             VyroCutTimelineVisualMetrics.SelectedAudioLaneHeaderTintAlpha
