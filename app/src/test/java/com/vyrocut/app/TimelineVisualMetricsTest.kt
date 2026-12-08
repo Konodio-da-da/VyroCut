@@ -700,6 +700,15 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun fallbackLaneLabelsDoNotSplitJoinedEmojiWhenGutterIsNarrow() {
+        val family = "👨‍👩‍👧‍👦"
+        assertEquals(
+            family,
+            timelineLaneDisplayLabel(family + "draft", gutterWidthDp = 35, fontScale = 1f),
+        )
+    }
+
+    @Test
     fun laneLabelsEstimateAgainstTheActualNarrowGutterWidth() {
         assertEquals("STKR", timelineLaneDisplayLabel("STICKER", 50, 1f))
         assertEquals("ST", timelineLaneDisplayLabel("STICKER", 50, 2f))
