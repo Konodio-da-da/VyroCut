@@ -284,7 +284,7 @@ internal fun timelineTimedEffectDisplayLabel(
     val estimatedCharacterWidth =
         VyroCutTimelineVisualMetrics.ClipMetaFontSp.toFloat() * glyphWidthFactor * safeScale
     fun fits(value: String): Boolean =
-        value.length.toFloat() * estimatedCharacterWidth <= availableWidth + 0.01f
+        timelineMediaGraphemeCount(value).toFloat() * estimatedCharacterWidth <= availableWidth + 0.01f
 
     val fullLabel = cleanPresetLabel + " " + intensity + "%"
     val intensityLabel = intensity.toString() + "%"
