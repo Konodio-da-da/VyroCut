@@ -433,8 +433,7 @@ private fun StickerLayerEditor(
             ) {
                 Text(
                     "Remove",
-                    color = VyroCutPalette.Danger,
-                    fontSize = VyroCutTypography.CaptionSp.sp,
+                    style = VyroCutStickerPanelTypography.DangerActionLabelStyle,
                 )
             }
         }
@@ -459,7 +458,7 @@ private fun StickerLayerEditor(
                         vertical = VyroCutSpacing.NoneDp.dp,
                     ),
                 ) {
-                    Text("Send back", fontSize = VyroCutTypography.CaptionSp.sp)
+                    Text("Send back", style = VyroCutStickerPanelTypography.LayerLabelStyle)
                 }
                 TextButton(
                     onClick = { onMoveLayer(ClipStickerLayerMoveDirection.FORWARD) },
@@ -472,7 +471,7 @@ private fun StickerLayerEditor(
                         vertical = VyroCutSpacing.NoneDp.dp,
                     ),
                 ) {
-                    Text("Bring forward", fontSize = VyroCutTypography.CaptionSp.sp)
+                    Text("Bring forward", style = VyroCutStickerPanelTypography.LayerLabelStyle)
                 }
             }
         }
