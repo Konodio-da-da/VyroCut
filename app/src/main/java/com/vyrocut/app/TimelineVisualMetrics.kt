@@ -152,11 +152,19 @@ internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
  * Keeps the full clip name available to accessibility services and announces
  * selection without relying on the shortened visual label.
  */
+private val TIMELINE_ACCESSIBILITY_WHITESPACE = Regex("[\\s\\u00A0\\u2028\\u2029]+")
+
+/** Collapses provider/user whitespace so TalkBack receives a single readable label. */
+internal fun normalizeTimelineAccessibilityText(
+    value: String,
+    fallback: String,
+): String = value.replace(TIMELINE_ACCESSIBILITY_WHITESPACE, " ").trim().ifEmpty { fallback }
+
 internal fun timelineClipAccessibilityLabel(
     clipName: String,
     isSelected: Boolean,
 ): String {
-    val safeName = clipName.trim().ifEmpty { "Untitled clip" }
+    val safeName = normalizeTimelineAccessibilityText(clipName, "Untitled clip")
     return if (isSelected) "$safeName, selected" else safeName
 }
 
@@ -165,8 +173,7 @@ internal fun timelineTextOverlayAccessibilityLabel(
     text: String,
     isSelected: Boolean,
 ): String {
-    val safeText = text.replace('\r', ' ').replace('\n', ' ').trim()
-        .ifEmpty { "Untitled text overlay" }
+    val safeText = normalizeTimelineAccessibilityText(text, "Untitled text overlay")
     val label = "Text overlay: $safeText"
     return if (isSelected) "$label, selected" else label
 }
@@ -176,7 +183,7 @@ internal fun timelineStickerOverlayAccessibilityLabel(
     stickerName: String,
     isSelected: Boolean,
 ): String {
-    val safeName = stickerName.trim().ifEmpty { "Unnamed sticker" }
+    val safeName = normalizeTimelineAccessibilityText(stickerName, "Unnamed sticker")
     val label = "Sticker: $safeName"
     return if (isSelected) "$label, selected" else label
 }
