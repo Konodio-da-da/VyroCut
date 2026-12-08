@@ -152,13 +152,30 @@ internal fun timelineVideoClipLabelWeight(isSelected: Boolean) =
  * Keeps the full clip name available to accessibility services and announces
  * selection without relying on the shortened visual label.
  */
-private val TIMELINE_ACCESSIBILITY_WHITESPACE = Regex("[\\s\\u00A0\\u2028\\u2029]+")
-
-/** Collapses provider/user whitespace so TalkBack receives a single readable label. */
+/**
+ * Collapses Unicode whitespace, including separator characters not matched by
+ * Java's default regex \s, without changing non-whitespace text.
+ */
 internal fun normalizeTimelineAccessibilityText(
     value: String,
     fallback: String,
-): String = value.replace(TIMELINE_ACCESSIBILITY_WHITESPACE, " ").trim().ifEmpty { fallback }
+): String {
+    val normalized = StringBuilder(value.length)
+    var pendingSpace = false
+    value.forEach { character ->
+        val isWhitespace = Character.isWhitespace(character) ||
+            Character.isSpaceChar(character) ||
+            character == '\u0085'
+        if (isWhitespace) {
+            if (normalized.isNotEmpty()) pendingSpace = true
+        } else {
+            if (pendingSpace) normalized.append(' ')
+            normalized.append(character)
+            pendingSpace = false
+        }
+    }
+    return normalized.toString().ifEmpty { fallback }
+}
 
 internal fun timelineClipAccessibilityLabel(
     clipName: String,
