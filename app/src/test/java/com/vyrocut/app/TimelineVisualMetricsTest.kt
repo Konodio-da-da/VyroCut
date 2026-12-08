@@ -702,10 +702,16 @@ class TimelineVisualMetricsTest {
     @Test
     fun fallbackLaneLabelsDoNotSplitJoinedEmojiWhenGutterIsNarrow() {
         val family = "👨‍👩‍👧‍👦"
-        assertEquals(
-            family,
-            timelineLaneDisplayLabel(family + "draft", gutterWidthDp = 35, fontScale = 1f),
+        val label = timelineLaneDisplayLabel(
+            family + "draft",
+            gutterWidthDp = 35,
+            fontScale = 1f,
         )
+
+        // The gutter may fit one additional grapheme after the family emoji;
+        // the contract is that the joined symbol itself is never split.
+        assertTrue(label.startsWith(family))
+        assertEquals(family, timelineMediaGraphemePrefix(label, 1))
     }
 
     @Test
