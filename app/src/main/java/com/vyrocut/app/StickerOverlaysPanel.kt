@@ -66,14 +66,12 @@ internal fun StickerOverlaysPanel(
         if (selectedClip == null) {
             Text(
                 "Select a video clip before adding a sticker.",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.CaptionSp.sp,
+                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
             )
         } else {
             Text(
                 "Choose a position, then tap a built-in vector sticker or emoji to add it from the playhead to the clip end.",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.CaptionSp.sp,
+                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
             )
             StickerPositionPicker(
                 selectedPosition = selectedStickerPosition,
@@ -105,8 +103,7 @@ internal fun StickerOverlaysPanel(
             )
             Text(
                 "IN/OUT handles stay ordered • Survives split, trim, save and MP4 export",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
         }
     }
@@ -246,14 +243,12 @@ private fun StickerLayersEditor(
     )
     Text(
         "Stack order: first is behind • last is in front",
-        color = VyroCutPalette.TextMuted,
-        fontSize = VyroCutTypography.CaptionSp.sp,
+        style = VyroCutEditorHelperTypography.MutedCaptionStyle,
     )
     if (clip.allStickerOverlays.isEmpty()) {
         Text(
             "No stickers on this clip yet.",
-            color = VyroCutPalette.TextMuted,
-            fontSize = VyroCutTypography.CaptionSp.sp,
+            style = VyroCutEditorHelperTypography.MutedCaptionStyle,
         )
     } else {
         clip.allStickerOverlays.forEachIndexed { index, sticker ->
@@ -391,8 +386,7 @@ private fun StickerLayerEditor(
             Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
             Text(
                 sticker.position.name.lowercase().replace('_', ' '),
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.CaptionSp.sp,
+                style = VyroCutEditorHelperTypography.MutedCaptionStyle,
             )
             Spacer(Modifier.weight(1f))
             TextButton(
@@ -488,14 +482,12 @@ private fun StickerLayerEditor(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "SIZE ${String.format(Locale.US, "%.1f", scaleDraft)}×",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 "${MIN_CLIP_STICKER_SCALE}× – ${MAX_CLIP_STICKER_SCALE}×",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
         }
         Slider(
@@ -508,14 +500,12 @@ private fun StickerLayerEditor(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "ROTATION ${rotationDraft.toInt()}°",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 "${MIN_CLIP_STICKER_ROTATION_DEGREES}° – ${MAX_CLIP_STICKER_ROTATION_DEGREES}°",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
         }
         Slider(
@@ -531,14 +521,12 @@ private fun StickerLayerEditor(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "OPACITY ${String.format(Locale.US, "%.0f", opacityDraft * 100f)}%",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 "0% – 100%",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
         }
         Slider(
@@ -595,14 +583,12 @@ private fun StickerLayerEditor(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "IN ${String.format(Locale.US, "%.1f", fadeInDraft)}s",
-                    color = VyroCutPalette.TextMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     "0.0s – ${String.format(Locale.US, "%.1f", MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f)}s",
-                    color = VyroCutPalette.TextMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
                 )
             }
             Slider(
@@ -615,14 +601,12 @@ private fun StickerLayerEditor(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     "OUT ${String.format(Locale.US, "%.1f", fadeOutDraft)}s",
-                    color = VyroCutPalette.TextMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
                 )
                 Spacer(Modifier.weight(1f))
                 Text(
                     "0.0s – ${String.format(Locale.US, "%.1f", MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f)}s",
-                    color = VyroCutPalette.TextMuted,
-                    fontSize = VyroCutTypography.ToolLabelSp.sp,
+                    style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
                 )
             }
             Slider(
@@ -636,14 +620,12 @@ private fun StickerLayerEditor(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 "IN ${String.format(Locale.US, "%.1f", startSeconds)}s",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
             Spacer(Modifier.weight(1f))
             Text(
                 "OUT ${String.format(Locale.US, "%.1f", endSeconds)}s",
-                color = VyroCutPalette.TextMuted,
-                fontSize = VyroCutTypography.ToolLabelSp.sp,
+                style = VyroCutEditorHelperTypography.MutedToolLabelStyle,
             )
         }
         Slider(
