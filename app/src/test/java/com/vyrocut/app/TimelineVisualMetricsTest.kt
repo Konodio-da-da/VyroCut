@@ -797,6 +797,14 @@ class TimelineVisualMetricsTest {
             "Untitled clip, selected",
             timelineClipAccessibilityLabel("", isSelected = true),
         )
+        assertEquals(
+            "take 04.mov",
+            timelineClipAccessibilityLabel("take\t04.mov", isSelected = false),
+        )
+        assertEquals(
+            "take 04.mov, selected",
+            timelineClipAccessibilityLabel("take\n\n04.mov", isSelected = true),
+        )
     }
 
     @Test
@@ -813,6 +821,14 @@ class TimelineVisualMetricsTest {
             "Text overlay: Untitled text overlay",
             timelineTextOverlayAccessibilityLabel("   ", isSelected = false),
         )
+        assertEquals(
+            "Text overlay: First line Second line",
+            timelineTextOverlayAccessibilityLabel("First line\t  Second line", isSelected = false),
+        )
+        assertEquals(
+            "Text overlay: Caption line Two, selected",
+            timelineTextOverlayAccessibilityLabel("Caption\u00A0line\u2028Two", isSelected = true),
+        )
     }
 
     @Test
@@ -828,6 +844,10 @@ class TimelineVisualMetricsTest {
         assertEquals(
             "Sticker: Unnamed sticker",
             timelineStickerOverlayAccessibilityLabel(" ", isSelected = false),
+        )
+        assertEquals(
+            "Sticker: Star burst, selected",
+            timelineStickerOverlayAccessibilityLabel("Star\n\tburst", isSelected = true),
         )
     }
     @Test
