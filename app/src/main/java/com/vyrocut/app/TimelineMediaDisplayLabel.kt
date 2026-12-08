@@ -89,6 +89,22 @@ private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): St
 }
 
 /**
+ * Counts extended grapheme clusters for compact timeline text. This keeps
+ * width estimates consistent with elision when a label contains joined emoji,
+ * combining marks, or supplementary characters.
+ */
+internal fun timelineMediaGraphemeCount(value: String): Int =
+    (timelineMediaGraphemeBoundaries(value).size - 1).coerceAtLeast(0)
+
+/** Returns a prefix at a grapheme boundary, never splitting a visible symbol. */
+internal fun timelineMediaGraphemePrefix(value: String, maxCharacters: Int): String {
+    val boundaries = timelineMediaGraphemeBoundaries(value)
+    val characterCount = (boundaries.size - 1).coerceAtLeast(0)
+    val prefixCount = maxCharacters.coerceAtLeast(0).coerceAtMost(characterCount)
+    return value.substring(0, boundaries[prefixCount])
+}
+
+/**
  * Uses the platform character iterator as the base UAX #29 segmentation, then
  * preserves emoji sequences that older JVM/Android ICU versions may split:
  * ZWJ families, skin-tone modifiers, variation selectors, tag flags, and
