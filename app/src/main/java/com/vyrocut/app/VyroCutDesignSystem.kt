@@ -68,6 +68,7 @@ internal object VyroCutPalette {
     val TimelineTimedEffectDisabledAccent = TextMuted
     // Badge labels stay readable while the lane-specific dot carries the accent.
     val TimelineTrackHeaderBadgeText = TextPrimary
+    val TimelineTrackHeaderDetailText = TextMuted
     val TimedEffectStatusEnabled = Accent
     val TimedEffectStatusDisabled = TextMuted
     val TextSubtle = Color(0xFF71827B)
@@ -203,6 +204,10 @@ internal object VyroCutTimelineTrackHeaderMetrics {
         color = VyroCutPalette.TimelineTrackHeaderBadgeText,
         fontSize = VyroCutTimelineVisualMetrics.TrackLabelFontSp.sp,
         fontWeight = VyroCutTypography.StrongWeight,
+    )
+    val DetailTextStyle = TextStyle(
+        color = VyroCutPalette.TimelineTrackHeaderDetailText,
+        fontSize = VyroCutTimelineVisualMetrics.TrackDetailFontSp.sp,
     )
 }
 
