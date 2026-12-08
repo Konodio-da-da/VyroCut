@@ -1645,6 +1645,8 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.TextMuted, style.color)
         assertEquals(VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp, style.fontSize)
         assertEquals(null, style.fontWeight)
+        assertEquals(androidx.compose.ui.unit.TextUnit.Unspecified, style.letterSpacing)
+        assertEquals(null, style.fontFamily)
     }
 
     @Test
