@@ -14,10 +14,10 @@ import org.junit.Test
 
 class VyroCutDesignSystemTest {
     @Test
-    fun stickerAssetAndCategoryChipsUseCanonicalCompactLabelTypography() {
+    fun stickerFilterChipLabelsUseCanonicalCompactTypography() {
         assertEquals(
             VyroCutTypography.ToolLabelSp.sp,
-            VyroCutStickerPanelTypography.AssetChipLabelStyle.fontSize,
+            VyroCutStickerPanelTypography.FilterChipLabelStyle.fontSize,
         )
     }
 
