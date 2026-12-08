@@ -3661,32 +3661,32 @@ private fun VyroCutApp() {
                                 TextButton(
                                     onClick = { moveSelectedAudioTrack(timelinePositionMs.toLong()) },
                                     contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Move to playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                ) { Text("Move to playhead", style = VyroCutAudioPanelMetrics.ActionLabelStyle) }
                                 TextButton(
                                     onClick = { splitSelectedAudioTrackAtPlayhead() },
                                     enabled = timelinePositionMs.toLong() > selectedAudioTrack.startMs &&
                                         timelinePositionMs.toLong() < selectedAudioTrack.endMs &&
                                         audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
                                     contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Split at playhead", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                ) { Text("Split at playhead", style = VyroCutAudioPanelMetrics.ActionLabelStyle) }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                                 TextButton(
                                     onClick = { duplicateSelectedAudioTrack() },
                                     enabled = audioTrackClips.size < MAX_AUDIO_TRACK_CLIPS,
                                     contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Duplicate", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                ) { Text("Duplicate", style = VyroCutAudioPanelMetrics.ActionLabelStyle) }
                                 TextButton(
                                     onClick = { applySelectedAudioTrackTrim(0L, sourceDurationMs) },
                                     contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
-                                ) { Text("Restore full source", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                ) { Text("Restore full source", style = VyroCutAudioPanelMetrics.ActionLabelStyle) }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp)) {
                                 TextButton(
                                     onClick = { rippleDeleteSelectedAudioTrack() },
                                     contentPadding = PaddingValues(horizontal = VyroCutAudioPanelMetrics.ActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp),
                                 ) {
-                                    Text("Ripple delete", color = VyroCutPalette.Danger, fontSize = VyroCutTypography.CaptionSp.sp)
+                                    Text("Ripple delete", style = VyroCutAudioPanelMetrics.DangerActionLabelStyle)
                                 }
                             }
                             Text("Ripple delete closes a removed clip duration; ripple trim shifts later clips by the source-range duration change.", style = VyroCutEditorHelperTypography.MutedToolLabelStyle)
