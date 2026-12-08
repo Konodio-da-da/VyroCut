@@ -722,6 +722,16 @@ internal object VyroCutAudioPanelMetrics {
         color = VyroCutPalette.Accent,
         fontSize = VyroCutTypography.CaptionSp.sp,
     )
+
+    /** Compact action labels share the caption scale while inheriting Material's normal foreground. */
+    val ActionLabelStyle = TextStyle(
+        fontSize = VyroCutTypography.CaptionSp.sp,
+    )
+
+    /** Destructive audio actions retain the same compact scale with semantic danger color. */
+    val DangerActionLabelStyle = ActionLabelStyle.copy(
+        color = VyroCutPalette.Danger,
+    )
 }
 
 /**
