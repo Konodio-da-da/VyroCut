@@ -125,7 +125,7 @@ private fun StickerPositionPicker(
                 label = {
                     Text(
                         position.name.lowercase().replace('_', ' ').replaceFirstChar { it.uppercase() },
-                        fontSize = VyroCutTypography.ToolLabelSp.sp,
+                        style = VyroCutStickerPanelTypography.AssetChipLabelStyle,
                     )
                 },
             )
@@ -155,7 +155,7 @@ private fun StickerAssetPicker(
                     label = {
                         Text(
                             "${category.label} · ${clipStickerAssetCountForCategory(category)}",
-                            fontSize = VyroCutTypography.ToolLabelSp.sp,
+                            style = VyroCutStickerPanelTypography.AssetChipLabelStyle,
                         )
                     },
                 )
@@ -179,7 +179,7 @@ private fun StickerAssetPicker(
                                 contentDescription = asset.label,
                                 modifier = Modifier.size(VyroCutStickerPanelMetrics.AssetIconSizeDp.dp),
                             )
-                            Text(asset.label, fontSize = VyroCutTypography.ToolLabelSp.sp)
+                            Text(asset.label, style = VyroCutStickerPanelTypography.AssetChipLabelStyle)
                         }
                     },
                     enabled = enabled,
