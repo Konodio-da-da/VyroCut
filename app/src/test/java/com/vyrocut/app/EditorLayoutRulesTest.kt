@@ -1050,4 +1050,45 @@ class EditorLayoutRulesTest {
         assertEquals(8, boundedSymmetricInsetDp(360, 8))
     }
 
+    @Test
+    fun workspaceViewportAndPreviewCapsNeverExceedMeasuredWindow() {
+        val windowHeightsDp = listOf(0, 1, 24, 48, 120, 240, 320, 480, 520, 600, 840)
+        val fontScales = listOf(1f, 1.5f, 2f, 4f, Float.NaN, Float.POSITIVE_INFINITY)
+
+        for (heightDp in windowHeightsDp) {
+            for (fontScale in fontScales) {
+                for (hasExpandedToolPanel in listOf(false, true)) {
+                    val workspace = editorWorkspaceVerticalMetrics(
+                        windowHeightDp = heightDp,
+                        hasExpandedToolPanel = hasExpandedToolPanel,
+                        fontScale = fontScale,
+                    )
+                    assertTrue(
+                        "timeline viewport exceeds $heightDp dp at fontScale=$fontScale",
+                        workspace.timelineViewportMaxHeightDp in 0..heightDp,
+                    )
+                    assertTrue(
+                        "tool panel viewport exceeds $heightDp dp at fontScale=$fontScale",
+                        workspace.toolPanelMaxHeightDp in 0..heightDp,
+                    )
+
+                    val basePreview = editorLayoutMetrics(
+                        windowHeightDp = heightDp,
+                        windowWidthDp = 360,
+                        fontScale = fontScale,
+                    ).previewHeightDp
+                    val previewHeight = editorWorkspacePreviewHeightDp(
+                        basePreviewHeightDp = basePreview,
+                        previewHeightReductionDp = workspace.previewHeightReductionDp,
+                        hasExpandedToolPanel = hasExpandedToolPanel,
+                    )
+                    assertTrue(
+                        "preview exceeds $heightDp dp at fontScale=$fontScale",
+                        previewHeight in 0..heightDp,
+                    )
+                }
+            }
+        }
+    }
+
 }
