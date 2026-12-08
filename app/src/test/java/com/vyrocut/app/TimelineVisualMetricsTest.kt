@@ -377,7 +377,7 @@ class TimelineVisualMetricsTest {
 
     @Test
     fun timedEffectLabelsNormalizeUnicodeWhitespace() {
-        val presetLabel = "  Color\\u2003Boost\\u0085Effect\\u202F "
+        val presetLabel = "  Color\u2003Boost\u0085Effect\u202F "
 
         assertEquals(
             "Color Boost Effect 40%",
