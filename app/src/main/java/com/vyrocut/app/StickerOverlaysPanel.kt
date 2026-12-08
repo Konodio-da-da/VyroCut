@@ -61,9 +61,7 @@ internal fun StickerOverlaysPanel(
     ) {
         Text(
             "STICKER OVERLAYS",
-            color = VyroCutPalette.TextPrimary,
-            fontSize = VyroCutTypography.LabelSp.sp,
-            fontWeight = VyroCutTypography.StrongWeight,
+            style = VyroCutEditorSectionHeaderTypography.Style,
         )
         if (selectedClip == null) {
             Text(
