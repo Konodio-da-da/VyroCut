@@ -128,11 +128,15 @@ internal fun editorLayoutMetrics(
         compact -> COMPACT_EDITOR_SECTION_SPACING_DP
         else -> DEFAULT_EDITOR_SECTION_SPACING_DP
     }
-    val contentPadding = if (tight) {
+    val preferredContentPaddingVertical = if (tight) {
         TIGHT_EDITOR_CONTENT_PADDING_VERTICAL_DP
     } else {
         sectionSpacing
     }
+    // During vertical collapse, symmetric content padding must not consume
+    // more than half the measured height on either side of the editor.
+    val contentPadding = preferredContentPaddingVertical
+        .coerceAtMost(safeHeight / 2)
 
     val inlineMetadataMinimumWidth = EDITOR_COMPACT_WINDOW_WIDTH_DP +
         if (hasPreviewRelinkAction) EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP else 0
