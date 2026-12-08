@@ -320,6 +320,23 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun verticalContentPaddingNeverConsumesMoreThanHalfMeasuredHeight() {
+        listOf(0, 1, 2, 3, 4, 7, 8, 9, 15, 16, 17, 319, 320, 480, 520, 600).forEach { heightDp ->
+            val metrics = editorLayoutMetrics(windowHeightDp = heightDp)
+            assertTrue(
+                "Vertical content padding exceeded half of ${heightDp}dp",
+                metrics.contentPaddingVerticalDp in 0..(heightDp / 2),
+            )
+        }
+
+        // The cap only affects windows shorter than twice the preferred inset.
+        assertEquals(TIGHT_EDITOR_CONTENT_PADDING_VERTICAL_DP, editorLayoutMetrics(8).contentPaddingVerticalDp)
+        assertEquals(TIGHT_EDITOR_CONTENT_PADDING_VERTICAL_DP, editorLayoutMetrics(480).contentPaddingVerticalDp)
+        assertEquals(COMPACT_EDITOR_SECTION_SPACING_DP, editorLayoutMetrics(520).contentPaddingVerticalDp)
+        assertEquals(DEFAULT_EDITOR_SECTION_SPACING_DP, editorLayoutMetrics(600).contentPaddingVerticalDp)
+    }
+
+    @Test
     fun negativeWindowWidthUsesSafeCompactFallback() {
         val expected = editorLayoutMetrics(640, EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP)
 
@@ -453,6 +470,7 @@ class EditorLayoutRulesTest {
     @Test
     fun zeroMeasuredWindowHeightProducesZeroPreviewAndWorkspaceViewports() {
         assertEquals(0, editorLayoutMetrics(0).previewHeightDp)
+        assertEquals(0, editorLayoutMetrics(0).contentPaddingVerticalDp)
         assertEquals(0, editorPreviewHeightDp(0))
 
         listOf(false, true).forEach { hasExpandedToolPanel ->
