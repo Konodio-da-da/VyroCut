@@ -376,6 +376,20 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun timedEffectLabelsNormalizeUnicodeWhitespace() {
+        val presetLabel = "  Color\\u2003Boost\\u0085Effect\\u202F "
+
+        assertEquals(
+            "Color Boost Effect 40%",
+            timelineTimedEffectDisplayLabel(presetLabel, 40, 200f, false, 0f, 1f),
+        )
+        assertEquals(
+            "Color Boost Effect effect, 40 percent intensity",
+            timelineTimedEffectAccessibilityLabel(presetLabel, 40, false),
+        )
+    }
+
+    @Test
     fun timedEffectAccessibilityLabelRetainsFullNameStrengthAndSelection() {
         assertEquals(
             "Vignette effect, 40 percent intensity",
