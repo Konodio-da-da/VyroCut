@@ -309,10 +309,9 @@ class EditorLayoutRulesTest {
     fun zeroWidthWindowCompactsEditorControlsInsteadOfUsingNormalWidthFallback() {
         val metrics = editorLayoutMetrics(640, 0)
 
-        assertEquals(
-            VyroCutEditorLayoutMetrics.NarrowWindowHorizontalContentPaddingDp,
-            metrics.contentPaddingHorizontalDp,
-        )
+        // At zero measured width the safe inset is zero; applying even the
+        // compact preset would leave no non-negative content viewport.
+        assertEquals(0, metrics.contentPaddingHorizontalDp)
         assertTrue(metrics.stackPreviewMetadataAboveTransportControls)
         assertTrue(metrics.useCompactClipActionLabels)
         assertTrue(metrics.useClipActionOverflowMenu)
