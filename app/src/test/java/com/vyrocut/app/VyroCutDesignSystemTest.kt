@@ -1641,7 +1641,7 @@ class VyroCutDesignSystemTest {
 
     @Test
     fun effectsPresetDescriptionsUseCanonicalMutedCaptionStyle() {
-        val style = VyroCutEffectsPanelTypography.PresetDescriptionStyle
+        val style = VyroCutEffectsPanelMetrics.PresetDescriptionStyle
         assertEquals(VyroCutPalette.TextMuted, style.color)
         assertEquals(VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp.sp, style.fontSize)
         assertEquals(null, style.fontWeight)
