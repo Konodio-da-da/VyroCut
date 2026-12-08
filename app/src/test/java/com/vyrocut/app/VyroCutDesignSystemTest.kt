@@ -1369,6 +1369,14 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun timelineTrackHeaderDetailUsesCanonicalMutedCaptionStyle() {
+        val style = VyroCutTimelineTrackHeaderMetrics.DetailTextStyle
+        assertEquals(VyroCutPalette.TimelineTrackHeaderDetailText, style.color)
+        assertEquals(VyroCutTimelineVisualMetrics.TrackDetailFontSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun timelineLaneHeaderLabelStylesUseCanonicalTypographyTokens() {
         assertEquals(VyroCutTypography.ToolLabelSp, VyroCutTimelineVisualMetrics.LaneLabelFontSp)
         val regular = VyroCutTimelineLaneHeaderMetrics.LabelStyle
