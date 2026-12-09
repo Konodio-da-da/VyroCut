@@ -1631,6 +1631,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun parameterResetActionsUseCanonicalCaptionSizeAndInheritColorAndWeight() {
+        val style = VyroCutPanelParameterTypography.ResetActionLabelStyle
+
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(Color.Unspecified, style.color)
+        assertEquals(null, style.fontWeight)
+    }
+
+    @Test
     fun selectedTimedEffectActionsUseCanonicalCaptionTypography() {
         val style = VyroCutEffectsPanelMetrics.SelectedEffectActionLabelStyle
 
