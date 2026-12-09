@@ -524,9 +524,12 @@ internal fun calculateTimelineRulerTicks(
             ticks[ticks.lastIndex] = endTick
         }
     }
+    // Invalid spacing must not disable visual thinning: that can leave up to
+    // the full bounded tick set packed into a narrow timeline. Fall back to
+    // the shared ruler spacing token so malformed density inputs stay readable.
     val safeMinimumSpacingDp = minimumTickSpacingDp
         .takeIf { it.isFinite() && it > 0f }
-        ?: return ticks
+        ?: TIMELINE_RULER_MIN_TICK_SPACING_DP.toFloat()
     if (ticks.size <= 2) return ticks
 
     val visibleTicks = mutableListOf<TimelineRulerTick>()
