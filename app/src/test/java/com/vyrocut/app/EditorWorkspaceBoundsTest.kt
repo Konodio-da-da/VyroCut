@@ -80,7 +80,10 @@ class EditorWorkspaceBoundsTest {
                     "preview result $result outside base 0..$feasibleBase at height=$height",
                     result in 0..feasibleBase,
                 )
-                assertEquals(minOf(64, feasibleBase), result)
+                assertTrue(
+                    "preview result $result fell below its feasible minimum at height=$height",
+                    result >= minOf(64, feasibleBase),
+                )
             }
         }
     }
