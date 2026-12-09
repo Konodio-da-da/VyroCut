@@ -165,6 +165,23 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun timelineZoomControlsUseCanonicalTypography() {
+        val metrics = VyroCutTimelineZoomMetrics
+
+        assertEquals(
+            VyroCutTimelineVisualMetrics.TrackDetailFontSp.toFloat(),
+            metrics.ZoomActionLabelStyle.fontSize.value,
+            0f,
+        )
+        assertEquals(VyroCutPalette.TextMuted, metrics.ScaleLabelStyle.color)
+        assertEquals(
+            VyroCutTypography.LabelSp.toFloat(),
+            metrics.ScaleLabelStyle.fontSize.value,
+            0f,
+        )
+    }
+
+    @Test
     fun rulerTimecodePillUsesCanonicalContainerAndAccessibleTextStyle() {
         val metrics = VyroCutTimelineRulerMetrics
 

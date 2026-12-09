@@ -4505,8 +4505,11 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             vertical = VyroCutSpacing.NoneDp.dp,
                         ),
                         modifier = Modifier.semantics { contentDescription = "Zoom timeline out" },
-                    ) { Text("−", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
-                    Text("${(timelineZoomScale * 100f).roundToInt()}%", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
+                    ) { Text("−", style = VyroCutTimelineZoomMetrics.ZoomActionLabelStyle) }
+                    Text(
+                        "${(timelineZoomScale * 100f).roundToInt()}%",
+                        style = VyroCutTimelineZoomMetrics.ScaleLabelStyle,
+                    )
                     TextButton(
                         onClick = { timelineZoomScale = stepTimelineZoomScale(timelineZoomScale, direction = 1) },
                         enabled = timelineZoomScale < TIMELINE_ZOOM_SCALE_STEPS.last(),
@@ -4515,7 +4518,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             vertical = VyroCutSpacing.NoneDp.dp,
                         ),
                         modifier = Modifier.semantics { contentDescription = "Zoom timeline in" },
-                    ) { Text("+", fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp) }
+                    ) { Text("+", style = VyroCutTimelineZoomMetrics.ZoomActionLabelStyle) }
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
                         Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
