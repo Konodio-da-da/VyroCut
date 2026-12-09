@@ -373,7 +373,8 @@ internal fun timelineRulerLabelMinimumSpacingDp(
     return ceil(
         safeCharacters * VyroCutTimelineRulerMetrics.LabelFontSp *
             VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor * safeScale +
-            VyroCutTimelineRulerMetrics.LabelGapDp,
+            2f * VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp +
+            VyroCutTimelineRulerMetrics.LabelInterLabelGapDp,
     ).toInt().coerceAtLeast(1)
 }
 
