@@ -182,6 +182,17 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun timelineZoomScaleStepsAreOrderedAndStayWithinCanonicalBounds() {
+        val metrics = VyroCutTimelineZoomMetrics
+
+        assertEquals(metrics.MinimumScale, metrics.ScaleSteps.first(), 0f)
+        assertEquals(metrics.MaximumScale, metrics.ScaleSteps.last(), 0f)
+        assertTrue(metrics.ScaleSteps.contains(metrics.DefaultScale))
+        assertTrue(metrics.ScaleSteps.zipWithNext().all { (current, next) -> current < next })
+        assertTrue(metrics.ScaleSteps.all { it.isFinite() && it in metrics.MinimumScale..metrics.MaximumScale })
+    }
+
+    @Test
     fun rulerTimecodePillUsesCanonicalContainerAndAccessibleTextStyle() {
         val metrics = VyroCutTimelineRulerMetrics
 
