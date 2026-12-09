@@ -392,6 +392,23 @@ internal fun editorWorkspaceVerticalMetrics(
             (toolPanelFontScaleProgress *
                 VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxFontScaleGrowthDp).roundToInt()
 
+    val basePreviewHeightDp = editorLayoutMetrics(
+        windowHeightDp = safeHeight,
+        fontScale = safeFontScale,
+    ).previewHeightDp
+    val minimumExpandedPreviewHeightDp =
+        VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+            .coerceAtMost(basePreviewHeightDp)
+    val maximumPreviewReductionDp =
+        (basePreviewHeightDp - minimumExpandedPreviewHeightDp).coerceAtLeast(0)
+    val requestedPreviewReductionDp = if (hasExpandedToolPanel && safeHeight > 0) {
+        (safeHeight * VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction)
+            .roundToInt()
+            .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
+    } else {
+        0
+    }
+
     return EditorWorkspaceVerticalMetrics(
         timelineViewportMaxHeightDp = workspaceViewportMaxHeightDp(
             windowHeightDp = safeHeight,
@@ -405,11 +422,10 @@ internal fun editorWorkspaceVerticalMetrics(
             minimumHeightDp = VyroCutEditorWorkspaceMetrics.ToolPanelViewportMinHeightDp,
             maximumHeightDp = toolPanelViewportMaxHeightDp,
         ),
-        // A collapsed zero-height window cannot yield preview space.
-        previewHeightReductionDp = if (hasExpandedToolPanel && safeHeight > 0) {
-            (safeHeight * VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionFraction)
-                .roundToInt()
-                .coerceAtLeast(VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
+        // The reduction is an actual achievable amount, not merely a request:
+        // never remove more preview height than exists above the active minimum.
+        previewHeightReductionDp = if (hasExpandedToolPanel) {
+            requestedPreviewReductionDp.coerceAtMost(maximumPreviewReductionDp)
         } else {
             0
         },
