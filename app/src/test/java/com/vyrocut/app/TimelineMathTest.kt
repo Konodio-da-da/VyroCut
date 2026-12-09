@@ -2367,6 +2367,29 @@ class TimelineMathTest {
     }
 
     @Test
+    fun playheadOffsetSaturatesInsteadOfOverflowingForExtremeFiniteGeometry() {
+        val widths = listOf(Float.MAX_VALUE, Float.MAX_VALUE)
+
+        val middleOffset = calculateTimelinePlayheadOffsetPx(
+            clipDurationsMs = listOf(1_000L, 1_000L),
+            clipWidthsPx = widths,
+            playheadPositionMs = 1_000L,
+            gapPx = Float.MAX_VALUE,
+        )
+        assertEquals(Float.MAX_VALUE, middleOffset, 0f)
+        assertTrue(middleOffset.isFinite())
+
+        val endOffset = calculateTimelinePlayheadOffsetPx(
+            clipDurationsMs = listOf(1_000L, 1_000L),
+            clipWidthsPx = widths,
+            playheadPositionMs = 2_000L,
+            gapPx = Float.MAX_VALUE,
+        )
+        assertEquals(Float.MAX_VALUE, endOffset, 0f)
+        assertTrue(endOffset.isFinite())
+    }
+
+    @Test
     fun offscreenProjectEndDoesNotDisplaceVisibleIntermediateLabels() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),
