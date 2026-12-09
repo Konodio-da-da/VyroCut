@@ -3391,7 +3391,7 @@ private fun VyroCutApp() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("CLIP VOLUME", color = StudioText, style = VyroCutPanelHeaderMetrics.CompactStyle)
                             Spacer(Modifier.weight(1f))
-                            Text("${clipAudioVolumePercent(clipVolumeDraft)}%", color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                            Text("${clipAudioVolumePercent(clipVolumeDraft)}%", style = VyroCutAudioPanelMetrics.ClipVolumeValueTextStyle)
                             TextButton(
                                 onClick = {
                                     val nextVolume = if (clipVolumeDraft == 0f) 1f else 0f
@@ -3415,7 +3415,7 @@ private fun VyroCutApp() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("FADE IN", color = StudioText, style = VyroCutPanelHeaderMetrics.CompactStyle)
                             Spacer(Modifier.weight(1f))
-                            Text(String.format("%.1fs", clipFadeInDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                            Text(String.format("%.1fs", clipFadeInDraft / 1_000f), style = VyroCutAudioPanelMetrics.ClipVolumeValueTextStyle)
                         }
                         Slider(
                             value = clipFadeInDraft.coerceIn(0f, fadeRangeMaxMs),
@@ -3429,7 +3429,7 @@ private fun VyroCutApp() {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text("FADE OUT", color = StudioText, style = VyroCutPanelHeaderMetrics.CompactStyle)
                             Spacer(Modifier.weight(1f))
-                            Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), color = StudioAccent, fontSize = VyroCutTypography.LabelSp.sp)
+                            Text(String.format("%.1fs", clipFadeOutDraft / 1_000f), style = VyroCutAudioPanelMetrics.ClipVolumeValueTextStyle)
                         }
                         Slider(
                             value = clipFadeOutDraft.coerceIn(0f, fadeRangeMaxMs),
