@@ -824,15 +824,15 @@ class TimelineVisualMetricsTest {
     fun laneLabelsNormalizeUnicodeWhitespaceBeforeEstimatingAndAbbreviating() {
         assertEquals(
             timelineLaneDisplayLabel("MUSIC TRACK", 88, 1f),
-            timelineLaneDisplayLabel(" MUSIC\\u2003TRACK\\u0085 ", 88, 1f),
+            timelineLaneDisplayLabel(" MUSIC\u2003TRACK\u0085 ", 88, 1f),
         )
         assertEquals(
             timelineLaneDisplayLabel("MUSIC TRACK", 50, 2f),
-            timelineLaneDisplayLabel("MUSIC\\u3000TRACK", 50, 2f),
+            timelineLaneDisplayLabel("MUSIC\u3000TRACK", 50, 2f),
         )
         assertEquals(
             "",
-            timelineLaneDisplayLabel("\\u2003\\u0085\\u3000", 88, 1f),
+            timelineLaneDisplayLabel("\u2003\u0085\u3000", 88, 1f),
         )
     }
 
