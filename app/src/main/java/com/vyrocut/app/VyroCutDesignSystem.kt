@@ -652,6 +652,9 @@ internal object VyroCutPanelTypography {
 
 /** Shared parameter label/value typography for effects and visual adjustments. */
 internal object VyroCutPanelParameterTypography {
+    /** Caption-size reset actions share a style while inheriting Material color and weight. */
+    val ResetActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
+
     val MutedLabelStyle = TextStyle(
         color = VyroCutPalette.TextMuted,
         fontSize = VyroCutTypography.LabelSp.sp,
