@@ -6678,17 +6678,14 @@ private fun TimelineEditorStrip(
                             contentDescription = timelineRulerAccessibilityLabel(tick.timeMs)
                         }.offset(
                             x = labelPlacement.offsetDp.dp,
-                            y = TIMELINE_RULER_LABEL_VERTICAL_OFFSET_DP.dp,
+                            y = VyroCutTimelineRulerMetrics.LabelVerticalOffsetDp.dp,
                         )
                             .width(labelWidthDp.dp)
                             .background(
                                 VyroCutTimelineRulerMetrics.LabelContainerColor,
                                 VyroCutTimelineRulerMetrics.LabelContainerShape,
                             )
-                            .padding(
-                                horizontal = TIMELINE_RULER_LABEL_HORIZONTAL_PADDING_DP.dp,
-                                vertical = TIMELINE_RULER_LABEL_VERTICAL_PADDING_DP.dp,
-                            ),
+                            .padding(VyroCutTimelineRulerMetrics.LabelContentPadding),
                         style = VyroCutTimelineRulerMetrics.LabelTextStyle,
                         maxLines = 1,
                         softWrap = false,
