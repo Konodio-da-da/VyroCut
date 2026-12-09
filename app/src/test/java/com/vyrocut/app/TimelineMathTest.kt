@@ -1314,32 +1314,36 @@ class TimelineMathTest {
     }
 
     @Test
-    fun invalidMinimumRulerTickSpacingLeavesTheBoundedTickSetUnfiltered() {
-        val unfiltered = calculateTimelineRulerTicks(
+    fun invalidMinimumRulerTickSpacingFallsBackToSharedSpacingToken() {
+        val expected = calculateTimelineRulerTicks(
             clipDurationsMs = listOf(60_000L),
             clipWidthsPx = listOf(320f),
             gapPx = 6f,
-            minimumTickSpacingDp = 0f,
+            minimumTickSpacingDp = TIMELINE_RULER_MIN_TICK_SPACING_DP.toFloat(),
         )
 
-        assertEquals(
-            unfiltered,
-            calculateTimelineRulerTicks(
+        listOf(
+            0f,
+            Float.NaN,
+            Float.POSITIVE_INFINITY,
+            Float.NEGATIVE_INFINITY,
+            -1f,
+        ).forEach { invalidSpacing ->
+            val actual = calculateTimelineRulerTicks(
                 clipDurationsMs = listOf(60_000L),
                 clipWidthsPx = listOf(320f),
                 gapPx = 6f,
-                minimumTickSpacingDp = Float.NaN,
-            ),
-        )
-        assertEquals(
-            unfiltered,
-            calculateTimelineRulerTicks(
-                clipDurationsMs = listOf(60_000L),
-                clipWidthsPx = listOf(320f),
-                gapPx = 6f,
-                minimumTickSpacingDp = -1f,
-            ),
-        )
+                minimumTickSpacingDp = invalidSpacing,
+            )
+
+            assertEquals(
+                "Invalid spacing $invalidSpacing must use the shared ruler spacing",
+                expected,
+                actual,
+            )
+            assertTrue("Invalid spacing $invalidSpacing must still thin dense ticks", actual.size < 61)
+            assertEquals(60_000L, actual.last().timeMs)
+        }
     }
 
     @Test
