@@ -168,6 +168,11 @@ class TimelineVisualMetricsTest {
         val metrics = VyroCutTimelineRulerMetrics
 
         assertEquals(VyroCutPalette.TimelineRulerLabelBackground, metrics.LabelContainerColor)
+        assertEquals(3.dp, metrics.LabelContentPadding.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))
+        assertEquals(3.dp, metrics.LabelContentPadding.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))
+        assertEquals(1.dp, metrics.LabelContentPadding.calculateTopPadding())
+        assertEquals(1.dp, metrics.LabelContentPadding.calculateBottomPadding())
+        assertEquals(11, metrics.LabelVerticalOffsetDp)
         assertEquals(VyroCutPalette.TimelineRulerLabelText, metrics.LabelTextStyle.color)
         assertEquals(metrics.LabelFontSp.toFloat(), metrics.LabelTextStyle.fontSize.value, 0f)
         assertEquals(VyroCutTypography.MonospaceFamily, metrics.LabelTextStyle.fontFamily)
