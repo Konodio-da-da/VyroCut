@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import androidx.compose.ui.unit.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -235,6 +236,16 @@ class ToolDockLayoutRulesTest {
         )
     }
 
+
+    @Test
+    fun toolDockButtonContentPaddingIsCanonicalAndZeroOnAllSides() {
+        val padding = VyroCutControlMetrics.ToolDockButtonContentPadding
+
+        assertEquals(0.dp, padding.calculateLeftPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))
+        assertEquals(0.dp, padding.calculateRightPadding(androidx.compose.ui.unit.LayoutDirection.Ltr))
+        assertEquals(0.dp, padding.calculateTopPadding())
+        assertEquals(0.dp, padding.calculateBottomPadding())
+    }
 
     @Test
     fun toolDockItemVerticalRhythmUsesSemanticTokens() {

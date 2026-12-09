@@ -276,6 +276,8 @@ internal object VyroCutControlMetrics {
     // Keep the selected tool away from the horizontal scroll viewport edge.
     const val ToolDockSelectedItemEdgeInsetDp = VyroCutSpacing.SmallDp
     const val ToolDockVerticalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
+    /** TextButton inner padding is zero; the dock owns its complete hit-area geometry. */
+    val ToolDockButtonContentPadding = PaddingValues(VyroCutSpacing.NoneDp.dp)
     const val ToolItemHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolIndicatorCornerDp = 2
     const val CompactToolButtonWidthDp = MinimumTouchTargetDp

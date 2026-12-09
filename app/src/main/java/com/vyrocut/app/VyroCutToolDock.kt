@@ -38,7 +38,6 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.first
 
@@ -141,7 +140,7 @@ internal fun VyroCutToolDock(
                                 height = metrics.buttonHeightDp.dp,
                             )
                             .semantics { this.selected = isSelected },
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues(VyroCutSpacing.NoneDp.dp),
+                        contentPadding = VyroCutControlMetrics.ToolDockButtonContentPadding,
                     ) {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
