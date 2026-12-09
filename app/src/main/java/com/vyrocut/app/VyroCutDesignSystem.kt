@@ -734,6 +734,11 @@ internal object VyroCutAudioPanelMetrics {
         fontSize = VyroCutTypography.CaptionSp.sp,
     )
 
+    /** Clip volume and fade values retain the existing 11 sp accent treatment. */
+    val ClipVolumeValueTextStyle = ValueTextStyle.copy(
+        fontSize = VyroCutTypography.LabelSp.sp,
+    )
+
     /** Compact action labels share the caption scale while inheriting Material's normal foreground. */
     val ActionLabelStyle = TextStyle(
         fontSize = VyroCutTypography.CaptionSp.sp,
