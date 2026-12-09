@@ -1650,6 +1650,15 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun exportCompletionSectionLabelsUseCanonicalMutedEmphasizedCaption() {
+        val style = VyroCutExportPanelMetrics.CompletionSectionLabelStyle
+
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutTypography.CaptionSp.sp, style.fontSize)
+        assertEquals(VyroCutTypography.StrongWeight, style.fontWeight)
+    }
+
+    @Test
     fun audioActionLabelsUseCanonicalCaptionAndDangerStyles() {
         val actionStyle = VyroCutAudioPanelMetrics.ActionLabelStyle
         assertEquals(VyroCutTypography.CaptionSp.sp, actionStyle.fontSize)
