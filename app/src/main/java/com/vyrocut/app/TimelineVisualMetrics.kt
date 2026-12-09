@@ -608,7 +608,9 @@ internal fun timelineLaneDisplayLabel(
     gutterWidthDp: Int,
     fontScale: Float,
 ): String {
-    val safeLabel = label.trim()
+    // Match the lane's accessibility name normalization so Unicode separators
+    // cannot leave invisible gaps or waste the compact gutter's text budget.
+    val safeLabel = normalizeTimelineAccessibilityText(label, "")
     if (safeLabel.isEmpty()) return ""
 
     // The viewport may force the gutter below its preferred 64 dp minimum.
