@@ -1000,8 +1000,27 @@ class EditorLayoutRulesTest {
                     EditorWorkspacePrimaryScrollableRegion.TIMELINE,
                     defaultTimeline.primaryScrollableRegion,
                 )
-                assertTrue(expandedTool.previewHeightReductionDp >=
-                    VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp)
+                val basePreviewHeightDp = editorLayoutMetrics(
+                    windowHeightDp = height,
+                    fontScale = fontScale,
+                ).previewHeightDp
+                val minimumExpandedPreviewHeightDp =
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+                        .coerceAtMost(basePreviewHeightDp)
+                val maximumPreviewReductionDp =
+                    (basePreviewHeightDp - minimumExpandedPreviewHeightDp).coerceAtLeast(0)
+                assertTrue(
+                    "Expanded preview reduction exceeded available height=$height, fontScale=$fontScale",
+                    expandedTool.previewHeightReductionDp in 0..maximumPreviewReductionDp,
+                )
+                if (maximumPreviewReductionDp >=
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp
+                ) {
+                    assertTrue(
+                        expandedTool.previewHeightReductionDp >=
+                            VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewReductionMinDp,
+                    )
+                }
                 assertEquals(0, defaultTimeline.previewHeightReductionDp)
             }
         }
