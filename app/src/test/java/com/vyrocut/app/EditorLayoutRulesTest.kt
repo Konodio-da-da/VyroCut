@@ -270,6 +270,7 @@ class EditorLayoutRulesTest {
     @Test
     fun timelineHistoryActionsMoveIntoOverflowBeforeHeaderRunsOutOfRoom() {
         assertFalse(editorTimelineHistoryActionsUseOverflowMenu(400, 1f))
+        assertFalse(editorTimelineHistoryActionsUseOverflowMenu(400, 0.5f))
         assertTrue(editorTimelineHistoryActionsUseOverflowMenu(399, 1f))
         assertTrue(editorTimelineHistoryActionsUseOverflowMenu(447, 2f))
         assertFalse(editorTimelineHistoryActionsUseOverflowMenu(448, 2f))
