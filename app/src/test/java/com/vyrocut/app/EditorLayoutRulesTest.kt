@@ -277,6 +277,7 @@ class EditorLayoutRulesTest {
         assertTrue(editorTimelineHistoryActionsUseOverflowMenu(0, 1f))
         assertTrue(editorTimelineHistoryActionsUseOverflowMenu(360, Float.NaN))
         assertTrue(editorTimelineHistoryActionsUseOverflowMenu(360, Float.POSITIVE_INFINITY))
+        assertFalse(editorTimelineHistoryActionsUseOverflowMenu(-1, 1f))
     }
 
     @Test
