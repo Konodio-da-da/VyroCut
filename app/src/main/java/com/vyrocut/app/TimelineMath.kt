@@ -244,12 +244,20 @@ internal fun calculateTimelinePlayheadOffsetPx(
     fun widthAt(index: Int): Float =
         clipWidthsPx.getOrNull(index)?.let { if (it.isFinite()) it.coerceAtLeast(0f) else 0f } ?: 0f
 
+    // Float geometry can be individually finite yet overflow when accumulated
+    // across very wide clips or large gaps. Saturate instead of returning
+    // infinity to Compose's offset/scroll calculations.
+    fun addFiniteOffset(current: Float, increment: Float): Float {
+        val sum = current.toDouble() + increment.toDouble()
+        return if (sum >= Float.MAX_VALUE.toDouble()) Float.MAX_VALUE else sum.toFloat()
+    }
+
     val totalDurationMs = calculateTimelineDurationMs(clipDurationsMs)
     if (playheadPositionMs.coerceAtLeast(0L) >= totalDurationMs) {
         var endOffset = 0f
         for (index in 0..lastPlayableIndex) {
-            endOffset += widthAt(index)
-            if (index < lastPlayableIndex) endOffset += safeGap
+            endOffset = addFiniteOffset(endOffset, widthAt(index))
+            if (index < lastPlayableIndex) endOffset = addFiniteOffset(endOffset, safeGap)
         }
         return endOffset
     }
@@ -261,11 +269,11 @@ internal fun calculateTimelinePlayheadOffsetPx(
         val widthPx = widthAt(index)
         if (durationMs > 0L && remainingMs < durationMs) {
             val progress = remainingMs.toDouble() / durationMs.toDouble()
-            return offsetPx + widthPx * progress.toFloat()
+            return addFiniteOffset(offsetPx, widthPx * progress.toFloat())
         }
         if (durationMs > 0L) remainingMs -= durationMs
-        offsetPx += widthPx
-        if (index < lastPlayableIndex) offsetPx += safeGap
+        offsetPx = addFiniteOffset(offsetPx, widthPx)
+        if (index < lastPlayableIndex) offsetPx = addFiniteOffset(offsetPx, safeGap)
     }
     return offsetPx
 }
