@@ -164,6 +164,20 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun rulerTimecodePillUsesCanonicalContainerAndAccessibleTextStyle() {
+        val metrics = VyroCutTimelineRulerMetrics
+
+        assertEquals(VyroCutPalette.TimelineRulerLabelBackground, metrics.LabelContainerColor)
+        assertEquals(VyroCutPalette.TimelineRulerLabelText, metrics.LabelTextStyle.color)
+        assertEquals(metrics.LabelFontSp.toFloat(), metrics.LabelTextStyle.fontSize.value, 0f)
+        assertEquals(VyroCutTypography.MonospaceFamily, metrics.LabelTextStyle.fontFamily)
+        assertEquals(VyroCutTypography.MediumWeight, metrics.LabelTextStyle.fontWeight)
+        assertTrue(
+            contrastRatio(metrics.LabelTextStyle.color, metrics.LabelContainerColor) >= 4.5f,
+        )
+    }
+
+    @Test
     fun rulerTickSpacingScalesWithAccessibilityFontScaleAndCapsAtFourTimes() {
         assertEquals(8f, timelineRulerMinimumTickSpacingDp(1f), 0f)
         assertEquals(12f, timelineRulerMinimumTickSpacingDp(1.5f), 0f)

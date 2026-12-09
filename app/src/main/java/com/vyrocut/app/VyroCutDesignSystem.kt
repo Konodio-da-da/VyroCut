@@ -1,6 +1,7 @@
 package com.vyrocut.app
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
@@ -880,6 +881,8 @@ internal object VyroCutTimelineRulerMetrics {
     const val LabelVerticalPaddingDp = 1
     const val LabelVerticalOffsetDp = 11
     const val LabelCornerRadiusDp = 3
+    val LabelContainerColor = VyroCutPalette.TimelineRulerLabelBackground
+    val LabelContainerShape = RoundedCornerShape(LabelCornerRadiusDp.dp)
     const val LabelInterLabelGapDp = 2
     const val MinimumTickSpacingDp = VyroCutSpacing.SmallDp
 
