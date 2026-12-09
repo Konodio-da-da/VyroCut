@@ -140,6 +140,30 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun rulerLabelSpacingUsesCanonicalHorizontalPaddingAndInterLabelGap() {
+        val characterCount = 5
+        val fontScale = 1.5f
+        val glyphEstimate = characterCount *
+            VyroCutTimelineRulerMetrics.LabelFontSp *
+            VyroCutTimelineRulerMetrics.LabelGlyphWidthFactor *
+            normalizedAccessibilityFontScale(fontScale)
+        val expectedMinimumSpacing = kotlin.math.ceil(
+            glyphEstimate +
+                2f * VyroCutTimelineRulerMetrics.LabelHorizontalPaddingDp +
+                VyroCutTimelineRulerMetrics.LabelInterLabelGapDp,
+        ).toInt()
+
+        assertEquals(
+            expectedMinimumSpacing,
+            timelineRulerLabelMinimumSpacingDp(characterCount, fontScale),
+        )
+        assertEquals(
+            expectedMinimumSpacing - VyroCutTimelineRulerMetrics.LabelInterLabelGapDp,
+            timelineRulerLabelWidthDp(characterCount, fontScale),
+        )
+    }
+
+    @Test
     fun rulerTickSpacingScalesWithAccessibilityFontScaleAndCapsAtFourTimes() {
         assertEquals(8f, timelineRulerMinimumTickSpacingDp(1f), 0f)
         assertEquals(12f, timelineRulerMinimumTickSpacingDp(1.5f), 0f)
