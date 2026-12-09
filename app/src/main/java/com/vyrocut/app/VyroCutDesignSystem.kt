@@ -843,8 +843,8 @@ internal object VyroCutTimelineZoomMetrics {
     const val MaximumClipWidthDp = 320f
 
     const val MinimumScale = 0.75f
-    const DefaultScale = 1f
-    const MaximumScale = 2f
+    const val DefaultScale = 1f
+    const val MaximumScale = 2f
     val ScaleSteps = listOf(MinimumScale, DefaultScale, 1.25f, 1.5f, 1.75f, MaximumScale)
 
     /** Typography shared by the zoom buttons and their percentage readout. */
