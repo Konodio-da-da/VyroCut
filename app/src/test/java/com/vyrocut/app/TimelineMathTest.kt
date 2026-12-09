@@ -2367,6 +2367,27 @@ class TimelineMathTest {
     }
 
     @Test
+    fun offscreenProjectEndDoesNotDisplaceVisibleIntermediateLabels() {
+        val ticks = listOf(
+            TimelineRulerTick(0L, 0f, true),
+            TimelineRulerTick(5_000L, 45f, true),
+            TimelineRulerTick(10_000L, 65f, true),
+            // The real endpoint is outside the measured viewport.
+            TimelineRulerTick(15_000L, 110f, true),
+        )
+
+        assertEquals(
+            listOf(0L, 5_000L),
+            selectTimelineRulerLabelTicks(
+                ticks = ticks,
+                labelWidthDp = 30,
+                contentWidthDp = 100f,
+                minimumGapDp = 0f,
+            ).map { it.timeMs },
+        )
+    }
+
+    @Test
     fun rulerLabelSelectionIgnoresTicksBeyondMeasuredContentEdge() {
         val ticks = listOf(
             TimelineRulerTick(0L, 0f, true),

@@ -688,9 +688,22 @@ internal fun selectTimelineRulerLabelTicksWithWidths(
         if (gap >= safeMinimumGapDp) selected += nextLabel
     }
 
-    val lastCandidate = candidates.last()
-    if (lastCandidate.timeMs != selected.last().tick.timeMs) {
-        val lastLabel = positionLabel(lastCandidate)
+    // Only give endpoint priority when the actual project-end tick is inside
+    // the measured viewport. Otherwise the last visible major tick is ordinary
+    // content and must not displace a nearer label as if it were the endpoint.
+    val projectEndCandidate = candidates.lastOrNull()
+        ?.takeIf { it.timeMs == lastTick?.timeMs }
+    val intermediateCandidates = candidates.drop(1)
+        .filterNot { it.timeMs == projectEndCandidate?.timeMs }
+    intermediateCandidates.forEach { candidate ->
+        val nextLabel = positionLabel(candidate) ?: return@forEach
+        val previousLabel = selected.last()
+        val gap = nextLabel.leftDp - (previousLabel.leftDp + previousLabel.widthDp)
+        if (gap >= safeMinimumGapDp) selected += nextLabel
+    }
+
+    if (projectEndCandidate != null && projectEndCandidate.timeMs != selected.last().tick.timeMs) {
+        val lastLabel = positionLabel(projectEndCandidate)
         if (lastLabel != null) {
             // Keep the project endpoint when possible by removing only trailing
             // intermediate labels that would collide with it. The first label is
