@@ -3157,7 +3157,7 @@ private fun VyroCutApp() {
                                         )
                                     },
                                     contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                ) { Text("Reset", style = VyroCutPanelParameterTypography.ResetActionLabelStyle) }
                             }
                             Slider(
                                 value = clipHueShiftDraft.coerceIn(-180f, 180f),
@@ -3343,7 +3343,7 @@ private fun VyroCutApp() {
                                             commitSelectedClipVisualAdjustments(0, 0, 0)
                                         },
                                         contentPadding = PaddingValues(horizontal = VyroCutVisualPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutVisualPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                    ) { Text("Reset", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                    ) { Text("Reset", style = VyroCutPanelParameterTypography.ResetActionLabelStyle) }
                                 }
                                 Slider(
                                     value = adjustmentValue.coerceIn(-100f, 100f),
