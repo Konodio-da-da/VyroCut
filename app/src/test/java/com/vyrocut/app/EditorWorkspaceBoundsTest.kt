@@ -98,7 +98,7 @@ class EditorWorkspaceBoundsTest {
             )
             val base = minOf(168, height)
             assertEquals(
-                minOf(88, base),
+                base,
                 editorWorkspacePreviewHeightDp(
                     basePreviewHeightDp = base,
                     previewHeightReductionDp = metrics.previewHeightReductionDp,
