@@ -773,6 +773,55 @@ class EditorLayoutRulesTest {
     }
 
     @Test
+    fun expandedPreviewReductionNeverExceedsHeightAvailableAboveItsMinimum() {
+        val windowHeights = listOf(
+            0, 1, 24, 32, 47, 63, 64, 71, 72, 88, 200, 320, 480, 519, 520, 800, 1_200,
+        )
+        val fontScales = listOf(1f, 1.3f, 2f, 4f, 4.5f, Float.NaN)
+
+        windowHeights.forEach { heightDp ->
+            fontScales.forEach { fontScale ->
+                val basePreviewHeightDp = editorLayoutMetrics(
+                    windowHeightDp = heightDp,
+                    fontScale = fontScale,
+                ).previewHeightDp
+
+                listOf(false, true).forEach { expanded ->
+                    val workspace = editorWorkspaceVerticalMetrics(
+                        windowHeightDp = heightDp,
+                        hasExpandedToolPanel = expanded,
+                        fontScale = fontScale,
+                    )
+                    val requestedMinimumDp = if (expanded) {
+                        VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+                    } else {
+                        MIN_COMPACT_EDITOR_PREVIEW_HEIGHT_DP
+                    }
+                    val previewMinimumDp = requestedMinimumDp.coerceAtMost(basePreviewHeightDp)
+                    val maximumReductionDp =
+                        (basePreviewHeightDp - previewMinimumDp).coerceAtLeast(0)
+                    val previewHeightDp = editorWorkspacePreviewHeightDp(
+                        basePreviewHeightDp = basePreviewHeightDp,
+                        previewHeightReductionDp = workspace.previewHeightReductionDp,
+                        hasExpandedToolPanel = expanded,
+                    )
+
+                    assertTrue(
+                        "Preview reduction exceeded available height at ${heightDp}dp, fontScale=$fontScale, expanded=$expanded",
+                        workspace.previewHeightReductionDp in 0..maximumReductionDp,
+                    )
+                    assertTrue(
+                        "Preview height escaped its bounds at ${heightDp}dp, fontScale=$fontScale, expanded=$expanded",
+                        previewHeightDp in previewMinimumDp..basePreviewHeightDp,
+                    )
+                    assertTrue(workspace.timelineViewportMaxHeightDp in 0..heightDp)
+                    assertTrue(workspace.toolPanelMaxHeightDp in 0..heightDp)
+                }
+            }
+        }
+    }
+
+    @Test
     fun previewReductionOnlyAppliesToExpandedToolPanelsAndHonorsSafeBounds() {
         assertEquals(
             88,
