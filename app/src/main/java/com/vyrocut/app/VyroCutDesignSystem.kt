@@ -798,6 +798,12 @@ internal object VyroCutExportPanelMetrics {
     const val ProgressPhaseLabelGapDp = 3
     const val ProgressPhaseIndicatorHeightDp = 3
     const val CompletionCardSectionGapDp = VyroCutSpacing.XSmallDp
+    /** Repeated completion-card metadata headings share one muted emphasized caption style. */
+    val CompletionSectionLabelStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = VyroCutTypography.CaptionSp.sp,
+        fontWeight = VyroCutTypography.StrongWeight,
+    )
     const val CardCornerDp = VyroCutShapes.CompactPanelCornerDp
     const val CardPaddingDp = 12
 }
