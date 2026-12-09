@@ -883,6 +883,10 @@ internal object VyroCutTimelineRulerMetrics {
     const val LabelCornerRadiusDp = 3
     val LabelContainerColor = VyroCutPalette.TimelineRulerLabelBackground
     val LabelContainerShape = RoundedCornerShape(LabelCornerRadiusDp.dp)
+    val LabelContentPadding = PaddingValues(
+        horizontal = LabelHorizontalPaddingDp.dp,
+        vertical = LabelVerticalPaddingDp.dp,
+    )
     const val LabelInterLabelGapDp = 2
     const val MinimumTickSpacingDp = VyroCutSpacing.SmallDp
 
