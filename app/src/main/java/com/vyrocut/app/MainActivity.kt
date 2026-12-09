@@ -4948,12 +4948,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             fontWeight = VyroCutTypography.StrongWeight,
                         )
                         summary.publishedFileName?.let { fileName ->
-                            Text(
-                                "SAVED FILE",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = VyroCutTypography.StrongWeight,
-                            )
+                            Text("SAVED FILE", style = VyroCutExportPanelMetrics.CompletionSectionLabelStyle)
                             Text(
                                 fileName,
                                 style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle,
@@ -4963,12 +4958,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )
                         }
                         summary.verifiedOutput?.let { output ->
-                            Text(
-                                "VERIFIED OUTPUT",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = VyroCutTypography.StrongWeight,
-                            )
+                            Text("VERIFIED OUTPUT", style = VyroCutExportPanelMetrics.CompletionSectionLabelStyle)
                             Text(
                                 output,
                                 color = StudioText,
@@ -4977,12 +4967,7 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                             )
                         }
                         if (summary.exportSettings.isNotEmpty()) {
-                            Text(
-                                "EXPORT SETTINGS",
-                                color = StudioMuted,
-                                fontSize = VyroCutTypography.CaptionSp.sp,
-                                fontWeight = VyroCutTypography.StrongWeight,
-                            )
+                            Text("EXPORT SETTINGS", style = VyroCutExportPanelMetrics.CompletionSectionLabelStyle)
                             Text(
                                 summary.exportSettings.joinToString(" • "),
                                 style = VyroCutExportPanelMetrics.PrimarySummaryTextStyle,
