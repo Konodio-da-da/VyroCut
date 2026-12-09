@@ -855,6 +855,11 @@ internal object VyroCutTimelineZoomMetrics {
         color = VyroCutPalette.TextMuted,
         fontSize = VyroCutTypography.LabelSp.sp,
     )
+    /** Shared compact hit-area padding for both timeline zoom actions. */
+    val ZoomButtonContentPadding = PaddingValues(
+        horizontal = VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp.dp,
+        vertical = VyroCutSpacing.NoneDp.dp,
+    )
 }
 
 /**
