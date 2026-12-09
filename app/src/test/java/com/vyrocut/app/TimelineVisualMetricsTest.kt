@@ -179,6 +179,26 @@ class TimelineVisualMetricsTest {
             metrics.ScaleLabelStyle.fontSize.value,
             0f,
         )
+        assertEquals(
+            VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp.dp,
+            metrics.ZoomButtonContentPadding.calculateLeftPadding(
+                androidx.compose.ui.unit.LayoutDirection.Ltr,
+            ),
+        )
+        assertEquals(
+            VyroCutEditorChromeMetrics.TimelineZoomButtonHorizontalPaddingDp.dp,
+            metrics.ZoomButtonContentPadding.calculateRightPadding(
+                androidx.compose.ui.unit.LayoutDirection.Rtl,
+            ),
+        )
+        assertEquals(
+            VyroCutSpacing.NoneDp.dp,
+            metrics.ZoomButtonContentPadding.calculateTopPadding(),
+        )
+        assertEquals(
+            VyroCutSpacing.NoneDp.dp,
+            metrics.ZoomButtonContentPadding.calculateBottomPadding(),
+        )
     }
 
     @Test
