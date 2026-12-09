@@ -4280,6 +4280,10 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         fontScale = LocalDensity.current.fontScale,
                         hasPreviewRelinkAction = selectedClip?.uri?.let { it in missingMediaUris } == true,
                     )
+                    val compactTimelineHistoryActions = editorTimelineHistoryActionsUseOverflowMenu(
+                        windowWidthDp = editorWindowWidthDp,
+                        fontScale = LocalDensity.current.fontScale,
+                    )
                     val hasExpandedToolPanel = activeTool !in setOf("Edit", "")
                     val workspaceVerticalMetrics = editorWorkspaceVerticalMetrics(
                         windowHeightDp = maxHeight.value.roundToInt(),
@@ -4514,25 +4518,49 @@ val exportSettingsForDisplay = projectCanvasSettingsFor(canvasAspectRatio, canva
                         modifier = Modifier.semantics { contentDescription = "Zoom timeline in" },
                     ) { Text("+", style = VyroCutTimelineZoomMetrics.ZoomActionLabelStyle) }
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
-                        Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
-                    }
-                    TextButton(onClick = { redoEdit() }, enabled = redoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
-                        Text("Redo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
+                    if (!compactTimelineHistoryActions) {
+                        TextButton(onClick = { undoEdit() }, enabled = undoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
+                            Text("Undo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
+                        }
+                        TextButton(onClick = { redoEdit() }, enabled = redoStack.isNotEmpty(), contentPadding = PaddingValues(horizontal = VyroCutEditorChromeMetrics.TimelineActionButtonHorizontalPaddingDp.dp, vertical = VyroCutSpacing.NoneDp.dp)) {
+                            Text("Redo", fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
+                        }
                     }
                     Text("${clips.size} clips", color = StudioMuted, fontSize = TIMELINE_TRACK_LABEL_FONT_SP.sp)
                     Box {
                         IconButton(
                             onClick = { showClipActions = true },
-                            enabled = selectedClip != null,
+                            enabled = selectedClip != null || (compactTimelineHistoryActions && (undoStack.isNotEmpty() || redoStack.isNotEmpty())),
                             modifier = Modifier.size(VyroCutEditorChromeMetrics.CompactIconButtonSizeDp.dp),
                         ) {
-                            Icon(Icons.Default.MoreHoriz, "Clip actions", tint = StudioMuted)
+                            Icon(
+                                Icons.Default.MoreHoriz,
+                                if (compactTimelineHistoryActions) "Timeline and clip actions" else "Clip actions",
+                                tint = StudioMuted,
+                            )
                         }
                         DropdownMenu(
                             expanded = showClipActions,
                             onDismissRequest = { showClipActions = false },
                         ) {
+                            if (compactTimelineHistoryActions) {
+                                DropdownMenuItem(
+                                    text = { Text("Undo") },
+                                    enabled = undoStack.isNotEmpty(),
+                                    onClick = {
+                                        showClipActions = false
+                                        undoEdit()
+                                    },
+                                )
+                                DropdownMenuItem(
+                                    text = { Text("Redo") },
+                                    enabled = redoStack.isNotEmpty(),
+                                    onClick = {
+                                        showClipActions = false
+                                        redoEdit()
+                                    },
+                                )
+                            }
                             DropdownMenuItem(
                                 text = { Text("Move clip left") },
                                 enabled = selectedIndex > 0,

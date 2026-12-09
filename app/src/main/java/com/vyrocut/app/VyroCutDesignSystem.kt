@@ -460,6 +460,9 @@ internal object VyroCutEditorLayoutMetrics {
     const val ClipActionControlsMinimumContentWidthDp = 336
     const val ClipActionControlsFontScaleWidthGrowthDp = 48
     const val ClipActionIconOnlyFontScaleThreshold = 2f
+    // Move timeline history labels into the clip-action menu before the header row gets cramped.
+    const val TimelineHistoryActionsInlineMinimumWindowWidthDp = 400
+    const val TimelineHistoryActionsFontScaleWidthGrowthDp = 48
     const val PreviewInlineSubtitleMaxLines = 1
     const val PreviewStackedSubtitleMaxLines = 2
     const val LargeFontScaleThreshold = 1.15f

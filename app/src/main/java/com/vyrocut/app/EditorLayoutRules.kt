@@ -20,6 +20,8 @@ internal const val EDITOR_TRANSPORT_CONTROLS_MINIMUM_WINDOW_WIDTH_DP = VyroCutEd
 internal const val EDITOR_TRANSPORT_CONTROLS_FONT_SCALE_WIDTH_GROWTH_DP = VyroCutEditorLayoutMetrics.TransportControlsFontScaleWidthGrowthDp
 internal const val EDITOR_RELINK_ACTION_EXTRA_WIDTH_DP = VyroCutEditorLayoutMetrics.RelinkActionExtraWidthDp
 internal const val EDITOR_CLIP_ACTION_STANDARD_LABEL_MIN_WIDTH_DP = VyroCutEditorLayoutMetrics.ClipActionStandardLabelMinWidthDp
+internal const val EDITOR_TIMELINE_HISTORY_ACTIONS_INLINE_MINIMUM_WINDOW_WIDTH_DP = VyroCutEditorLayoutMetrics.TimelineHistoryActionsInlineMinimumWindowWidthDp
+internal const val EDITOR_TIMELINE_HISTORY_ACTIONS_FONT_SCALE_WIDTH_GROWTH_DP = VyroCutEditorLayoutMetrics.TimelineHistoryActionsFontScaleWidthGrowthDp
 internal const val EDITOR_PREVIEW_INLINE_SUBTITLE_MAX_LINES = VyroCutEditorLayoutMetrics.PreviewInlineSubtitleMaxLines
 internal const val EDITOR_PREVIEW_STACKED_SUBTITLE_MAX_LINES = VyroCutEditorLayoutMetrics.PreviewStackedSubtitleMaxLines
 internal const val EDITOR_LARGE_FONT_SCALE_THRESHOLD = VyroCutEditorLayoutMetrics.LargeFontScaleThreshold
@@ -249,6 +251,27 @@ internal fun editorHeaderAvailableWidthDp(
  * the Compose button retains a full semantic description. Font-scale growth
  * follows the shared 4x accessibility range.
  */
+/**
+ * Moves Undo/Redo into the timeline's existing overflow menu when the header
+ * cannot comfortably retain its history labels. Uses the same bounded font
+ * scale as the other editor breakpoints.
+ */
+internal fun editorTimelineHistoryActionsUseOverflowMenu(
+    windowWidthDp: Int,
+    fontScale: Float = 1f,
+): Boolean {
+    val safeWidth = windowWidthDp.takeIf { it >= 0 }
+        ?: EDITOR_LAYOUT_FALLBACK_WINDOW_WIDTH_DP
+    val safeFontScale = safeEditorFontScale(fontScale)
+    val fontScaleGrowthDp = (
+        (safeFontScale - 1f).coerceAtLeast(0f) *
+            EDITOR_TIMELINE_HISTORY_ACTIONS_FONT_SCALE_WIDTH_GROWTH_DP
+        ).roundToInt().coerceAtLeast(0)
+    val requiredInlineWidthDp =
+        EDITOR_TIMELINE_HISTORY_ACTIONS_INLINE_MINIMUM_WINDOW_WIDTH_DP + fontScaleGrowthDp
+    return safeWidth < requiredInlineWidthDp
+}
+
 internal fun editorHeaderShowsProjectNavigationLabel(
     availableWidthDp: Int,
     fontScale: Float = 1f,
