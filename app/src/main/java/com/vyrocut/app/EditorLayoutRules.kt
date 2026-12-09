@@ -246,12 +246,6 @@ internal fun editorHeaderAvailableWidthDp(
 }
 
 /**
- * Keeps the project title readable in compact windows. The back button
- * collapses to its chevron before its text competes with the project action;
- * the Compose button retains a full semantic description. Font-scale growth
- * follows the shared 4x accessibility range.
- */
-/**
  * Moves Undo/Redo into the timeline's existing overflow menu when the header
  * cannot comfortably retain its history labels. Uses the same bounded font
  * scale as the other editor breakpoints.
@@ -272,6 +266,12 @@ internal fun editorTimelineHistoryActionsUseOverflowMenu(
     return safeWidth < requiredInlineWidthDp
 }
 
+/**
+ * Keeps the project title readable in compact windows. The back button
+ * collapses to its chevron before its text competes with the project action;
+ * the Compose button retains a full semantic description. Font-scale growth
+ * follows the shared 4x accessibility range.
+ */
 internal fun editorHeaderShowsProjectNavigationLabel(
     availableWidthDp: Int,
     fontScale: Float = 1f,
