@@ -341,9 +341,10 @@ class ClipStickerOverlayTest {
             fadeOutMs = 600L,
         )
         val (left, right) = splitClipStickerOverlayAt(sticker, 1_500L, 3_000L)
+        // A split in the steady-visible interval keeps each fade on its owning edge.
         assertEquals(400L, left?.fadeInMs)
-        assertEquals(600L, left?.fadeOutMs)
-        assertEquals(400L, right?.fadeInMs)
+        assertEquals(0L, left?.fadeOutMs)
+        assertEquals(0L, right?.fadeInMs)
         assertEquals(600L, right?.fadeOutMs)
 
         val rebased = rebaseClipStickerOverlayForTrim(
