@@ -596,22 +596,29 @@ internal fun splitClipStickerOverlayAt(
 
     val leftEnd = minOf(end, split)
     val leftDurationMs = (leftEnd - start).coerceAtLeast(0L)
+    val rightStart = maxOf(start, split)
+    val rightDurationMs = (end - rightStart).coerceAtLeast(0L)
+    // When the split is in the steady visible portion, each fade belongs to
+    // only one half: fade-in stays with the original start and fade-out with
+    // the original end. Replaying both ramps on both halves causes a visible
+    // opacity dip immediately after an otherwise ordinary clip split.
+    val splitIsBetweenFadeRamps =
+        split >= start + overlay.fadeInMs.coerceAtMost(end - start) &&
+            split <= end - overlay.fadeOutMs.coerceAtMost(end - start)
     val left = if (leftDurationMs > 0L) {
         overlay.copy(
             endMs = leftEnd,
             fadeInMs = overlay.fadeInMs.coerceAtMost(leftDurationMs),
-            fadeOutMs = overlay.fadeOutMs.coerceAtMost(leftDurationMs),
+            fadeOutMs = if (splitIsBetweenFadeRamps) 0L else overlay.fadeOutMs.coerceAtMost(leftDurationMs),
         )
     } else {
         null
     }
-    val rightStart = maxOf(start, split)
-    val rightDurationMs = (end - rightStart).coerceAtLeast(0L)
     val right = if (rightDurationMs > 0L) {
         overlay.copy(
             startMs = rightStart - split,
             endMs = end - split,
-            fadeInMs = overlay.fadeInMs.coerceAtMost(rightDurationMs),
+            fadeInMs = if (splitIsBetweenFadeRamps) 0L else overlay.fadeInMs.coerceAtMost(rightDurationMs),
             fadeOutMs = overlay.fadeOutMs.coerceAtMost(rightDurationMs),
         )
     } else {

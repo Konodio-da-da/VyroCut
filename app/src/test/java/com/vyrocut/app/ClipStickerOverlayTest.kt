@@ -513,6 +513,26 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun splitInsideSteadyStickerIntervalKeepsFadeInAndFadeOutOnTheirOriginalSides() {
+        val sticker = ClipStickerOverlay(
+            symbol = "✨",
+            startMs = 2_000L,
+            endMs = 8_000L,
+            fadeInMs = 1_000L,
+            fadeOutMs = 1_500L,
+        )
+
+        val (left, right) = splitClipStickerOverlayAt(sticker, 5_000L, 10_000L)
+
+        assertEquals(1_000L, left!!.fadeInMs)
+        assertEquals(0L, left.fadeOutMs)
+        assertEquals(0L, right!!.fadeInMs)
+        assertEquals(1_500L, right.fadeOutMs)
+        assertEquals(3_000L, right.startMs)
+        assertEquals(3_000L, right.endMs)
+    }
+
+    @Test
     fun trimRebasesStickerToRetainedSourceIntersectionAndDropsOutsideStickers() {
         val overlays = listOf(
             ClipStickerOverlay("🔥", startMs = 1_000L, endMs = 5_000L),
