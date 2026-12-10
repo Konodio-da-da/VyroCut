@@ -499,15 +499,15 @@ internal fun timelineReadabilityMetrics(fontScale: Float): TimelineReadabilityMe
     return TimelineReadabilityMetrics(
         rulerHeightDp = scaledHeight(
             TIMELINE_RULER_HEIGHT_DP,
-            TIMELINE_RULER_LABEL_FONT_SP * 1.4f,
-            12,
+            TIMELINE_RULER_LABEL_FONT_SP * VyroCutTimelineVisualMetrics.RulerLabelHeightScaleFactor,
+            VyroCutTimelineVisualMetrics.RulerExtraVerticalPaddingDp,
         ),
         // The thumbnail stays at its fixed dp height; only the sp label grows.
         videoTrackHeightDp = scaledHeightWithFixedContent(
             baseHeightDp = TIMELINE_VIDEO_TRACK_HEIGHT_DP,
             fixedContentHeightDp = TIMELINE_VIDEO_THUMBNAIL_HEIGHT_DP,
-            scalableContentHeightDp = TIMELINE_CLIP_LABEL_FONT_SP * 1.35f,
-            extraPaddingDp = 12,
+            scalableContentHeightDp = TIMELINE_CLIP_LABEL_FONT_SP * VyroCutTimelineVisualMetrics.TimelineLabelHeightScaleFactor,
+            extraPaddingDp = VyroCutTimelineVisualMetrics.VideoTrackExtraVerticalPaddingDp,
         ),
         textRowHeightDp = scaledHeight(
             TIMELINE_TEXT_ROW_HEIGHT_DP,
@@ -528,7 +528,7 @@ internal fun timelineReadabilityMetrics(fontScale: Float): TimelineReadabilityMe
         audioLaneHeightDp = scaledHeight(
             TIMELINE_AUDIO_LANE_HEIGHT_DP,
             TIMELINE_CLIP_LABEL_FONT_SP * 1.35f + TIMELINE_AUDIO_WAVEFORM_HEIGHT_DP,
-            6,
+            VyroCutTimelineVisualMetrics.AudioLaneExtraVerticalPaddingDp,
         ),
         audioWaveformHeightDp = ceil(TIMELINE_AUDIO_WAVEFORM_HEIGHT_DP * safeScale).toInt(),
     )
