@@ -332,6 +332,27 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun stickerSplitFadeBoundaryChecksDoNotOverflowNearMaximumTimestamp() {
+        val startMs = Long.MAX_VALUE - 500L
+        val sticker = ClipStickerOverlay(
+            symbol = "✨",
+            startMs = startMs,
+            fadeInMs = 1_000L,
+        )
+
+        val (left, right) = splitClipStickerOverlayAt(
+            overlay = sticker,
+            splitPositionMs = startMs + 250L,
+            clipDurationMs = Long.MAX_VALUE,
+        )
+
+        // The split is still inside the original fade-in. It must not be
+        // misclassified as a steady-visible split by overflowing start + fadeIn.
+        assertEquals(250L, left?.fadeInMs)
+        assertEquals(250L, right?.fadeInMs)
+    }
+
+    @Test
     fun stickerFadeSettingsSurviveSplitAndSourceTrimRebasing() {
         val sticker = ClipStickerOverlay(
             symbol = "🔥",
