@@ -946,6 +946,18 @@ internal object VyroCutTimelineVisualMetrics {
     const val SourceWaveformHeightDp = 22
     const val AudioLaneHeightDp = 36
     const val AudioWaveformHeightDp = 14
+
+    // Text-to-row geometry ratios and vertical breathing room used by the
+    // accessibility-aware timeline row calculator. Keep these visual factors
+    // centralized so readability tuning does not alter timeline time geometry.
+    const val RulerLabelHeightScaleFactor = 1.4f
+    const val TimelineLabelHeightScaleFactor = 1.35f
+    const val RulerExtraVerticalPaddingDp = 12
+    const val VideoTrackExtraVerticalPaddingDp = 12
+    const val TextRowExtraVerticalPaddingDp = 8
+    const val StickerRowExtraVerticalPaddingDp = 8
+    const val SourceTrackExtraVerticalPaddingDp = 8
+    const val AudioLaneExtraVerticalPaddingDp = 6
     const val AudioSourceRangeLabelMinimumWidthDp = 176
     const val SelectedAudioLaneHeaderTintAlpha = 0.22f
     const val SelectedAudioLaneDotSizeDp = 8
