@@ -332,6 +332,37 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun stickerSplitsExactlyAtFadeRampBoundariesKeepFadesOnTheirOwningEdges() {
+        val sticker = ClipStickerOverlay(
+            symbol = "✨",
+            startMs = 1_000L,
+            endMs = 5_000L,
+            fadeInMs = 400L,
+            fadeOutMs = 600L,
+        )
+
+        val (atFadeInEndLeft, atFadeInEndRight) = splitClipStickerOverlayAt(
+            overlay = sticker,
+            splitPositionMs = 1_400L,
+            clipDurationMs = 6_000L,
+        )
+        assertEquals(400L, atFadeInEndLeft?.fadeInMs)
+        assertEquals(0L, atFadeInEndLeft?.fadeOutMs)
+        assertEquals(0L, atFadeInEndRight?.fadeInMs)
+        assertEquals(600L, atFadeInEndRight?.fadeOutMs)
+
+        val (atFadeOutStartLeft, atFadeOutStartRight) = splitClipStickerOverlayAt(
+            overlay = sticker,
+            splitPositionMs = 4_400L,
+            clipDurationMs = 6_000L,
+        )
+        assertEquals(400L, atFadeOutStartLeft?.fadeInMs)
+        assertEquals(0L, atFadeOutStartLeft?.fadeOutMs)
+        assertEquals(0L, atFadeOutStartRight?.fadeInMs)
+        assertEquals(600L, atFadeOutStartRight?.fadeOutMs)
+    }
+
+    @Test
     fun stickerSplitFadeBoundaryChecksDoNotOverflowNearMaximumTimestamp() {
         val startMs = Long.MAX_VALUE - 500L
         val sticker = ClipStickerOverlay(
