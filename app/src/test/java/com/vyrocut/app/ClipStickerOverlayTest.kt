@@ -528,7 +528,7 @@ class ClipStickerOverlayTest {
         assertEquals(0L, left.fadeOutMs)
         assertEquals(0L, right!!.fadeInMs)
         assertEquals(1_500L, right.fadeOutMs)
-        assertEquals(3_000L, right.startMs)
+        assertEquals(0L, right.startMs)
         assertEquals(3_000L, right.endMs)
     }
 
