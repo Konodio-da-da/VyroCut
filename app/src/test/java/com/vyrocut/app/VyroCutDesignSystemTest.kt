@@ -1750,4 +1750,16 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutToolDockColors.InactiveIndicatorTint, inactive.indicatorTint)
     }
 
+
+    @Test
+    fun timelineReadabilityGeometryUsesCanonicalDesignTokens() {
+        assertEquals(1.4f, VyroCutTimelineVisualMetrics.RulerLabelHeightScaleFactor, 0f)
+        assertEquals(1.35f, VyroCutTimelineVisualMetrics.TimelineLabelHeightScaleFactor, 0f)
+        assertEquals(12, VyroCutTimelineVisualMetrics.RulerExtraVerticalPaddingDp)
+        assertEquals(12, VyroCutTimelineVisualMetrics.VideoTrackExtraVerticalPaddingDp)
+        assertEquals(8, VyroCutTimelineVisualMetrics.TextRowExtraVerticalPaddingDp)
+        assertEquals(8, VyroCutTimelineVisualMetrics.StickerRowExtraVerticalPaddingDp)
+        assertEquals(8, VyroCutTimelineVisualMetrics.SourceTrackExtraVerticalPaddingDp)
+        assertEquals(6, VyroCutTimelineVisualMetrics.AudioLaneExtraVerticalPaddingDp)
+    }
 }
