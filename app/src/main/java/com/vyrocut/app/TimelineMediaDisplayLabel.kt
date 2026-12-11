@@ -67,6 +67,41 @@ internal fun timelineVideoClipLabelMaxCharacters(
     )
 }
 
+/**
+ * Reserves a bounded portion of an audio clip's label row for selected source
+ * IN/OUT metadata before estimating the remaining filename character budget.
+ * The matching Compose source-range Text is capped to the same fraction, so a
+ * long timecode cannot measure ahead of the weighted filename and starve it.
+ */
+internal fun timelineAudioClipLabelMaxCharacters(
+    clipWidthDp: Float,
+    fontScale: Float,
+    sourceRangeLabel: String? = null,
+    isSelected: Boolean = false,
+): Int {
+    if (clipWidthDp == 0f) return 0
+    val safeWidth = clipWidthDp.takeIf { it.isFinite() && it > 0f } ?: return 0
+    val safeScale = normalizedAccessibilityFontScale(fontScale)
+    val horizontalInsets = VyroCutTimelinePanelMetrics.AudioSegmentHorizontalPaddingDp * 2f
+    val rangeReserve = if (sourceRangeLabel.isNullOrEmpty()) {
+        0f
+    } else {
+        safeWidth * VyroCutTimelineVisualMetrics.AudioClipSourceRangeMaximumWidthFraction +
+            VyroCutSpacing.XXSmallDp
+    }
+    val availableWidth = (safeWidth - horizontalInsets - rangeReserve).coerceAtLeast(0f)
+    val glyphFactor = if (isSelected) {
+        VyroCutTimelineVisualMetrics.SelectedVideoClipLabelGlyphWidthFactor
+    } else {
+        VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor
+    }
+    val estimatedGlyphWidth = VyroCutTimelineVisualMetrics.ClipLabelFontSp * glyphFactor * safeScale
+    return (availableWidth / estimatedGlyphWidth).toInt().coerceIn(
+        0,
+        VyroCutTimelineVisualMetrics.VideoClipLabelMaximumCharacters,
+    )
+}
+
 /** Middle elision keeps both the start and the distinguishing end of long names visible. */
 private fun elideTimelineMediaLabelMiddle(value: String, maxCharacters: Int): String {
     val safeLimit = maxCharacters.coerceAtLeast(0)
