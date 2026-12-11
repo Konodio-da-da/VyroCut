@@ -81,6 +81,43 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun audioClipLabelReservesSpaceForSelectedSourceRangeMetadata() {
+        val withoutRange = timelineAudioClipLabelMaxCharacters(240f, 1f)
+        val withRange = timelineAudioClipLabelMaxCharacters(
+            clipWidthDp = 240f,
+            fontScale = 1f,
+            sourceRangeLabel = "IN 00:12 OUT 00:48",
+        )
+
+        assertTrue(withRange < withoutRange)
+        assertTrue(withRange > 0)
+    }
+
+    @Test
+    fun audioClipLabelBudgetAdaptsToWidthSelectionAndAccessibilityScale() {
+        val range = "IN 00:12 OUT 00:48"
+        val narrow = timelineAudioClipLabelMaxCharacters(120f, 1f, range)
+        val wide = timelineAudioClipLabelMaxCharacters(280f, 1f, range)
+        val selected = timelineAudioClipLabelMaxCharacters(280f, 1f, range, isSelected = true)
+        val largeText = timelineAudioClipLabelMaxCharacters(280f, 2f, range)
+
+        assertTrue(narrow < wide)
+        assertTrue(selected < wide)
+        assertTrue(largeText < wide)
+    }
+
+    @Test
+    fun audioClipLabelBudgetFailsSafelyForCollapsedOrInvalidGeometry() {
+        assertEquals(0, timelineAudioClipLabelMaxCharacters(0f, 1f, "IN 00:00 OUT 00:10"))
+        assertEquals(0, timelineAudioClipLabelMaxCharacters(6f, 1f, "IN 00:00 OUT 00:10"))
+        assertEquals(0, timelineAudioClipLabelMaxCharacters(Float.NaN, 1f))
+        assertEquals(
+            timelineAudioClipLabelMaxCharacters(240f, 1f),
+            timelineAudioClipLabelMaxCharacters(240f, Float.NaN),
+        )
+    }
+
+    @Test
     fun selectedClipLabelUsesConservativeBudgetForBoldTypography() {
         val normalAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f)
         val selectedAt120 = timelineVideoClipLabelMaxCharacters(120f, 1f, isSelected = true)
