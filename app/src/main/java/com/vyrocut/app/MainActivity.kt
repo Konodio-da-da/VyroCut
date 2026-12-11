@@ -7264,6 +7264,12 @@ private fun TimelineEditorStrip(
                         fontScale = density.fontScale,
                     )
                     val sourceRangeLabel = audioSourceRangeDisplayLabel(trackClip)
+                    val audioLabelMaxCharacters = timelineAudioClipLabelMaxCharacters(
+                        clipWidthDp = clipWidthDp,
+                        fontScale = density.fontScale,
+                        sourceRangeLabel = sourceRangeLabel.takeIf { showSourceRange },
+                        isSelected = isSelected,
+                    )
                     Box(
                         Modifier.offset(x = startPx.dp)
                             .width(clipWidthDp.dp)
@@ -7308,7 +7314,10 @@ private fun TimelineEditorStrip(
                                 horizontalArrangement = Arrangement.spacedBy(VyroCutSpacing.XXSmallDp.dp),
                             ) {
                                 Text(
-                                    timelineMediaDisplayLabel(trackClip.name),
+                                    timelineMediaDisplayLabel(
+                                        trackClip.name,
+                                        maxCharacters = audioLabelMaxCharacters,
+                                    ),
                                     modifier = Modifier.weight(1f).semantics {
                                         contentDescription = timelineClipAccessibilityLabel(
                                             clipName = trackClip.name,
@@ -7325,6 +7334,9 @@ private fun TimelineEditorStrip(
                                     sourceRangeLabel?.let { label ->
                                         Text(
                                             label,
+                                            modifier = Modifier.widthIn(
+                                                max = (clipWidthDp * VyroCutTimelineVisualMetrics.AudioClipSourceRangeMaximumWidthFraction).dp,
+                                            ),
                                             color = VyroCutPalette.AccentSoft,
                                             fontSize = VyroCutTypography.BadgeSp.sp,
                                             fontFamily = VyroCutTypography.MonospaceFamily,
