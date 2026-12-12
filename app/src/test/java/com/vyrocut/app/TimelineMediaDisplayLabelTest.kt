@@ -107,6 +107,22 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun audioClipLabelUsesDedicatedSemanticTypographyTokens() {
+        assertEquals(
+            VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor,
+            VyroCutTimelineVisualMetrics.AudioClipLabelGlyphWidthFactor,
+        )
+        assertEquals(
+            VyroCutTimelineVisualMetrics.SelectedVideoClipLabelGlyphWidthFactor,
+            VyroCutTimelineVisualMetrics.SelectedAudioClipLabelGlyphWidthFactor,
+        )
+        assertEquals(
+            48,
+            timelineAudioClipLabelMaxCharacters(10_000f, 1f),
+        )
+    }
+
+    @Test
     fun audioClipLabelBudgetFailsSafelyForCollapsedOrInvalidGeometry() {
         assertEquals(0, timelineAudioClipLabelMaxCharacters(0f, 1f, "IN 00:00 OUT 00:10"))
         assertEquals(0, timelineAudioClipLabelMaxCharacters(6f, 1f, "IN 00:00 OUT 00:10"))
