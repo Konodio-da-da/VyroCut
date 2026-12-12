@@ -91,9 +91,9 @@ internal fun timelineAudioClipLabelMaxCharacters(
     }
     val availableWidth = (safeWidth - horizontalInsets - rangeReserve).coerceAtLeast(0f)
     val glyphFactor = if (isSelected) {
-        VyroCutTimelineVisualMetrics.SelectedVideoClipLabelGlyphWidthFactor
+        VyroCutTimelineVisualMetrics.SelectedAudioClipLabelGlyphWidthFactor
     } else {
-        VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor
+        VyroCutTimelineVisualMetrics.AudioClipLabelGlyphWidthFactor
     }
     val estimatedGlyphWidth = VyroCutTimelineVisualMetrics.ClipLabelFontSp * glyphFactor * safeScale
     return (availableWidth / estimatedGlyphWidth).toInt().coerceIn(
