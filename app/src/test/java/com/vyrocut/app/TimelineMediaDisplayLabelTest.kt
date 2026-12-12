@@ -107,6 +107,30 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun audioClipLabelStylesAreCentralizedAndPreserveSelectionEmphasis() {
+        assertEquals(
+            VyroCutTimelineClipTypography.VideoLabelStyle.fontSize,
+            VyroCutTimelineClipTypography.AudioLabelStyle.fontSize,
+        )
+        assertEquals(
+            VyroCutTimelineClipTypography.AudioLabelStyle.fontSize,
+            VyroCutTimelineClipTypography.SelectedAudioLabelStyle.fontSize,
+        )
+        assertEquals(
+            VyroCutTypography.TimelineAudioClipLabelWeight,
+            VyroCutTimelineClipTypography.AudioLabelStyle.fontWeight,
+        )
+        assertEquals(
+            VyroCutTypography.TimelineSelectedAudioClipLabelWeight,
+            VyroCutTimelineClipTypography.SelectedAudioLabelStyle.fontWeight,
+        )
+        assertTrue(
+            VyroCutTimelineClipTypography.SelectedAudioLabelStyle.fontWeight!!.weight >
+                VyroCutTimelineClipTypography.AudioLabelStyle.fontWeight!!.weight,
+        )
+    }
+
+    @Test
     fun audioClipLabelUsesDedicatedSemanticTypographyTokens() {
         assertEquals(
             VyroCutTimelineVisualMetrics.VideoClipLabelGlyphWidthFactor,
