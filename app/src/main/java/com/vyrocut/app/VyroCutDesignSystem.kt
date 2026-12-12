@@ -1015,6 +1015,11 @@ internal object VyroCutTimelineVisualMetrics {
     const val VideoClipLabelGlyphWidthFactor = 0.58f
     // Selected labels use the bold style; budget a little more glyph width to avoid premature clipping.
     const val SelectedVideoClipLabelGlyphWidthFactor = 0.64f
+    // Audio labels currently share the same measured type scale as video labels.
+    // Keep separate semantic tokens so audio sizing can evolve without coupling
+    // the audio policy to video-specific names.
+    const val AudioClipLabelGlyphWidthFactor = VideoClipLabelGlyphWidthFactor
+    const val SelectedAudioClipLabelGlyphWidthFactor = SelectedVideoClipLabelGlyphWidthFactor
     // Keep selected audio source IN/OUT metadata from consuming the full filename row.
     const val AudioClipSourceRangeMaximumWidthFraction = 0.48f
     const val VideoClipLabelMinimumCharacters = 3
