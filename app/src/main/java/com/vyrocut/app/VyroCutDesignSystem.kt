@@ -1063,6 +1063,16 @@ internal object VyroCutTimelineClipTypography {
         color = VyroCutPalette.Accent,
         fontWeight = VyroCutTypography.StrongWeight,
     )
+
+    // Audio clip labels share the established timeline type size while keeping
+    // their own semantic emphasis states for independent future tuning.
+    val AudioLabelStyle = TextStyle(
+        fontSize = VyroCutTimelineVisualMetrics.ClipLabelFontSp.sp,
+        fontWeight = VyroCutTypography.TimelineAudioClipLabelWeight,
+    )
+    val SelectedAudioLabelStyle = AudioLabelStyle.copy(
+        fontWeight = VyroCutTypography.TimelineSelectedAudioClipLabelWeight,
+    )
 }
 
 internal object VyroCutWaveformMetrics {
