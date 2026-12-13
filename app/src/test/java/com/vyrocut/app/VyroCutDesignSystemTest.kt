@@ -1796,6 +1796,16 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun stickerLayerActionContentPaddingUsesCanonicalCompactInsets() {
+        val padding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding
+
+        assertEquals(VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp, padding.calculateLeftPadding(LayoutDirection.Ltr))
+        assertEquals(VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp, padding.calculateRightPadding(LayoutDirection.Ltr))
+        assertEquals(0.dp, padding.calculateTopPadding())
+        assertEquals(0.dp, padding.calculateBottomPadding())
+    }
+
+    @Test
     fun timelineReadabilityGeometryUsesCanonicalDesignTokens() {
         assertEquals(1.4f, VyroCutTimelineVisualMetrics.RulerLabelHeightScaleFactor, 0f)
         assertEquals(1.35f, VyroCutTimelineVisualMetrics.TimelineLabelHeightScaleFactor, 0f)
