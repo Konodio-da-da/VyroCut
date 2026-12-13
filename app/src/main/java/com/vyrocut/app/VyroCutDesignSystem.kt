@@ -572,6 +572,8 @@ internal object VyroCutEffectsPanelMetrics {
     const val PresetDescriptionFontSizeSp = VyroCutTypography.CaptionSp
     /** Reset/remove labels share the compact caption size while inheriting Material button color and weight. */
     val SelectedEffectActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
+    /** Original/reset action uses the same compact caption treatment as other effect actions. */
+    val OriginalActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
     /** Shared muted caption treatment for both creative-effect preset descriptions. */
     val PresetDescriptionStyle = TextStyle(
         color = VyroCutPalette.TextMuted,

@@ -636,6 +636,10 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutTypography.PanelCategoryLetterSpacingSp, VyroCutEffectsPanelMetrics.CategoryLetterSpacingSp)
         assertEquals(VyroCutSpacing.SmallDp, VyroCutEffectsPanelMetrics.TimedPresetChipGapDp)
         assertEquals(VyroCutTypography.CaptionSp, VyroCutEffectsPanelMetrics.PresetDescriptionFontSizeSp)
+        assertEquals(
+            VyroCutTypography.CaptionSp.sp,
+            VyroCutEffectsPanelMetrics.OriginalActionLabelStyle.fontSize,
+        )
         assertEquals(12, VyroCutShapes.MediumCornerDp)
         assertEquals(8, VyroCutSpacing.SmallDp)
         assertEquals(10, VyroCutTypography.CaptionSp)

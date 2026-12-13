@@ -3037,7 +3037,7 @@ private fun VyroCutApp() {
                                         vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
                                     ),
                                 ) {
-                                    Text("Original", fontSize = VyroCutTypography.CaptionSp.sp)
+                                    Text("Original", style = VyroCutEffectsPanelMetrics.OriginalActionLabelStyle)
                                 }
                             }
                         }
