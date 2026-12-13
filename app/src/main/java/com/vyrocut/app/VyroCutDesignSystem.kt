@@ -1075,6 +1075,14 @@ internal object VyroCutTimelineClipTypography {
     )
 }
 
+/** Resolve the audio clip label's selected typography and dynamic waveform tint together. */
+internal fun timelineAudioClipLabelStyle(isSelected: Boolean, waveformColor: Color): TextStyle =
+    (if (isSelected) {
+        VyroCutTimelineClipTypography.SelectedAudioLabelStyle
+    } else {
+        VyroCutTimelineClipTypography.AudioLabelStyle
+    }).copy(color = waveformColor)
+
 internal object VyroCutWaveformMetrics {
     const val StripDefaultHeightDp = 24f
     const val StripBaselineAlpha = 0.28f
