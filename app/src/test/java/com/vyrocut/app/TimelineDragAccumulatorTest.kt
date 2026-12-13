@@ -19,6 +19,22 @@ class TimelineDragAccumulatorTest {
     }
 
     @Test
+    fun beginningAgainDuringAnActiveGestureDiscardsThePreviousPointerSequence() {
+        val accumulator = TimelineDragAccumulator()
+
+        accumulator.begin()
+        accumulator.add(18f)
+        accumulator.add(-4f)
+
+        // A replacement pointer sequence must not inherit the abandoned drag.
+        accumulator.begin()
+        accumulator.add(2.5f)
+
+        assertEquals(2.5f, accumulator.finish())
+        assertNull(accumulator.finish())
+    }
+
+    @Test
     fun cancelDiscardsPartialMovementBeforeTheNextGesture() {
         val accumulator = TimelineDragAccumulator()
 
