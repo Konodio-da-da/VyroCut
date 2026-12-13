@@ -69,4 +69,21 @@ class TimelineDragAccumulatorTest {
 
         assertEquals(Float.MAX_VALUE, accumulator.finish())
     }
+
+    @Test
+    fun largePointerExcursionsRemainReversibleUntilTheGestureFinishes() {
+        val accumulator = TimelineDragAccumulator()
+
+        accumulator.begin()
+        accumulator.add(Float.MAX_VALUE)
+        accumulator.add(Float.MAX_VALUE)
+        accumulator.add(-Float.MAX_VALUE)
+        assertEquals(Float.MAX_VALUE, accumulator.finish())
+
+        accumulator.begin()
+        accumulator.add(-Float.MAX_VALUE)
+        accumulator.add(-Float.MAX_VALUE)
+        accumulator.add(Float.MAX_VALUE)
+        assertEquals(-Float.MAX_VALUE, accumulator.finish())
+    }
 }
