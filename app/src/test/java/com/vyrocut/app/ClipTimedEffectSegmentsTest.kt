@@ -676,4 +676,25 @@ class ClipTimedEffectSegmentsTest {
         }
     }
 
+
+    @Test
+    fun extremeClipDurationKeepsDragDeltaInsideSymmetricLongBounds() {
+        assertEquals(
+            Long.MAX_VALUE,
+            calculateClipTimedEffectDragDeltaMs(
+                deltaPx = Float.MAX_VALUE,
+                trackWidthPx = Float.MIN_VALUE,
+                clipDurationMs = Long.MAX_VALUE,
+            ),
+        )
+        assertEquals(
+            -Long.MAX_VALUE,
+            calculateClipTimedEffectDragDeltaMs(
+                deltaPx = -Float.MAX_VALUE,
+                trackWidthPx = Float.MIN_VALUE,
+                clipDurationMs = Long.MAX_VALUE,
+            ),
+        )
+    }
+
 }
