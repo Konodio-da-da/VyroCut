@@ -1,5 +1,6 @@
 package com.vyrocut.app
 
+import androidx.compose.ui.unit.sp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
