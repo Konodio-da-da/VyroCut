@@ -14,6 +14,16 @@ import org.junit.Test
 
 class VyroCutDesignSystemTest {
     @Test
+    fun timelineFooterTimecodesUseCanonicalMutedCaptionStyle() {
+        val style = VyroCutTimelineRulerMetrics.FooterTimeStyle
+
+        assertEquals(VyroCutPalette.TextMuted, style.color)
+        assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, style.fontSize)
+        assertEquals(null, style.fontWeight)
+        assertEquals(androidx.compose.ui.text.font.FontFamily.Default, style.fontFamily)
+    }
+
+    @Test
     fun stickerFilterChipLabelsUseCanonicalCompactTypography() {
         assertEquals(
             VyroCutTypography.ToolLabelSp.sp,

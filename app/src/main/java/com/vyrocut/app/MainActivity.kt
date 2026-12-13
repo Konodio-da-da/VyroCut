@@ -7378,8 +7378,8 @@ private fun TimelineEditorStrip(
         Row(Modifier.width(timelineContentWidth)) {
             Spacer(Modifier.width(laneGutterWidth))
             Row(Modifier.width(totalWidth), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("00:00", color = StudioMuted, fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp)
-            Text(formatTime(totalDuration), color = StudioMuted, fontSize = TIMELINE_RULER_LABEL_FONT_SP.sp)
+            Text("00:00", style = VyroCutTimelineRulerMetrics.FooterTimeStyle)
+            Text(formatTime(totalDuration), style = VyroCutTimelineRulerMetrics.FooterTimeStyle)
             }
         }
     }

@@ -898,6 +898,12 @@ internal object VyroCutTimelineRulerMetrics {
         fontWeight = VyroCutTypography.MediumWeight,
     )
 
+    // Footer timecodes keep the ruler's muted, non-monospace label treatment.
+    val FooterTimeStyle = TextStyle(
+        color = VyroCutPalette.TextMuted,
+        fontSize = LabelFontSp.sp,
+    )
+
     const val MajorTickWidthDp = 2
     const val MinorTickWidthDp = 1
     const val MajorTickHeightDp = 10
