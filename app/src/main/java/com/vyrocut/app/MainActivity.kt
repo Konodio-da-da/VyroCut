@@ -7505,8 +7505,7 @@ private fun TimelineTrackHeader(
                 Text(
                     text = detail,
                     modifier = Modifier.weight(1f),
-                    color = StudioMuted,
-                    fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp,
+                    style = VyroCutTimelineTrackHeaderMetrics.DetailTextStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -7514,8 +7513,7 @@ private fun TimelineTrackHeader(
                     Spacer(Modifier.width(TIMELINE_TRACK_HEADER_DETAIL_GAP_DP.dp))
                     Text(
                         text = visibleTrailingDetail,
-                        color = StudioMuted,
-                        fontSize = TIMELINE_TRACK_DETAIL_FONT_SP.sp,
+                        style = VyroCutTimelineTrackHeaderMetrics.DetailTextStyle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
