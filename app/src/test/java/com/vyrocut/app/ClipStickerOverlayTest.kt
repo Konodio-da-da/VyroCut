@@ -929,6 +929,26 @@ class ClipStickerOverlayTest {
     }
 
     @Test
+    fun extremeStickerDragDeltaStaysInsideSymmetricLongBounds() {
+        assertEquals(
+            Long.MAX_VALUE,
+            calculateClipStickerOverlayDragDeltaMs(
+                deltaPx = Float.MAX_VALUE,
+                trackWidthPx = Float.MIN_VALUE,
+                clipDurationMs = Long.MAX_VALUE,
+            ),
+        )
+        assertEquals(
+            -Long.MAX_VALUE,
+            calculateClipStickerOverlayDragDeltaMs(
+                deltaPx = -Float.MAX_VALUE,
+                trackWidthPx = Float.MIN_VALUE,
+                clipDurationMs = Long.MAX_VALUE,
+            ),
+        )
+    }
+
+    @Test
     fun timelineStickerMovePreservesBoundedDurationAndOpenClipEnd() {
         val bounded = ClipStickerOverlay(
             symbol = "✨",
