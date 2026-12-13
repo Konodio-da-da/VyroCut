@@ -20,7 +20,7 @@ class VyroCutDesignSystemTest {
         assertEquals(VyroCutPalette.TextMuted, style.color)
         assertEquals(VyroCutTimelineRulerMetrics.LabelFontSp.sp, style.fontSize)
         assertEquals(null, style.fontWeight)
-        assertEquals(androidx.compose.ui.text.font.FontFamily.Default, style.fontFamily)
+        assertEquals(null, style.fontFamily)
     }
 
     @Test
