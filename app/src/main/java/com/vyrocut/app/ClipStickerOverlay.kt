@@ -542,7 +542,12 @@ internal fun calculateClipStickerOverlayDragDeltaMs(
         trackWidthPx <= 0f || clipDurationMs <= 0L
     ) return null
     val fraction = (deltaPx.toDouble() / trackWidthPx.toDouble()).coerceIn(-1.0, 1.0)
-    return (fraction * clipDurationMs.toDouble()).roundToLong()
+    val scaledDeltaMs = fraction * clipDurationMs.toDouble()
+    // Double cannot represent Long.MAX_VALUE exactly: converting -Long.MAX_VALUE
+    // through Double can round to Long.MIN_VALUE. Keep sticker drag deltas symmetric.
+    if (scaledDeltaMs >= Long.MAX_VALUE.toDouble()) return Long.MAX_VALUE
+    if (scaledDeltaMs <= -Long.MAX_VALUE.toDouble()) return -Long.MAX_VALUE
+    return scaledDeltaMs.roundToLong()
 }
 
 internal fun isClipStickerOverlayVisibleAtMs(overlay: ClipStickerOverlay, positionMs: Long): Boolean =
