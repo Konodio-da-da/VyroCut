@@ -107,6 +107,18 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun timelineTrackHeaderDetailUsesCanonicalSemanticTypography() {
+        assertEquals(
+            VyroCutPalette.TimelineTrackHeaderDetailText,
+            VyroCutTimelineTrackHeaderMetrics.DetailTextStyle.color,
+        )
+        assertEquals(
+            VyroCutTimelineVisualMetrics.TrackDetailFontSp.sp,
+            VyroCutTimelineTrackHeaderMetrics.DetailTextStyle.fontSize,
+        )
+    }
+
+    @Test
     fun audioClipLabelStyleCombinesSelectionEmphasisWithWaveformTint() {
         val waveformTint = VyroCutPalette.WaveformSelectedForeground
 
