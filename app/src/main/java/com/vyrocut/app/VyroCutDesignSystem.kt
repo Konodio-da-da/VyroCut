@@ -570,10 +570,16 @@ internal object VyroCutEffectsPanelMetrics {
     const val CategoryLetterSpacingSp = VyroCutTypography.PanelCategoryLetterSpacingSp
     const val TimedPresetChipGapDp = VyroCutSpacing.SmallDp
     const val PresetDescriptionFontSizeSp = VyroCutTypography.CaptionSp
+    /** Effect category chips retain the established compact caption scale. */
+    val CategoryChipLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
+    /** Preset chips use the standard compact label scale. */
+    val PresetChipLabelStyle = TextStyle(fontSize = VyroCutTypography.LabelSp.sp)
+    /** Reset and bulk-apply actions share the compact caption scale. */
+    val ActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
     /** Reset/remove labels share the compact caption size while inheriting Material button color and weight. */
-    val SelectedEffectActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
+    val SelectedEffectActionLabelStyle = ActionLabelStyle
     /** Original/reset action uses the same compact caption treatment as other effect actions. */
-    val OriginalActionLabelStyle = TextStyle(fontSize = VyroCutTypography.CaptionSp.sp)
+    val OriginalActionLabelStyle = ActionLabelStyle
     /** Shared muted caption treatment for both creative-effect preset descriptions. */
     val PresetDescriptionStyle = TextStyle(
         color = VyroCutPalette.TextMuted,
