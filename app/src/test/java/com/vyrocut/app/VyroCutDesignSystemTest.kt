@@ -640,6 +640,10 @@ class VyroCutDesignSystemTest {
             VyroCutTypography.CaptionSp.sp,
             VyroCutEffectsPanelMetrics.OriginalActionLabelStyle.fontSize,
         )
+        assertEquals(
+            VyroCutEffectsPanelMetrics.SelectedEffectActionLabelStyle.fontSize,
+            VyroCutEffectsPanelMetrics.OriginalActionLabelStyle.fontSize,
+        )
         assertEquals(12, VyroCutShapes.MediumCornerDp)
         assertEquals(8, VyroCutSpacing.SmallDp)
         assertEquals(10, VyroCutTypography.CaptionSp)
