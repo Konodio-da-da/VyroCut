@@ -107,6 +107,26 @@ class TimelineMediaDisplayLabelTest {
     }
 
     @Test
+    fun audioClipLabelStyleCombinesSelectionEmphasisWithWaveformTint() {
+        val waveformTint = VyroCutPalette.WaveformSelectedForeground
+
+        val regular = timelineAudioClipLabelStyle(isSelected = false, waveformColor = waveformTint)
+        val selected = timelineAudioClipLabelStyle(isSelected = true, waveformColor = waveformTint)
+
+        assertEquals(waveformTint, regular.color)
+        assertEquals(waveformTint, selected.color)
+        assertEquals(
+            VyroCutTimelineClipTypography.AudioLabelStyle.fontWeight,
+            regular.fontWeight,
+        )
+        assertEquals(
+            VyroCutTimelineClipTypography.SelectedAudioLabelStyle.fontWeight,
+            selected.fontWeight,
+        )
+        assertTrue(selected.fontWeight!!.weight > regular.fontWeight!!.weight)
+    }
+
+    @Test
     fun audioClipLabelStylesAreCentralizedAndPreserveSelectionEmphasis() {
         assertEquals(
             VyroCutTimelineClipTypography.VideoLabelStyle.fontSize,
