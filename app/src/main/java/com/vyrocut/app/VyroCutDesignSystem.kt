@@ -657,6 +657,11 @@ internal object VyroCutStickerPanelMetrics {
     const val AssetIconSizeDp = 18
     const val LayerAssetIconSizeDp = 24
     const val CompactActionButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
+    /** Shared compact action hit-area inset for sticker-layer actions. */
+    val CompactActionButtonContentPadding = PaddingValues(
+        horizontal = CompactActionButtonHorizontalPaddingDp.dp,
+        vertical = VyroCutSpacing.NoneDp.dp,
+    )
     const val RemoveButtonHorizontalPaddingDp = CompactActionButtonHorizontalPaddingDp
 }
 
