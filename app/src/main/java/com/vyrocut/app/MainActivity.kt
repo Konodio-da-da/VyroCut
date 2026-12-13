@@ -3056,7 +3056,7 @@ private fun VyroCutApp() {
                                         label = {
                                             Text(
                                                 "${category.label} · ${clipCreativeEffectPresetCountForCategory(category)}",
-                                                fontSize = VyroCutTypography.CaptionSp.sp,
+                                                style = VyroCutEffectsPanelMetrics.CategoryChipLabelStyle,
                                             )
                                         },
                                     )
@@ -3080,7 +3080,7 @@ private fun VyroCutApp() {
                                                 creativeEffectIntensity = clipCreativeEffectIntensityDraft.toInt(),
                                             )
                                         },
-                                        label = { Text(preset.label, fontSize = VyroCutTypography.LabelSp.sp) },
+                                        label = { Text(preset.label, style = VyroCutEffectsPanelMetrics.PresetChipLabelStyle) },
                                     )
                                 }
                             }
@@ -3105,7 +3105,7 @@ private fun VyroCutApp() {
                                             )
                                         },
                                         contentPadding = PaddingValues(horizontal = VyroCutEffectsPanelMetrics.ResetButtonHorizontalPaddingDp.dp, vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp),
-                                    ) { Text("Reset strength", fontSize = VyroCutTypography.CaptionSp.sp) }
+                                    ) { Text("Reset strength", style = VyroCutEffectsPanelMetrics.ActionLabelStyle) }
                                 }
                                 Slider(
                                     value = clipCreativeEffectIntensityDraft.coerceIn(0f, 100f),
@@ -3138,7 +3138,7 @@ private fun VyroCutApp() {
                                             vertical = VyroCutEffectsPanelMetrics.ResetButtonVerticalPaddingDp.dp,
                                         ),
                                     ) {
-                                        Text("Apply to all clips", fontSize = VyroCutTypography.CaptionSp.sp)
+                                        Text("Apply to all clips", style = VyroCutEffectsPanelMetrics.ActionLabelStyle)
                                     }
                                 }
                             }
