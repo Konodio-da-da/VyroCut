@@ -1790,6 +1790,12 @@ class VyroCutDesignSystemTest {
 
 
     @Test
+    fun stickerLayerSelectionSurfacesUseSemanticPaletteTokensWithoutChangingAppearance() {
+        assertEquals(VyroCutPalette.SurfaceSelected, VyroCutStickerPanelColors.SelectedLayerBackground)
+        assertEquals(VyroCutPalette.Background, VyroCutStickerPanelColors.UnselectedLayerBackground)
+    }
+
+    @Test
     fun timelineReadabilityGeometryUsesCanonicalDesignTokens() {
         assertEquals(1.4f, VyroCutTimelineVisualMetrics.RulerLabelHeightScaleFactor, 0f)
         assertEquals(1.35f, VyroCutTimelineVisualMetrics.TimelineLabelHeightScaleFactor, 0f)
