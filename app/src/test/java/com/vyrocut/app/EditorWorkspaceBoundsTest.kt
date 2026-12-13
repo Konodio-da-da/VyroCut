@@ -108,4 +108,39 @@ class EditorWorkspaceBoundsTest {
             assertEquals(0, metrics.previewHeightReductionDp)
         }
     }
+
+    @Test
+    fun extremePositiveWindowHeightKeepsWorkspaceViewportsWithinDesignCaps() {
+        for (expanded in listOf(false, true)) {
+            val metrics = editorWorkspaceVerticalMetrics(
+                windowHeightDp = Int.MAX_VALUE,
+                hasExpandedToolPanel = expanded,
+                fontScale = 4f,
+            )
+
+            assertTrue(
+                "timeline viewport must stay within its design cap when expanded=$expanded",
+                metrics.timelineViewportMaxHeightDp in 0..if (expanded) {
+                    VyroCutEditorWorkspaceMetrics.ExpandedToolTimelineViewportMaxHeightDp
+                } else {
+                    VyroCutEditorWorkspaceMetrics.DefaultTimelineViewportMaxHeightDp
+                },
+            )
+            assertTrue(
+                "tool panel viewport must stay within its bounded accessibility cap",
+                metrics.toolPanelMaxHeightDp in 0..(
+                    VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxHeightDp +
+                        VyroCutEditorWorkspaceMetrics.ToolPanelViewportMaxFontScaleGrowthDp
+                    ),
+            )
+            assertTrue(
+                "preview reduction must not exceed the available preview height",
+                metrics.previewHeightReductionDp in 0..(
+                    editorLayoutMetrics(Int.MAX_VALUE, fontScale = 4f).previewHeightDp -
+                        VyroCutEditorWorkspaceMetrics.ExpandedToolPreviewMinimumHeightDp
+                    ).coerceAtLeast(0),
+            )
+        }
+    }
+
 }
