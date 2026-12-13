@@ -351,7 +351,7 @@ private fun StickerLayerEditor(
     Column(
         Modifier.fillMaxWidth()
             .background(
-                if (selected) VyroCutPalette.SurfaceSelected else VyroCutPalette.Background,
+                if (selected) VyroCutStickerPanelColors.SelectedLayerBackground else VyroCutStickerPanelColors.UnselectedLayerBackground,
                 RoundedCornerShape(VyroCutShapes.SmallCornerDp.dp),
             )
             .selectable(
