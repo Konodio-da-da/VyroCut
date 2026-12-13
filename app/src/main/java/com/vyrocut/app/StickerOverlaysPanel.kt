@@ -391,10 +391,7 @@ private fun StickerLayerEditor(
             TextButton(
                 onClick = onDuplicate,
                 enabled = canDuplicate,
-                contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                    vertical = VyroCutSpacing.NoneDp.dp,
-                ),
+                contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
             ) {
                 Text(
                     "Duplicate",
@@ -413,10 +410,7 @@ private fun StickerLayerEditor(
                     modifier = Modifier.semantics {
                         contentDescription = "Reset sticker size, rotation and opacity"
                     },
-                    contentPadding = PaddingValues(
-                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                        vertical = VyroCutSpacing.NoneDp.dp,
-                    ),
+                    contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
                 ) {
                     Text(
                         "Reset",
@@ -426,10 +420,7 @@ private fun StickerLayerEditor(
             }
             TextButton(
                 onClick = onRemove,
-                contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                    vertical = VyroCutSpacing.NoneDp.dp,
-                ),
+                contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
             ) {
                 Text(
                     "Remove",
@@ -453,10 +444,7 @@ private fun StickerLayerEditor(
                     modifier = Modifier.semantics {
                         contentDescription = "Send sticker backward"
                     },
-                    contentPadding = PaddingValues(
-                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                        vertical = VyroCutSpacing.NoneDp.dp,
-                    ),
+                    contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
                 ) {
                     Text("Send back", style = VyroCutStickerPanelTypography.LayerLabelStyle)
                 }
@@ -466,10 +454,7 @@ private fun StickerLayerEditor(
                     modifier = Modifier.semantics {
                         contentDescription = "Bring sticker forward"
                     },
-                    contentPadding = PaddingValues(
-                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                        vertical = VyroCutSpacing.NoneDp.dp,
-                    ),
+                    contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
                 ) {
                     Text("Bring forward", style = VyroCutStickerPanelTypography.LayerLabelStyle)
                 }
@@ -549,10 +534,7 @@ private fun StickerLayerEditor(
                     modifier = Modifier.semantics {
                         contentDescription = "Reset sticker fade-in and fade-out"
                     },
-                    contentPadding = PaddingValues(
-                        horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                        vertical = VyroCutSpacing.NoneDp.dp,
-                    ),
+                    contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
                 ) {
                     Text(
                         "Reset",
@@ -562,10 +544,7 @@ private fun StickerLayerEditor(
             }
             TextButton(
                 onClick = { showFadeControls = !showFadeControls },
-                contentPadding = PaddingValues(
-                    horizontal = VyroCutStickerPanelMetrics.CompactActionButtonHorizontalPaddingDp.dp,
-                    vertical = VyroCutSpacing.NoneDp.dp,
-                ),
+                contentPadding = VyroCutStickerPanelMetrics.CompactActionButtonContentPadding,
             ) {
                 Text(
                     if (showFadeControls) "Hide" else "Adjust",
