@@ -640,6 +640,12 @@ internal object VyroCutTextPanelTypography {
  * Sticker-overlay panel metrics. Generic spacing, shapes, and typography reuse
  * the shared scales; these tokens cover only the panel's existing unique values.
  */
+/** Semantic surfaces for sticker-layer selection; preserve the current card treatment. */
+internal object VyroCutStickerPanelColors {
+    val SelectedLayerBackground = VyroCutPalette.SurfaceSelected
+    val UnselectedLayerBackground = VyroCutPalette.Background
+}
+
 internal object VyroCutStickerPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
