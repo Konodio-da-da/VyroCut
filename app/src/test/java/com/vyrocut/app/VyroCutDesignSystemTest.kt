@@ -24,6 +24,26 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
+    fun creativeEffectPanelActionsUseCanonicalChipAndActionTypography() {
+        assertEquals(
+            VyroCutTypography.CaptionSp.sp,
+            VyroCutEffectsPanelMetrics.CategoryChipLabelStyle.fontSize,
+        )
+        assertEquals(
+            VyroCutTypography.LabelSp.sp,
+            VyroCutEffectsPanelMetrics.PresetChipLabelStyle.fontSize,
+        )
+        assertEquals(
+            VyroCutTypography.CaptionSp.sp,
+            VyroCutEffectsPanelMetrics.ActionLabelStyle.fontSize,
+        )
+        assertEquals(
+            VyroCutEffectsPanelMetrics.ActionLabelStyle,
+            VyroCutEffectsPanelMetrics.OriginalActionLabelStyle,
+        )
+    }
+
+    @Test
     fun stickerFilterChipLabelsUseCanonicalCompactTypography() {
         assertEquals(
             VyroCutTypography.ToolLabelSp.sp,
