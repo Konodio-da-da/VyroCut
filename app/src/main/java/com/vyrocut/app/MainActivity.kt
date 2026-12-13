@@ -7324,11 +7324,7 @@ private fun TimelineEditorStrip(
                                             isSelected = isSelected,
                                         )
                                     },
-                                    style = (if (isSelected) {
-                                        VyroCutTimelineClipTypography.SelectedAudioLabelStyle
-                                    } else {
-                                        VyroCutTimelineClipTypography.AudioLabelStyle
-                                    }).copy(color = waveformColor),
+                                    style = timelineAudioClipLabelStyle(isSelected, waveformColor),
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
