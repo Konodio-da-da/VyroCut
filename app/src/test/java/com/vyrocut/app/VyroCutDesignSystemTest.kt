@@ -1816,4 +1816,20 @@ class VyroCutDesignSystemTest {
         assertEquals(8, VyroCutTimelineVisualMetrics.SourceTrackExtraVerticalPaddingDp)
         assertEquals(6, VyroCutTimelineVisualMetrics.AudioLaneExtraVerticalPaddingDp)
     }
+    @Test
+    fun playbackSpeedButtonUsesCanonicalCompactContentPadding() {
+        val metrics = VyroCutEditorChromeMetrics
+
+        assertEquals(
+            metrics.PlaybackSpeedButtonHorizontalPaddingDp.dp,
+            metrics.PlaybackSpeedButtonContentPadding.calculateLeftPadding(LayoutDirection.Ltr),
+        )
+        assertEquals(
+            metrics.PlaybackSpeedButtonHorizontalPaddingDp.dp,
+            metrics.PlaybackSpeedButtonContentPadding.calculateRightPadding(LayoutDirection.Rtl),
+        )
+        assertEquals(0.dp, metrics.PlaybackSpeedButtonContentPadding.calculateTopPadding())
+        assertEquals(0.dp, metrics.PlaybackSpeedButtonContentPadding.calculateBottomPadding())
+    }
+
 }
