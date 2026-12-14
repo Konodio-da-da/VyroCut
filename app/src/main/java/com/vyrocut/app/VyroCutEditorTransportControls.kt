@@ -1,7 +1,6 @@
 package com.vyrocut.app
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -145,10 +144,7 @@ internal fun RowScope.VyroCutEditorTransportControls(
         TextButton(
             onClick = onPlaybackSpeed,
             enabled = hasSelectedClip,
-            contentPadding = PaddingValues(
-                horizontal = VyroCutEditorChromeMetrics.PlaybackSpeedButtonHorizontalPaddingDp.dp,
-                vertical = VyroCutSpacing.NoneDp.dp,
-            ),
+            contentPadding = VyroCutEditorChromeMetrics.PlaybackSpeedButtonContentPadding,
         ) {
             Text(
                 playbackSpeedLabel,
