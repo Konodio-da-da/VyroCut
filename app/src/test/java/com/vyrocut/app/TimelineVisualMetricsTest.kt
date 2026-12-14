@@ -323,6 +323,18 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun rulerLabelPlacementKeepsExtremeFiniteTicksInsideContentBounds() {
+        val farBeforeStart = timelineRulerLabelPlacement(-Float.MAX_VALUE, 40, 200f)
+        val farAfterEnd = timelineRulerLabelPlacement(Float.MAX_VALUE, 40, 200f)
+
+        assertEquals(0f, farBeforeStart.offsetDp, 0f)
+        assertEquals(TimelineRulerLabelAlignment.START, farBeforeStart.alignment)
+        assertEquals(160f, farAfterEnd.offsetDp, 0f)
+        assertEquals(TimelineRulerLabelAlignment.END, farAfterEnd.alignment)
+    }
+
+
+    @Test
     fun playheadOutlineAndCapStayCenteredOnTheNeedle() {
         val metrics = timelinePlayheadVisualMetrics()
         val geometry = timelinePlayheadGeometry(48f)
