@@ -368,6 +368,11 @@ internal object VyroCutEditorChromeMetrics {
     const val TransportSeekIconSizeDp = 24
     const val PlaybackButtonIconSizeDp = 24
     const val PlaybackSpeedButtonHorizontalPaddingDp = VyroCutSpacing.CompactInsetMediumDp
+    /** Shared compact hit-area padding for the playback-speed transport action. */
+    val PlaybackSpeedButtonContentPadding = PaddingValues(
+        horizontal = PlaybackSpeedButtonHorizontalPaddingDp.dp,
+        vertical = VyroCutSpacing.NoneDp.dp,
+    )
     const val ScrubberSectionGapDp = VyroCutSpacing.XXSmallDp
     const val TimelineActionButtonHorizontalPaddingDp = VyroCutSpacing.SmallDp
     const val RelinkButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
