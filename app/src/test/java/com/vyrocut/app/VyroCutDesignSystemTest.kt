@@ -1832,4 +1832,12 @@ class VyroCutDesignSystemTest {
         assertEquals(0.dp, metrics.PlaybackSpeedButtonContentPadding.calculateBottomPadding())
     }
 
+
+    @Test
+    fun compactStickerLayerAndEditorSectionGapsShareOneSpacingToken() {
+        assertEquals(3, VyroCutSpacing.TightItemGapDp)
+        assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutEditorLayoutMetrics.TightSectionSpacingDp)
+        assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutStickerPanelMetrics.LayerItemGapDp)
+    }
+
 }
