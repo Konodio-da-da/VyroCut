@@ -108,6 +108,7 @@ internal object VyroCutSpacing {
     const val XXSmallDp = 2
     const val XSmallDp = 4
     const val CompactGapDp = 6
+    const val TightItemGapDp = 3
     const val CompactInsetMediumDp = 5
     const val CompactMediumDp = 7
     const val CompactPanelSectionGapDp = CompactMediumDp
@@ -476,7 +477,7 @@ internal object VyroCutEditorLayoutMetrics {
     const val LayoutFallbackWindowHeightDp = 560
     const val LayoutFallbackWindowWidthDp = CompactWindowWidthDp - 1
 
-    const val TightSectionSpacingDp = 3
+    const val TightSectionSpacingDp = VyroCutSpacing.TightItemGapDp
     const val TightContentPaddingVerticalDp = 2
     const val CompactSectionSpacingDp = 4
     const val DefaultSectionSpacingDp = 6
@@ -656,7 +657,7 @@ internal object VyroCutStickerPanelMetrics {
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
     const val ChipGapDp = VyroCutSpacing.CompactGapDp
     const val LayerVerticalPaddingDp = VyroCutInsets.CompactInsetDp
-    const val LayerItemGapDp = 3
+    const val LayerItemGapDp = VyroCutSpacing.TightItemGapDp
     const val SymbolChipFontSizeSp = 19
     const val LayerSymbolFontSizeSp = 20
     const val AssetIconSizeDp = 18
