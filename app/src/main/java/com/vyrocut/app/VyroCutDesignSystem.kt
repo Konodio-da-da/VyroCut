@@ -567,6 +567,7 @@ internal object VyroCutHomeMetrics {
 internal object VyroCutEffectsPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
+    const val SectionItemGapDp = VyroCutSpacing.SmallDp
     const val SectionGapDp = VyroCutSpacing.CompactGapDp
     const val AddActionIconSizeDp = 16
     const val ResetButtonHorizontalPaddingDp = VyroCutInsets.CompactInsetDp
