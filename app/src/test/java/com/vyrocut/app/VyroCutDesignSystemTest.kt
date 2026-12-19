@@ -1839,6 +1839,7 @@ class VyroCutDesignSystemTest {
         assertEquals(8, VyroCutEditorChromeMetrics.PreviewCanvasCornerDp)
     }
 
+    @Test
     fun compactStickerLayerAndEditorSectionGapsShareOneSpacingToken() {
         assertEquals(3, VyroCutSpacing.TightItemGapDp)
         assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutEditorLayoutMetrics.TightSectionSpacingDp)
