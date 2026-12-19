@@ -1834,6 +1834,11 @@ class VyroCutDesignSystemTest {
 
 
     @Test
+    fun previewCanvasCornerUsesCanonicalSmallShapeToken() {
+        assertEquals(VyroCutShapes.SmallCornerDp, VyroCutEditorChromeMetrics.PreviewCanvasCornerDp)
+        assertEquals(8, VyroCutEditorChromeMetrics.PreviewCanvasCornerDp)
+    }
+
     fun compactStickerLayerAndEditorSectionGapsShareOneSpacingToken() {
         assertEquals(3, VyroCutSpacing.TightItemGapDp)
         assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutEditorLayoutMetrics.TightSectionSpacingDp)
