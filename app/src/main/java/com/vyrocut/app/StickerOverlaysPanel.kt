@@ -57,7 +57,7 @@ internal fun StickerOverlaysPanel(
                 horizontal = VyroCutStickerPanelMetrics.HorizontalPaddingDp.dp,
                 vertical = VyroCutStickerPanelMetrics.VerticalPaddingDp.dp,
             ),
-        verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.SmallDp.dp),
+        verticalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.SectionItemGapDp.dp),
     ) {
         Text(
             "STICKER OVERLAYS",
