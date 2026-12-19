@@ -360,7 +360,7 @@ internal object VyroCutEditorChromeMetrics {
     const val BrandIconSizeDp = 28
     const val SaveActionIconSizeDp = 24
     const val BrandTitleStartPaddingDp = VyroCutSpacing.ComfortableDp
-    const val PreviewCanvasCornerDp = 8
+    const val PreviewCanvasCornerDp = VyroCutShapes.SmallCornerDp
     const val EmptyPreviewIconSizeDp = 38
     const val EmptyPreviewIconGapDp = VyroCutSpacing.CompactGapDp
     const val CompactIconButtonSizeDp = 36
