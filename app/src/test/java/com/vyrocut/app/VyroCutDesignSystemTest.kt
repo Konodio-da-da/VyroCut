@@ -1485,6 +1485,7 @@ class VyroCutDesignSystemTest {
     @Test
     fun toolDockSelectedAndInactiveColorsUseCanonicalSemanticTokens() {
         assertEquals(VyroCutPalette.SurfaceSelected, VyroCutToolDockColors.SelectedItemBackground)
+        assertEquals(Color.Transparent, VyroCutToolDockColors.InactiveItemBackground)
         assertEquals(VyroCutPalette.AccentSoft, VyroCutToolDockColors.SelectedIconTint)
         assertEquals(VyroCutPalette.TextMuted, VyroCutToolDockColors.InactiveIconTint)
         assertEquals(VyroCutPalette.AccentSoft, VyroCutToolDockColors.SelectedIndicatorTint)
@@ -1492,8 +1493,8 @@ class VyroCutDesignSystemTest {
 
         val selected = toolDockItemVisualStyle(isSelected = true)
         val inactive = toolDockItemVisualStyle(isSelected = false)
-        assertEquals(VyroCutPalette.SurfaceSelected, selected.background)
-        assertEquals(Color.Transparent, inactive.background)
+        assertEquals(VyroCutToolDockColors.SelectedItemBackground, selected.background)
+        assertEquals(VyroCutToolDockColors.InactiveItemBackground, inactive.background)
         assertEquals(VyroCutPalette.AccentSoft, selected.iconTint)
         assertEquals(VyroCutPalette.TextMuted, inactive.iconTint)
         assertEquals(VyroCutPalette.AccentSoft, selected.indicatorTint)
