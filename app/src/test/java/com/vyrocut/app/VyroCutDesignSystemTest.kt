@@ -1843,6 +1843,8 @@ class VyroCutDesignSystemTest {
     fun stickerPanelSectionAndLayerGapsUseCanonicalSpacingTokens() {
         assertEquals(VyroCutSpacing.SmallDp, VyroCutStickerPanelMetrics.SectionItemGapDp)
         assertEquals(8, VyroCutStickerPanelMetrics.SectionItemGapDp)
+        assertEquals(VyroCutSpacing.XSmallDp, VyroCutStickerPanelMetrics.PickerGroupGapDp)
+        assertEquals(4, VyroCutStickerPanelMetrics.PickerGroupGapDp)
 
         assertEquals(3, VyroCutSpacing.TightItemGapDp)
         assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutEditorLayoutMetrics.TightSectionSpacingDp)
