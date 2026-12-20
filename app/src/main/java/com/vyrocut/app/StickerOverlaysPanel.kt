@@ -360,7 +360,7 @@ private fun StickerLayerEditor(
                 role = Role.RadioButton,
             )
             .padding(
-                horizontal = VyroCutSpacing.SmallDp.dp,
+                horizontal = VyroCutStickerPanelMetrics.LayerContentHorizontalPaddingDp.dp,
                 vertical = VyroCutStickerPanelMetrics.LayerVerticalPaddingDp.dp,
             ),
         verticalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.LayerItemGapDp.dp),
@@ -382,7 +382,7 @@ private fun StickerLayerEditor(
                     fontSize = VyroCutStickerPanelMetrics.LayerSymbolFontSizeSp.sp,
                 )
             }
-            Spacer(Modifier.width(VyroCutSpacing.SmallDp.dp))
+            Spacer(Modifier.width(VyroCutStickerPanelMetrics.LayerTitleIconGapDp.dp))
             Text(
                 sticker.position.name.lowercase().replace('_', ' '),
                 style = VyroCutEditorHelperTypography.MutedCaptionStyle,
