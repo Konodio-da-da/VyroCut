@@ -1153,4 +1153,22 @@ class ClipStickerOverlayTest {
         )
     }
 
+    @Test
+    fun stickerAccessibilityLabelsAreDistinctAndCoverEveryAdjustmentSlider() {
+        assertEquals(
+            listOf(
+                "Sticker size",
+                "Sticker rotation",
+                "Sticker opacity",
+                "Sticker fade-in duration",
+                "Sticker fade-out duration",
+                "Sticker start time",
+                "Sticker end time",
+            ),
+            ClipStickerAccessibilityLabels.all,
+        )
+        assertEquals(ClipStickerAccessibilityLabels.all.size, ClipStickerAccessibilityLabels.all.toSet().size)
+        assertTrue(ClipStickerAccessibilityLabels.all.all { it.isNotBlank() })
+    }
+
 }
