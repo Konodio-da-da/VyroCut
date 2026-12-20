@@ -472,6 +472,9 @@ private fun StickerLayerEditor(
             )
         }
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = ClipStickerAccessibilityLabels.Size
+            },
             value = scaleDraft.coerceIn(MIN_CLIP_STICKER_SCALE, MAX_CLIP_STICKER_SCALE),
             onValueChange = { scaleDraft = it },
             valueRange = MIN_CLIP_STICKER_SCALE..MAX_CLIP_STICKER_SCALE,
@@ -490,6 +493,9 @@ private fun StickerLayerEditor(
             )
         }
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = ClipStickerAccessibilityLabels.Rotation
+            },
             value = rotationDraft.coerceIn(
                 MIN_CLIP_STICKER_ROTATION_DEGREES.toFloat(),
                 MAX_CLIP_STICKER_ROTATION_DEGREES.toFloat(),
@@ -511,6 +517,9 @@ private fun StickerLayerEditor(
             )
         }
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = ClipStickerAccessibilityLabels.Opacity
+            },
             value = opacityDraft.coerceIn(MIN_CLIP_STICKER_OPACITY, MAX_CLIP_STICKER_OPACITY),
             onValueChange = { opacityDraft = it },
             valueRange = MIN_CLIP_STICKER_OPACITY..MAX_CLIP_STICKER_OPACITY,
@@ -565,6 +574,9 @@ private fun StickerLayerEditor(
                 )
             }
             Slider(
+                modifier = Modifier.semantics {
+                    contentDescription = ClipStickerAccessibilityLabels.FadeIn
+                },
                 value = fadeInDraft.coerceIn(0f, MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f),
                 onValueChange = { fadeInDraft = it },
                 valueRange = 0f..(MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f),
@@ -583,6 +595,9 @@ private fun StickerLayerEditor(
                 )
             }
             Slider(
+                modifier = Modifier.semantics {
+                    contentDescription = ClipStickerAccessibilityLabels.FadeOut
+                },
                 value = fadeOutDraft.coerceIn(0f, MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f),
                 onValueChange = { fadeOutDraft = it },
                 valueRange = 0f..(MAX_CLIP_STICKER_FADE_DURATION_MS / 1_000f),
@@ -602,6 +617,9 @@ private fun StickerLayerEditor(
             )
         }
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = ClipStickerAccessibilityLabels.StartTime
+            },
             value = startSeconds.coerceIn(
                 0f,
                 if (canAdjustStart) startSliderMaxSeconds else durationSeconds,
@@ -614,6 +632,9 @@ private fun StickerLayerEditor(
             },
         )
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = ClipStickerAccessibilityLabels.EndTime
+            },
             value = endSeconds.coerceIn(
                 if (canAdjustEnd) endSliderMinSeconds else 0f,
                 durationSeconds,
