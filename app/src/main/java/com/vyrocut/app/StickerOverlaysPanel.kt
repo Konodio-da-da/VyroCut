@@ -139,7 +139,7 @@ private fun StickerAssetPicker(
     onAddSticker: (String, String?) -> Unit,
 ) {
     var selectedCategory by remember { mutableStateOf(ClipStickerCategory.ALL) }
-    Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.PickerGroupGapDp.dp)) {
         Text(
             "BUILT-IN VECTOR PACK · ${clipStickerAssetCountForCategory(ClipStickerCategory.ALL)}",
             style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
@@ -194,7 +194,7 @@ private fun StickerQuickEmojiPicker(
     enabled: Boolean,
     onAddSticker: (String) -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(VyroCutSpacing.XSmallDp.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(VyroCutStickerPanelMetrics.PickerGroupGapDp.dp)) {
         Text(
             "QUICK EMOJI",
             style = VyroCutStickerPanelTypography.MutedSectionLabelStyle,
