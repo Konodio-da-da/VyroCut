@@ -35,6 +35,19 @@ internal const val DEFAULT_CLIP_STICKER_FADE_DURATION_MS = 0L
 internal const val MAX_CLIP_STICKER_FADE_DURATION_MS = 3_000L
 internal const val MAX_CLIP_STICKER_BITMAP_DIMENSION_PX = 1_920
 
+/** Stable TalkBack labels for the sticker editor's independently adjustable sliders. */
+internal object ClipStickerAccessibilityLabels {
+    const val Size = "Sticker size"
+    const val Rotation = "Sticker rotation"
+    const val Opacity = "Sticker opacity"
+    const val FadeIn = "Sticker fade-in duration"
+    const val FadeOut = "Sticker fade-out duration"
+    const val StartTime = "Sticker start time"
+    const val EndTime = "Sticker end time"
+
+    val all: List<String> = listOf(Size, Rotation, Opacity, FadeIn, FadeOut, StartTime, EndTime)
+}
+
 internal enum class ClipStickerPosition {
     TOP_LEFT,
     TOP_RIGHT,
