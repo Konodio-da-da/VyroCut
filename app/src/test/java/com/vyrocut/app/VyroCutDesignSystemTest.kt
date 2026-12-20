@@ -1848,6 +1848,10 @@ class VyroCutDesignSystemTest {
 
         assertEquals(3, VyroCutSpacing.TightItemGapDp)
         assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutEditorLayoutMetrics.TightSectionSpacingDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutStickerPanelMetrics.LayerContentHorizontalPaddingDp)
+        assertEquals(8, VyroCutStickerPanelMetrics.LayerContentHorizontalPaddingDp)
+        assertEquals(VyroCutSpacing.SmallDp, VyroCutStickerPanelMetrics.LayerTitleIconGapDp)
+        assertEquals(8, VyroCutStickerPanelMetrics.LayerTitleIconGapDp)
         assertEquals(VyroCutSpacing.TightItemGapDp, VyroCutStickerPanelMetrics.LayerItemGapDp)
     }
 
