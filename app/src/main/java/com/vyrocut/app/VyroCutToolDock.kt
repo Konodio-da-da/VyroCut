@@ -162,7 +162,7 @@ internal fun VyroCutToolDock(
                             )
                         }
                     }
-                    Spacer(Modifier.height(VyroCutSpacing.XXSmallDp.dp))
+                    Spacer(Modifier.height(VyroCutControlMetrics.ToolDockIndicatorTopGapDp.dp))
                     Spacer(
                         Modifier.size(
                             width = VyroCutControlMetrics.ToolIndicatorWidthDp.dp,
