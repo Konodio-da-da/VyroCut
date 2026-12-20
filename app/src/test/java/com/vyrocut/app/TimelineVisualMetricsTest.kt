@@ -819,7 +819,7 @@ class TimelineVisualMetricsTest {
     fun maximumFiniteViewportWidthKeepsTheLaneGutterWithinItsDesignBounds() {
         val gutterWidthDp = timelineLaneGutterWidthDp(Float.MAX_VALUE, fontScale = 4f)
 
-        assertEquals(80, gutterWidthDp)
+        assertEquals(TIMELINE_LANE_GUTTER_MAX_WIDTH_DP, gutterWidthDp)
         assertTrue(gutterWidthDp <= TIMELINE_LANE_GUTTER_MAX_WIDTH_DP)
         assertTrue(gutterWidthDp >= TIMELINE_LANE_GUTTER_MIN_WIDTH_DP)
     }
