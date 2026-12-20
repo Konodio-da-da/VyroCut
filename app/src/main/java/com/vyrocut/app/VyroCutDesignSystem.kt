@@ -309,6 +309,7 @@ internal object VyroCutToolDockTypography {
 /** Semantic tool-dock colors; selected and inactive states keep their existing appearance. */
 internal object VyroCutToolDockColors {
     val SelectedItemBackground = VyroCutPalette.SurfaceSelected
+    val InactiveItemBackground = Color.Transparent
     val SelectedIconTint = VyroCutPalette.AccentSoft
     val InactiveIconTint = VyroCutPalette.TextMuted
     val SelectedIndicatorTint = VyroCutPalette.AccentSoft
@@ -336,7 +337,7 @@ internal fun toolDockItemVisualStyle(isSelected: Boolean): ToolDockItemVisualSty
         )
     } else {
         ToolDockItemVisualStyle(
-            background = Color.Transparent,
+            background = VyroCutToolDockColors.InactiveItemBackground,
             iconTint = VyroCutToolDockColors.InactiveIconTint,
             labelStyle = VyroCutToolDockTypography.LabelStyle,
             indicatorTint = VyroCutToolDockColors.InactiveIndicatorTint,
