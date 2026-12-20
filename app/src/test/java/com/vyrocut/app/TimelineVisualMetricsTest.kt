@@ -816,6 +816,15 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun maximumFiniteViewportWidthKeepsTheLaneGutterWithinItsDesignBounds() {
+        val gutterWidthDp = timelineLaneGutterWidthDp(Float.MAX_VALUE, fontScale = 4f)
+
+        assertEquals(80, gutterWidthDp)
+        assertTrue(gutterWidthDp <= TIMELINE_LANE_GUTTER_MAX_WIDTH_DP)
+        assertTrue(gutterWidthDp >= TIMELINE_LANE_GUTTER_MIN_WIDTH_DP)
+    }
+
+    @Test
     fun narrowSplitScreenGutterNeverConsumesMoreThanOneQuarterOfTheViewport() {
         listOf(160f, 180f, 200f, 240f, 255f, 256f).forEach { viewportWidthDp ->
             val gutterWidthDp = timelineLaneGutterWidthDp(viewportWidthDp, fontScale = 4f)
