@@ -1840,12 +1840,6 @@ class VyroCutDesignSystemTest {
     }
 
     @Test
-    fun stickerPanelSectionGapUsesCanonicalCompactSpacingToken() {
-        assertEquals(VyroCutSpacing.SmallDp, VyroCutStickerPanelMetrics.SectionItemGapDp)
-        assertEquals(8, VyroCutStickerPanelMetrics.SectionItemGapDp)
-    }
-
-    @Test
     fun stickerPanelSectionAndLayerGapsUseCanonicalSpacingTokens() {
         assertEquals(VyroCutSpacing.SmallDp, VyroCutStickerPanelMetrics.SectionItemGapDp)
         assertEquals(8, VyroCutStickerPanelMetrics.SectionItemGapDp)
