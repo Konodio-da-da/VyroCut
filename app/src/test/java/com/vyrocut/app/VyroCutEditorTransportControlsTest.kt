@@ -5,20 +5,14 @@ import org.junit.Test
 
 class VyroCutEditorTransportControlsTest {
     @Test
-    fun playbackSpeedAccessibilityLabelAddsControlContext() {
-        assertEquals(
-            "Playback speed: 1×",
-            editorPlaybackSpeedAccessibilityLabel("1×"),
-        )
-        assertEquals(
-            "Playback speed: 0.5×",
-            editorPlaybackSpeedAccessibilityLabel(" 0.5× "),
-        )
+    fun playbackSpeedAccessibilityStatePreservesCurrentSpeed() {
+        assertEquals("1×", editorPlaybackSpeedAccessibilityState("1×"))
+        assertEquals("0.5×", editorPlaybackSpeedAccessibilityState(" 0.5× "))
     }
 
     @Test
-    fun blankPlaybackSpeedLabelFallsBackToControlName() {
-        assertEquals("Playback speed", editorPlaybackSpeedAccessibilityLabel(""))
-        assertEquals("Playback speed", editorPlaybackSpeedAccessibilityLabel("   "))
+    fun blankPlaybackSpeedAccessibilityStateIsExplicitlyUnavailable() {
+        assertEquals("Unavailable", editorPlaybackSpeedAccessibilityState(""))
+        assertEquals("Unavailable", editorPlaybackSpeedAccessibilityState("   "))
     }
 }
