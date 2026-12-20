@@ -269,6 +269,7 @@ internal object VyroCutControlMetrics {
     const val ToolIconSizeDp = 20
     const val ToolIndicatorWidthDp = 18
     const val ToolIndicatorHeightDp = 2
+    const val ToolDockIndicatorTopGapDp = VyroCutSpacing.XXSmallDp
     const val ToolDockHorizontalPaddingDp = VyroCutSpacing.CompactDockPaddingDp
     const val ToolDockItemGapDp = VyroCutSpacing.XSmallDp
     // Semantic vertical rhythm inside each tool item.
