@@ -657,6 +657,7 @@ internal object VyroCutStickerPanelMetrics {
     const val HorizontalPaddingDp = VyroCutPanelMetrics.StandardHorizontalPaddingDp
     const val VerticalPaddingDp = VyroCutPanelMetrics.ComfortableVerticalPaddingDp
     const val SectionItemGapDp = VyroCutSpacing.SmallDp
+    const val PickerGroupGapDp = VyroCutSpacing.XSmallDp
     const val ChipGapDp = VyroCutSpacing.CompactGapDp
     const val LayerVerticalPaddingDp = VyroCutInsets.CompactInsetDp
     const val LayerItemGapDp = VyroCutSpacing.TightItemGapDp
