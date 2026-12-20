@@ -27,6 +27,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Preview transport actions kept separate from the main editor composition.
@@ -35,6 +37,12 @@ import androidx.compose.ui.unit.dp
  * the editor; this component only presents the existing controls and forwards
  * user actions through explicit callbacks.
  */
+/** Adds context to the compact speed value for accessibility services. */
+internal fun editorPlaybackSpeedAccessibilityLabel(playbackSpeedLabel: String): String {
+    val safeLabel = playbackSpeedLabel.trim()
+    return if (safeLabel.isEmpty()) "Playback speed" else "Playback speed: $safeLabel"
+}
+
 @Composable
 internal fun RowScope.VyroCutEditorTransportControls(
     hasSelectedClip: Boolean,
@@ -142,6 +150,9 @@ internal fun RowScope.VyroCutEditorTransportControls(
             )
         }
         TextButton(
+            modifier = Modifier.semantics {
+                contentDescription = editorPlaybackSpeedAccessibilityLabel(playbackSpeedLabel)
+            },
             onClick = onPlaybackSpeed,
             enabled = hasSelectedClip,
             contentPadding = VyroCutEditorChromeMetrics.PlaybackSpeedButtonContentPadding,
