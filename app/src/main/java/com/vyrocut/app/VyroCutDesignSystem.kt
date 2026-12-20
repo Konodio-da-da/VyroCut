@@ -660,6 +660,8 @@ internal object VyroCutStickerPanelMetrics {
     const val PickerGroupGapDp = VyroCutSpacing.XSmallDp
     const val ChipGapDp = VyroCutSpacing.CompactGapDp
     const val LayerVerticalPaddingDp = VyroCutInsets.CompactInsetDp
+    const val LayerContentHorizontalPaddingDp = VyroCutSpacing.SmallDp
+    const val LayerTitleIconGapDp = VyroCutSpacing.SmallDp
     const val LayerItemGapDp = VyroCutSpacing.TightItemGapDp
     const val SymbolChipFontSizeSp = 19
     const val LayerSymbolFontSizeSp = 20
