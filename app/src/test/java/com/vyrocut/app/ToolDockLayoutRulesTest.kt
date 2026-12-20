@@ -248,6 +248,15 @@ class ToolDockLayoutRulesTest {
     }
 
     @Test
+    fun toolDockIndicatorTopGapUsesCanonicalDesignSystemMetric() {
+        assertEquals(
+            VyroCutSpacing.XXSmallDp,
+            VyroCutControlMetrics.ToolDockIndicatorTopGapDp,
+        )
+        assertTrue(VyroCutControlMetrics.ToolDockIndicatorTopGapDp >= 0)
+    }
+
+    @Test
     fun toolDockItemVerticalRhythmUsesSemanticTokens() {
         assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.ToolDockItemVerticalPaddingDp)
         assertEquals(VyroCutSpacing.XSmallDp, VyroCutControlMetrics.ToolDockIconLabelGapDp)
