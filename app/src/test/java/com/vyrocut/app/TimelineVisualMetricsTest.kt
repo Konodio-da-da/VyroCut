@@ -1076,16 +1076,16 @@ class TimelineVisualMetricsTest {
     fun clipAccessibilityLabelNormalizesUnicodeWhitespaceAndUsesFallbackForBlankNames() {
         assertEquals(
             "Camera roll 2026.mp4, selected",
-            timelineClipAccessibilityLabel(" Camera\\u2003roll\\u00852026.mp4 ", true),
+            timelineClipAccessibilityLabel(" Camera\u2003roll\u00852026.mp4 ", true),
         )
-        assertEquals("Untitled clip", timelineClipAccessibilityLabel(" \\u2003\\u0085 ", false))
+        assertEquals("Untitled clip", timelineClipAccessibilityLabel(" \u2003\u0085 ", false))
     }
 
     @Test
     fun textAndStickerAccessibilityLabelsRetainIdentityAndSelection() {
         assertEquals(
             "Text overlay: Opening title, selected",
-            timelineTextOverlayAccessibilityLabel(" Opening\\u2003title ", true),
+            timelineTextOverlayAccessibilityLabel(" Opening\u2003title ", true),
         )
         assertEquals(
             "Sticker: Sparkle",
@@ -1093,7 +1093,7 @@ class TimelineVisualMetricsTest {
         )
         assertEquals(
             "Sticker: Unnamed sticker, selected",
-            timelineStickerOverlayAccessibilityLabel(" \\u3000 ", true),
+            timelineStickerOverlayAccessibilityLabel(" \u3000 ", true),
         )
     }
 
