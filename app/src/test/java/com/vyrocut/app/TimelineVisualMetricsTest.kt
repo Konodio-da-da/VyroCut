@@ -432,6 +432,16 @@ class TimelineVisualMetricsTest {
     }
 
     @Test
+    fun disabledTimedEffectLabelShowsPresetOnlyWithoutZeroPercentBadge() {
+        assertEquals(
+            "Vignette",
+            timelineTimedEffectDisplayLabel("Vignette", 0, 100f, false, 0f, 1f),
+        )
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 0, 20f, false, 0f, 1f))
+        assertNull(timelineTimedEffectDisplayLabel("Vignette", 0, 100f, true, 48f, 1f))
+    }
+
+    @Test
     fun timedEffectTimelineLabelsDegradeGracefullyAsSegmentsGetNarrower() {
         assertEquals(
             "Vignette 40%",
