@@ -350,11 +350,12 @@ internal fun timelineTimedEffectAccessibilityLabel(
     }
     val selectionPrefix = if (isSelected) "Selected " else ""
     // Match renderer enablement: only 1..100 contributes to preview/export.
-    // Invalid persisted values must never be announced as an active 100% effect.
+    // Invalid persisted values are not zero; announce them as invalid rather
+    // than misrepresenting a corrupt value such as 101 as a user-set 0%.
     val intensityDescription = if (intensity in 1..100) {
         "$intensity percent intensity"
     } else {
-        "disabled, 0 percent intensity"
+        "disabled, invalid intensity"
     }
     return selectionPrefix + effectName + ", " + intensityDescription
 }
