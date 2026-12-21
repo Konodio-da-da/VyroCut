@@ -310,6 +310,10 @@ internal fun timelineTimedEffectDisplayLabel(
     fun fits(value: String): Boolean =
         timelineMediaGraphemeCount(value).toFloat() * estimatedCharacterWidth <= availableWidth + 0.01f
 
+    // Zero is the supported disabled state. Do not present it as a visible
+    // "0%" strength badge; retain only the preset identity when it fits.
+    if (intensity == 0) return cleanPresetLabel.takeIf(::fits)
+
     val fullLabel = cleanPresetLabel + " " + intensity + "%"
     val intensityLabel = intensity.toString() + "%"
     return when {
