@@ -504,11 +504,11 @@ class TimelineVisualMetricsTest {
             timelineTimedEffectAccessibilityLabel("Vignette", 40, true),
         )
         assertEquals(
-            "Vignette effect, disabled, invalid intensity",
+            "Vignette effect, disabled, 0 percent intensity",
             timelineTimedEffectAccessibilityLabel("Vignette", 0, false),
         )
         assertEquals(
-            "Selected Vignette effect, disabled, invalid intensity",
+            "Selected Vignette effect, disabled, 0 percent intensity",
             timelineTimedEffectAccessibilityLabel("Vignette", 0, true),
         )
         assertEquals(
