@@ -1066,4 +1066,35 @@ class TimelineVisualMetricsTest {
             (minOf(foregroundLuminance, backgroundLuminance) + 0.05f)
     }
 
+    @Test
+    fun clipAccessibilityLabelKeepsFullNameAndSelectionState() {
+        assertEquals("Original interview.mov", timelineClipAccessibilityLabel("Original interview.mov", false))
+        assertEquals("Original interview.mov, selected", timelineClipAccessibilityLabel("Original interview.mov", true))
+    }
+
+    @Test
+    fun clipAccessibilityLabelNormalizesUnicodeWhitespaceAndUsesFallbackForBlankNames() {
+        assertEquals(
+            "Camera roll 2026.mp4, selected",
+            timelineClipAccessibilityLabel(" Camera\\u2003roll\\u00852026.mp4 ", true),
+        )
+        assertEquals("Untitled clip", timelineClipAccessibilityLabel(" \\u2003\\u0085 ", false))
+    }
+
+    @Test
+    fun textAndStickerAccessibilityLabelsRetainIdentityAndSelection() {
+        assertEquals(
+            "Text overlay: Opening title, selected",
+            timelineTextOverlayAccessibilityLabel(" Opening\\u2003title ", true),
+        )
+        assertEquals(
+            "Sticker: Sparkle",
+            timelineStickerOverlayAccessibilityLabel(" Sparkle ", false),
+        )
+        assertEquals(
+            "Sticker: Unnamed sticker, selected",
+            timelineStickerOverlayAccessibilityLabel(" \\u3000 ", true),
+        )
+    }
+
 }
